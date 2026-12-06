@@ -1,0 +1,52 @@
+/**
+ * Misiones por nivel (clave = id de progresión `worldN-levelM`). Sólo datos: la
+ * lógica vive en systems/MissionSystem.js y las escenas sólo informan hechos
+ * ("se juntó la llave key-gold").
+ *
+ * Objetivo:
+ *  - id      estable (se guarda en la partida: no renombrar)
+ *  - type    'collect' | 'activate' | 'defeat' | 'rescue' | 'reach' | 'finish'
+ *  - target  qué cuenta: tipo de coleccionable ('key', 'goldenPaw', 'coin'),
+ *            'mechanism', 'enemy', 'boss:<id>', 'animal', 'door', 'goal', 'level'
+ *  - count   cuántos hacen falta (cada id único cuenta una vez)
+ *  - failOn  tipo de hecho que lo hace fallar para el resto del intento
+ *  - reward  { xp, coins } — sólo secundarias, se pagan UNA vez en la partida
+ *  - short   texto corto para el HUD compacto
+ *
+ * Las principales de tipo collect/activate/defeat bloquean la puerta final;
+ * la de tipo 'reach' se cumple al cruzarla.
+ */
+export const MISSIONS = Object.freeze({
+  'world1-level1': {
+    main: [
+      { id: 'goal', type: 'reach', target: 'goal', count: 1, text: 'Llegá a la bandera del campo', short: 'Meta' },
+    ],
+    secondary: [],
+    completionReward: { xp: 40, coins: 10 },
+  },
+
+  'world1-level2': {
+    main: [
+      { id: 'keys', type: 'collect', target: 'key', count: 3, text: 'Recuperá las 3 llaves del jardín', short: 'Llaves' },
+      { id: 'mechanisms', type: 'activate', target: 'mechanism', count: 2, text: 'Activá los 2 mecanismos antiguos', short: 'Mecanismos' },
+      { id: 'miniboss', type: 'defeat', target: 'boss:devouringFlower', count: 1, text: 'Vencé a la Flor Devoradora', short: 'Flor Devoradora' },
+      { id: 'door', type: 'reach', target: 'door', count: 1, text: 'Cruzá la puerta del jardín', short: 'Puerta' },
+    ],
+    secondary: [
+      { id: 'coins', type: 'collect', target: 'coin', count: 50, text: 'Juntá 50 monedas', short: 'Monedas', reward: { xp: 30, coins: 20 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 3, text: 'Encontrá las 3 huellas doradas', short: 'Huellas', reward: { xp: 60, coins: 30 } },
+      { id: 'rescue', type: 'rescue', target: 'animal', count: 1, text: 'Rescatá al conejito enjaulado', short: 'Rescate', reward: { xp: 40, coins: 15 } },
+      { id: 'flawless', type: 'finish', target: 'level', count: 1, failOn: 'damage', text: 'Terminá sin recibir daño', short: 'Sin daño', reward: { xp: 50, coins: 25 } },
+    ],
+    completionReward: { xp: 60, coins: 25 },
+  },
+});
+
+/** Misiones de un nivel; sin datos → sólo "llegar a la meta". */
+export function getMissions(missionsId) {
+  return MISSIONS[missionsId] ?? {
+    main: [{ id: 'goal', type: 'reach', target: 'goal', count: 1, text: 'Llegá a la meta', short: 'Meta' }],
+    secondary: [],
+    completionReward: { xp: 0, coins: 0 },
+  };
+}

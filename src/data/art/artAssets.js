@@ -1,0 +1,162 @@
+/**
+ * Registro central del arte integrado (Villa Patitas / actualización gráfica 01).
+ *
+ * Los archivos los genera `npm run art` (scripts/art/prepare-art.mjs) a partir
+ * de PATARIA_ART_PACK/art_originals. Acá sólo viven claves y rutas: escenas y
+ * entidades piden texturas por clave y, si una no cargó, usan el placeholder.
+ *
+ * Todo el arte está en "píxeles de pantalla" (zoom 3): se dibuja con
+ * ART_SCALE = 1/3 en el mundo lógico de 640×360, o sea 1:1 en Full HD.
+ */
+import { DISPLAY } from '../../core/constants.js';
+
+export const ART_SCALE = 1 / DISPLAY.ZOOM;
+
+const BASE = 'assets/art';
+const L2 = 'assets/world1/level2';
+
+/** Atlas JSON (formato JSON Hash de Phaser). */
+export const ATLASES = Object.freeze({
+  PETS_HI: { key: 'art-pets-hi', image: `${BASE}/pets/pets_hi.png`, json: `${BASE}/pets/pets_hi.json` },
+  PROPS: { key: 'art-props', image: `${BASE}/world1/props.png`, json: `${BASE}/world1/props.json` },
+  ITEMS: { key: 'art-items', image: `${BASE}/world1/items.png`, json: `${BASE}/world1/items.json` },
+  ENEMIES: { key: 'art-enemies', image: `${BASE}/world1/enemies.png`, json: `${BASE}/world1/enemies.json` },
+  BOSS: { key: 'art-boss', image: `${BASE}/world1/boss.png`, json: `${BASE}/world1/boss.json` },
+  UI: { key: 'art-ui', image: `${BASE}/ui/ui.png`, json: `${BASE}/ui/ui.json` },
+  // Paquete 02 — Mundo 1, nivel 2 (scripts/art/prepare-level2.mjs).
+  L2_ENEMIES: { key: 'art-l2-enemies', image: `${L2}/enemies.png`, json: `${L2}/enemies.json` },
+  L2_BOSS: { key: 'art-l2-boss', image: `${L2}/boss.png`, json: `${L2}/boss.json` },
+  L2_OBJECTS: { key: 'art-l2-objects', image: `${L2}/objects.png`, json: `${L2}/objects.json` },
+});
+
+/** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
+export const JSON_FILES = Object.freeze({
+  L2_MANIFEST: { key: 'art-l2-manifest', path: `${L2}/level2-manifest.json` },
+});
+
+/** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
+export function level2Pivot(scene, group, id) {
+  const manifest = scene.cache.json.get(JSON_FILES.L2_MANIFEST.key);
+  const entry = group === 'boss' ? manifest?.boss : manifest?.enemies?.[id];
+  return entry?.pivot ?? { x: 0.5, y: 0.96 };
+}
+
+/** Atlas de cada mascota: clave `pet-<id>`. */
+export function petAtlas(characterId) {
+  return {
+    key: `pet-${characterId}`,
+    image: `${BASE}/pets/${characterId}.png`,
+    json: `${BASE}/pets/${characterId}.json`,
+  };
+}
+
+/** Imágenes sueltas (fondos y texturas repetibles del terreno). */
+export const IMAGES = Object.freeze({
+  BG_LEVEL: { key: 'art-bg-villa-patitas', path: `${BASE}/world1/bg-villa-patitas.webp` },
+  BG_MENU: { key: 'art-bg-villa-patitas-menu', path: `${BASE}/world1/bg-villa-patitas-menu.webp` },
+  TERRAIN_GRASS: { key: 'art-terrain-grass', path: `${BASE}/world1/terrain/grass.png` },
+  TERRAIN_DIRT: { key: 'art-terrain-dirt', path: `${BASE}/world1/terrain/dirt.png` },
+  TERRAIN_STONE: { key: 'art-terrain-stone', path: `${BASE}/world1/terrain/stone.png` },
+  TERRAIN_STONE_CRACKED: { key: 'art-terrain-stone-cracked', path: `${BASE}/world1/terrain/stone_cracked.png` },
+  TERRAIN_PLANK: { key: 'art-terrain-plank', path: `${BASE}/world1/terrain/plank.png` },
+  TERRAIN_LADDER: { key: 'art-terrain-ladder', path: `${BASE}/world1/terrain/ladder.png` },
+  TERRAIN_VINES: { key: 'art-terrain-vines', path: `${BASE}/world1/terrain/vines.png` },
+  // Paquete 02
+  BG_GARDEN: { key: 'art-l2-bg-garden', path: `${L2}/bg_garden_panorama.webp` },
+  TERRAIN_RUIN: { key: 'art-l2-ruin-stone', path: `${L2}/terrain_ruin_stone.png` },
+  TERRAIN_MOSS_BRIDGE: { key: 'art-l2-moss-bridge', path: `${L2}/terrain_moss_bridge.png` },
+  TERRAIN_WOOD_BRIDGE: { key: 'art-l2-wood-bridge', path: `${L2}/terrain_wood_bridge.png` },
+});
+
+/**
+ * Qué textura de arte reemplaza a cada textura placeholder de bloque.
+ * LevelBuilder la usa si está cargada; si no, queda el placeholder.
+ */
+export const TILE_ART = Object.freeze({
+  'tile-grass': IMAGES.TERRAIN_GRASS.key,
+  'tile-dirt': IMAGES.TERRAIN_DIRT.key,
+  'tile-wood': IMAGES.TERRAIN_PLANK.key,
+  'tile-crack': IMAGES.TERRAIN_STONE_CRACKED.key,
+  'tile-ghost': IMAGES.TERRAIN_PLANK.key,
+  'tile-gate': IMAGES.TERRAIN_LADDER.key,
+  'tile-climb': IMAGES.TERRAIN_VINES.key,
+  'tile-door': IMAGES.TERRAIN_STONE.key,
+  'tile-stone': IMAGES.TERRAIN_STONE.key,
+});
+
+/** Objetos del nivel con arte: atlas + cuadro + escala extra + origen. */
+export const LEVEL_OBJECT_ART = Object.freeze({
+  goal: { atlas: ATLASES.ITEMS.key, frame: 'flag', origin: [0.5, 1] },
+  receptorOff: { atlas: ATLASES.ITEMS.key, frame: 'bell_off', origin: [0.5, 1] },
+  receptorOn: { atlas: ATLASES.ITEMS.key, frame: 'bell', origin: [0.5, 1] },
+  checkpoint: { atlas: ATLASES.UI.key, frame: 'icon_banner', scale: 0.62, origin: [0.5, 1] },
+  sign: { atlas: ATLASES.PROPS.key, frame: 'signpost', origin: [0.5, 1] },
+  lock: { atlas: ATLASES.ITEMS.key, frame: 'key', scale: 0.8, origin: [0.5, 0.5] },
+  lever: { atlas: ATLASES.ITEMS.key, frame: 'lever', scale: 0.75, origin: [0.5, 1] },
+  plate: { atlas: ATLASES.ITEMS.key, frame: 'button', scale: 0.55, origin: [0.5, 1] },
+});
+
+/** Coleccionables (items de Villa Patitas): cuadro + alto en px lógicos. */
+export const COLLECTIBLE_ART = Object.freeze({
+  key: { atlas: ATLASES.ITEMS.key, frame: 'key', height: 11, color: 0xffd84a },
+  goldenPaw: { atlas: ATLASES.ITEMS.key, frame: 'paw_gold', height: 11, color: 0xffc23a },
+  heart: { atlas: ATLASES.ITEMS.key, frame: 'heart', height: 10, color: 0xff6a7a },
+  chest: { atlas: ATLASES.ITEMS.key, frame: 'chest_closed', openFrame: 'chest_open', height: 13, color: 0xb8743a },
+});
+
+/** Tinte del checkpoint aún no activado (estado derivado, sin textura nueva). */
+export const CHECKPOINT_OFF_TINT = 0x6f6a80;
+
+/** ¿Está cargada esta textura (y este cuadro, si se indica)? */
+export function hasArt(scene, key, frame) {
+  if (!scene.textures.exists(key)) return false;
+  return frame ? scene.textures.get(key).has(frame) : true;
+}
+
+/** Imagen del atlas a escala de mundo (1:1 en pantalla). */
+export function addArtImage(scene, x, y, { atlas, frame, scale = 1, origin = [0.5, 0.5] }) {
+  return scene.add.image(x, y, atlas, frame).setScale(ART_SCALE * scale).setOrigin(...origin);
+}
+
+/**
+ * Temas de arte por nivel (levelData.artTheme). Reemplazan objetos y texturas
+ * de bloque del tema base sin tocar hitboxes ni lógica. Si el atlas del tema
+ * no cargó, se usa el arte base (y si tampoco, el placeholder).
+ */
+export const LEVEL_THEMES = Object.freeze({
+  garden: {
+    objects: {
+      checkpoint: { atlas: ATLASES.L2_OBJECTS.key, frame: 'banner', scale: 0.62, origin: [0.5, 1] },
+      lever: { atlas: ATLASES.L2_OBJECTS.key, frame: 'lever', scale: 0.85, origin: [0.5, 1] },
+      plate: { atlas: ATLASES.L2_OBJECTS.key, frame: 'plate', scale: 1, origin: [0.5, 1] },
+      lock: { atlas: ATLASES.L2_OBJECTS.key, frame: 'key_gold', scale: 0.8, origin: [0.5, 0.5] },
+      door: { atlas: ATLASES.L2_OBJECTS.key, frame: 'gate', scale: 0.72, origin: [0.5, 1] },
+      cage: { atlas: ATLASES.L2_OBJECTS.key, frame: 'cage', scale: 0.8, origin: [0.5, 1] },
+    },
+    /** Estilos de bloque: solids/platforms con `style`. */
+    tiles: {
+      ruin: IMAGES.TERRAIN_RUIN.key,
+      moss: IMAGES.TERRAIN_MOSS_BRIDGE.key,
+      bridge: IMAGES.TERRAIN_WOOD_BRIDGE.key,
+    },
+    background: { mid: IMAGES.BG_GARDEN.key },
+  },
+});
+
+/** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
+export function objectArt(scene, themeId, id) {
+  const themed = LEVEL_THEMES[themeId]?.objects?.[id];
+  if (themed && hasArt(scene, themed.atlas, themed.frame)) return themed;
+  return LEVEL_OBJECT_ART[id] ?? null;
+}
+
+/** Coleccionables del paquete 02 (si cargaron): llaves de 3 colores y monedas. */
+export const L2_COLLECTIBLE_ART = Object.freeze({
+  coin: { atlas: ATLASES.L2_OBJECTS.key, frame: 'coin', height: 8, color: 0xffd84a },
+  key: {
+    gold: { atlas: ATLASES.L2_OBJECTS.key, frame: 'key_gold', height: 12, color: 0xffd84a },
+    rose: { atlas: ATLASES.L2_OBJECTS.key, frame: 'key_rose', height: 12, color: 0xff8ab0 },
+    sky: { atlas: ATLASES.L2_OBJECTS.key, frame: 'key_sky', height: 12, color: 0x8ad0ff },
+  },
+  rescue: { atlas: ATLASES.L2_OBJECTS.key, frame: 'cage', height: 22, color: 0xc8a070 },
+});

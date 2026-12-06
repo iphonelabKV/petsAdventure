@@ -1,0 +1,16 @@
+# Dependencias y builds
+node_modules/
+dist/
+
+# Sistema y logs
+.DS_Store
+*.log
+
+# Paquetes comprimidos (ya están descomprimidos en PATARIA_ART_PACK/ y PATARIA_LEVEL_02/)
+*.zip
+
+# Videos de prueba (pesados, no son parte del juego)
+videosPRUEBA/
+
+# Configuración local de Claude Code
+.claude/settings.local.json

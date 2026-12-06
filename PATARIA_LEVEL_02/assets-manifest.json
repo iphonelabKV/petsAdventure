@@ -1,0 +1,225 @@
+{
+  "scope": "world1-level2",
+  "originals": [
+    "originals/board_01.png",
+    "originals/board_02.png",
+    "originals/board_03.png",
+    "originals/board_04.png",
+    "originals/board_05.png",
+    "originals/board_06.png"
+  ],
+  "menu_reference": "originals/menu_reference.png",
+  "crops": [
+    {
+      "file": "backgrounds/garden_day.png",
+      "source": "originals/board_01.png",
+      "rect": [
+        8,
+        10,
+        888,
+        293
+      ],
+      "size": [
+        880,
+        283
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "backgrounds/garden_twilight.png",
+      "source": "originals/board_02.png",
+      "rect": [
+        932,
+        0,
+        1536,
+        192
+      ],
+      "size": [
+        604,
+        192
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "backgrounds/garden_panorama.png",
+      "source": "originals/board_03.png",
+      "rect": [
+        0,
+        0,
+        1536,
+        276
+      ],
+      "size": [
+        1536,
+        276
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "backgrounds/garden_wide.png",
+      "source": "originals/board_04.png",
+      "rect": [
+        4,
+        779,
+        515,
+        1004
+      ],
+      "size": [
+        511,
+        225
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "backgrounds/garden_distant.png",
+      "source": "originals/board_06.png",
+      "rect": [
+        1021,
+        10,
+        1519,
+        224
+      ],
+      "size": [
+        498,
+        214
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/terrain.png",
+      "source": "originals/board_05.png",
+      "rect": [
+        770,
+        0,
+        1536,
+        248
+      ],
+      "size": [
+        766,
+        248
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/enemies.png",
+      "source": "originals/board_05.png",
+      "rect": [
+        0,
+        249,
+        850,
+        638
+      ],
+      "size": [
+        850,
+        389
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/boss.png",
+      "source": "originals/board_05.png",
+      "rect": [
+        855,
+        249,
+        1536,
+        646
+      ],
+      "size": [
+        681,
+        397
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/props_and_quest_items.png",
+      "source": "originals/board_05.png",
+      "rect": [
+        0,
+        646,
+        1536,
+        779
+      ],
+      "size": [
+        1536,
+        133
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/ui.png",
+      "source": "originals/board_05.png",
+      "rect": [
+        0,
+        790,
+        1536,
+        941
+      ],
+      "size": [
+        1536,
+        151
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/effects.png",
+      "source": "originals/board_05.png",
+      "rect": [
+        0,
+        945,
+        1536,
+        1024
+      ],
+      "size": [
+        1536,
+        79
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/boss_alternative.png",
+      "source": "originals/board_03.png",
+      "rect": [
+        482,
+        548,
+        1248,
+        850
+      ],
+      "size": [
+        766,
+        302
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/mechanisms_and_keys.png",
+      "source": "originals/board_04.png",
+      "rect": [
+        0,
+        277,
+        1536,
+        559
+      ],
+      "size": [
+        1536,
+        282
+      ],
+      "status": "reference_crop_requires_review"
+    },
+    {
+      "file": "sections/quest_hud.png",
+      "source": "originals/board_06.png",
+      "rect": [
+        0,
+        724,
+        793,
+        1024
+      ],
+      "size": [
+        793,
+        300
+      ],
+      "status": "reference_crop_requires_review"
+    }
+  ],
+  "notes": "RGB originals, irregular layout; checkerboard may be baked in; no verified alpha or uniform animation grid."
+}

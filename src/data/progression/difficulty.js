@@ -1,0 +1,91 @@
+/**
+ * Dificultad configurable por mundo y por nivel. Sólo datos + una función pura.
+ *
+ * Dos capas que se MULTIPLICAN una sola vez (resolveDifficulty):
+ *  1. Perfil del nivel (LEVEL_DIFFICULTY): relativo al nivel 1 del mismo mundo.
+ *  2. Escala del mundo (WORLD_SCALING): referencia para mundos futuros
+ *     (paquete 02). El Mundo 1 vale 1: no altera los niveles 1 y 2.
+ *
+ * La dificultad no es sólo "más vida": el perfil también cambia avisos,
+ * pausas entre ataques, alcance y velocidad de proyectiles, y `rankShift`
+ * sube enemigos comunes de rango (lo que les agrega patrones nuevos).
+ *
+ * Campos:
+ *  - enemyHp          multiplicador de vida (se redondea, nunca baja de la base)
+ *  - enemyDamage      multiplicador de daño de contacto (se redondea HACIA ABAJO:
+ *                     1 corazón nunca pasa a 2 por redondeo; mínimo 1)
+ *  - enemySpeed       multiplicador de velocidad de movimiento
+ *  - aggroRange       multiplicador del alcance en que reaccionan al jugador
+ *  - telegraphMs      multiplicador del aviso previo a un ataque
+ *  - attackCooldown   multiplicador de la pausa entre ataques
+ *  - projectileSpeed  multiplicador de velocidad de proyectiles
+ *  - rankShift        sube N rangos a los enemigos comunes
+ */
+export const LEVEL_DIFFICULTY = Object.freeze({
+  tutorial: {
+    label: 'Tutorial', stars: 1,
+    enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,
+  },
+  /** Mundo 1 · Nivel 2 — paquete 02: vida ×1,15 y velocidad ×1,08 respecto del nivel 1. */
+  garden: {
+    label: 'Intermedia', stars: 2,
+    enemyHp: 1.15, enemyDamage: 1, enemySpeed: 1.08, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,
+  },
+  normal: {
+    label: 'Normal', stars: 2,
+    enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,
+  },
+  hard: {
+    label: 'Desafiante', stars: 3,
+    enemyHp: 1.1, enemyDamage: 1, enemySpeed: 1.1, aggroRange: 1.2, telegraphMs: 0.85, attackCooldown: 0.85, projectileSpeed: 1.15, rankShift: 1,
+  },
+  expert: {
+    label: 'Avanzada', stars: 4,
+    enemyHp: 1.2, enemyDamage: 1, enemySpeed: 1.2, aggroRange: 1.35, telegraphMs: 0.7, attackCooldown: 0.7, projectileSpeed: 1.3, rankShift: 1,
+  },
+});
+
+/**
+ * Escala por mundo (referencia del paquete 02 para el futuro; ajustar con pruebas):
+ * vida 100/135/175/225/280 %, daño 100/120/140/165/190 %, velocidad 100/110/120/130/140 %.
+ * No se aplica el Mundo 2 al nivel 2: cada nivel usa SU mundo.
+ */
+export const WORLD_SCALING = Object.freeze({
+  world1: { hp: 1, damage: 1, speed: 1 },
+  world2: { hp: 1.35, damage: 1.2, speed: 1.1 },
+  world3: { hp: 1.75, damage: 1.4, speed: 1.2 },
+  world4: { hp: 2.25, damage: 1.65, speed: 1.3 },
+  world5: { hp: 2.8, damage: 1.9, speed: 1.4 },
+});
+
+const PASS_THROUGH = ['aggroRange', 'telegraphMs', 'attackCooldown', 'projectileSpeed'];
+
+/**
+ * Dificultad efectiva de un nivel. Claves desconocidas → neutro ('normal' / mundo 1).
+ */
+export function resolveDifficulty(worldId, profileId = 'normal') {
+  const level = LEVEL_DIFFICULTY[profileId] ?? LEVEL_DIFFICULTY.normal;
+  const world = WORLD_SCALING[worldId] ?? WORLD_SCALING.world1;
+  const round = (v) => +v.toFixed(4);
+  const result = {
+    id: profileId in LEVEL_DIFFICULTY ? profileId : 'normal',
+    label: level.label,
+    stars: level.stars,
+    enemyHp: round(level.enemyHp * world.hp),
+    enemyDamage: round(level.enemyDamage * world.damage),
+    enemySpeed: round(level.enemySpeed * world.speed),
+    rankShift: level.rankShift ?? 0,
+  };
+  PASS_THROUGH.forEach((key) => { result[key] = round(level[key] ?? 1); });
+  return Object.freeze(result);
+}
+
+/** Vida escalada: redondeo al más cercano, nunca menos que la base. */
+export function scaleHp(baseHp, multiplier = 1) {
+  return Math.max(baseHp, Math.round(baseHp * multiplier));
+}
+
+/** Daño escalado: hacia abajo y mínimo 1 (1 corazón no pasa a 2 por redondeo). */
+export function scaleDamage(baseDamage, multiplier = 1) {
+  return Math.max(1, Math.floor(baseDamage * multiplier + 1e-9));
+}

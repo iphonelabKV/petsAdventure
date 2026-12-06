@@ -1,0 +1,113 @@
+/**
+ * Estructura del reino: 5 mundos × 3 niveles (CLAUDE.md §7). Sólo datos.
+ *
+ * Cada nivel:
+ *  - id           identificador estable `worldN-levelM` (se guarda en la partida: no renombrar)
+ *  - levelDataId  geometría en data/levels (null = todavía no construido)
+ *  - missionsId   misiones en data/missions (null = sólo "llegar a la meta")
+ *  - difficulty   perfil de data/progression/difficulty.js
+ *  - requires     niveles que hay que completar para desbloquearlo
+ *                 (por defecto: el anterior en orden). [] = libre desde el inicio.
+ *  - bossLevel    el nivel termina con el jefe del mundo
+ *
+ * El orden de este arreglo es el orden de progresión del juego.
+ * Mundos 2–5: sólo referencia futura (sin niveles construidos).
+ */
+export const WORLDS = Object.freeze([
+  {
+    id: 'world1',
+    number: 1,
+    name: 'Villa Patitas',
+    theme: 'Jardines, molinos y senderos',
+    difficulty: 'world1',
+    bossId: 'scarecrow',
+    levels: [
+      { id: 'world1-level1', number: 1, name: 'Campo de entrenamiento', levelDataId: 'training', missionsId: 'world1-level1', difficulty: 'tutorial', requires: [] },
+      { id: 'world1-level2', number: 2, name: 'Los jardines perdidos', levelDataId: 'jardines-perdidos', missionsId: 'world1-level2', difficulty: 'garden' },
+      { id: 'world1-level3', number: 3, name: 'El molino del espantapájaros', levelDataId: null, missionsId: null, difficulty: 'garden', bossLevel: true },
+    ],
+  },
+  {
+    id: 'world2',
+    number: 2,
+    name: 'Bosque de los Susurros',
+    theme: 'Hongos saltarines, raíces y lianas',
+    difficulty: 'world2',
+    bossId: 'rootGuardian',
+    levels: [
+      { id: 'world2-level1', number: 1, name: 'Sendero de hongos', levelDataId: null, difficulty: 'normal' },
+      { id: 'world2-level2', number: 2, name: 'Raíces profundas', levelDataId: null, difficulty: 'normal' },
+      { id: 'world2-level3', number: 3, name: 'Corazón del bosque', levelDataId: null, difficulty: 'hard', bossLevel: true },
+    ],
+  },
+  {
+    id: 'world3',
+    number: 3,
+    name: 'Costa de las Mareas',
+    theme: 'Muelles, barcos y cuevas húmedas',
+    difficulty: 'world3',
+    bossId: 'captainOctopus',
+    levels: [
+      { id: 'world3-level1', number: 1, name: 'Muelle viejo', levelDataId: null, difficulty: 'normal' },
+      { id: 'world3-level2', number: 2, name: 'Cueva de la marea', levelDataId: null, difficulty: 'hard' },
+      { id: 'world3-level3', number: 3, name: 'El barco del capitán', levelDataId: null, difficulty: 'hard', bossLevel: true },
+    ],
+  },
+  {
+    id: 'world4',
+    number: 4,
+    name: 'Montañas de Cristal',
+    theme: 'Hielo, viento y cristales',
+    difficulty: 'world4',
+    bossId: 'iceGolem',
+    levels: [
+      { id: 'world4-level1', number: 1, name: 'Paso helado', levelDataId: null, difficulty: 'hard' },
+      { id: 'world4-level2', number: 2, name: 'Grieta de cristal', levelDataId: null, difficulty: 'hard' },
+      { id: 'world4-level3', number: 3, name: 'Cumbre del golem', levelDataId: null, difficulty: 'expert', bossLevel: true },
+    ],
+  },
+  {
+    id: 'world5',
+    number: 5,
+    name: 'Reino de las Sombras',
+    theme: 'Castillo oscuro, trampas y acertijos',
+    difficulty: 'world5',
+    bossId: 'shadowKing',
+    levels: [
+      { id: 'world5-level1', number: 1, name: 'Murallas sombrías', levelDataId: null, difficulty: 'hard' },
+      { id: 'world5-level2', number: 2, name: 'Salón de los ecos', levelDataId: null, difficulty: 'expert' },
+      { id: 'world5-level3', number: 3, name: 'Trono de las sombras', levelDataId: null, difficulty: 'expert', bossLevel: true },
+    ],
+  },
+]);
+
+/** Todos los niveles en orden de progresión, con su mundo. */
+export const LEVEL_SEQUENCE = Object.freeze(
+  WORLDS.flatMap((world) => world.levels.map((level) => ({ ...level, worldId: world.id }))),
+);
+
+export function getWorld(worldId) {
+  const world = WORLDS.find((w) => w.id === worldId);
+  if (!world) throw new Error(`Mundo desconocido: "${worldId}"`);
+  return world;
+}
+
+export function getLevelEntry(levelId) {
+  const entry = LEVEL_SEQUENCE.find((l) => l.id === levelId);
+  if (!entry) throw new Error(`Nivel desconocido: "${levelId}"`);
+  return entry;
+}
+
+/** Entrada de progresión que usa una geometría dada (p. ej. 'training' → world1-level1). */
+export function findEntryByLevelData(levelDataId) {
+  return LEVEL_SEQUENCE.find((l) => l.levelDataId === levelDataId) ?? null;
+}
+
+/** Requisitos efectivos de un nivel (explícitos o "el anterior en orden"). */
+export function requirementsOf(levelId) {
+  const index = LEVEL_SEQUENCE.findIndex((l) => l.id === levelId);
+  if (index < 0) throw new Error(`Nivel desconocido: "${levelId}"`);
+  const entry = LEVEL_SEQUENCE[index];
+  if (entry.requires) return entry.requires;
+  return index === 0 ? [] : [LEVEL_SEQUENCE[index - 1].id];
+}

@@ -1,0 +1,24 @@
+/**
+ * Catálogo de objetos de inventario (Data-Driven).
+ *
+ *   id        clave estable (se guarda en la partida: no renombrar)
+ *   name      nombre visible
+ *   kind      'key'        objeto de historia (fragmentos de la Gran Huella)
+ *             'lore'       fragmento de historia coleccionable
+ *             'consumable' se gasta al usarlo (efecto en `effect`)
+ *             'accessory'  cosmético futuro para el Refugio
+ *   stack     cantidad máxima que se puede tener
+ *   effect    datos del efecto (los interpreta el sistema que lo use)
+ *
+ * Las monedas NO son un objeto: son la moneda del reino (`save.coins`).
+ * Las llaves de un nivel tampoco: viven en el estado de la partida en curso.
+ */
+export const ITEMS = Object.freeze({
+  greatPawShard: { id: 'greatPawShard', name: 'Fragmento de la Gran Huella', kind: 'key', stack: 5 },
+  storyPage: { id: 'storyPage', name: 'Página de la crónica', kind: 'lore', stack: 99 },
+  treat: { id: 'treat', name: 'Galletita', kind: 'consumable', stack: 9, effect: { heal: 1 } },
+});
+
+export function getItem(id) {
+  return ITEMS[id] ?? null;
+}

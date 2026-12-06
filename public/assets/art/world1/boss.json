@@ -1,0 +1,734 @@
+{
+ "frames": {
+  "scarecrow_idle_0": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_idle_1": {
+   "frame": {
+    "x": 136,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_idle_2": {
+   "frame": {
+    "x": 270,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_idle_3": {
+   "frame": {
+    "x": 404,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_idle_4": {
+   "frame": {
+    "x": 538,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_idle_5": {
+   "frame": {
+    "x": 672,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_walk_0": {
+   "frame": {
+    "x": 806,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_walk_1": {
+   "frame": {
+    "x": 940,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_walk_2": {
+   "frame": {
+    "x": 1074,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_walk_3": {
+   "frame": {
+    "x": 1208,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_walk_4": {
+   "frame": {
+    "x": 1342,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_walk_5": {
+   "frame": {
+    "x": 1476,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_windup_0": {
+   "frame": {
+    "x": 1610,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_windup_1": {
+   "frame": {
+    "x": 1744,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_windup_2": {
+   "frame": {
+    "x": 1878,
+    "y": 2,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_windup_3": {
+   "frame": {
+    "x": 2,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_windup_4": {
+   "frame": {
+    "x": 136,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_windup_5": {
+   "frame": {
+    "x": 270,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_attack_0": {
+   "frame": {
+    "x": 404,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_attack_1": {
+   "frame": {
+    "x": 538,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_attack_2": {
+   "frame": {
+    "x": 672,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_attack_3": {
+   "frame": {
+    "x": 806,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_attack_4": {
+   "frame": {
+    "x": 940,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_attack_5": {
+   "frame": {
+    "x": 1074,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_hurt_0": {
+   "frame": {
+    "x": 1208,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_hurt_1": {
+   "frame": {
+    "x": 1342,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_hurt_2": {
+   "frame": {
+    "x": 1476,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_hurt_3": {
+   "frame": {
+    "x": 1610,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_hurt_4": {
+   "frame": {
+    "x": 1744,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_hurt_5": {
+   "frame": {
+    "x": 1878,
+    "y": 116,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_defeat_0": {
+   "frame": {
+    "x": 2,
+    "y": 230,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_defeat_1": {
+   "frame": {
+    "x": 136,
+    "y": 230,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_defeat_2": {
+   "frame": {
+    "x": 270,
+    "y": 230,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_defeat_3": {
+   "frame": {
+    "x": 404,
+    "y": 230,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_defeat_4": {
+   "frame": {
+    "x": 538,
+    "y": 230,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  },
+  "scarecrow_defeat_5": {
+   "frame": {
+    "x": 672,
+    "y": 230,
+    "w": 132,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 112
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2012,
+   "h": 344
+  },
+  "scale": "1"
+ }
+}

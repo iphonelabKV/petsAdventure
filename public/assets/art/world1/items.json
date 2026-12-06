@@ -1,0 +1,294 @@
+{
+ "frames": {
+  "flag": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 149,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 149,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 149,
+    "h": 146
+   }
+  },
+  "bell": {
+   "frame": {
+    "x": 153,
+    "y": 2,
+    "w": 72,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 81
+   }
+  },
+  "bell_off": {
+   "frame": {
+    "x": 227,
+    "y": 2,
+    "w": 72,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 81
+   }
+  },
+  "crystal": {
+   "frame": {
+    "x": 301,
+    "y": 2,
+    "w": 55,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 61
+   }
+  },
+  "lever": {
+   "frame": {
+    "x": 358,
+    "y": 2,
+    "w": 62,
+    "h": 54
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 62,
+    "h": 54
+   },
+   "sourceSize": {
+    "w": 62,
+    "h": 54
+   }
+  },
+  "chest_open": {
+   "frame": {
+    "x": 422,
+    "y": 2,
+    "w": 63,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 63,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 63,
+    "h": 50
+   }
+  },
+  "apple": {
+   "frame": {
+    "x": 487,
+    "y": 2,
+    "w": 48,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 50
+   }
+  },
+  "key": {
+   "frame": {
+    "x": 537,
+    "y": 2,
+    "w": 56,
+    "h": 47
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 47
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 47
+   }
+  },
+  "coin": {
+   "frame": {
+    "x": 595,
+    "y": 2,
+    "w": 53,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 53,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 53,
+    "h": 43
+   }
+  },
+  "chest_closed": {
+   "frame": {
+    "x": 650,
+    "y": 2,
+    "w": 63,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 63,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 63,
+    "h": 43
+   }
+  },
+  "bone": {
+   "frame": {
+    "x": 715,
+    "y": 2,
+    "w": 49,
+    "h": 43
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 43
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 43
+   }
+  },
+  "paw_gold": {
+   "frame": {
+    "x": 766,
+    "y": 2,
+    "w": 55,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 42
+   }
+  },
+  "heart": {
+   "frame": {
+    "x": 823,
+    "y": 2,
+    "w": 53,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 53,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 53,
+    "h": 40
+   }
+  },
+  "button": {
+   "frame": {
+    "x": 878,
+    "y": 2,
+    "w": 66,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 66,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 66,
+    "h": 37
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "items.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 946,
+   "h": 150
+  },
+  "scale": "1"
+ }
+}

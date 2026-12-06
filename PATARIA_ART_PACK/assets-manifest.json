@@ -1,0 +1,138 @@
+[
+  {
+    "path": "art_originals/characters/alma.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "6af5773bc03f4935874e033c0df0c3b46be54ca739d247ef1903f9547e14f7c1",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/characters/zulu.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "78322aff7ba6966eebc1e0637f9c7a18e8079ad065bbedd66b835c283aaf2d0c",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/characters/lilo.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "7bfcab77fe91f307030bf9b10b02654c4954c9d4e5b27d1ea3214fa4cf5e45e0",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/characters/paloma.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "30f11f64c042b0fba76cd69bb44b8f448bb88759d10ff5b19548a511c1c7062d",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/characters/jumper_wire_estanito.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "b0677f13edd1e69c35f1f73491bf1a150b80a44e58c150cd43171c8cc3ccbd9d",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/characters/manchis.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "eb8c374f7920aad2ec5d701f73d7b250ae259e07a9b1ae3b153fba740e79a037",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/characters/poli.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "ea26f886a6d7a9b2ba5c680c038255d2ab51233ac3f09fb942b4690f0e644b28",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/concepts/pataria_landscape.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "f4f1edcf5b2e364606bb19740b34e4efe7793a5118e173b611dc2b334102b792",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/concepts/pet_roster.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "6a08c36d6e4d31cc35ab1b19bca428e7dd70b1c1494f869df95b16c86cc77e9b",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/backgrounds/villa_patitas.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "fc5e473e79a6b254a2e80a56b8c4d343a84111e290634ccd84eacd60b3b7f2de",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/backgrounds/villa_patitas_open.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "72abd62bbe4fec0bf356adf9a99b5402663096eb5c24a3f92a40ed91e834537f",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/tilesets/terrain.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "ac223e0709781528d1def93bca2cdcbe75b1a010fd8a2d44425cd43496ce872b",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/props/medieval_props.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "38cc19621b27f9d7196856c94b6b3678d5f7a00b961abb71235d0d7d56d771df",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/collectibles/items.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "b21314c8fbc115506f1dca358b44009178dcbc5cd0cabc12abf04ea9b58f91f0",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/enemies/enemies.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "1af91745805aca62cb8b38fca869d9ea6304b6e659d7f59f98e26b6119d5ed58",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/world1/boss/scarecrow.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "sha256": "3cfc7c4ce9018995d81c4ec455440fcc787638cc69d9aceef4a71d8fb2b16d84",
+    "status": "source_art_requires_validation"
+  },
+  {
+    "path": "art_originals/ui/medieval_ui.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "sha256": "ec5cd9e192e5da1ac82371584fbe7bbcc9d3abea56d0408452d70963fc88a351",
+    "status": "source_art_requires_validation"
+  }
+]

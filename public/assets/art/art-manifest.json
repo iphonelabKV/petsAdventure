@@ -1,0 +1,1737 @@
+{
+  "generatedBy": "scripts/art/prepare-art.mjs",
+  "zoom": 3,
+  "tilePx": 48,
+  "sources": {
+    "PATARIA_ART_PACK/art_originals/characters/alma.png": "6af5773bc03f4935874e033c0df0c3b46be54ca739d247ef1903f9547e14f7c1",
+    "PATARIA_ART_PACK/art_originals/characters/zulu.png": "78322aff7ba6966eebc1e0637f9c7a18e8079ad065bbedd66b835c283aaf2d0c",
+    "PATARIA_ART_PACK/art_originals/characters/lilo.png": "7bfcab77fe91f307030bf9b10b02654c4954c9d4e5b27d1ea3214fa4cf5e45e0",
+    "PATARIA_ART_PACK/art_originals/characters/paloma.png": "30f11f64c042b0fba76cd69bb44b8f448bb88759d10ff5b19548a511c1c7062d",
+    "PATARIA_ART_PACK/art_originals/characters/jumper_wire_estanito.png": "b0677f13edd1e69c35f1f73491bf1a150b80a44e58c150cd43171c8cc3ccbd9d",
+    "PATARIA_ART_PACK/art_originals/characters/manchis.png": "eb8c374f7920aad2ec5d701f73d7b250ae259e07a9b1ae3b153fba740e79a037",
+    "PATARIA_ART_PACK/art_originals/characters/poli.png": "ea26f886a6d7a9b2ba5c680c038255d2ab51233ac3f09fb942b4690f0e644b28",
+    "PATARIA_ART_PACK/art_originals/world1/backgrounds/villa_patitas_open.png": "72abd62bbe4fec0bf356adf9a99b5402663096eb5c24a3f92a40ed91e834537f",
+    "PATARIA_ART_PACK/art_originals/world1/backgrounds/villa_patitas.png": "fc5e473e79a6b254a2e80a56b8c4d343a84111e290634ccd84eacd60b3b7f2de",
+    "PATARIA_ART_PACK/art_originals/world1/tilesets/terrain.png": "ac223e0709781528d1def93bca2cdcbe75b1a010fd8a2d44425cd43496ce872b",
+    "PATARIA_ART_PACK/art_originals/world1/props/medieval_props.png": "38cc19621b27f9d7196856c94b6b3678d5f7a00b961abb71235d0d7d56d771df",
+    "PATARIA_ART_PACK/art_originals/world1/collectibles/items.png": "b21314c8fbc115506f1dca358b44009178dcbc5cd0cabc12abf04ea9b58f91f0",
+    "PATARIA_ART_PACK/art_originals/world1/enemies/enemies.png": "1af91745805aca62cb8b38fca869d9ea6304b6e659d7f59f98e26b6119d5ed58",
+    "PATARIA_ART_PACK/art_originals/world1/boss/scarecrow.png": "3cfc7c4ce9018995d81c4ec455440fcc787638cc69d9aceef4a71d8fb2b16d84",
+    "PATARIA_ART_PACK/art_originals/ui/medieval_ui.png": "ec5cd9e192e5da1ac82371584fbe7bbcc9d3abea56d0408452d70963fc88a351"
+  },
+  "atlases": {
+    "pet-alma": {
+      "image": "assets/art/pets/alma.png",
+      "json": "assets/art/pets/alma.json",
+      "size": {
+        "w": 482,
+        "h": 374
+      },
+      "frames": 16
+    },
+    "pet-zulu": {
+      "image": "assets/art/pets/zulu.png",
+      "json": "assets/art/pets/zulu.json",
+      "size": {
+        "w": 474,
+        "h": 366
+      },
+      "frames": 16
+    },
+    "pet-lilo": {
+      "image": "assets/art/pets/lilo.png",
+      "json": "assets/art/pets/lilo.json",
+      "size": {
+        "w": 466,
+        "h": 366
+      },
+      "frames": 16
+    },
+    "pet-paloma": {
+      "image": "assets/art/pets/paloma.png",
+      "json": "assets/art/pets/paloma.json",
+      "size": {
+        "w": 522,
+        "h": 398
+      },
+      "frames": 16
+    },
+    "pet-jumperWireEstanito": {
+      "image": "assets/art/pets/jumperWireEstanito.png",
+      "json": "assets/art/pets/jumperWireEstanito.json",
+      "size": {
+        "w": 522,
+        "h": 378
+      },
+      "frames": 16
+    },
+    "pet-manchis": {
+      "image": "assets/art/pets/manchis.png",
+      "json": "assets/art/pets/manchis.json",
+      "size": {
+        "w": 474,
+        "h": 366
+      },
+      "frames": 16
+    },
+    "pet-poli": {
+      "image": "assets/art/pets/poli.png",
+      "json": "assets/art/pets/poli.json",
+      "size": {
+        "w": 482,
+        "h": 386
+      },
+      "frames": 16
+    },
+    "pets-hi": {
+      "image": "assets/art/pets/pets_hi.png",
+      "json": "assets/art/pets/pets_hi.json",
+      "size": {
+        "w": 2006,
+        "h": 1492
+      },
+      "frames": 42
+    },
+    "props": {
+      "image": "assets/art/world1/props.png",
+      "json": "assets/art/world1/props.json",
+      "size": {
+        "w": 1023,
+        "h": 262
+      },
+      "frames": 90
+    },
+    "items": {
+      "image": "assets/art/world1/items.png",
+      "json": "assets/art/world1/items.json",
+      "size": {
+        "w": 946,
+        "h": 150
+      },
+      "frames": 14
+    },
+    "enemies": {
+      "image": "assets/art/world1/enemies.png",
+      "json": "assets/art/world1/enemies.json",
+      "size": {
+        "w": 1012,
+        "h": 132
+      },
+      "frames": 48
+    },
+    "boss": {
+      "image": "assets/art/world1/boss.png",
+      "json": "assets/art/world1/boss.json",
+      "size": {
+        "w": 2012,
+        "h": 344
+      },
+      "frames": 36
+    },
+    "ui": {
+      "image": "assets/art/ui/ui.png",
+      "json": "assets/art/ui/ui.json",
+      "size": {
+        "w": 2001,
+        "h": 664
+      },
+      "frames": 51
+    }
+  },
+  "images": {
+    "bg-villa-patitas": {
+      "path": "assets/art/world1/bg-villa-patitas.webp",
+      "width": 2112,
+      "height": 1188,
+      "source": "villa_patitas_open.png",
+      "note": "reescalado lanczos3 desde 1672×941"
+    },
+    "bg-villa-patitas-menu": {
+      "path": "assets/art/world1/bg-villa-patitas-menu.webp",
+      "width": 1920,
+      "height": 1080,
+      "source": "villa_patitas.png",
+      "note": "reescalado lanczos3 desde 1672×941"
+    }
+  },
+  "pets": {
+    "alma": {
+      "id": "alma",
+      "source": "characters/alma.png",
+      "scale": 0.3636,
+      "frameSize": {
+        "w": 118,
+        "h": 91
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.978
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.9922
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 39,
+            "y": 85,
+            "w": 251,
+            "h": 198
+          },
+          "anchor": {
+            "x": 180,
+            "y": 282
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 354,
+            "y": 79,
+            "w": 241,
+            "h": 204
+          },
+          "anchor": {
+            "x": 490,
+            "y": 282
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 669,
+            "y": 78,
+            "w": 234,
+            "h": 205
+          },
+          "anchor": {
+            "x": 801,
+            "y": 282
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 975,
+            "y": 87,
+            "w": 244,
+            "h": 196
+          },
+          "anchor": {
+            "x": 1114,
+            "y": 282
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 26,
+            "y": 389,
+            "w": 279,
+            "h": 183
+          },
+          "anchor": {
+            "x": 178,
+            "y": 571
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 344,
+            "y": 390,
+            "w": 273,
+            "h": 179
+          },
+          "anchor": {
+            "x": 499,
+            "y": 568
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 670,
+            "y": 393,
+            "w": 260,
+            "h": 179
+          },
+          "anchor": {
+            "x": 805,
+            "y": 571
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 967,
+            "y": 394,
+            "w": 271,
+            "h": 175
+          },
+          "anchor": {
+            "x": 1116,
+            "y": 568
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 26,
+            "y": 701,
+            "w": 268,
+            "h": 194
+          },
+          "anchor": {
+            "x": 169,
+            "y": 894
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 338,
+            "y": 655,
+            "w": 266,
+            "h": 198
+          },
+          "anchor": {
+            "x": 473,
+            "y": 852
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 652,
+            "y": 688,
+            "w": 258,
+            "h": 198
+          },
+          "anchor": {
+            "x": 783,
+            "y": 885
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 957,
+            "y": 715,
+            "w": 281,
+            "h": 181
+          },
+          "anchor": {
+            "x": 1110,
+            "y": 895
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 19,
+            "y": 1013,
+            "w": 286,
+            "h": 179
+          },
+          "anchor": {
+            "x": 170,
+            "y": 1191
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 337,
+            "y": 1042,
+            "w": 274,
+            "h": 145
+          },
+          "anchor": {
+            "x": 456,
+            "y": 1186
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 656,
+            "y": 979,
+            "w": 242,
+            "h": 219
+          },
+          "anchor": {
+            "x": 783,
+            "y": 1197
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 970,
+            "y": 961,
+            "w": 237,
+            "h": 238
+          },
+          "anchor": {
+            "x": 1106,
+            "y": 1198
+          }
+        }
+      }
+    },
+    "zulu": {
+      "id": "zulu",
+      "source": "characters/zulu.png",
+      "scale": 0.3478,
+      "frameSize": {
+        "w": 116,
+        "h": 89
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.9775
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.992
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 38,
+            "y": 78,
+            "w": 247,
+            "h": 207
+          },
+          "anchor": {
+            "x": 175,
+            "y": 284
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 350,
+            "y": 75,
+            "w": 240,
+            "h": 211
+          },
+          "anchor": {
+            "x": 485,
+            "y": 285
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 661,
+            "y": 71,
+            "w": 231,
+            "h": 214
+          },
+          "anchor": {
+            "x": 792,
+            "y": 284
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 972,
+            "y": 82,
+            "w": 249,
+            "h": 203
+          },
+          "anchor": {
+            "x": 1114,
+            "y": 284
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 23,
+            "y": 388,
+            "w": 279,
+            "h": 187
+          },
+          "anchor": {
+            "x": 172,
+            "y": 574
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 337,
+            "y": 387,
+            "w": 281,
+            "h": 187
+          },
+          "anchor": {
+            "x": 496,
+            "y": 573
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 661,
+            "y": 391,
+            "w": 268,
+            "h": 185
+          },
+          "anchor": {
+            "x": 802,
+            "y": 575
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 968,
+            "y": 391,
+            "w": 274,
+            "h": 181
+          },
+          "anchor": {
+            "x": 1115,
+            "y": 571
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 24,
+            "y": 697,
+            "w": 266,
+            "h": 201
+          },
+          "anchor": {
+            "x": 165,
+            "y": 897
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 341,
+            "y": 653,
+            "w": 262,
+            "h": 196
+          },
+          "anchor": {
+            "x": 468,
+            "y": 848
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 643,
+            "y": 686,
+            "w": 263,
+            "h": 203
+          },
+          "anchor": {
+            "x": 777,
+            "y": 888
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 947,
+            "y": 708,
+            "w": 286,
+            "h": 189
+          },
+          "anchor": {
+            "x": 1104,
+            "y": 896
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 19,
+            "y": 1014,
+            "w": 285,
+            "h": 178
+          },
+          "anchor": {
+            "x": 166,
+            "y": 1191
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 332,
+            "y": 1042,
+            "w": 280,
+            "h": 145
+          },
+          "anchor": {
+            "x": 453,
+            "y": 1186
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 649,
+            "y": 975,
+            "w": 248,
+            "h": 225
+          },
+          "anchor": {
+            "x": 778,
+            "y": 1199
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 972,
+            "y": 959,
+            "w": 238,
+            "h": 242
+          },
+          "anchor": {
+            "x": 1101,
+            "y": 1200
+          }
+        }
+      }
+    },
+    "lilo": {
+      "id": "lilo",
+      "source": "characters/lilo.png",
+      "scale": 0.3495,
+      "frameSize": {
+        "w": 114,
+        "h": 89
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.9775
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.9921
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 38,
+            "y": 80,
+            "w": 252,
+            "h": 206
+          },
+          "anchor": {
+            "x": 177,
+            "y": 285
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 353,
+            "y": 78,
+            "w": 244,
+            "h": 208
+          },
+          "anchor": {
+            "x": 487,
+            "y": 285
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 665,
+            "y": 75,
+            "w": 238,
+            "h": 211
+          },
+          "anchor": {
+            "x": 798,
+            "y": 285
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 977,
+            "y": 86,
+            "w": 242,
+            "h": 200
+          },
+          "anchor": {
+            "x": 1112,
+            "y": 285
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 24,
+            "y": 386,
+            "w": 279,
+            "h": 187
+          },
+          "anchor": {
+            "x": 173,
+            "y": 572
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 340,
+            "y": 388,
+            "w": 278,
+            "h": 185
+          },
+          "anchor": {
+            "x": 497,
+            "y": 572
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 667,
+            "y": 386,
+            "w": 265,
+            "h": 187
+          },
+          "anchor": {
+            "x": 804,
+            "y": 572
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 965,
+            "y": 388,
+            "w": 275,
+            "h": 185
+          },
+          "anchor": {
+            "x": 1113,
+            "y": 572
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 24,
+            "y": 698,
+            "w": 272,
+            "h": 197
+          },
+          "anchor": {
+            "x": 168,
+            "y": 894
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 337,
+            "y": 653,
+            "w": 268,
+            "h": 201
+          },
+          "anchor": {
+            "x": 470,
+            "y": 853
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 651,
+            "y": 687,
+            "w": 261,
+            "h": 197
+          },
+          "anchor": {
+            "x": 781,
+            "y": 883
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 951,
+            "y": 710,
+            "w": 288,
+            "h": 190
+          },
+          "anchor": {
+            "x": 1107,
+            "y": 899
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 18,
+            "y": 1013,
+            "w": 290,
+            "h": 180
+          },
+          "anchor": {
+            "x": 166,
+            "y": 1192
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 337,
+            "y": 1043,
+            "w": 274,
+            "h": 143
+          },
+          "anchor": {
+            "x": 456,
+            "y": 1185
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 651,
+            "y": 978,
+            "w": 248,
+            "h": 222
+          },
+          "anchor": {
+            "x": 781,
+            "y": 1199
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 979,
+            "y": 957,
+            "w": 232,
+            "h": 243
+          },
+          "anchor": {
+            "x": 1106,
+            "y": 1199
+          }
+        }
+      }
+    },
+    "paloma": {
+      "id": "paloma",
+      "source": "characters/paloma.png",
+      "scale": 0.37,
+      "frameSize": {
+        "w": 128,
+        "h": 97
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.9794
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.9915
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 24,
+            "y": 74,
+            "w": 265,
+            "h": 227
+          },
+          "anchor": {
+            "x": 172,
+            "y": 300
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 334,
+            "y": 68,
+            "w": 264,
+            "h": 232
+          },
+          "anchor": {
+            "x": 485,
+            "y": 299
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 644,
+            "y": 62,
+            "w": 267,
+            "h": 238
+          },
+          "anchor": {
+            "x": 798,
+            "y": 299
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 962,
+            "y": 69,
+            "w": 261,
+            "h": 231
+          },
+          "anchor": {
+            "x": 1111,
+            "y": 299
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 14,
+            "y": 380,
+            "w": 286,
+            "h": 202
+          },
+          "anchor": {
+            "x": 168,
+            "y": 581
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 327,
+            "y": 382,
+            "w": 288,
+            "h": 200
+          },
+          "anchor": {
+            "x": 490,
+            "y": 581
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 642,
+            "y": 379,
+            "w": 287,
+            "h": 210
+          },
+          "anchor": {
+            "x": 798,
+            "y": 588
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 954,
+            "y": 383,
+            "w": 287,
+            "h": 201
+          },
+          "anchor": {
+            "x": 1109,
+            "y": 583
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 16,
+            "y": 676,
+            "w": 281,
+            "h": 218
+          },
+          "anchor": {
+            "x": 163,
+            "y": 893
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 320,
+            "y": 641,
+            "w": 295,
+            "h": 212
+          },
+          "anchor": {
+            "x": 472,
+            "y": 852
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 640,
+            "y": 680,
+            "w": 268,
+            "h": 212
+          },
+          "anchor": {
+            "x": 776,
+            "y": 891
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 944,
+            "y": 695,
+            "w": 293,
+            "h": 199
+          },
+          "anchor": {
+            "x": 1098,
+            "y": 893
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 17,
+            "y": 1010,
+            "w": 289,
+            "h": 189
+          },
+          "anchor": {
+            "x": 162,
+            "y": 1198
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 326,
+            "y": 1030,
+            "w": 293,
+            "h": 164
+          },
+          "anchor": {
+            "x": 453,
+            "y": 1193
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 641,
+            "y": 971,
+            "w": 264,
+            "h": 234
+          },
+          "anchor": {
+            "x": 778,
+            "y": 1204
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 959,
+            "y": 955,
+            "w": 251,
+            "h": 250
+          },
+          "anchor": {
+            "x": 1102,
+            "y": 1204
+          }
+        }
+      }
+    },
+    "jumperWireEstanito": {
+      "id": "jumperWireEstanito",
+      "source": "characters/jumper_wire_estanito.png",
+      "scale": 0.3498,
+      "frameSize": {
+        "w": 128,
+        "h": 92
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.9783
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.9916
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 26,
+            "y": 65,
+            "w": 258,
+            "h": 223
+          },
+          "anchor": {
+            "x": 170,
+            "y": 287
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 336,
+            "y": 58,
+            "w": 256,
+            "h": 230
+          },
+          "anchor": {
+            "x": 482,
+            "y": 287
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 652,
+            "y": 58,
+            "w": 255,
+            "h": 230
+          },
+          "anchor": {
+            "x": 796,
+            "y": 287
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 968,
+            "y": 66,
+            "w": 257,
+            "h": 222
+          },
+          "anchor": {
+            "x": 1109,
+            "y": 287
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 13,
+            "y": 377,
+            "w": 276,
+            "h": 198
+          },
+          "anchor": {
+            "x": 166,
+            "y": 574
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 318,
+            "y": 376,
+            "w": 290,
+            "h": 199
+          },
+          "anchor": {
+            "x": 495,
+            "y": 574
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 639,
+            "y": 376,
+            "w": 276,
+            "h": 199
+          },
+          "anchor": {
+            "x": 797,
+            "y": 574
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 954,
+            "y": 376,
+            "w": 283,
+            "h": 196
+          },
+          "anchor": {
+            "x": 1110,
+            "y": 571
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 16,
+            "y": 683,
+            "w": 269,
+            "h": 212
+          },
+          "anchor": {
+            "x": 162,
+            "y": 894
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 337,
+            "y": 645,
+            "w": 258,
+            "h": 193
+          },
+          "anchor": {
+            "x": 468,
+            "y": 837
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 643,
+            "y": 677,
+            "w": 261,
+            "h": 194
+          },
+          "anchor": {
+            "x": 778,
+            "y": 870
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 949,
+            "y": 700,
+            "w": 285,
+            "h": 197
+          },
+          "anchor": {
+            "x": 1099,
+            "y": 896
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 16,
+            "y": 1019,
+            "w": 276,
+            "h": 181
+          },
+          "anchor": {
+            "x": 161,
+            "y": 1199
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 329,
+            "y": 974,
+            "w": 279,
+            "h": 238
+          },
+          "anchor": {
+            "x": 468,
+            "y": 1211
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 635,
+            "y": 981,
+            "w": 266,
+            "h": 226
+          },
+          "anchor": {
+            "x": 772,
+            "y": 1206
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 959,
+            "y": 958,
+            "w": 248,
+            "h": 249
+          },
+          "anchor": {
+            "x": 1098,
+            "y": 1206
+          }
+        }
+      }
+    },
+    "manchis": {
+      "id": "manchis",
+      "source": "characters/manchis.png",
+      "scale": 0.3348,
+      "frameSize": {
+        "w": 116,
+        "h": 89
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.9775
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.9917
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 29,
+            "y": 63,
+            "w": 267,
+            "h": 224
+          },
+          "anchor": {
+            "x": 176,
+            "y": 286
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 339,
+            "y": 61,
+            "w": 266,
+            "h": 226
+          },
+          "anchor": {
+            "x": 484,
+            "y": 286
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 649,
+            "y": 56,
+            "w": 266,
+            "h": 231
+          },
+          "anchor": {
+            "x": 796,
+            "y": 286
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 961,
+            "y": 70,
+            "w": 265,
+            "h": 217
+          },
+          "anchor": {
+            "x": 1108,
+            "y": 286
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 24,
+            "y": 370,
+            "w": 289,
+            "h": 202
+          },
+          "anchor": {
+            "x": 177,
+            "y": 570
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 336,
+            "y": 367,
+            "w": 286,
+            "h": 200
+          },
+          "anchor": {
+            "x": 502,
+            "y": 566
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 650,
+            "y": 367,
+            "w": 285,
+            "h": 205
+          },
+          "anchor": {
+            "x": 810,
+            "y": 571
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 961,
+            "y": 369,
+            "w": 286,
+            "h": 201
+          },
+          "anchor": {
+            "x": 1119,
+            "y": 569
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 24,
+            "y": 674,
+            "w": 275,
+            "h": 214
+          },
+          "anchor": {
+            "x": 167,
+            "y": 887
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 327,
+            "y": 639,
+            "w": 282,
+            "h": 208
+          },
+          "anchor": {
+            "x": 476,
+            "y": 846
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 646,
+            "y": 673,
+            "w": 261,
+            "h": 200
+          },
+          "anchor": {
+            "x": 778,
+            "y": 872
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 943,
+            "y": 693,
+            "w": 294,
+            "h": 195
+          },
+          "anchor": {
+            "x": 1099,
+            "y": 887
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 25,
+            "y": 1006,
+            "w": 279,
+            "h": 214
+          },
+          "anchor": {
+            "x": 166,
+            "y": 1219
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 333,
+            "y": 986,
+            "w": 258,
+            "h": 242
+          },
+          "anchor": {
+            "x": 477,
+            "y": 1227
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 640,
+            "y": 980,
+            "w": 258,
+            "h": 229
+          },
+          "anchor": {
+            "x": 783,
+            "y": 1208
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 970,
+            "y": 956,
+            "w": 244,
+            "h": 253
+          },
+          "anchor": {
+            "x": 1112,
+            "y": 1208
+          }
+        }
+      }
+    },
+    "poli": {
+      "id": "poli",
+      "source": "characters/poli.png",
+      "scale": 0.3348,
+      "frameSize": {
+        "w": 118,
+        "h": 94
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.9787
+      },
+      "hiOrigin": {
+        "x": 0.5,
+        "y": 0.9918
+      },
+      "poses": {
+        "idle_0": {
+          "sourceRect": {
+            "x": 32,
+            "y": 57,
+            "w": 248,
+            "h": 233
+          },
+          "anchor": {
+            "x": 178,
+            "y": 289
+          }
+        },
+        "idle_1": {
+          "sourceRect": {
+            "x": 345,
+            "y": 55,
+            "w": 251,
+            "h": 235
+          },
+          "anchor": {
+            "x": 492,
+            "y": 289
+          }
+        },
+        "idle_2": {
+          "sourceRect": {
+            "x": 659,
+            "y": 51,
+            "w": 250,
+            "h": 239
+          },
+          "anchor": {
+            "x": 805,
+            "y": 289
+          }
+        },
+        "idle_blink": {
+          "sourceRect": {
+            "x": 973,
+            "y": 59,
+            "w": 248,
+            "h": 232
+          },
+          "anchor": {
+            "x": 1119,
+            "y": 290
+          }
+        },
+        "walk_0": {
+          "sourceRect": {
+            "x": 18,
+            "y": 363,
+            "w": 272,
+            "h": 212
+          },
+          "anchor": {
+            "x": 179,
+            "y": 574
+          }
+        },
+        "walk_1": {
+          "sourceRect": {
+            "x": 330,
+            "y": 363,
+            "w": 275,
+            "h": 212
+          },
+          "anchor": {
+            "x": 499,
+            "y": 574
+          }
+        },
+        "walk_2": {
+          "sourceRect": {
+            "x": 646,
+            "y": 362,
+            "w": 271,
+            "h": 215
+          },
+          "anchor": {
+            "x": 804,
+            "y": 576
+          }
+        },
+        "walk_3": {
+          "sourceRect": {
+            "x": 959,
+            "y": 363,
+            "w": 271,
+            "h": 213
+          },
+          "anchor": {
+            "x": 1120,
+            "y": 575
+          }
+        },
+        "jump_prep": {
+          "sourceRect": {
+            "x": 18,
+            "y": 680,
+            "w": 263,
+            "h": 216
+          },
+          "anchor": {
+            "x": 163,
+            "y": 895
+          }
+        },
+        "jump_up": {
+          "sourceRect": {
+            "x": 337,
+            "y": 641,
+            "w": 260,
+            "h": 212
+          },
+          "anchor": {
+            "x": 469,
+            "y": 852
+          }
+        },
+        "jump_fall": {
+          "sourceRect": {
+            "x": 650,
+            "y": 676,
+            "w": 244,
+            "h": 209
+          },
+          "anchor": {
+            "x": 782,
+            "y": 883
+          }
+        },
+        "land": {
+          "sourceRect": {
+            "x": 959,
+            "y": 707,
+            "w": 269,
+            "h": 190
+          },
+          "anchor": {
+            "x": 1102,
+            "y": 896
+          }
+        },
+        "ability_a": {
+          "sourceRect": {
+            "x": 32,
+            "y": 998,
+            "w": 258,
+            "h": 214
+          },
+          "anchor": {
+            "x": 154,
+            "y": 1211
+          }
+        },
+        "ability_b": {
+          "sourceRect": {
+            "x": 332,
+            "y": 992,
+            "w": 258,
+            "h": 220
+          },
+          "anchor": {
+            "x": 451,
+            "y": 1211
+          }
+        },
+        "hurt": {
+          "sourceRect": {
+            "x": 644,
+            "y": 973,
+            "w": 249,
+            "h": 237
+          },
+          "anchor": {
+            "x": 776,
+            "y": 1209
+          }
+        },
+        "victory": {
+          "sourceRect": {
+            "x": 962,
+            "y": 946,
+            "w": 247,
+            "h": 266
+          },
+          "anchor": {
+            "x": 1102,
+            "y": 1211
+          }
+        }
+      }
+    }
+  },
+  "enemies": {
+    "crow": {
+      "frameSize": {
+        "w": 38,
+        "h": 44
+      },
+      "groups": [
+        "idle",
+        "move",
+        "attack"
+      ]
+    },
+    "slime": {
+      "frameSize": {
+        "w": 44,
+        "h": 36
+      },
+      "groups": [
+        "idle",
+        "move",
+        "attack"
+      ]
+    },
+    "mole": {
+      "frameSize": {
+        "w": 40,
+        "h": 40
+      },
+      "groups": [
+        "idle",
+        "move",
+        "attack"
+      ]
+    },
+    "bee": {
+      "frameSize": {
+        "w": 40,
+        "h": 48
+      },
+      "groups": [
+        "idle",
+        "move",
+        "attack"
+      ]
+    }
+  },
+  "boss": {
+    "frameSize": {
+      "w": 132,
+      "h": 112
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.9821428571428571
+    },
+    "rows": [
+      "idle",
+      "walk",
+      "windup",
+      "attack",
+      "hurt",
+      "defeat"
+    ]
+  },
+  "terrain": {
+    "grass": {
+      "path": "assets/art/world1/terrain/grass.png",
+      "width": 192,
+      "height": 52
+    },
+    "dirt": {
+      "path": "assets/art/world1/terrain/dirt.png",
+      "width": 192,
+      "height": 43
+    },
+    "stone": {
+      "path": "assets/art/world1/terrain/stone.png",
+      "width": 96,
+      "height": 96
+    },
+    "stone_cracked": {
+      "path": "assets/art/world1/terrain/stone_cracked.png",
+      "width": 96,
+      "height": 96
+    },
+    "plank": {
+      "path": "assets/art/world1/terrain/plank.png",
+      "width": 96,
+      "height": 48
+    },
+    "ladder": {
+      "path": "assets/art/world1/terrain/ladder.png",
+      "width": 48,
+      "height": 64
+    },
+    "vines": {
+      "path": "assets/art/world1/terrain/vines.png",
+      "width": 96,
+      "height": 100
+    }
+  }
+}

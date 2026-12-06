@@ -1,0 +1,261 @@
+# Arquitectura de Salchilandia
+
+Este documento describe la arquitectura **real** del código, tal como está hoy, para seguir
+construyendo los 15 niveles sin duplicar lógica. Las reglas permanentes para contribuir están
+resumidas en [CLAUDE.md](../CLAUDE.md) (§20).
+
+- Stack: Phaser 3.90 (Arcade Physics), JavaScript ES modules, Vite 8, Vitest, LocalStorage.
+- Presentación: canvas Full HD (1920×1080) escalado con `Scale.FIT`. Las escenas trabajan en un
+  mundo lógico de 640×360 (tiles de 16 px) y las cámaras usan zoom 3 (`ui/screenCamera.js`).
+  El arte pintado se dibuja 1:1 en Full HD (`ART_SCALE = 1/3`, filtrado LINEAR). Los placeholders
+  y efectos generados por código usan NEAREST.
+
+---
+
+## 1. Capas
+
+```
+src/
+  core/        configuración y piezas transversales sin reglas de juego
+  scenes/      escenas de Phaser: orquestan, no contienen reglas
+  entities/    objetos del juego con cuerpo físico (Pet, Enemy, FlowerBoss)
+  components/  piezas que se componen dentro de una entidad
+  systems/     reglas de juego reutilizables por cualquier nivel
+  abilities/   habilidades de mascota (Strategy)
+  ai/          inteligencia artificial: máquina de estados, comportamientos, patrones
+  data/        todo lo configurable: personajes, niveles, enemigos, misiones, arte…
+  factories/   creación de entidades y efectos (Factory + Object Pool)
+  ui/          piezas de interfaz medieval reutilizables
+  utils/       utilidades genéricas (ObjectPool, texturas placeholder)
+  dev/         herramientas sólo de desarrollo (simulador)
+```
+
+Dependencias permitidas (de arriba hacia abajo; nunca al revés):
+
+```
+scenes ─► systems ─► factories ─► entities ─► components / ai / abilities
+   │          │           │            │
+   └──────────┴───────────┴────────────┴──► data, core, ui, utils
+```
+
+- `data/` no importa nada de Phaser ni de las escenas: son objetos planos más funciones puras.
+- `core/` no conoce niveles ni entidades. La excepción es `core/AnimationRegistry.js`, que lee datos de `data/`.
+- Toda la lógica pura (sin Phaser) tiene pruebas en `tests/`:
+  - sistemas: Missions, Save, Progression, Inventory, Reward, Team, Health, Checkpoint, LevelRunState
+  - IA: `ai/StateMachine.js`, `ai/flowerPatterns.js`
+  - datos: `data/progression/difficulty.js`
+  - utilidades: `utils/ObjectPool.js`
+
+### 1.1 `core/`
+| Archivo | Responsabilidad |
+|---|---|
+| `constants.js` | Configuración centralizada: resolución, física, profundidades, claves de escena (`SCENES`) y de eventos (`EVENTS`). |
+| `gameConfig.js` | Arma la configuración de Phaser. Las escenas se inyectan desde `main.js`. |
+| `Emitter.js` | Emisor de eventos mínimo y puro. Lo usan Team, Health y Ability (se prueban en Node). |
+| `EventBus.js` | Instancia global de `Emitter`: el **Event Bus** del juego. |
+| `AnimationRegistry.js` | **Registro central de animaciones.** Crea `pet-<id>-<estado>` y `enemy-<especie>-<estado>` desde los datos, una sola vez, al terminar la carga. |
+
+### 1.2 `scenes/`
+Flujo: `Boot → Preload → Menu → CharacterSelect → WorldMap → Game (+ HUD) → Victory → WorldMap`.
+
+| Escena | Qué hace |
+|---|---|
+| `BootScene` | Arranque mínimo. |
+| `PreloadScene` | Carga todos los atlas, imágenes y JSON declarados en `data/art/artAssets.js`. Genera los placeholders, aplica los filtros y registra las animaciones. |
+| `MenuScene`, `ArtGalleryScene` | Menú principal y galería de arte (tecla G). |
+| `CharacterSelectScene` | Elige la mascota. Muestra stats, habilidad y nivel de experiencia. |
+| `WorldMapScene` | Mapa del reino: 5 mundos × 3 niveles, con estados bloqueado, disponible, completado y próximamente. Permite continuar desde un checkpoint. |
+| `GameScene` | **Escena de juego única y reutilizable.** Recibe `{ levelId, characterId, checkpointIndex, runState }` y arma cualquier nivel desde sus datos. |
+| `HUDScene` | Vida, mascota activa, equipo, cooldown, misiones (compacto o expandido con M), barra de jefe y avisos. Sólo escucha eventos. |
+| `VictoryScene` | Resultado: misiones, botín, objetos, tiempo, XP por mascota y desbloqueos. |
+
+Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio de Pataria) y `PauseScene`.
+
+### 1.3 `entities/` y `components/`
+- `Pet` es un sprite físico que **compone** sus componentes:
+  - `MovementComponent`: movimiento, salto variable, coyote time y estados de movimiento.
+  - `PetAnimator`: elige la animación del atlas o el placeholder.
+  - La mascota no conoce sus habilidades: las administra `AbilityController`.
+- `Enemy` es un enemigo común configurado **sólo por datos**:
+  - lo definen tipo, rango y dificultad;
+  - el movimiento y el ataque salen de `ai/behaviors.js`;
+  - el arte puede ser el atlas del paquete 02, el del paquete 1 o una figura dibujada (respaldo).
+- `FlowerBoss` extiende `Enemy`. Su IA es una `StateMachine`.
+  - Los jefes son la única entidad con clase propia: cada jefe tiene mecánicas únicas.
+  - Para sumar uno: `registerBoss(tipo, Clase)` en `factories/EnemyFactory.js`.
+
+### 1.4 `systems/`
+| Sistema | Pura | Responsabilidad |
+|---|---|---|
+| `LevelSession` | — | **Orquesta un nivel**: crea y conecta misiones, coleccionables, mecanismos, enemigos y arena. Traduce sus hechos a misiones y eventos. `GameScene` sólo le pasa la mascota y el input. |
+| `LevelBuilder` | — | Construye la geometría desde `data/levels` y su decoración: sólidos con estilo, túneles, rompibles, ocultos, trepables, portones y puertas. |
+| `ParallaxBackground` | — | Fondo por capas según el tema de arte del nivel. |
+| `MechanismSystem` / `LevelMechanics` | — | Palancas, placas, plataformas móviles, puertas y efectos de habilidad sobre el nivel. |
+| `CollectibleSystem` | — | Monedas, huellas, llaves, corazones, cofres y rescates. |
+| `EnemyManager` | — | Actualiza enemigos y jefes y resuelve el combate (pisotón, embestida, daño). Maneja los peligros temporales (raíces). Crea las entidades a través de las factories. |
+| `ArenaSystem` | — | Cierra y abre la arena del minijefe. |
+| `CheckpointSystem` | sí | Último checkpoint alcanzado. |
+| `MissionSystem` | sí | Objetivos principales y secundarios por datos: progreso, compuertas y fallo (`failOn`). |
+| `LevelRunState` | sí | Estado de la partida en curso (llaves, mecanismos, enemigos vencidos…) que sobrevive a un reinicio desde checkpoint. |
+| `TeamSystem` | sí | Mascota activa, cambio con cooldown y equipo. |
+| `HealthSystem` | sí | Vida compartida del equipo (3 corazones). |
+| `AbilitySystem` / `AbilityController` | sí / — | Cooldowns y usos por mascota, y su conexión con la escena. |
+| `InputSystem` | — | Teclado abstracto: las acciones no conocen teclas. |
+| `SaveSystem` | sí | Guardado versionado en LocalStorage con migraciones (v2). |
+| `ProgressionSystem` | sí | Desbloqueos, partida en curso y cierre de nivel (misiones, monedas, XP, objetos). |
+| `InventorySystem` | sí | Inventario persistente (`save.inventory`) con tope por objeto. |
+| `RewardSystem` | sí | Formato único de recompensa `{ coins, xp, items }`: se combina con `mergeRewards` y se cobra con `applyReward`. |
+
+### 1.5 `abilities/` — Strategy
+- `Ability` es la interfaz común: `canActivate`, `activate`, `update` y `cancel`, más el flag pasivo.
+- Cada mascota tiene una estrategia en `data/abilities.js`, resuelta por `abilities/index.js`:
+  - `BurstAbility`, con `DashAbility` (Alma) y `ChargeAbility` (Lilo)
+  - `ScentAbility` (Zulu), `CommandAbility` (Paloma), `DoubleJumpAbility` (Jumper Wire Estanito), `PurrAbility` (Manchis), `ClimbAbility` (Poli)
+- Las habilidades actúan sobre el nivel sólo a través de `LevelMechanics`.
+
+### 1.6 `ai/`
+- `StateMachine.js`: máquina de estados finita y pura. Cada estado tiene `enter`, `update`, `exit` y `duration` + `next`/`done`. La usa `FlowerBoss` con los estados `dormant`, `idle`, `windup`, `attack`, `combo`, `recover`, `hurt` y `defeat`.
+- `behaviors.js`: catálogo de **movimientos** y **ataques** de los enemigos comunes, elegidos por nombre desde los datos.
+  - movimientos: patrol, hover, burrow…
+  - ataques: hop, leap, dart, dive…
+  - Cada ataque sigue un ciclo corto aviso → acción → recuperación con sus propios temporizadores. Todavía no usa `StateMachine`: migrarlo es opcional y no cambia el comportamiento.
+- `flowerPatterns.js`: cálculos puros de los ataques de la Flor. Calcula las zonas de raíces dejando siempre suelo libre, y las trayectorias de semillas que caen donde las marca el aviso.
+
+### 1.7 `factories/` — Factory + Object Pool
+| Archivo | Patrón |
+|---|---|
+| `EnemyFactory` | `createEnemy(scene, spec, ctx)` y `createBoss(…)`: convierten una entrada de nivel (en tiles) en una entidad. Registro de jefes con `registerBoss`. |
+| `ProjectileFactory` | Proyectiles **reciclados**: `group.get()` + `disableBody` en lugar de crear y destruir. En toda la pelea con la Flor se crean sólo ~4 sprites de semilla. |
+| `EffectFactory` | `burst()`: chispas recicladas en un `ObjectPool` por escena, que se limpia en `shutdown`. `LevelMechanics` la re-exporta por compatibilidad. |
+
+`utils/ObjectPool.js` es el pool genérico y puro, con pruebas. Lo usa `EffectFactory` y se puede usar para cualquier otro efecto o partícula.
+
+### 1.8 `data/` — Data-Driven
+| Carpeta / archivo | Contenido |
+|---|---|
+| `characters.js`, `abilities.js` | Las 7 mascotas: stats, hitbox, colores placeholder y habilidad. |
+| `art/artAssets.js` | **Centralización de texturas**: atlas, imágenes y JSON, temas de nivel (`LEVEL_THEMES`: tiles, objetos y fondos) y `objectArt()`. |
+| `art/petArt.js` | Cuadros y animaciones de cada mascota. |
+| `levels/*.js` + `levels/decor/*.js` | Geometría y contenido jugable de cada nivel, separados de su decoración visual. |
+| `levels/index.js` | Registro de niveles (`getLevel`). |
+| `enemies/enemyTypes.js`, `enemyRanks.js` | Especies (patrones por rango, animaciones, ataques), jefes (fases) y proyectiles. |
+| `missions/index.js` | Misiones principales y secundarias por nivel, con recompensas. |
+| `progression/worlds.js` | 5 mundos × 3 niveles, requisitos y perfil de dificultad. |
+| `progression/difficulty.js` | Dificultad progresiva por mundo (`WORLD_SCALING`) y por nivel (`LEVEL_DIFFICULTY`). `resolveDifficulty()` la combina una sola vez. |
+| `progression/experience.js` | Curva de XP y XP por acción. |
+| `items/index.js` | Catálogo de objetos de inventario. |
+
+### 1.9 `ui/`
+- `medievalUi.js`: interfaz medieval modular.
+  - piezas: `panel()` (nine-slice), `textButton()` (foco, habilitado, `press`), `uiImage()` y `petPortrait()`
+  - recursos: íconos y separadores del atlas de UI
+- `textStyles.js`: estilos de texto centralizados.
+- `screenCamera.js`: cámara de pantalla con zoom 3.
+- `fitImage.js`: ajusta una imagen a una caja.
+
+---
+
+## 2. Patrones aplicados
+
+| Patrón | Dónde |
+|---|---|
+| Event Bus | `core/EventBus.js` + `EVENTS`. `LevelSession` y `GameScene` emiten; `HUDScene` escucha. Así el HUD no conoce los sistemas. |
+| Observer local | `Emitter` en Team, Health y Ability, para comunicación dentro de la escena. |
+| Factory | `factories/EnemyFactory.js`, `factories/ProjectileFactory.js`, `abilities/index.js` (`createAbility`). |
+| Strategy | Habilidades (`abilities/`) y comportamientos de enemigos (`ai/behaviors.js`, elegidos por nombre desde los datos). |
+| State Machine | `ai/StateMachine.js` (jefes). La mascota tiene estados de movimiento simples en `MovementComponent`. |
+| Object Pool | `utils/ObjectPool.js` (chispas) y `ProjectileFactory` (pool del grupo de física). |
+| Composición | `Pet` = sprite + `MovementComponent` + `PetAnimator`; `LevelSession` = sistemas independientes. |
+| Data-Driven | Todo nivel, enemigo, misión, mundo, dificultad, objeto y animación es un dato. |
+| Migraciones | `SaveSystem.MIGRATIONS[n]` lleva la versión n a la n+1. Nunca se borra una partida (si está corrupta, se respalda). |
+
+---
+
+## 3. Flujo de datos de un nivel
+
+```
+WorldMapScene ──start(GAME, {levelId, characterId, runState?})──► GameScene
+GameScene.create
+  ├─ getLevelEntry(levelId) → levelDataFor → data/levels/<nivel>.js (+ decor)
+  ├─ LevelBuilder  → sólidos, portones, puertas (theme = levelData.artTheme)
+  ├─ ParallaxBackground(theme)
+  ├─ Pet + TeamSystem + HealthSystem + AbilityController
+  └─ LevelSession(scene, {level, levelData, runState, health})
+        ├─ resolveDifficulty(world.difficulty, entry.difficulty)
+        ├─ MissionSystem(getMissions(entry.missionsId))
+        ├─ CollectibleSystem / MechanismSystem / ArenaSystem
+        └─ EnemyManager ─► EnemyFactory / ProjectileFactory / EffectFactory
+              hechos ─► LevelSession ─► MissionSystem + EventBus ─► HUDScene
+Meta alcanzada
+  └─ session.finish() ─► ProgressionSystem.completeLevel()
+        ├─ RewardSystem.mergeRewards / applyReward (monedas, objetos)
+        ├─ XP por mascota usada
+        └─ SaveSystem.save() ─► VictoryScene ─► WorldMapScene
+```
+
+El checkpoint guarda `{ levelId, checkpointIndex, characterId, state: LevelRunState }` en `save.run`.
+"Continuar" en el mapa reabre `GameScene` con ese estado.
+
+---
+
+## 4. Cómo agregar contenido (sin tocar sistemas)
+
+### Un nivel nuevo
+1. `src/data/levels/<nombre>.js`:
+   - `id`, `name`, `artTheme`, `widthTiles`/`heightTiles`, `spawn`, `goal`
+   - geometría: `solids`, `platforms`, `hiddenPlatforms`, `breakables`, `climbables`
+   - `gates`, `doors`, `levers`, `movers`, `plates`
+   - `collectibles`, `enemies`, `boss` + `arena`
+   - `checkpoints`, `signs`, `mainRoute`
+   - Tomar como ejemplo `jardinesPerdidos.js`.
+2. `src/data/levels/decor/<nombre>Decor.js`: sólo decoración visual.
+3. Registrar ambos en `src/data/levels/index.js`.
+4. Poner el `levelDataId` en `data/progression/worlds.js` (y su `missionsId` y `difficulty`).
+5. Agregar las misiones en `data/missions/index.js`.
+6. Si el nivel tiene un tema de arte nuevo, cargar sus assets en `data/art/artAssets.js` y agregar el tema a `LEVEL_THEMES`.
+7. Agregar pruebas en `tests/levels.test.js`: alcanzabilidad de la ruta principal, monedas y llaves sin habilidades.
+
+### Un enemigo común nuevo
+Agregar una entrada en `ENEMY_TYPES` con `anims`, `patterns` por rango y movimiento/ataque de
+`ai/behaviors.js`. Si necesita un comportamiento que no existe, agregarlo **una vez** a
+`behaviors.js` (`MOVEMENTS` o `ATTACKS`), no dentro del enemigo.
+
+### Un jefe nuevo
+1. Datos en `BOSS_TYPES` (vida, fases y tiempos).
+2. Clase en `src/entities/enemies/<Nombre>Boss.js` que extienda `Enemy` y use `StateMachine`. Si tiene cálculos, ponerlos en `src/ai/<nombre>Patterns.js` con pruebas.
+3. `registerBoss('<tipo>', Clase)` en `factories/EnemyFactory.js`.
+4. Agregar en el nivel `boss: { id, type, x, y, arena }` y `arena: { triggerX, gates }`.
+
+### Una mascota nueva
+Agregarla a `data/characters.js`, `data/abilities.js` y `data/art/petArt.js`. Si su habilidad es
+nueva, crear la estrategia en `abilities/` y registrarla en `abilities/index.js`.
+
+### Un objeto de inventario o una recompensa
+Agregar el objeto a `data/items/index.js`. Usarlo como `reward: { items: { <id>: n } }` en una
+misión: `ProgressionSystem` y `RewardSystem` lo entregan y `VictoryScene` lo muestra.
+
+---
+
+## 5. Guardado
+
+- Clave: `salchilandia.save`. Versión actual: **2**.
+- Campos:
+  - `selectedCharacterId`, `coins`
+  - `levels[levelId]`: `{ completed, timesCompleted, bestTimeMs, missions, collected }`
+  - `pets[id].xp`, `run` (checkpoint), `inventory`
+  - `settings` (`missionLogExpanded`)
+- Migraciones:
+  - v0 → v1: partidas del prototipo, que sólo guardaban la mascota.
+  - v1 → v2: se agrega `inventory`, sin tocar nada más.
+- Los campos desconocidos se conservan. Las mascotas o niveles nuevos se agregan solos.
+
+---
+
+## 6. Pendientes y límites conocidos
+
+- La integración con **Tiled** no está hecha: los niveles son JS. El formato de datos está pensado para que un exportador de Tiled lo genere.
+- **Fase 4** (compañeros que siguen a la mascota) no está implementada. `TeamSystem` ya maneja el equipo.
+- `HubScene` (Refugio) y `PauseScene` no existen todavía.
+- Ataques de enemigos comunes: ver §1.6 (todavía no usan `StateMachine`).
+- `InventorySystem` y los objetos están listos, pero ninguna misión actual entrega objetos (no se cambió el diseño de los niveles 1 y 2).
+- `GameScene` (~360 líneas) y `behaviors.js` (~390) son los archivos más grandes. Si crecen, el próximo paso es separar la conexión de input y cámara de `GameScene` en un sistema propio.

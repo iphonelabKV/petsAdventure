@@ -1,0 +1,27 @@
+import { TEST_LEVEL } from './testLevel.js';
+import { TRAINING_LEVEL } from './trainingLevel.js';
+import { TRAINING_DECOR } from './decor/trainingDecor.js';
+import { JARDINES_PERDIDOS } from './jardinesPerdidos.js';
+import { JARDINES_PERDIDOS_DECOR } from './decor/jardinesPerdidosDecor.js';
+
+/**
+ * Decoración por nivel (sólo visual). Vive aparte de la geometría para que la
+ * actualización gráfica no toque los datos jugables del nivel.
+ */
+export const LEVEL_DECOR = Object.freeze({
+  [TRAINING_LEVEL.id]: TRAINING_DECOR,
+  [JARDINES_PERDIDOS.id]: JARDINES_PERDIDOS_DECOR,
+});
+
+/** Registro de niveles disponibles. Se elige uno con ?level=<id> en la URL. */
+export const LEVELS = Object.freeze({
+  [TRAINING_LEVEL.id]: TRAINING_LEVEL,
+  [JARDINES_PERDIDOS.id]: JARDINES_PERDIDOS,
+  [TEST_LEVEL.id]: TEST_LEVEL,
+});
+
+export const DEFAULT_LEVEL_ID = TRAINING_LEVEL.id;
+
+export function getLevel(id) {
+  return LEVELS[id] ?? LEVELS[DEFAULT_LEVEL_ID];
+}

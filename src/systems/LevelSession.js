@@ -1,0 +1,220 @@
+import { EVENTS } from '../core/constants.js';
+import { getMissions } from '../data/missions/index.js';
+import { findEntryByLevelData, getWorld } from '../data/progression/worlds.js';
+import { resolveDifficulty } from '../data/progression/difficulty.js';
+import MissionSystem from './MissionSystem.js';
+import CollectibleSystem from './CollectibleSystem.js';
+import MechanismSystem from './MechanismSystem.js';
+import EnemyManager from './EnemyManager.js';
+import ArenaSystem from './ArenaSystem.js';
+import LevelRunState from './LevelRunState.js';
+import EventBus from '../core/EventBus.js';
+
+/** Distancia horizontal (px) para considerar que se cruzó la puerta final. */
+const DOOR_PASS_PX = 6;
+
+/**
+ * Sesión de un nivel con contenido de progresión (misiones, coleccionables,
+ * mecanismos, enemigos, arena). Conecta los sistemas entre sí y con la
+ * partida, para que GameScene sólo la cree, le pase la mascota y la actualice.
+ *
+ * Reglas que viven acá:
+ *  - Cada hecho (llave, mecanismo, enemigo, rescate…) se informa UNA vez a
+ *    MissionSystem con un id estable; el avance viaja en LevelRunState y
+ *    sobrevive a los reinicios desde checkpoint (nada se cobra dos veces).
+ *  - Al completar las principales se abre la puerta final; tocarla antes
+ *    avisa qué falta.
+ *  - El daño recibido marca "sin daño" como fallido para todo el intento.
+ *  - El jefe vencido cuenta su misión una vez, se apaga y abre la arena.
+ *
+ * Comunica a la interfaz por EventBus: MISSIONS_CHANGED, MISSION_COMPLETED,
+ * MISSION_FAILED, DOOR_BLOCKED, BOSS_STARTED, BOSS_CHANGED, BOSS_DEFEATED.
+ */
+export default class LevelSession {
+  /**
+   * @param scene
+   * @param opts { level (LevelBuilder), levelData, runState (snapshot), health, onPlayerHit(source) }
+   */
+  constructor(scene, { level, levelData, runState, health, onPlayerHit }) {
+    this.scene = scene;
+    this.levelData = levelData;
+    this.entry = findEntryByLevelData(levelData.id);
+    this.definition = getMissions(this.entry?.missionsId);
+    this.run = runState instanceof LevelRunState ? runState : new LevelRunState(runState ?? {});
+    this.hits = 0;
+    this.finished = false;
+
+    const world = this.entry ? getWorld(this.entry.worldId) : null;
+    this.difficulty = resolveDifficulty(world?.difficulty ?? 'world1', this.entry?.difficulty ?? 'tutorial');
+
+    this.missions = new MissionSystem(this.definition, this.run.missions);
+    this.missions.on('progress', () => this.#syncMissions());
+    this.missions.on('completed', (o) => EventBus.emit(EVENTS.MISSION_COMPLETED, { id: o.id, text: o.short ?? o.text, kind: o.kind }));
+    this.missions.on('failed', (o) => {
+      this.#syncMissions();
+      EventBus.emit(EVENTS.MISSION_FAILED, { id: o.id, text: o.short ?? o.text });
+    });
+    this.missions.on('main-completed', () => {
+      this.mechanisms.openDoors();
+      EventBus.emit(EVENTS.DOOR_OPENED);
+    });
+
+    this.collectibles = new CollectibleSystem(scene, {
+      levelData, runState: this.run, health,
+      callbacks: { onCollected: (fact) => this.#onCollected(fact) },
+    });
+    this.mechanisms = new MechanismSystem(scene, {
+      level, levelData, runState: this.run,
+      callbacks: {
+        onActivated: ({ id, mission }) => {
+          if (mission) this.missions.record({ type: 'activate', target: 'mechanism', id });
+        },
+        onDoorBlocked: () => EventBus.emit(EVENTS.DOOR_BLOCKED, {
+          missing: this.missions.missingMain().map((o) => this.#describe(o)),
+        }),
+      },
+    });
+    this.enemies = new EnemyManager(scene, {
+      level, levelData, difficulty: this.difficulty, defeatedIds: this.run.defeated,
+      callbacks: {
+        onDefeated: (enemy) => this.#onDefeated(enemy),
+        onPlayerHit: (source) => onPlayerHit?.(source),
+        onBossHurt: (boss) => EventBus.emit(EVENTS.BOSS_CHANGED, this.#bossView(boss)),
+        onBossPhase: (boss, phase) => EventBus.emit(EVENTS.BOSS_CHANGED, { ...this.#bossView(boss), phase }),
+      },
+    });
+    this.arena = new ArenaSystem(scene, {
+      level, levelData, boss: this.enemies.boss,
+      callbacks: { onStart: (boss) => EventBus.emit(EVENTS.BOSS_STARTED, this.#bossView(boss)) },
+    });
+
+    // Reinicio desde checkpoint con las principales ya cumplidas: puerta abierta.
+    if (this.missions.gateObjectives().length && this.missions.mainComplete) this.mechanisms.openDoors({ instant: true });
+    this.door = level.doors.size ? [...level.doors.values()][0] : null;
+  }
+
+  bindPet(pet) {
+    this.pet = pet;
+    this.collectibles.bindPet(pet);
+    this.mechanisms.bindPet(pet);
+    this.enemies.bindPet(pet);
+    this.run.usedPets.add(pet.character.id);
+  }
+
+  /** Mascota activa nueva (recibe XP al terminar). */
+  onPetChanged(characterId) {
+    this.run.usedPets.add(characterId);
+  }
+
+  update(delta, input) {
+    if (this.finished) return;
+    this.run.elapsedMs += delta;
+    this.mechanisms.update(delta, input);
+    this.enemies.update(delta);
+    this.arena.update(this.pet);
+    if (this.door && this.pet && this.pet.x > this.door.x + this.door.width + DOOR_PASS_PX) {
+      this.missions.record({ type: 'reach', target: 'door', id: this.door.getData('doorId') });
+    }
+  }
+
+  /** La mascota recibió daño (enemigo, peligro o caída). */
+  onDamaged() {
+    this.hits += 1;
+    this.missions.record({ type: 'damage', target: 'pet', id: `hit-${this.run.elapsedMs | 0}-${this.hits}` });
+  }
+
+  /** ¿Se puede terminar el nivel? (bandera detrás de la puerta). */
+  get canFinish() {
+    return this.missions.mainComplete;
+  }
+
+  /**
+   * Cierra el intento: registra "llegar" y "terminar". Devuelve el resultado
+   * listo para ProgressionSystem.completeLevel().
+   */
+  finish(finisherId) {
+    this.finished = true;
+    this.missions.record({ type: 'reach', target: 'goal', id: 'goal' });
+    this.missions.record({ type: 'finish', target: 'level', id: 'finish' });
+    this.run.missions = this.missions.snapshot();
+    const collected = {};
+    const kinds = Object.fromEntries((this.levelData.collectibles ?? []).map((c) => [c.id, c.kind]));
+    this.run.collected.forEach((id) => {
+      const kind = kinds[id];
+      if (kind) (collected[kind] ??= []).push(id);
+    });
+    return {
+      levelId: this.entry?.id,
+      missions: this.missions.view(),
+      collected,
+      totals: this.totals(),
+      usedPets: [...this.run.usedPets],
+      finisherId,
+      xpEarned: { ...this.run.xpEarned },
+      timeMs: Math.round(this.run.elapsedMs),
+    };
+  }
+
+  /** Cantidades por tipo en el nivel (para resultados). */
+  totals() {
+    const out = {};
+    (this.levelData.collectibles ?? []).forEach((c) => { out[c.kind] = (out[c.kind] ?? 0) + 1; });
+    return out;
+  }
+
+  /** Vista para el HUD. */
+  view() {
+    return {
+      missions: this.missions.view(),
+      boss: this.arena.fighting && this.enemies.boss?.alive ? this.#bossView(this.enemies.boss) : null,
+    };
+  }
+
+  snapshot() {
+    this.run.missions = this.missions.snapshot();
+    return this.run.toJSON();
+  }
+
+  destroy() {
+    this.enemies.destroy();
+    this.missions.removeAllListeners?.();
+  }
+
+  // ─── Hechos ───────────────────────────────────────────────────────────
+
+  #onCollected({ id, kind }) {
+    if (kind === 'rescue') this.missions.record({ type: 'rescue', target: 'animal', id });
+    else if (kind !== 'heart') this.missions.record({ type: 'collect', target: kind, id });
+    if (kind === 'key' || kind === 'goldenPaw' || kind === 'rescue') {
+      EventBus.emit(EVENTS.ITEM_COLLECTED, { id, kind });
+    }
+    this.#syncMissions();
+  }
+
+  #onDefeated(enemy) {
+    this.run.defeated.add(enemy.enemyId);
+    const petId = this.pet?.character.id;
+    if (petId) this.run.addXp(petId, enemy.config.xp ?? 0);
+    if (enemy.isBoss) {
+      this.missions.record({ type: 'defeat', target: `boss:${enemy.type.id}`, id: enemy.enemyId });
+      this.arena.clear();
+      EventBus.emit(EVENTS.BOSS_DEFEATED, { name: enemy.type.name });
+    } else {
+      this.missions.record({ type: 'defeat', target: 'enemy', id: enemy.enemyId });
+    }
+  }
+
+  #syncMissions() {
+    this.run.missions = this.missions.snapshot();
+    EventBus.emit(EVENTS.MISSIONS_CHANGED, this.missions.view());
+  }
+
+  #bossView(boss) {
+    return { name: boss.type?.name ?? boss.config.name, hp: boss.hp, maxHp: boss.maxHp, phase: boss.phase?.id ?? 1 };
+  }
+
+  #describe(objective) {
+    const p = this.missions.progress(objective.id);
+    return `${objective.short ?? objective.text} ${p.current}/${p.count}`;
+  }
+}

@@ -1,0 +1,2 @@
+# Paquete 02 — Los jardines perdidos
+Extraer esta carpeta en la raíz del repositorio, junto al primer PATARIA_ART_PACK. Leer ART_INTEGRATION.md y assets-manifest.json. Incluye seis tableros nuevos y una referencia de menú anterior, más recortes por categoría. Los originales RGB y los recortes son material fuente, no spritesheets validados para producción. No contienen nuevos retratos individuales ni fondos nativos Full HD separados; reutilizar los recursos anteriores y seguir las instrucciones de adaptación.

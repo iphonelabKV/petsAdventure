@@ -1,0 +1,154 @@
+{
+ "frames": {
+  "flower_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  },
+  "flower_windup": {
+   "frame": {
+    "x": 220,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  },
+  "flower_attack": {
+   "frame": {
+    "x": 438,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  },
+  "flower_summon": {
+   "frame": {
+    "x": 656,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  },
+  "flower_hurt": {
+   "frame": {
+    "x": 874,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  },
+  "flower_defeat_0": {
+   "frame": {
+    "x": 1092,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  },
+  "flower_defeat_1": {
+   "frame": {
+    "x": 1310,
+    "y": 2,
+    "w": 216,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 157
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1528,
+   "h": 161
+  },
+  "scale": "1"
+ }
+}

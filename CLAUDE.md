@@ -1,0 +1,639 @@
+# CLAUDE.md
+# Salchilandia
+
+## 1. Identidad del proyecto
+
+Este proyecto es un videojuego 2D de plataformas desarrollado con **Phaser + JavaScript**, con estética **pixel art**, ambientado en un **reino fantástico**.
+
+El juego se llama:
+
+**Salchilandia**
+
+(Nombre anterior: "Pets Adventure: El Reino de las Huellas". El reino dentro de la historia sigue siendo Pataria.)
+
+El tono general del juego debe ser:
+- tierno
+- aventurero
+- fantástico
+- familiar
+- con personalidad propia
+
+No queremos un clon genérico de un platformer clásico. Queremos un juego con identidad propia, protagonizado por nuestras mascotas reales convertidas en héroes de un reino.
+
+---
+
+## 2. Concepto general
+
+El juego transcurre en **Pataria**, un reino mágico protegido por una reliquia ancestral llamada **La Gran Huella**.
+
+Una fuerza oscura rompe el equilibrio del reino al fragmentar esa reliquia en cinco partes y esparcirlas por distintas regiones. A partir de ese momento:
+- los caminos se vuelven peligrosos,
+- criaturas del reino se corrompen,
+- aparecen obstáculos mágicos,
+- y la capital cae en sombras.
+
+Un equipo de mascotas emprende la aventura para restaurar el reino.
+
+---
+
+## 3. Género y estructura
+
+### Género
+- Platformer 2D lateral
+- Exploración
+- Acción ligera
+- Resolución de obstáculos con habilidades de personajes
+
+### Estructura del juego
+- 1 jugador
+- sistema de equipo
+- un personaje activo a la vez
+- cambio de personaje durante el nivel
+- progresión por mundos y niveles
+- coleccionables
+- jefes de mundo
+- secretos y zonas opcionales
+
+---
+
+## 4. Personajes principales (CORREGIDOS)
+
+### IMPORTANTE
+El roster jugable principal actual tiene **7 personajes**.
+
+## 4.1 Perros
+
+### Alma
+- Es una **salchicha marrón clara**.
+- Rol jugable sugerido: **exploradora ágil**.
+- Personalidad jugable: curiosa, rápida, liviana.
+- Posibles habilidades:
+  - impulso corto horizontal
+  - meterse en túneles pequeños
+  - detectar secretos o tesoros cercanos
+
+### Zulu
+- Es una **salchicha gris**.
+- Rol jugable sugerido: **rastreadora**.
+- Personalidad jugable: observadora, orientada a descubrir caminos.
+- Posibles habilidades:
+  - revelar plataformas ocultas
+  - detectar pistas
+  - activar rastros o caminos secretos
+
+### Lilo
+- Es una **salchicha marrón oscura**.
+- Rol jugable sugerido: **protectora / fuerte**.
+- Personalidad jugable: sólida, valiente.
+- Posibles habilidades:
+  - embestida
+  - romper paredes débiles
+  - mover objetos pesados
+
+### Paloma
+- Es una **border collie negra y blanca**.
+- Está embarazada / por tener crías.
+- Rol jugable sugerido: **estratega / coordinadora**.
+- Personalidad jugable: inteligente, precisa, líder táctica.
+- Posibles habilidades:
+  - activar mecanismos complejos
+  - dar una mejora temporal al equipo
+  - coordinar plataformas o elementos móviles
+
+Nota narrativa:
+Paloma y sus futuras crías pueden abrir una línea secundaria de historia en el refugio/hub.
+
+---
+
+## 4.2 Gatos
+
+### Jumper Wire Estanito
+- Es **un solo personaje**.
+- Es el **gato gris**.
+- Su nombre completo jugable debe figurar como:
+  **Jumper Wire Estanito**
+- Rol jugable sugerido: **acróbata / especialista en movilidad**.
+- Posibles habilidades:
+  - doble salto
+  - salto más alto
+  - movilidad aérea
+  - acceso a plataformas difíciles
+
+### Manchis
+- Es un **personaje felino** de **soporte / guardiana**.
+- Ya existe referencia visual previa en fotos del proyecto.
+- Rol jugable sugerido: **guardiana / soporte**.
+- Personalidad jugable: protectora, especial.
+- Posibles habilidades:
+  - ronroneo sanador
+  - curación parcial del personaje activo
+  - activación de mecanismos mágicos suaves
+  - aura de recuperación
+
+### Poli
+- Es una **gata**.
+- Tiene personalidad **agridulce / agria**.
+- Rol jugable sugerido: **personaje de precisión y actitud**.
+- Debe sentirse algo arisca, especial, con carácter fuerte.
+- Posibles habilidades:
+  - trepar paredes
+  - atacar o activar con un zarpazo preciso
+  - atravesar zonas estrechas con agilidad
+- Su expresión visual debe reflejar su carácter:
+  - seria
+  - algo fastidiada
+  - elegante pero distante
+
+---
+
+## 5. Reglas de diseño de personajes
+
+Cada mascota debe sentirse única en:
+- silueta
+- color principal
+- animación
+- personalidad
+- utilidad jugable
+
+### Requisitos de identidad visual
+- Alma: salchicha marrón clara
+- Zulu: salchicha gris
+- Lilo: salchicha marrón oscura
+- Paloma: border collie negra y blanca
+- Jumper Wire Estanito: gato gris
+- Manchis: felina de soporte/guardiana; usar referencia visual real cuando se carguen sus fotos
+- Poli: gata; personalidad agria visible en expresión y animaciones
+
+Jumper Wire Estanito es **un único personaje** (gato gris). Nunca separarlo en dos personajes.
+
+### Requisito importante
+No inventar diseños finales cerrados que contradigan las fotos reales futuras.  
+Mientras no existan los sprites definitivos:
+- usar placeholders,
+- pero dejar la arquitectura preparada para integrar spritesheets reales luego.
+
+---
+
+## 6. Sistema de equipo
+
+El juego debe estar diseñado alrededor de un **team system**.
+
+### Funcionamiento base
+- el jugador controla un personaje activo
+- los demás personajes disponibles lo acompañan o quedan asignados al equipo
+- se puede cambiar de personaje durante el nivel
+- cada personaje resuelve distintos obstáculos
+- algunos secretos requieren volver con otro personaje
+
+### Objetivo de diseño
+Que el juego incentive:
+- exploración
+- combinación de habilidades
+- rejugabilidad
+- identidad de cada mascota
+
+### Restricción recomendada para implementación inicial
+Para simplificar el prototipo, el juego puede manejar:
+- 1 personaje activo
+- hasta 3 compañeros equipados
+- el resto queda disponible en el hub
+
+Esta limitación es técnica y de alcance inicial. Puede ampliarse más adelante si el proyecto lo soporta.
+
+---
+
+## 7. Estructura del mundo
+
+Dimensión del juego: **medium**
+
+Eso significa:
+- **5 mundos**
+- **3 niveles por mundo**
+- **1 jefe por mundo**
+- total: **15 niveles principales**
+
+### Mundos propuestos
+
+#### Mundo 1 — Villa Patitas
+- tutorial
+- hogar inicial
+- jardines
+- molinos
+- senderos
+- primeros enemigos y secretos
+
+#### Mundo 2 — Bosque de los Susurros
+- bosque mágico
+- plataformas vegetales
+- hongos saltarines
+- raíces, lianas y secretos
+
+#### Mundo 3 — Costa de las Mareas
+- playa
+- muelles
+- barcos
+- cuevas húmedas
+- mecanismos ligados al agua
+
+#### Mundo 4 — Montañas de Cristal
+- hielo
+- nieve
+- viento
+- cristales
+- superficies resbaladizas
+- desafíos de precisión
+
+#### Mundo 5 — Reino de las Sombras
+- castillo oscuro
+- trampas
+- acertijos
+- combinación de habilidades
+- jefe final
+
+---
+
+## 8. Diseño de niveles
+
+Cada nivel debe incluir:
+- plataformas
+- enemigos simples
+- al menos 1 uso intencional de habilidad de personaje
+- coleccionables
+- rutas opcionales
+- checkpoint si el tamaño del nivel lo justifica
+
+### Coleccionables sugeridos
+- monedas
+- corazones
+- huellas doradas
+- fragmentos de historia
+- cofres secretos
+
+### Rejugar niveles
+El diseño debe permitir volver con otro personaje para:
+- desbloquear zonas antes inaccesibles
+- recolectar secretos
+- conseguir 100% del nivel
+
+---
+
+## 9. Jefes
+
+Cada mundo termina con un jefe.
+
+Los jefes deben ser:
+- legibles
+- memorables
+- no excesivamente complejos al inicio del proyecto
+- vulnerables a mecánicas del platformer
+- temáticamente conectados al mundo
+
+Sugerencias:
+- Mundo 1: Espantapájaros encantado
+- Mundo 2: Guardián de las raíces
+- Mundo 3: Capitán Pulpo
+- Mundo 4: Golem de hielo
+- Mundo 5: Rey de las Sombras
+
+---
+
+## 10. Hub central
+
+Debe existir un hub / refugio entre niveles.
+
+Nombre sugerido:
+**Refugio de Pataria**
+
+Funciones:
+- seleccionar personajes
+- organizar equipo
+- ver coleccionables
+- acceder al mapa del reino
+- mostrar progreso
+- tienda o accesorios a futuro
+- espacio narrativo para Paloma y sus futuras crías
+
+Este hub debe evolucionar visualmente a medida que se recuperan los fragmentos de la Gran Huella.
+
+---
+
+## 11. Mecánicas principales
+
+### Núcleo
+- movimiento horizontal
+- salto
+- gravedad y colisiones
+- plataformas estáticas y móviles
+- cambio de personaje
+- habilidades especiales
+- daño y vida
+- checkpoints
+- completar nivel
+
+### Habilidades por personaje
+Deben implementarse de forma modular y desacoplada, para permitir:
+- agregar mascotas nuevas
+- ajustar balance
+- reutilizar lógica
+- habilitar o deshabilitar personajes según el nivel
+
+---
+
+## 12. Estilo visual
+
+### Dirección artística
+- pixel art
+- legible
+- expresivo
+- adorable
+- fondos con profundidad
+- colores diferenciados por mundo
+
+### Referencia estética
+- estilo 16-bit moderno
+- sprites con personalidad
+- animaciones claras
+- fondos ricos pero no recargados
+
+### Animaciones esperadas por personaje
+Preparar la arquitectura para estas animaciones:
+- idle
+- walk
+- run
+- jump
+- fall
+- special ability
+- hurt
+- sleep
+- victory
+
+No es necesario tener arte final en la Fase 1.  
+Sí es necesario que la estructura del código soporte esto más adelante.
+
+---
+
+## 13. Tecnología y arquitectura
+
+### Stack
+- Phaser
+- JavaScript
+- Vite
+- Arcade Physics
+- LocalStorage para guardado
+- Tiled para mapas (preparar integración)
+- Aseprite o similar para futuros spritesheets
+
+### Arquitectura esperada
+Organizar el proyecto con separación de responsabilidades.
+
+Estructura sugerida:
+
+src/
+  main.js
+  config/
+  scenes/
+  entities/
+  systems/
+  data/
+  ui/
+  utils/
+
+### Escenas sugeridas
+- BootScene
+- PreloadScene
+- MenuScene
+- CharacterSelectScene
+- HubScene
+- WorldMapScene
+- GameScene
+- HUDScene
+- PauseScene
+- VictoryScene
+
+### Entidades sugeridas
+- Pet
+- Companion
+- Enemy
+- Boss
+- Collectible
+
+### Sistemas sugeridos
+- TeamSystem
+- MovementSystem
+- AbilitySystem
+- HealthSystem
+- InventorySystem
+- SaveSystem
+- LevelStateSystem
+
+---
+
+## 14. Reglas de implementación para Claude Code
+
+Claude Code debe:
+- trabajar sobre archivos reales del proyecto
+- mantener una arquitectura modular
+- evitar archivos gigantes con demasiadas responsabilidades
+- documentar decisiones
+- usar nombres descriptivos
+- preparar el proyecto para escalar
+- no intentar construir todo el juego en una sola iteración
+- avanzar por fases
+
+### Muy importante
+No generar una solución monolítica ni improvisada.  
+Primero construir un prototipo estable, luego ampliar.
+
+---
+
+## 15. Fases de desarrollo
+
+### Fase 1 — Base jugable
+Implementar:
+- creación del proyecto con Vite + Phaser
+- estructura de carpetas
+- configuración base
+- BootScene
+- PreloadScene
+- MenuScene
+- Test/GameScene
+- un personaje placeholder
+- movimiento
+- salto
+- cámara
+- colisiones con plataformas
+- HUD mínimo
+
+### Fase 2 — Sistema de personaje activo
+Implementar:
+- datos configurables de personajes
+- selección de personaje
+- stats base
+- cambio de personaje activo
+- placeholders visuales distintos para los 7 personajes
+
+### Fase 3 — Sistema de habilidades
+Implementar:
+- habilidades modulares
+- cooldowns si hace falta
+- obstáculos específicos por habilidad
+- integración en niveles de prueba
+
+### Fase 4 — Equipo y compañeros
+Implementar:
+- lógica de team system
+- seguimiento básico de compañeros
+- swap de personaje
+- comportamiento mínimo de companions
+
+### Fase 5 — Primer mundo completo
+Implementar:
+- World 1
+- 3 niveles
+- enemigos básicos
+- coleccionables
+- primer jefe
+- transición de nivel
+- victoria básica
+
+### Fase 6 — Mapa, hub y guardado
+Implementar:
+- Refugio de Pataria
+- WorldMapScene
+- SaveSystem
+- progreso local
+- desbloqueo de niveles
+
+### Fase 7 — Expansión al juego medium
+Implementar:
+- 5 mundos
+- 15 niveles
+- 5 jefes
+- balance
+- pulido
+- secretos
+
+---
+
+## 16. Criterios de aceptación iniciales
+
+La primera entrega es válida si:
+- el proyecto corre en local
+- hay una escena jugable
+- el personaje puede moverse y saltar
+- existen colisiones funcionales
+- la cámara sigue al personaje
+- la estructura del proyecto es clara
+- la base técnica permite escalar
+
+---
+
+## 17. Instrucción especial sobre arte futuro
+
+En el futuro se integrarán **spritesheets personalizados basados en fotos reales** de las mascotas.
+
+Por lo tanto:
+- no asumir diseños definitivos irreversibles
+- separar la lógica del personaje de su representación visual
+- usar placeholders intercambiables
+- documentar dónde conectar los sprites reales luego
+
+Cuando estén disponibles las fotos, se crearán spritesheets por personaje.
+
+---
+
+## 18. Instrucción operativa para comenzar
+
+Cuando leas este archivo, hacé lo siguiente:
+
+1. Inspeccioná el repositorio.
+2. Verificá el estado actual del proyecto.
+3. Proponé un plan corto de implementación para la Fase 1.
+4. Implementá la Fase 1 en archivos reales.
+5. Explicá qué creaste.
+6. Indicá cómo correr el proyecto.
+7. No avances automáticamente a todas las fases siguientes sin validación.
+
+---
+
+## 19. Estado del proyecto
+
+- **Fase 1 — Base jugable: completa** (ver `docs/FASE1.md` y `README.md`).
+- **Fase 2 — Sistema de personaje activo: completa** (ver `docs/FASE2.md`).
+- **Fase 3 — Sistema de habilidades: completa** (ver `docs/FASE3.md`).
+- **Actualización gráfica 01 — Villa Patitas: integrada** (ver `docs/ACTUALIZACION_GRAFICA_01.md`).
+- **Mundo 1 · Nivel 2 — Los jardines perdidos: integrado** (ver `docs/ACTUALIZACION_02_JARDINES.md`):
+  misiones, minijefe Flor Devoradora, mapa del reino, resultados, guardado v2.
+- **Arquitectura consolidada** (ver `docs/ARCHITECTURE.md`).
+- Próximo paso: Fase 4 (equipo y compañeros) o nivel 1-3, sólo tras validación del usuario.
+
+### Decisiones vigentes
+- Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
+- El cambio conserva posición, velocidad y estado de salto; se bloquea si la mascota nueva no
+  entra en el espacio disponible; cooldown de 350 ms.
+- Teclas de cambio: 1–7 y TAB. Q: habilidad. Reservada: E (interactuar).
+- Habilidades: Alma Impulso · Zulu Rastreo · Lilo Embestida · Paloma Llamado ·
+  Jumper Wire Estanito Doble salto (pasiva) · Manchis Ronroneo (2 usos) · Poli Trepar (pasiva).
+  Cooldowns y usos son por mascota y no se reinician al cambiar.
+- Los túneles de 1 tile son sólo para salchichas (Alma, Zulu, Lilo).
+- `docs/CLAUDE_anterior.md` es histórico y no vigente.
+- La lógica de reglas (vida, equipo, datos) es JavaScript puro y tiene pruebas en `tests/` (`npm test`).
+
+---
+
+## 20. Reglas permanentes de desarrollo
+
+Detalle y ejemplos en `docs/ARCHITECTURE.md`. Estas reglas valen para todo cambio futuro.
+
+### Capas
+`core · scenes · entities · components · systems · abilities · ai · data · factories · ui · utils`
+(+ `dev` sólo para desarrollo). Las dependencias van de escenas hacia sistemas, factories y
+entidades, nunca al revés. `data/` no importa Phaser.
+
+### Contenido por datos, no por código
+- **Un nivel = un archivo de datos** en `src/data/levels/` + su decoración en `levels/decor/`.
+  Se registra en `levels/index.js` y `progression/worlds.js`. Todos los niveles corren en la misma
+  `GameScene` + `LevelSession`: nunca crear una escena por nivel.
+- Enemigos, jefes, misiones, mundos, dificultad, objetos, personajes, habilidades y arte se
+  configuran en `src/data/`. Si un comportamiento no existe, se agrega **una vez** al sistema,
+  a `ai/behaviors.js` o a `abilities/`, y se elige por nombre desde los datos.
+- Dificultad: sólo con perfiles (`LEVEL_DIFFICULTY`) y escala por mundo (`WORLD_SCALING`),
+  combinados con `resolveDifficulty()`. No poner números de dificultad en entidades.
+
+### Sin duplicar
+No duplicar movimiento, física, combate, animaciones, misiones, recompensas ni progresión
+entre niveles o entidades.
+- Recompensas: siempre `{ coins, xp, items }` vía `RewardSystem`.
+- Objetos: catálogo `data/items`, guardados con `InventorySystem`.
+
+### Arte y animaciones centralizados
+- Texturas, atlas, spritesheets y temas de nivel se declaran en `data/art/artAssets.js` (mascotas: `data/art/petArt.js`).
+- Las animaciones se crean sólo en `core/AnimationRegistry.js`. Las entidades piden claves.
+- Siempre debe existir un placeholder de respaldo.
+
+### Patrones
+| Patrón | Uso |
+|---|---|
+| Event Bus (`core/EventBus.js` + `EVENTS`) | comunicación entre sistemas y HUD |
+| Factory (`factories/`) | creación de entidades |
+| Strategy (`abilities/`) | habilidades |
+| State Machine (`ai/StateMachine.js`) | IA de jefes y enemigos complejos |
+| Object Pool (`utils/ObjectPool.js`, `ProjectileFactory`) | proyectiles, partículas y efectos repetidos |
+| Composición | antes que herencia profunda: `Enemy` → `XBoss` es el único nivel permitido |
+
+### Pruebas y guardado
+- La lógica de reglas se escribe como JavaScript puro con pruebas en `tests/`.
+- Correr `npm test` y `npm run build` después de cada cambio importante.
+- Verificar en el navegador con `window.SIM` (`src/dev/simulator.js`) los cambios jugables.
+- Guardado: si cambia la forma de la partida, subir `SAVE_VERSION` y agregar una migración no
+  destructiva en `SaveSystem` con su prueba. No renombrar ids guardados (niveles, mascotas, objetos).
+
+### Presentación
+- Objetivo Full HD (1920×1080, mundo lógico 640×360, zoom 3), escalado `FIT`.
+- Interfaz medieval con las piezas de `ui/medievalUi.js` (`panel`, `textButton`, …): no dibujar
+  paneles o botones ad hoc.
+
+### Proceso
+- Cambios incrementales. No reconstruir desde cero ni romper el nivel 1 ni lo que ya funciona.
+- Documentar cada entrega en `docs/` y mantener `docs/ARCHITECTURE.md` al día cuando cambie la estructura.
+

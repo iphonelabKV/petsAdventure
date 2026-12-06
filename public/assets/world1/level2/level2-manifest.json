@@ -1,0 +1,791 @@
+{
+  "generatedBy": "scripts/art/prepare-level2.mjs",
+  "zoom": 3,
+  "tilePx": 48,
+  "sources": {
+    "PATARIA_LEVEL_02/originals/board_05.png": "be8a65cb19eb75d556f8e5a292243b46fa4f2055034c8901235fcdc822e55246",
+    "PATARIA_LEVEL_02/backgrounds/garden_panorama.png": "37f86c5217e4ac780c658b54ccddc1e451a42df5cb623c4f2baa0b90a13df74d"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world1/level2/enemies.png",
+      "json": "assets/world1/level2/enemies.json",
+      "size": {
+        "w": 2022,
+        "h": 107
+      },
+      "frames": 32
+    },
+    "boss": {
+      "image": "assets/world1/level2/boss.png",
+      "json": "assets/world1/level2/boss.json",
+      "size": {
+        "w": 1528,
+        "h": 161
+      },
+      "frames": 7
+    },
+    "objects": {
+      "image": "assets/world1/level2/objects.png",
+      "json": "assets/world1/level2/objects.json",
+      "size": {
+        "w": 2037,
+        "h": 252
+      },
+      "frames": 48
+    }
+  },
+  "images": {
+    "terrain_ruin_stone": {
+      "path": "assets/world1/level2/terrain_ruin_stone.png",
+      "size": [
+        124,
+        48
+      ]
+    },
+    "terrain_moss_bridge": {
+      "path": "assets/world1/level2/terrain_moss_bridge.png",
+      "size": [
+        260,
+        48
+      ]
+    },
+    "terrain_wood_bridge": {
+      "path": "assets/world1/level2/terrain_wood_bridge.png",
+      "size": [
+        560,
+        48
+      ]
+    },
+    "bg_garden_panorama": {
+      "path": "assets/world1/level2/bg_garden_panorama.webp",
+      "size": [
+        3072,
+        552
+      ],
+      "upscale": 2
+    }
+  },
+  "enemies": {
+    "slime": {
+      "cell": {
+        "w": 73,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.4932,
+        "y": 0.9615
+      },
+      "scale": 0.6866,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "telegraph",
+        "jump",
+        "air",
+        "land",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "crow": {
+      "cell": {
+        "w": 79,
+        "h": 53
+      },
+      "pivot": {
+        "x": 0.4557,
+        "y": 0.9623
+      },
+      "scale": 0.697,
+      "frames": [
+        "idle_0",
+        "telegraph",
+        "fly_0",
+        "fly_1",
+        "fly_2",
+        "dive",
+        "recover",
+        "defeat"
+      ]
+    },
+    "mole": {
+      "cell": {
+        "w": 77,
+        "h": 51
+      },
+      "pivot": {
+        "x": 0.4545,
+        "y": 0.9608
+      },
+      "scale": 0.6866,
+      "frames": [
+        "hidden",
+        "peek",
+        "telegraph",
+        "emerge_0",
+        "emerge_1",
+        "attack",
+        "recover",
+        "defeat"
+      ]
+    },
+    "bee": {
+      "cell": {
+        "w": 68,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5882,
+        "y": 0.9583
+      },
+      "scale": 0.6364,
+      "frames": [
+        "idle_0",
+        "fly_0",
+        "fly_1",
+        "telegraph",
+        "charge_0",
+        "charge_1",
+        "recover",
+        "defeat"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 216,
+      "h": 157
+    },
+    "pivot": {
+      "x": 0.4722,
+      "y": 0.9873
+    },
+    "scale": 0.9091,
+    "frames": [
+      "idle",
+      "windup",
+      "attack",
+      "summon",
+      "hurt",
+      "defeat_0",
+      "defeat_1"
+    ]
+  },
+  "objects": {
+    "key_gold": {
+      "rect": [
+        936,
+        674,
+        58,
+        84
+      ],
+      "size": [
+        25,
+        36
+      ]
+    },
+    "key_rose": {
+      "rect": [
+        995,
+        674,
+        58,
+        84
+      ],
+      "size": [
+        25,
+        36
+      ]
+    },
+    "key_sky": {
+      "rect": [
+        1055,
+        674,
+        56,
+        84
+      ],
+      "size": [
+        24,
+        36
+      ]
+    },
+    "lever": {
+      "rect": [
+        1110,
+        678,
+        89,
+        81
+      ],
+      "size": [
+        59,
+        54
+      ]
+    },
+    "plate": {
+      "rect": [
+        1202,
+        695,
+        72,
+        66
+      ],
+      "size": [
+        33,
+        30
+      ]
+    },
+    "banner": {
+      "rect": [
+        1267,
+        663,
+        79,
+        110
+      ],
+      "size": [
+        69,
+        96
+      ]
+    },
+    "cage": {
+      "rect": [
+        1412,
+        659,
+        106,
+        121
+      ],
+      "size": [
+        63,
+        72
+      ]
+    },
+    "chest_open": {
+      "rect": [
+        832,
+        688,
+        92,
+        84
+      ],
+      "size": [
+        50,
+        46
+      ]
+    },
+    "pedestal": {
+      "rect": [
+        1348,
+        681,
+        60,
+        92
+      ],
+      "size": [
+        46,
+        70
+      ]
+    },
+    "gate": {
+      "rect": [
+        11,
+        650,
+        173,
+        124
+      ],
+      "size": [
+        268,
+        192
+      ]
+    },
+    "arch": {
+      "rect": [
+        185,
+        660,
+        92,
+        113
+      ],
+      "size": [
+        122,
+        150
+      ]
+    },
+    "arch_wide": {
+      "rect": [
+        279,
+        662,
+        129,
+        111
+      ],
+      "size": [
+        174,
+        150
+      ]
+    },
+    "pillar": {
+      "rect": [
+        414,
+        668,
+        49,
+        105
+      ],
+      "size": [
+        61,
+        130
+      ]
+    },
+    "fountain": {
+      "rect": [
+        464,
+        662,
+        114,
+        111
+      ],
+      "size": [
+        114,
+        111
+      ]
+    },
+    "cat_statue": {
+      "rect": [
+        582,
+        663,
+        81,
+        110
+      ],
+      "size": [
+        81,
+        110
+      ]
+    },
+    "lamp": {
+      "rect": [
+        668,
+        659,
+        56,
+        115
+      ],
+      "size": [
+        49,
+        100
+      ]
+    },
+    "crates": {
+      "rect": [
+        722,
+        685,
+        66,
+        89
+      ],
+      "size": [
+        58,
+        70
+      ]
+    },
+    "barrel": {
+      "rect": [
+        778,
+        712,
+        52,
+        62
+      ],
+      "size": [
+        45,
+        50
+      ]
+    },
+    "arch_flowers": {
+      "rect": [
+        1315,
+        7,
+        136,
+        156
+      ],
+      "size": [
+        139,
+        160
+      ]
+    },
+    "pillar_tall": {
+      "rect": [
+        1450,
+        10,
+        80,
+        161
+      ],
+      "size": [
+        80,
+        161
+      ]
+    },
+    "urn": {
+      "rect": [
+        1230,
+        132,
+        80,
+        106
+      ],
+      "size": [
+        68,
+        90
+      ]
+    },
+    "ruin_block": {
+      "rect": [
+        782,
+        162,
+        83,
+        78
+      ],
+      "size": [
+        74,
+        70
+      ]
+    },
+    "bush_flowers": {
+      "rect": [
+        879,
+        160,
+        97,
+        77
+      ],
+      "size": [
+        83,
+        66
+      ]
+    },
+    "lavender": {
+      "rect": [
+        981,
+        180,
+        76,
+        58
+      ],
+      "size": [
+        66,
+        50
+      ]
+    },
+    "urn_small": {
+      "rect": [
+        1309,
+        172,
+        56,
+        65
+      ],
+      "size": [
+        48,
+        56
+      ]
+    },
+    "planter_wall": {
+      "rect": [
+        1368,
+        171,
+        85,
+        67
+      ],
+      "size": [
+        74,
+        58
+      ]
+    },
+    "coin": {
+      "rect": [
+        1285,
+        819,
+        58,
+        63
+      ],
+      "size": [
+        25,
+        27
+      ]
+    },
+    "quest": {
+      "rect": [
+        1124,
+        809,
+        75,
+        87
+      ],
+      "size": [
+        52,
+        60
+      ]
+    },
+    "alert": {
+      "rect": [
+        1043,
+        813,
+        71,
+        76
+      ],
+      "size": [
+        45,
+        48
+      ]
+    },
+    "map": {
+      "rect": [
+        946,
+        810,
+        91,
+        87
+      ],
+      "size": [
+        63,
+        60
+      ]
+    },
+    "bag": {
+      "rect": [
+        1209,
+        811,
+        70,
+        76
+      ],
+      "size": [
+        44,
+        48
+      ]
+    },
+    "gem": {
+      "rect": [
+        1352,
+        820,
+        40,
+        61
+      ],
+      "size": [
+        24,
+        36
+      ]
+    },
+    "seed": {
+      "rect": [
+        872,
+        511,
+        56,
+        35
+      ],
+      "size": [
+        38,
+        24
+      ]
+    },
+    "seed_glow": {
+      "rect": [
+        1241,
+        505,
+        48,
+        29
+      ],
+      "size": [
+        40,
+        24
+      ]
+    },
+    "seed_burst": {
+      "rect": [
+        1443,
+        491,
+        79,
+        67
+      ],
+      "size": [
+        64,
+        54
+      ]
+    },
+    "root_0": {
+      "rect": [
+        871,
+        447,
+        68,
+        38
+      ],
+      "size": [
+        61,
+        34
+      ]
+    },
+    "root_1": {
+      "rect": [
+        950,
+        447,
+        86,
+        36
+      ],
+      "size": [
+        81,
+        34
+      ]
+    },
+    "root_2": {
+      "rect": [
+        1048,
+        438,
+        90,
+        52
+      ],
+      "size": [
+        83,
+        48
+      ]
+    },
+    "root_3": {
+      "rect": [
+        1145,
+        435,
+        91,
+        49
+      ],
+      "size": [
+        85,
+        46
+      ]
+    },
+    "root_4": {
+      "rect": [
+        1245,
+        438,
+        113,
+        52
+      ],
+      "size": [
+        104,
+        48
+      ]
+    },
+    "root_5": {
+      "rect": [
+        1371,
+        428,
+        152,
+        56
+      ],
+      "size": [
+        141,
+        52
+      ]
+    },
+    "fx_dust": {
+      "rect": [
+        28,
+        959,
+        172,
+        48
+      ],
+      "size": [
+        129,
+        36
+      ]
+    },
+    "fx_impact": {
+      "rect": [
+        209,
+        950,
+        95,
+        57
+      ],
+      "size": [
+        80,
+        48
+      ]
+    },
+    "fx_splash": {
+      "rect": [
+        337,
+        949,
+        82,
+        60
+      ],
+      "size": [
+        66,
+        48
+      ]
+    },
+    "fx_leaves": {
+      "rect": [
+        448,
+        950,
+        153,
+        57
+      ],
+      "size": [
+        107,
+        40
+      ]
+    },
+    "fx_sparkles": {
+      "rect": [
+        767,
+        937,
+        108,
+        71
+      ],
+      "size": [
+        82,
+        54
+      ]
+    },
+    "fx_heal": {
+      "rect": [
+        1106,
+        933,
+        117,
+        78
+      ],
+      "size": [
+        81,
+        54
+      ]
+    },
+    "fx_paw": {
+      "rect": [
+        1243,
+        918,
+        113,
+        93
+      ],
+      "size": [
+        80,
+        66
+      ]
+    }
+  },
+  "upscaled": [
+    {
+      "name": "flower_summon",
+      "factor": 1.312
+    },
+    {
+      "name": "flower_hurt",
+      "factor": 1.53
+    },
+    {
+      "name": "flower_defeat_0",
+      "factor": 1.293
+    },
+    {
+      "name": "flower_defeat_1",
+      "factor": 1.556
+    },
+    {
+      "name": "gate",
+      "factor": 1.548
+    },
+    {
+      "name": "arch",
+      "factor": 1.327
+    },
+    {
+      "name": "arch_wide",
+      "factor": 1.351
+    },
+    {
+      "name": "pillar",
+      "factor": 1.238
+    },
+    {
+      "name": "arch_flowers",
+      "factor": 1.026
+    }
+  ]
+}
