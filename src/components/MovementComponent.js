@@ -30,6 +30,8 @@ export default class MovementComponent {
     this.jumpBufferTimer = 0;
     this.canCutJump = false;
     this.enabled = true;
+    /** Multiplicador de velocidad horizontal (agua de la marea: TideSystem). */
+    this.speedFactor = 1;
 
     this.override = null;
     this.maxAirJumps = 0;
@@ -86,7 +88,8 @@ export default class MovementComponent {
   }
 
   #applyHorizontal(body, dir, onGround, delta) {
-    const { maxSpeed, acceleration, deceleration, airControl } = this.stats;
+    const { acceleration, deceleration, airControl } = this.stats;
+    const maxSpeed = this.stats.maxSpeed * this.speedFactor;
     const dt = delta / 1000;
     const control = onGround ? 1 : airControl;
     let vx = body.velocity.x;

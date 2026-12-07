@@ -172,6 +172,31 @@ export const SECONDARY_WEAPONS = Object.freeze({
     color: 0x9af0ff,
     unlockedBy: 'world2-level1',
   },
+  /**
+   * Flecha de tracción de Zulu (paquete 07). K: si hay un ancla apuntada, el
+   * gancho (abilities/GrappleController); si no, esta flecha: activa poleas
+   * autorizadas (`levers[].pulley`) y deja la MARCA DEL RASTREADOR (+15 % de
+   * daño recibido 4 s, enfriamiento 8 s, no se acumula; abilities/tracker.js).
+   * Daño modesto: Jumper sigue siendo el más fuerte. Sin disparo perforante.
+   */
+  trackerArrow: {
+    id: 'trackerArrow',
+    name: 'Flecha de tracción',
+    owner: 'zulu',
+    kind: 'projectile',
+    damage: 1,
+    cooldownMs: 1100,
+    windupMs: 120,
+    activeMs: 0,
+    recoverMs: 220,
+    projectile: { id: 'trackerBolt', speed: 330, lifeMs: 800, size: 5, length: 12, color: 0x9ffcff, pierce: false, pulls: true, marks: true },
+    knockback: 60,
+    hook: true,
+    art: 'weapon_crossbow',
+    fx: 'fx_spark',
+    color: 0x9ffcff,
+    unlockedBy: 'world2-level3',
+  },
 });
 
 /** Ataque secundario de una mascota (o null). */

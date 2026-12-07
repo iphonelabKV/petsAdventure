@@ -220,13 +220,17 @@ export default class EnemyManager {
   // ─── Peligros temporales ──────────────────────────────────────────────
 
   /** Raíces que brotan del suelo en [x - w/2, x + w/2] durante `ms`. */
-  spawnRoots({ x, w, groundY, ms }) {
+  /** `fx`: efecto animado en lugar de la enredadera (coral de Krakor). */
+  spawnRoots({ x, w, groundY, ms, fx = null }) {
     const zone = this.scene.add.zone(x, groundY - ROOT_HEIGHT / 2, w - 4, ROOT_HEIGHT);
     this.hazards.add(zone);
     zone.setData('armed', true);
     const visuals = [];
     const hasArt = this.scene.textures.exists(ATLASES.L2_OBJECTS.key);
-    if (hasArt) {
+    const fxSprite = fx ? this.playFx(fx, x, groundY + 1, { originY: 1, scale: 0.5, ms }) : null;
+    if (fxSprite) {
+      visuals.push(fxSprite);
+    } else if (hasArt) {
       const vine = this.scene.add.image(x, groundY + 1, ATLASES.L2_OBJECTS.key, ROOT_FRAMES[0])
         .setOrigin(0.5, 1).setDepth(DEPTH.PLAYER + 1);
       // Alto fijo y legible (≈ 20 px lógicos) aunque el cuadro de crecimiento sea chico.
@@ -241,7 +245,7 @@ export default class EnemyManager {
     } else {
       visuals.push(this.scene.add.rectangle(x, groundY - ROOT_HEIGHT / 2, w, ROOT_HEIGHT, 0x5a8a2a).setDepth(DEPTH.PLAYER + 1));
     }
-    burst(this.scene, x, groundY - 3, 0x6fae3a, 8);
+    burst(this.scene, x, groundY - 3, fx ? 0x7fe8ff : 0x6fae3a, 8);
     const remove = () => {
       zone.setData('armed', false);
       zone.destroy();

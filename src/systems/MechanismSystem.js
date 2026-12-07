@@ -270,8 +270,9 @@ export default class MechanismSystem {
    * conductor (`levers[].conductor`) tocado por el disparo. Devuelve true si
    * activó alguno. Siempre hay alternativa: el mismo cristal se usa con E.
    */
-  energize(x, y) {
-    const lever = this.levers.find((l) => l.def.conductor && !l.on
+  energize(x, y, flag = 'conductor') {
+    // `flag`: 'conductor' (rayo de Jumper) o 'pulley' (flecha de tracción de Zulu).
+    const lever = this.levers.find((l) => l.def[flag] && !l.on
       && Math.abs(l.x - x) <= 12 && y >= l.y - 30 && y <= l.y + 2);
     if (!lever) return false;
     this.#setLever(lever, true);

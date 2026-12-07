@@ -1,3 +1,4 @@
+import { markFactor } from '../../abilities/tracker.js';
 import Enemy from './Enemy.js';
 import { ATLASES } from '../../data/art/artAssets.js';
 import { getRank } from '../../data/enemies/enemyRanks.js';
@@ -192,6 +193,10 @@ export default class ScarecrowBoss extends Enemy {
       this.#previewWind(this.pending.dir, ms);
     } else if (kind === 'summon') {
       this.telegraph(ms, 'shake');
+    } else if (kind === 'coral') {
+      // Coral emergente (Krakor): marca en el suelo bajo el jugador durante todo el aviso.
+      this.pending.x = Math.max(this.range.minX + 12, Math.min(this.range.maxX - 12, target.x));
+      this.manager?.playFx(this.type.fx?.coral ?? this.type.fx?.warning, this.pending.x, this.body.bottom, { originY: 1, scale: 0.4, ms });
     }
     return ms;
   }
@@ -229,6 +234,11 @@ export default class ScarecrowBoss extends Enemy {
     if (kind === 'summon') {
       this.#summon();
       return 600;
+    }
+    if (kind === 'coral') {
+      const c = phase.coral ?? { width: 28, ms: 700 };
+      this.manager?.spawnRoots({ x: this.pending.x, w: c.width, groundY: this.body.bottom, ms: c.ms, fx: this.type.fx?.coralSpike ?? 'splash' });
+      return 450;
     }
     return 300;
   }
@@ -293,7 +303,8 @@ export default class ScarecrowBoss extends Enemy {
   hit(damage = 1) {
     if (!this.vulnerable) return false;
     const before = this.phase.id;
-    this.hp = Math.max(0, this.hp - Math.min(damage, this.type.maxHitDamage ?? 2));
+    // Marca de Zulu: +15 % sólo en la ventana vulnerable (no rompe la invulnerabilidad).
+    this.hp = Math.max(0, this.hp - Math.min(damage, this.type.maxHitDamage ?? 2) * markFactor(this, this.scene.time.now));
     this.graceUntil = this.scene.time.now + HIT_GRACE_MS;
     this.manager?.onBossHurt(this);
     if (this.hp <= 0) {

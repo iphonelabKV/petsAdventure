@@ -7,6 +7,8 @@ import WeaponSystem from './WeaponSystem.js';
 import { SOLID_KIND } from './LevelBuilder.js';
 import { breakBlock } from './LevelMechanics.js';
 import { burst } from '../factories/EffectFactory.js';
+import { audioCue } from '../core/audioCue.js';
+import { applyMark } from '../abilities/tracker.js';
 
 /** Alto en pantalla del arma que se dibuja junto a la mascota (px lógicos). */
 const WEAPON_HEIGHT = 13;
@@ -30,7 +32,7 @@ const FX_HEIGHT = 18;
  * No conoce teclas: recibe `input.attackPressed` / `secondaryPressed` de InputSystem.
  */
 export default class WeaponController {
-  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false }) {
+  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false, grapple = null }) {
     this.scene = scene;
     this.pet = pet;
     this.level = level;
@@ -38,6 +40,8 @@ export default class WeaponController {
     this.isUnlocked = isUnlocked;
     /** Disparos con `energizes` (rayo eléctrico) activan cristales conductores (MechanismSystem.energize). */
     this.energize = energize;
+    /** Gancho de Zulu (GrappleController) si el nivel tiene anclas. */
+    this.grapple = grapple;
     this.system = new WeaponSystem({ ...WEAPONS, ...SECONDARY_WEAPONS });
     this.swing = null;
     this.hasArt = scene.textures.exists(ATLASES.L3_OBJECTS.key);
@@ -63,6 +67,13 @@ export default class WeaponController {
     else if (input.secondaryPressed) this.#startSecondary(now);
     if (this.swing) this.#updateSwing(now);
     this.#updateShots(now);
+    this.grapple?.update(this.scene.game.loop.delta, this.#canHook());
+  }
+
+  /** ¿La mascota activa puede usar el gancho? (Zulu con su secundario desbloqueado). */
+  #canHook() {
+    const weapon = secondaryWeaponOf(this.pet.character.id);
+    return Boolean(weapon?.hook && this.isUnlocked(weapon.unlockedBy));
   }
 
   /** Estado del arma para el HUD. */
@@ -77,10 +88,12 @@ export default class WeaponController {
     this.system.cancel();
     this.swing = null;
     this.icon.setVisible(false);
+    this.grapple?.cancel();
   }
 
   destroy() {
     this.interrupt();
+    this.grapple?.destroy();
     this.system.removeAllListeners();
   }
 
@@ -97,20 +110,24 @@ export default class WeaponController {
     const weapon = secondaryWeaponOf(this.pet.character.id);
     if (!weapon) return;
     if (!this.isUnlocked(weapon.unlockedBy)) {
-      EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: 'La chispa todavía duerme: completá el Sendero Encantado' });
+      EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: weapon.hook
+        ? 'Zulu todavía no domina el gancho: completá el Árbol Ancestral'
+        : 'La chispa todavía duerme: completá el Sendero Encantado' });
       return;
     }
-    this.#start(now, weapon, `${this.pet.character.id}:secondary`);
+    if (weapon.hook && this.grapple?.tryStart(now)) return;
+    if (this.#start(now, weapon, `${this.pet.character.id}:secondary`) && weapon.projectile?.marks) audioCue('trackerShot');
   }
 
   #start(now, weapon = this.weapon, slot = this.pet.character.id) {
     const swing = this.system.attack(slot, weapon.id, now);
-    if (!swing) return;
+    if (!swing) return false;
     this.swing = swing;
     this.facing = this.pet.movement.facing;
     this.pet.animator.playPose('ability', weapon.windupMs + Math.max(weapon.activeMs, 80));
     EventBus.emit(EVENTS.WEAPON_USED, { characterId: this.pet.character.id, weaponId: weapon.id });
     this.#showIcon(weapon);
+    return true;
   }
 
   #updateSwing(now) {
@@ -165,6 +182,8 @@ export default class WeaponController {
 
   /** Aplica el daño; un enemigo blindado puede rechazarlo (devuelve false). */
   #damage(enemy, weapon, fromX) {
+    // Marca del rastreador: se aplica aunque el golpe rebote (no cambia la invulnerabilidad).
+    if (weapon.projectile?.marks && enemy.alive && applyMark(enemy, this.scene.time.now)) this.#markFx(enemy);
     const landed = enemy.hit(weapon.damage, { grace: WEAPON_HIT_GRACE_MS, fromX, source: 'weapon' });
     if (landed) {
       burst(this.scene, enemy.x, enemy.y - 8, weapon.color, 6);
@@ -222,7 +241,8 @@ export default class WeaponController {
         this.#popShot(shot);
         return;
       }
-      if (def.energizes && this.energize(shot.x, shot.y)) {
+      if ((def.energizes && this.energize(shot.x, shot.y)) || (def.pulls && this.energize(shot.x, shot.y, 'pulley'))) {
+        if (def.pulls) audioCue('pulley');
         this.#popShot(shot);
         return;
       }
@@ -273,6 +293,20 @@ export default class WeaponController {
   }
 
   // ─── Visual ───────────────────────────────────────────────────────────
+
+  /** Marca visible sobre el enemigo mientras dura (efecto `mark` del paquete 07). */
+  #markFx(enemy) {
+    audioCue('mark');
+    const ms = enemy.markedUntil - this.scene.time.now;
+    const fx = this.enemies?.playFx?.('mark', enemy.x, enemy.y - (enemy.displayHeight ?? 16) - 4, { scale: 0.22, ms });
+    if (fx) {
+      const follow = () => { if (fx.active && enemy.active) fx.setPosition(enemy.x, enemy.body ? enemy.body.top - 6 : enemy.y - 20); };
+      this.scene.events.on('postupdate', follow);
+      this.scene.time.delayedCall(ms, () => this.scene.events.off('postupdate', follow));
+    } else {
+      enemy.setTint?.(0x9ffcff);
+    }
+  }
 
   #showIcon(weapon) {
     if (this.hasArt && this.scene.textures.get(ATLASES.L3_OBJECTS.key).has(weapon.art)) {

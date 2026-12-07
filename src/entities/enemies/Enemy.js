@@ -1,3 +1,4 @@
+import { markFactor } from '../../abilities/tracker.js';
 import Phaser from 'phaser';
 import { DEPTH } from '../../core/constants.js';
 import { ATLASES, ART_SCALE, level2Pivot, ENEMY_PACKS, enemyPivot } from '../../data/art/artAssets.js';
@@ -268,7 +269,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
       this.scene.tweens.add({ targets: this, x: this.x - this.facing * 2, duration: 60, yoyo: true });
       return false;
     }
-    this.hp -= damage;
+    this.hp -= damage * markFactor(this, this.scene.time.now);
     this.graceUntil = this.scene.time.now + grace;
     if (this.hp <= 0) {
       this.defeat();
