@@ -129,6 +129,8 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `InventorySystem` | sí | Inventario persistente (`save.inventory`) con tope por objeto. |
 | `AudioManager` | — | **Audio único por juego** (`AudioManager.of(game)`): música y ambiente con fundidos y sin duplicados, efectos por cue con limitador, volúmenes y silencio guardados (`audio/audioSettings.js`, puro). |
 | `AudioDirector` | — | Audio de un nivel: música/ambiente de `LEVEL_AUDIO`, música de jefe, efectos de eventos, aterrizaje y pasos. |
+| `TideModel` / `TideSystem` | sí / — | Mareas por datos (`level.tides`): ciclo baja → subida (con aviso) → alta → bajada, nivel del agua por cuenca, inmersión (seco, vadeando, sumergido). `TideSystem` dibuja el agua, frena a la mascota (`MovementComponent.speedFactor`) y, tras 2,5 s sumergida, quita un corazón y la lleva al último punto seco. Se reinicia con la caída y el reinicio. |
+| `CompanionSystem` | — | Compañero autónomo opcional (Mundo 3+): reutiliza `Pet` con vida propia; seguir, alcanzar, atacar y recuperarse; reagrupa si queda lejos o trabado. Decide con `ai/companionBrain.js` (puro) y los valores de `data/companionAi.js`. Tecla C (nivel) y A (mapa). |
 | `RewardSystem` | sí | Formato único de recompensa `{ coins, xp, items }`: se combina con `mergeRewards` y se cobra con `applyReward`. |
 
 ### 1.5 `abilities/` — Strategy
@@ -137,6 +139,7 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
   - `BurstAbility`, con `DashAbility` (Lilo) y `ChargeAbility` (Alma)
   - `ScentAbility` (Zulu), `CommandAbility` (Paloma), `DoubleJumpAbility` (Jumper Wire Estanito), `PurrAbility` (Manchis), `ClimbAbility` (Poli)
 - Las habilidades actúan sobre el nivel sólo a través de `LevelMechanics`.
+- `tracker.js` (puro) + `GrappleController.js`: gancho de Zulu a las anclas del nivel (`level.anchors`) como override de movimiento, y la marca de la flecha rastreadora (`markFactor`, que aplican `Enemy.hit` y los jefes). La flecha (`SECONDARY_WEAPONS.trackerArrow`) es un arma secundaria más: K intenta primero el gancho y, si no hay ancla, dispara; `pulls: true` activa poleas vía `MechanismSystem.energize(x, y, 'pulley')`.
 
 ### 1.6 `ai/`
 - `StateMachine.js`: máquina de estados finita y pura. Cada estado tiene `enter`, `update`, `exit` y `duration` + `next`/`done`. La usa `FlowerBoss` con los estados `dormant`, `idle`, `windup`, `attack`, `combo`, `recover`, `hurt` y `defeat`.
@@ -320,10 +323,10 @@ misión: `ProgressionSystem` y `RewardSystem` lo entregan y `VictoryScene` lo mu
 
 - La integración con **Tiled** no está hecha: los niveles son JS. El formato de datos está pensado para que un exportador de Tiled lo genere.
 - **Fase 4** (compañeros que siguen a la mascota) no está implementada. `TeamSystem` ya maneja el equipo.
-- **Compañero IA (Mundo 3):** preparado en `data/companionAi.js` con los pasos de implementación; ningún sistema lo usa todavía.
-- **Tecla K**: sólo el rayo de Jumper (`SECONDARY_WEAPONS`); el botón táctil aparece si está desbloqueado (`controls.secondaryReady` en el registro).
+- **Compañero IA (Mundo 3):** primera versión en `CompanionSystem` (seguir, atacar, recuperarse). Pendiente: curar, defender y usar habilidades.
+- **Tecla K**: el rayo de Jumper y la flecha/gancho de Zulu (`SECONDARY_WEAPONS`); el botón táctil aparece si está desbloqueado (`controls.secondaryReady` en el registro).
 - `HubScene` (Refugio) y `PauseScene` no existen todavía. `AudioSettingsScene` pausa el nivel mientras está abierta; en táctil, el panel de pausa es DOM (`TouchControls`).
 - App Android: preparada, sin proyecto nativo ni APK (docs/ANDROID.md).
 - Ataques de enemigos comunes: ver §1.6 (todavía no usan `StateMachine`).
 - `InventorySystem`: la primera misión que entrega un objeto es el cierre del 1-3 (Esmeralda de la Vida).
-- `GameScene` (~360 líneas) y `behaviors.js` (~390) son los archivos más grandes. Si crecen, el próximo paso es separar la conexión de input y cámara de `GameScene` en un sistema propio.
+- `GameScene` (~500 líneas, con el cableado del compañero y el gancho) y `behaviors.js` (~390) son los archivos más grandes. Si crecen, el próximo paso es separar la conexión de input y cámara de `GameScene` en un sistema propio.

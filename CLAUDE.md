@@ -584,8 +584,12 @@ Cuando leas este archivo, hacé lo siguiente:
   controles táctiles y pausa por motivos (`src/platform/`), carga diferida por nivel (arranque
   25,1 → 11,2 MB), PNG sin pérdida, portal sincronizado con `src/data`, preparación Android
   (`docs/ANDROID.md`, sin APK). Astro descartado: se mantienen Phaser + Vite.
-- Próximo paso: Nivel 7 (Mundo 3) o Fase 4, sólo tras validación del usuario.
-  **No iniciar el nivel 7 ni el compañero autónomo sin autorización.**
+- **Mundo 3 · Nivel 7 — El naufragio de las almas: integrado, sin publicar** (ver
+  `docs/ACTUALIZACION_09_NAUFRAGIO.md`): tema `coast`, mareas dinámicas (`TideSystem`), 3 sellos +
+  Prisma Marino, 6 enemigos, minijefe Krakor (2 fases), gancho/flecha/marca de Zulu (K),
+  compañero autónomo V1 opcional (C/A).
+- Próximo paso: Nivel 8 (Arrecifes Profundos), sólo tras validación del usuario.
+  **No iniciar el nivel 8 sin autorización.**
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
@@ -614,7 +618,14 @@ Cuando leas este archivo, hacé lo siguiente:
 - Palancas con `art` (santuario, cristal) y `missionTarget`; `conductor: true` → también las activa
   el rayo de Jumper (`energizes`). Efectos animados: `FX_ANIMATIONS` (`fx-<id>`).
 - Ninguna ruta principal exige una mascota ni un arma concreta.
-- Compañero IA secundario desde el Mundo 3: preparado en `data/companionAi.js`, no implementado.
+- Compañero autónomo (Mundo 3+): opcional, V1 en `CompanionSystem` (seguir, atacar, recuperarse;
+  vida propia de 3, no toca la vida compartida). Elegido en `save.settings.companionId` (por defecto
+  Zulu; C en el nivel lo cambia o apaga, A en el mapa). Si el jugador cambia a esa mascota, los
+  roles se intercambian. Curar/defender/habilidades: pendientes.
+- Zulu (desde completar `world2-level3`): K = gancho si hay ancla al frente (≤ 6 tiles, cooldown
+  1,5 s), si no flecha rastreadora (tira de poleas, marca: +15 % de daño 4 s). Jumper sigue siendo
+  el más fuerte.
+- Mareas (`level.tides`): el agua frena (×0,7); 2,5 s sumergida → −1 corazón y vuelta a lo seco.
 - Guardado v3 (`cutscenesSeen`, `worldsCompleted`). Un mundo se completa con sus 3 niveles.
 - Los túneles de 1 tile son sólo para salchichas (Alma, Zulu, Lilo).
 - `docs/CLAUDE_anterior.md` es histórico y no vigente.
