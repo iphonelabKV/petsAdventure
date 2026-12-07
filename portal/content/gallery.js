@@ -4,6 +4,8 @@
  * (public/portal/gallery/<id>.webp, 1600 px) y su miniatura (<id>-thumb.webp).
  *
  * Para sumar una: agregar la entrada con `source`, correr el script.
+ * `world`: id del mundo (data/progression/worlds.js) o null si es general;
+ * la galería se agrupa por mundo y la página Mundos muestra las del suyo.
  * `spoiler: true` → se muestra tapada hasta que el visitante la abra.
  * No usar fotografías reales de las mascotas.
  */
@@ -16,24 +18,33 @@ export const GALLERY_CATEGORIES = Object.freeze([
 ]);
 
 export const GALLERY = Object.freeze([
-  { id: 'jardines-inicio', source: 'docs/capturas/nivel_1-2/jardines-inicio.jpg', category: 'levels', caption: 'Los jardines perdidos (nivel 1-2): entrada' },
-  { id: 'jardines-ruinas', source: 'docs/capturas/nivel_1-2/jardines-ruinas.jpg', category: 'levels', caption: 'Los jardines perdidos: ruinas y ascensor' },
-  { id: 'campos-dorados', source: 'docs/capturas/nivel_1-3/campos-dorados.jpg', category: 'levels', caption: 'El molino abandonado (nivel 1-3): campos dorados' },
-  { id: 'interior-molino', source: 'docs/capturas/nivel_1-3/interior-molino.jpg', category: 'levels', caption: 'Interior del molino' },
-  { id: 'catacumbas', source: 'docs/capturas/nivel_1-3/catacumbas.jpg', category: 'levels', caption: 'Catacumbas del molino' },
-  { id: 'torre-viento', source: 'docs/capturas/nivel_1-3/torre-viento.jpg', category: 'levels', caption: 'Torre del viento' },
-  { id: 'arma-martillo', source: 'docs/capturas/nivel_1-3/arma-martillo.jpg', category: 'combat', caption: 'Alma ataca con el martillo' },
-  { id: 'arma-escudo', source: 'docs/capturas/nivel_1-3/arma-escudo.jpg', category: 'combat', caption: 'Paloma lanza su escudo' },
-  { id: 'flor-aviso', source: 'docs/capturas/nivel_1-2/flor-aviso.jpg', category: 'bosses', caption: 'Flor Devoradora: aviso de ataque', spoiler: true },
-  { id: 'flor-semillas', source: 'docs/capturas/nivel_1-2/flor_semillas.jpg', category: 'bosses', caption: 'Flor Devoradora: lluvia de semillas', spoiler: true },
-  { id: 'jefe-aviso', source: 'docs/capturas/nivel_1-3/jefe-aviso.jpg', category: 'bosses', caption: 'Espantapájaros Encantado', spoiler: true },
-  { id: 'jefe-hojas', source: 'docs/capturas/nivel_1-3/jefe-hojas-invocacion.jpg', category: 'bosses', caption: 'Espantapájaros: hojas e invocación', spoiler: true },
-  { id: 'escena-rumbo', source: 'docs/capturas/nivel_1-3/escena-rumbo-al-molino.jpg', category: 'cutscenes', caption: 'Escena: Rumbo al molino', spoiler: true },
-  { id: 'escena-jefe', source: 'docs/capturas/nivel_1-3/escena-antes-del-jefe.jpg', category: 'cutscenes', caption: 'Escena: El corazón del molino', spoiler: true },
-  { id: 'escena-victoria', source: 'docs/capturas/nivel_1-3/escena-victoria.jpg', category: 'cutscenes', caption: 'Escena: La Esmeralda de la Vida', spoiler: true },
-  { id: 'mapa-reino', source: 'docs/capturas/nivel_1-2/mapa-reino.jpg', category: 'interface', caption: 'Mapa del reino' },
-  { id: 'seleccion', source: 'docs/capturas/nivel_1-2/seleccion-mascota.jpg', category: 'interface', caption: 'Selección de mascota' },
-  { id: 'victoria', source: 'docs/capturas/nivel_1-2/victoria-v2.jpg', category: 'interface', caption: 'Pantalla de resultados' },
+  { id: 'jardines-inicio', source: 'docs/capturas/nivel_1-2/jardines-inicio.jpg', world: 'world1', category: 'levels', caption: 'Los jardines perdidos (nivel 1-2): entrada' },
+  { id: 'jardines-ruinas', source: 'docs/capturas/nivel_1-2/jardines-ruinas.jpg', world: 'world1', category: 'levels', caption: 'Los jardines perdidos: ruinas y ascensor' },
+  { id: 'campos-dorados', source: 'docs/capturas/nivel_1-3/campos-dorados.jpg', world: 'world1', category: 'levels', caption: 'El molino abandonado (nivel 1-3): campos dorados' },
+  { id: 'interior-molino', source: 'docs/capturas/nivel_1-3/interior-molino.jpg', world: 'world1', category: 'levels', caption: 'Interior del molino' },
+  { id: 'catacumbas', source: 'docs/capturas/nivel_1-3/catacumbas.jpg', world: 'world1', category: 'levels', caption: 'Catacumbas del molino' },
+  { id: 'torre-viento', source: 'docs/capturas/nivel_1-3/torre-viento.jpg', world: 'world1', category: 'levels', caption: 'Torre del viento' },
+  { id: 'arma-martillo', source: 'docs/capturas/nivel_1-3/arma-martillo.jpg', world: 'world1', category: 'combat', caption: 'Alma ataca con el martillo' },
+  { id: 'arma-escudo', source: 'docs/capturas/nivel_1-3/arma-escudo.jpg', world: 'world1', category: 'combat', caption: 'Paloma lanza su escudo' },
+  { id: 'flor-aviso', source: 'docs/capturas/nivel_1-2/flor-aviso.jpg', world: 'world1', category: 'bosses', caption: 'Flor Devoradora: aviso de ataque', spoiler: true },
+  { id: 'flor-semillas', source: 'docs/capturas/nivel_1-2/flor_semillas.jpg', world: 'world1', category: 'bosses', caption: 'Flor Devoradora: lluvia de semillas', spoiler: true },
+  { id: 'jefe-aviso', source: 'docs/capturas/nivel_1-3/jefe-aviso.jpg', world: 'world1', category: 'bosses', caption: 'Espantapájaros Encantado', spoiler: true },
+  { id: 'jefe-hojas', source: 'docs/capturas/nivel_1-3/jefe-hojas-invocacion.jpg', world: 'world1', category: 'bosses', caption: 'Espantapájaros: hojas e invocación', spoiler: true },
+  { id: 'escena-rumbo', source: 'docs/capturas/nivel_1-3/escena-rumbo-al-molino.jpg', world: 'world1', category: 'cutscenes', caption: 'Escena: Rumbo al molino', spoiler: true },
+  { id: 'escena-jefe', source: 'docs/capturas/nivel_1-3/escena-antes-del-jefe.jpg', world: 'world1', category: 'cutscenes', caption: 'Escena: El corazón del molino', spoiler: true },
+  { id: 'escena-victoria', source: 'docs/capturas/nivel_1-3/escena-victoria.jpg', world: 'world1', category: 'cutscenes', caption: 'Escena: La Esmeralda de la Vida', spoiler: true },
+  { id: 'sendero-entrada', source: 'docs/capturas/nivel_2-1/sendero-entrada.jpg', world: 'world2', category: 'levels', caption: 'Sendero Encantado (nivel 2-1): entrada al bosque' },
+  { id: 'sendero-criaturas', source: 'docs/capturas/nivel_2-1/sendero-criaturas.jpg', world: 'world2', category: 'combat', caption: 'Sendero Encantado: criaturas del bosque' },
+  { id: 'sendero-lunar', source: 'docs/capturas/nivel_2-2/sendero-lunar.jpg', world: 'world2', category: 'levels', caption: 'Sendero Encantado II (nivel 2-2): el sendero lunar' },
+  { id: 'santuario-viento', source: 'docs/capturas/nivel_2-2/santuario-viento.jpg', world: 'world2', category: 'levels', caption: 'Sendero Encantado II: Paloma entre santuarios de viento' },
+  { id: 'arbol-raices', source: 'docs/capturas/nivel_2-3/arbol-raices.jpg', world: 'world2', category: 'levels', caption: 'El Árbol Ancestral (nivel 2-3): raíces profundas' },
+  { id: 'camara-vitalidad', source: 'docs/capturas/nivel_2-3/camara-vitalidad.jpg', world: 'world2', category: 'levels', caption: 'El Árbol Ancestral: cámara de vitalidad' },
+  { id: 'guardian-ciervo', source: 'docs/capturas/nivel_2-1/guardian-ciervo.jpg', world: 'world2', category: 'bosses', caption: 'Guardián Ciervo Místico', spoiler: true },
+  { id: 'liria', source: 'docs/capturas/nivel_2-2/liria.jpg', world: 'world2', category: 'bosses', caption: 'Liria, la Lechuza del Sendero', spoiler: true },
+  { id: 'guardian-raices', source: 'docs/capturas/nivel_2-3/guardian-raices.jpg', world: 'world2', category: 'bosses', caption: 'Guardián de las Raíces', spoiler: true },
+  { id: 'mapa-reino', source: 'docs/capturas/nivel_1-2/mapa-reino.jpg', world: null, category: 'interface', caption: 'Mapa del reino' },
+  { id: 'seleccion', source: 'docs/capturas/nivel_1-2/seleccion-mascota.jpg', world: null, category: 'interface', caption: 'Selección de mascota' },
+  { id: 'victoria', source: 'docs/capturas/nivel_1-2/victoria-v2.jpg', world: null, category: 'interface', caption: 'Pantalla de resultados' },
 ]);
 
 export const galleryImage = (item) => `/portal/gallery/${item.id}.webp`;

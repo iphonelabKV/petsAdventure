@@ -14,11 +14,13 @@ import { WORLDS } from '../../src/data/progression/worlds.js';
 import { LEVELS } from '../../src/data/levels/index.js';
 import { ITEMS } from '../../src/data/items/index.js';
 import { PHYSICS, TILE_SIZE } from '../../src/core/constants.js';
-import { PET_PROFILES, ATTACK_LABELS, MOVEMENT_LABELS, FUTURE_BOSSES, WORLD_FRAGMENTS } from '../content/catalog.js';
+import { PET_PROFILES, ATTACK_LABELS, MOVEMENT_LABELS, FUTURE_BOSSES, WORLD_FRAGMENTS, WORLD_STORIES, WORLD_MECHANICS, WORLD_BANNERS } from '../content/catalog.js';
+import { BUILD } from '../build.js';
 
 export const STATUS = Object.freeze({
   available: { id: 'available', label: 'Disponible' },
   inProgress: { id: 'inProgress', label: 'En desarrollo' },
+  next: { id: 'next', label: 'Próximamente' },
   planned: { id: 'planned', label: 'Planificado' },
 });
 
@@ -145,10 +147,20 @@ export const characterList = () => CHARACTER_ORDER.map(characterView);
 /** Niveles de datos construidos (levelDataId que existe en data/levels). */
 const isBuilt = (level) => Boolean(level.levelDataId && LEVELS[level.levelDataId]);
 
+const builtCount = (world) => world.levels.filter(isBuilt).length;
+
+/**
+ * Estado de un mundo según sus niveles construidos: completo → disponible;
+ * alguno → en desarrollo; ninguno → "próximamente" si es el primero sin
+ * construir después de uno disponible (el siguiente en la fila), si no planificado.
+ */
 export function worldStatus(world) {
-  const built = world.levels.filter(isBuilt).length;
+  const built = builtCount(world);
   if (built === world.levels.length) return STATUS.available;
   if (built > 0) return STATUS.inProgress;
+  const index = WORLDS.indexOf(world);
+  const previous = WORLDS[index - 1];
+  if (previous && builtCount(previous) === previous.levels.length) return STATUS.next;
   return STATUS.planned;
 }
 
@@ -164,11 +176,18 @@ export function worldView(world) {
   const builtBoss = BOSS_TYPES[world.bossId];
   const enemies = [...new Set(world.levels.filter(isBuilt).flatMap((l) => speciesInLevel(l.levelDataId)))];
   const fragment = WORLD_FRAGMENTS[world.id] ?? null;
+  const minibosses = [...new Set(world.levels.filter(isBuilt).map((l) => LEVELS[l.levelDataId].boss?.type).filter(Boolean))]
+    .filter((t) => t !== world.bossId && BOSS_TYPES[t]).map((t) => BOSS_TYPES[t].name);
   return {
     id: world.id,
     number: world.number,
     name: world.name,
     theme: world.theme,
+    story: WORLD_STORIES[world.id] ?? null,
+    mechanics: WORLD_MECHANICS[world.id] ?? [],
+    banner: WORLD_BANNERS[world.id] ?? null,
+    levelsBuilt: builtCount(world),
+    minibosses,
     status,
     levels: world.levels.map((l) => ({
       id: l.id,
@@ -274,9 +293,43 @@ export function bestiary() {
 
 // ─── Resumen para la portada ────────────────────────────────────────────
 
+const joinNames = (list) => (list.length <= 1 ? list.join('') : `${list.slice(0, -1).join(', ')} y ${list.at(-1)}`);
+
+/**
+ * Estado del proyecto DERIVADO de los datos: mundos completos, en desarrollo
+ * y el siguiente. Reemplaza los textos fijos ("Mundo 1 jugable").
+ */
+export function projectStatus() {
+  const views = WORLDS.map((w) => ({ world: w, status: worldStatus(w) }));
+  const available = views.filter((v) => v.status.id === 'available').map((v) => v.world);
+  const inProgress = views.filter((v) => v.status.id === 'inProgress').map((v) => v.world);
+  const next = views.find((v) => v.status.id === 'next')?.world ?? null;
+  const playable = [...available, ...inProgress];
+  const numbers = playable.map((w) => w.number);
+  const stage = playable.length
+    ? `En desarrollo · ${numbers.length === 1 ? 'Mundo' : 'Mundos'} ${joinNames(numbers.map(String))} ${numbers.length === 1 ? 'jugable' : 'jugables'}`
+    : 'En desarrollo';
+  return {
+    stage,
+    version: BUILD.version,
+    available: available.map((w) => ({ id: w.id, number: w.number, name: w.name })),
+    inProgress: inProgress.map((w) => ({ id: w.id, number: w.number, name: w.name })),
+    next: next && { id: next.id, number: next.number, name: next.name },
+    playableLevels: WORLDS.flatMap((w) => w.levels.filter(isBuilt).map((l) => ({ id: l.id, world: w.number, number: l.number, name: l.name }))),
+    /** Frase para la portada y los mundos: qué se puede jugar y qué sigue. */
+    sentence: [
+      available.length ? `${available.length === 1 ? 'Disponible completo' : 'Disponibles completos'}: ${joinNames(available.map((w) => w.name))}.` : '',
+      inProgress.length ? `En desarrollo: ${joinNames(inProgress.map((w) => w.name))}.` : '',
+      next ? `Próximamente: ${next.name}.` : '',
+    ].filter(Boolean).join(' '),
+  };
+}
+
 export function projectSummary() {
   const levels = WORLDS.flatMap((w) => w.levels);
   return {
+    worldsAvailable: WORLDS.filter((w) => worldStatus(w).id === 'available').length,
+    abilities: new Set(CHARACTER_ORDER.map((id) => CHARACTERS[id].abilityId)).size,
     worlds: WORLDS.length,
     levelsPlanned: levels.length,
     levelsBuilt: levels.filter(isBuilt).length,

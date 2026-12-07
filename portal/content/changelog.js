@@ -9,6 +9,26 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'mobile-architecture',
+    title: 'Juego en el celular y carga más rápida',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Controles táctiles: palanca, saltar, atacar, habilidad, usar, cambiar, pausa y pantalla completa (aparecen al tocar la pantalla)',
+      'Página /juego/: el juego sin el portal, a pantalla completa',
+      'Pausa automática al cambiar de pestaña, minimizar o poner el celular en vertical',
+      'El portal muestra los mundos, niveles, enemigos y jefes a partir de los datos del juego, con capturas del Mundo 2',
+    ],
+    improved: [
+      'Cada nivel descarga su arte y su música cuando se va a jugar: el arranque baja de unos 25 MB a unos 13 MB',
+      'Las ilustraciones de las escenas se liberan al terminar, y el siguiente nivel se anticipa en segundo plano',
+      'Imágenes del juego recomprimidas sin pérdida de calidad',
+      'Base preparada para una futura app de Android (sin APK todavía)',
+    ],
+    fixed: [],
+  },
+  {
     id: 'world2-level3',
     title: 'Mundo 2 · Nivel 6 — El Árbol Ancestral',
     version: '0.1.0 · sin publicar',

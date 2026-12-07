@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { snapshotPlugin } from './scripts/dev/snapshotPlugin.js';
 import { PAGES, NOT_FOUND_PAGE, GAME_PAGE } from './portal/site.config.js';
+import { projectStatus } from './portal/data/gameData.js';
 
 /**
  * Portal + juego, sitio estático multipágina (MPA):
@@ -25,7 +26,7 @@ function buildInfo() {
   if (!commit) {
     try { commit = execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { commit = 'local'; }
   }
-  return { version, commit, date: new Date().toISOString().slice(0, 10) };
+  return { version, commit, date: new Date().toISOString().slice(0, 10), stage: projectStatus().stage };
 }
 const input = Object.fromEntries([...PAGES, NOT_FOUND_PAGE, GAME_PAGE].map((p) => [p.id, resolve(SITE, p.file)]));
 

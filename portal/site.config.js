@@ -17,13 +17,13 @@ export const SITE = Object.freeze({
   description: 'Platformer 2D de pixel art medieval: siete mascotas recorren el reino de Pataria para restaurar la Gran Huella. Jugalo gratis en el navegador.',
   lang: 'es',
   repository: 'https://github.com/iphonelabKV/petsAdventure',
-  /** Estado general mostrado en la portada (actualizar con cada etapa). */
-  stage: 'En desarrollo · Mundo 1 jugable',
+  // El estado ("Mundos 1 y 2 jugables") NO va acá: sale de los datos del juego
+  // (projectStatus() en portal/data/gameData.js).
 });
 
 export const PAGES = Object.freeze([
   { id: 'home', path: '/', file: 'index.html', nav: 'main', label: 'Inicio', title: 'Salchilandia — El Reino de las Huellas', description: SITE.description },
-  { id: 'play', path: '/jugar/', file: 'jugar/index.html', nav: 'main', label: 'Jugar', title: 'Jugar', description: 'Jugá Salchilandia en el navegador: Mundo 1 completo, siete mascotas, armas y jefes.' },
+  { id: 'play', path: '/jugar/', file: 'jugar/index.html', nav: 'main', label: 'Jugar', title: 'Jugar', description: 'Jugá Salchilandia en el navegador o en el celular: siete mascotas, armas, jefes y mundos completos.' },
   { id: 'story', path: '/historia/', file: 'historia/index.html', nav: 'main', label: 'Historia', title: 'Historia', description: 'El reino de Pataria, la Gran Huella y los siete héroes.' },
   { id: 'characters', path: '/personajes/', file: 'personajes/index.html', nav: 'main', label: 'Personajes', title: 'Personajes', description: 'Las siete mascotas de Salchilandia: habilidades, armas y estadísticas.' },
   { id: 'worlds', path: '/mundos/', file: 'mundos/index.html', nav: 'main', label: 'Mundos', title: 'Mundos', description: 'Los cinco mundos de Pataria y su estado de desarrollo.' },

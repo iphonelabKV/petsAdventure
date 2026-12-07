@@ -53,7 +53,7 @@ export function render(main) {
 
   const scenes = Object.values(CUTSCENES);
   const cutscenes = h('section', { class: 'container section' },
-    sectionTitle('Escenas del Mundo 1', { lead: 'Las escenas narrativas del juego con sus diálogos. Contienen spoilers del Mundo 1.' }),
+    sectionTitle('Escenas de la aventura', { lead: 'Las escenas narrativas del juego con sus diálogos, en orden. Contienen spoilers de los mundos ya disponibles.' }),
     h('div', { class: 'grid', style: { gap: '1rem' } }, scenes.map((scene) => {
       const src = imagePath(scene.imageKey);
       return spoiler(scene.title,

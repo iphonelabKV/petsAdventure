@@ -13,12 +13,25 @@ export function render(main) {
     pageHero('Bestiario', 'Las criaturas corrompidas de Pataria. Todo ataque enemigo tiene un aviso y una ventana para responder.'),
     h('div', { class: 'container' },
       h('section', { class: 'section' },
-        sectionTitle('Enemigos', { lead: 'Cada especie existe en rango común, veterano y élite: subir de rango agrega reacciones y ataques nuevos.' }),
-        h('div', { class: 'grid grid--3' }, enemies.map(enemyCard))),
+        sectionTitle('Enemigos', { lead: 'Cada especie existe en rango común, veterano y élite: subir de rango agrega reacciones y ataques nuevos. Agrupados por el mundo donde aparecen primero.' }),
+        byWorld(enemies).map(([world, list]) => h('div', { class: 'section' },
+          h('h3', null, world),
+          h('div', { class: 'grid grid--3' }, list.map(enemyCard))))),
       h('section', { class: 'section' },
-        sectionTitle('Minijefes y jefes', { lead: 'Contienen información del Mundo 1. Abrí cada ficha si no te importan los spoilers.' }),
+        sectionTitle('Minijefes y jefes', { lead: 'Incluyen los jefes de todos los mundos disponibles. Abrí cada ficha si no te importan los spoilers.' }),
         h('div', { class: 'grid grid--2' }, bosses.map(bossCard))),
-      h('p', { class: 'muted' }, 'Los enemigos y jefes de los mundos 2 a 5 se agregarán al bestiario cuando estén en el juego.')));
+      h('p', { class: 'muted' }, 'Los enemigos y jefes de los mundos siguientes se agregan al bestiario cuando llegan al juego.')));
+}
+
+/** [[mundo, enemigos]] en el orden en que aparecen (los datos ya vienen ordenados). */
+function byWorld(enemies) {
+  const groups = new Map();
+  enemies.forEach((e) => {
+    const world = e.appearances[0]?.world ?? 'Sin nivel todavía';
+    if (!groups.has(world)) groups.set(world, []);
+    groups.get(world).push(e);
+  });
+  return [...groups];
 }
 
 function enemyCard(e) {

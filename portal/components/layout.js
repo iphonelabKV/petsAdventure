@@ -53,7 +53,7 @@ export function renderFooter(container) {
       h('div', { class: 'site-footer__brand' },
         h('p', { class: 'site-footer__name' }, SITE.fullName),
         h('p', null, SITE.tagline),
-        h('p', { class: 'site-footer__version' }, `Versión ${BUILD.version} · ${SITE.stage}`)),
+        h('p', { class: 'site-footer__version' }, `Versión ${BUILD.version} · ${BUILD.stage}`)),
       h('nav', { 'aria-label': 'Todas las secciones' },
         h('ul', { class: 'site-footer__links' }, PAGES.map((p) => h('li', null, h('a', { href: p.path }, p.label))))),
       h('p', { class: 'site-footer__note' },

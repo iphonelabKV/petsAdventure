@@ -50,7 +50,6 @@ export const MOVEMENT_LABELS = Object.freeze({
 
 /** Jefes previstos (CLAUDE.md §9) que todavía no existen en el juego. */
 export const FUTURE_BOSSES = Object.freeze({
-  rootGuardian: 'Guardián de las raíces',
   captainOctopus: 'Capitán Pulpo',
   iceGolem: 'Golem de hielo',
   shadowKing: 'Rey de las Sombras',
@@ -59,18 +58,35 @@ export const FUTURE_BOSSES = Object.freeze({
 /** Fragmento de la Gran Huella de cada mundo (sólo los que ya existen). */
 export const WORLD_FRAGMENTS = Object.freeze({
   world1: { name: 'Esmeralda de la Vida', itemId: 'emeraldOfLife', image: '/portal/img/ui/emerald.webp' },
+  world2: { name: 'Fragmento del Equilibrio', itemId: 'balanceFragment', image: '/portal/img/ui/balance-fragment.webp' },
+});
+
+/**
+ * Relato breve de cada mundo (premisa de CLAUDE.md §2 y §7 y escenas del
+ * juego). Los mundos no construidos sólo anticipan su ambientación.
+ */
+export const WORLD_STORIES = Object.freeze({
+  world1: 'El viaje empieza en casa. Los jardines de Villa Patitas se llenaron de criaturas corrompidas y el viejo molino dejó de girar: dentro, un espantapájaros encantado custodia la Esmeralda de la Vida.',
+  world2: 'Más allá de la aldea, el Bosque de los Susurros guarda santuarios de viento y runas antiguas. El equipo cruza el Sendero Encantado bajo la luna hasta el Árbol Ancestral, donde el Guardián de las Raíces protege el Fragmento del Equilibrio.',
+  world3: 'Playas, muelles y cuevas húmedas donde la marea mueve los mecanismos. Allí espera el Capitán Pulpo.',
+  world4: 'Cumbres heladas, viento y cristales: superficies resbaladizas y desafíos de precisión hasta el Golem de hielo.',
+  world5: 'El castillo donde cayó la capital. Trampas, acertijos y todas las habilidades juntas contra el Rey de las Sombras.',
 });
 
 /** Mecánicas principales por mundo (CLAUDE.md §7). */
 export const WORLD_MECHANICS = Object.freeze({
   world1: ['Plataformas y saltos', 'Palancas, placas y ascensores', 'Paredes rompibles y túneles', 'Corrientes de aire y engranajes'],
-  world2: ['Plataformas vegetales', 'Hongos saltarines', 'Raíces y lianas'],
+  world2: ['Santuarios de viento y corrientes ascendentes', 'Runas, cristales conductores y núcleos de vitalidad', 'Escudo y planeo de Paloma', 'Rayo eléctrico de Jumper (tecla K)', 'Raíces, ramas y zonas oscuras'],
   world3: ['Muelles y barcos', 'Cuevas húmedas', 'Mecanismos de agua', 'Llega el compañero autónomo (IA)'],
   world4: ['Hielo y superficies resbaladizas', 'Viento', 'Cristales y desafíos de precisión'],
   world5: ['Trampas y acertijos', 'Combinación de habilidades', 'Jefe final'],
 });
 
-/** Fondo de cada mundo en el portal (sólo el Mundo 1 tiene arte). */
+/**
+ * Fondo de cada mundo en el portal: SÓLO arte del juego. Los mundos sin arte
+ * todavía muestran un marco con su nombre (nunca imágenes genéricas).
+ */
 export const WORLD_BANNERS = Object.freeze({
   world1: '/assets/art/world1/bg-villa-patitas.webp',
+  world2: '/assets/world2/level4/bg_forest.webp',
 });

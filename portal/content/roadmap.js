@@ -19,7 +19,19 @@ export const ROADMAP = Object.freeze([
     id: 'portal',
     title: 'Portal oficial y primera publicación',
     status: 'inProgress',
-    items: ['Portal con historia, personajes, mundos y documentación', 'Publicación gratuita en Cloudflare Workers', 'Textos y arte definitivos del paquete PATARIA_WEB_PORTAL'],
+    items: ['Portal con historia, personajes, mundos y documentación', 'Publicación gratuita en Cloudflare Workers', 'Mundos, bestiario, galería y estado sincronizados con los datos del juego', 'Textos y arte definitivos del paquete PATARIA_WEB_PORTAL'],
+  },
+  {
+    id: 'mobile',
+    title: 'Adaptación móvil',
+    status: 'inProgress',
+    items: ['Controles táctiles: palanca, botones de acción, pausa y pantalla completa (hechos, en prueba)', 'Página /juego/ sin el portal, a pantalla completa (hecha, en prueba)', 'Carga por nivel para arrancar más rápido (hecha, en prueba)', 'Portal adaptado a celulares y tabletas', 'Pruebas en dispositivos reales'],
+  },
+  {
+    id: 'android',
+    title: 'App para Android (APK)',
+    status: 'planned',
+    items: ['Empaquetado con Capacitor a partir de la versión sólo-juego', 'Juego sin conexión y partidas guardadas en el dispositivo', 'Pausa al minimizar, botón Atrás y orientación horizontal', 'Todavía no hay APK publicado'],
   },
   {
     id: 'team',

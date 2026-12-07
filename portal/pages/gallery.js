@@ -1,4 +1,5 @@
-import { h } from '../components/dom.js';
+import { h, sectionTitle } from '../components/dom.js';
+import { WORLDS } from '../../src/data/progression/worlds.js';
 import { pageHero } from '../components/pageHero.js';
 import { GALLERY, GALLERY_CATEGORIES, galleryImage, galleryThumb } from '../content/gallery.js';
 
@@ -9,7 +10,7 @@ import { GALLERY, GALLERY_CATEGORIES, galleryImage, galleryThumb } from '../cont
  */
 export function render(main) {
   let current = 'all';
-  const grid = h('ul', { class: 'gallery-grid' });
+  const grid = h('div');
   const lightboxImg = h('img', { alt: '' });
   const caption = h('p', { class: 'small', style: { margin: 0 } });
   const close = h('button', { type: 'button', class: 'btn' }, 'Cerrar');
@@ -27,14 +28,24 @@ export function render(main) {
     lightbox.showModal();
   };
 
-  const draw = () => {
-    grid.replaceChildren(...GALLERY.filter((i) => current === 'all' || i.category === current).map((item) => {
-      const button = h('button', { type: 'button', 'aria-label': `Ampliar: ${item.caption}${item.spoiler ? ' (spoiler)' : ''}` },
+  // Grupos por mundo (en el orden del juego) y, al final, la interfaz general.
+  const groups = [...WORLDS.map((w) => ({ id: w.id, title: `Mundo ${w.number}: ${w.name}` })), { id: null, title: 'Interfaz y menús' }];
+  const tile = (item) => {
+    const button = h('button', { type: 'button', 'aria-label': `Ampliar: ${item.caption}${item.spoiler ? ' (spoiler)' : ''}` },
         h('img', { src: galleryThumb(item), alt: item.caption, width: 480, height: 270, loading: 'lazy', decoding: 'async' }),
         item.spoiler ? h('span', { class: 'gallery-item__veil', 'aria-hidden': 'true' }, '⚠ Spoiler · clic para ver') : null);
-      button.addEventListener('click', () => open(item, button));
-      return h('li', null, h('figure', { class: ['gallery-item', item.spoiler && 'is-spoiler'] }, button, h('figcaption', null, item.caption)));
-    }));
+    button.addEventListener('click', () => open(item, button));
+    return h('li', null, h('figure', { class: ['gallery-item', item.spoiler && 'is-spoiler'] }, button, h('figcaption', null, item.caption)));
+  };
+  const draw = () => {
+    const visible = GALLERY.filter((i) => current === 'all' || i.category === current);
+    grid.replaceChildren(...groups.map((g) => {
+      const items = visible.filter((i) => (i.world ?? null) === g.id);
+      if (!items.length) return null;
+      return h('section', { class: 'section', 'aria-label': g.title },
+        sectionTitle(g.title, { level: 2 }),
+        h('ul', { class: 'gallery-grid' }, items.map(tile)));
+    }).filter(Boolean));
   };
 
   const filterButtons = [{ id: 'all', label: 'Todo' }, ...GALLERY_CATEGORIES].map((c) => {
@@ -49,7 +60,7 @@ export function render(main) {
 
   draw();
   main.append(
-    pageHero('Galería', 'Capturas reales del juego en Full HD. El arte conceptual y los retratos oficiales llegan con el paquete de recursos del portal.'),
+    pageHero('Galería', 'Capturas reales del juego en Full HD, ordenadas por mundo. Las miniaturas cargan a medida que se ven.'),
     h('div', { class: 'container' },
       h('div', { class: 'filters', role: 'group', 'aria-label': 'Filtrar por categoría' }, filterButtons),
       grid, lightbox));

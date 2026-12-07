@@ -21,7 +21,7 @@ import sharp from 'sharp';
 import { readFile, mkdir, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ATLASES, petAtlas, IMAGES } from '../../src/data/art/artAssets.js';
+import { ATLASES, ENEMY_PACKS, IMAGES } from '../../src/data/art/artAssets.js';
 import { CHARACTER_ORDER } from '../../src/data/characters.js';
 import { ENEMY_TYPES, BOSS_TYPES } from '../../src/data/enemies/enemyTypes.js';
 import { WEAPONS } from '../../src/data/weapons.js';
@@ -54,7 +54,6 @@ async function frameTo(def, names, out, { maxSide = null } = {}) {
   return out;
 }
 
-const ENEMY_ATLAS = { l2: ATLASES.L2_ENEMIES, l3: ATLASES.L3_ENEMIES };
 
 async function main() {
   const written = [];
@@ -67,15 +66,21 @@ async function main() {
   for (const [id, type] of Object.entries(ENEMY_TYPES)) {
     const idle = type.anims?.idle?.frames ?? [];
     const names = [...idle.map((f) => `${id}_${f}`), `${id}_idle_0`, `${id}_idle`];
-    const def = ENEMY_ATLAS[type.pack ?? 'l2'];
+    const def = ENEMY_PACKS[type.pack ?? 'l2'].atlas;
     const { json } = await atlas(def);
     const fallback = Object.keys(json.frames).find((n) => n.startsWith(`${id}_`));
     written.push(await frameTo(def, [...names, fallback].filter(Boolean), join(OUT, 'img/bestiary', `${id}.webp`), { maxSide: 260 }));
   }
-  // Jefes construidos.
-  const bossFrames = { devouringFlower: [ATLASES.L2_BOSS, ['flower_idle']], scarecrow: [ATLASES.BOSS, ['scarecrow_idle_0']] };
+  // Jefes y minijefes construidos (todos deben tener su cuadro: si falta, el script falla).
+  const bossFrames = {
+    devouringFlower: [ATLASES.L2_BOSS, ['flower_idle']],
+    scarecrow: [ATLASES.BOSS, ['scarecrow_idle_0']],
+    mysticStag: [ATLASES.L4_BOSS, ['stag_idle']],
+    liria: [ATLASES.L5_BOSS, ['liria_idle_0']],
+    rootGuardian: [ATLASES.L6_BOSS, ['guardian_idle']],
+  };
   for (const id of Object.keys(BOSS_TYPES)) {
-    if (!bossFrames[id]) continue;
+    if (!bossFrames[id]) throw new Error(`Falta el cuadro del jefe ${id} en bossFrames`);
     const [def, names] = bossFrames[id];
     written.push(await frameTo(def, names, join(OUT, 'img/bestiary', `${id}.webp`), { maxSide: 320 }));
   }
@@ -87,6 +92,7 @@ async function main() {
     written.push(await frameTo(ATLASES.UI, [frame], join(OUT, 'img/ui', `${name}.webp`)));
   }
   written.push(await frameTo(ATLASES.L3_OBJECTS, ['emerald'], join(OUT, 'img/ui', 'emerald.webp')));
+  written.push(await frameTo(ATLASES.L6_OBJECTS, ['balance_fragment'], join(OUT, 'img/ui', 'balance-fragment.webp')));
 
   // Favicon: huella de la interfaz.
   const { json: ui, image: uiImage } = await atlas(ATLASES.UI);
