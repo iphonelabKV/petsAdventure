@@ -66,8 +66,8 @@ export default class LevelSession {
     this.mechanisms = new MechanismSystem(scene, {
       level, levelData, runState: this.run,
       callbacks: {
-        onActivated: ({ id, kind, mission }) => {
-          if (mission) this.missions.record({ type: 'activate', target: kind === 'core' ? 'core' : 'mechanism', id });
+        onActivated: ({ id, kind, mission, target }) => {
+          if (mission) this.missions.record({ type: 'activate', target: kind === 'core' ? 'core' : (target ?? 'mechanism'), id });
           this.#syncMissions();
         },
         onCoreBlocked: ({ have, need }) => EventBus.emit(EVENTS.ABILITY_FEEDBACK, {

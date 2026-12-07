@@ -165,7 +165,7 @@ export const SECONDARY_WEAPONS = Object.freeze({
     windupMs: 120,
     activeMs: 0,
     recoverMs: 200,
-    projectile: { id: 'bolt', speed: 320, lifeMs: 650, size: 8, color: 0x9af0ff, pierce: true, art: 'fx_bolt', atlas: 'art-l4-objects', displayHeight: 9 },
+    projectile: { id: 'bolt', speed: 320, lifeMs: 650, size: 8, color: 0x9af0ff, pierce: true, energizes: true, art: 'fx_bolt', atlas: 'art-l4-objects', displayHeight: 9 },
     knockback: 110,
     art: 'weapon_sword',
     fx: 'fx_spark',

@@ -13,7 +13,7 @@
  *                 (`intro`: al entrar al nivel por primera vez)
  *
  * El orden de este arreglo es el orden de progresión del juego.
- * Mundo 2: el nivel 4 (world2-level1) está construido; el resto, referencia futura.
+ * Mundo 2: los niveles 4 y 5 (world2-level1/2) están construidos; el 6, referencia futura.
  * Mundos 3–5: sólo referencia futura (sin niveles construidos).
  */
 export const WORLDS = Object.freeze([
@@ -45,8 +45,12 @@ export const WORLDS = Object.freeze([
         id: 'world2-level1', number: 1, name: 'Sendero Encantado', levelDataId: 'sendero-encantado', missionsId: 'world2-level1',
         difficulty: 'forest', cutscenes: { intro: 'intro_2_1', beforeBoss: 'before_guardian_2_1', after: 'after_2_1' },
       },
-      { id: 'world2-level2', number: 2, name: 'Raíces profundas', levelDataId: null, difficulty: 'normal' },
-      { id: 'world2-level3', number: 3, name: 'Corazón del bosque', levelDataId: null, difficulty: 'hard', bossLevel: true },
+      {
+        // Nivel 5: mismo título que el 4 (paquete 05) → se diferencia con numeración.
+        id: 'world2-level2', number: 2, name: 'Sendero Encantado II', levelDataId: 'sendero-lunar', missionsId: 'world2-level2',
+        difficulty: 'moonpath', cutscenes: { intro: 'intro_2_2', beforeBoss: 'before_liria_2_2', after: 'after_2_2' },
+      },
+      { id: 'world2-level3', number: 3, name: 'El Árbol Ancestral', levelDataId: null, difficulty: 'hard', bossLevel: true },
     ],
   },
   {

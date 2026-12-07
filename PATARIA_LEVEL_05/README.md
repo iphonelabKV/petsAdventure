@@ -1,0 +1,2 @@
+# PATARIA_LEVEL_05
+Paquete de arte y diseño para Sendero Encantado. Leer docs/IMPLEMENTACION.md y assets-manifest.json. Contiene arte nuevo, FX técnicos y respaldos reutilizables. No es un nivel implementado ni un atlas completamente validado. Las referencias de cinemática tienen mascotas incorrectas: no publicar. No copiar el paquete entero a public; seleccionar recursos necesarios y reutilizar los existentes. Sonido aplazado hasta finalizar Mundo 2.

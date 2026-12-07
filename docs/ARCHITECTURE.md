@@ -83,7 +83,7 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
   - el arte puede ser el atlas de un paquete de nivel (`pack: 'l2' | 'l3'`, ver `ENEMY_PACKS`), el del paquete 1 o una figura dibujada (respaldo).
 - `FlowerBoss` y `ScarecrowBoss` extienden `Enemy`. Su IA es una `StateMachine`. `ScarecrowBoss` está
   parametrizado por datos (`art`, `summonType`, `projectile`, `handsY`) y lo reutiliza el
-  Guardián Ciervo Místico (`mysticStag`) vía `BOSS_CLASSES` en `EnemyFactory`.
+  Guardián Ciervo Místico (`mysticStag`) y Liria (`liria`) vía `BOSS_CLASSES` en `EnemyFactory`.
 - `Enemy` soporta además blindaje frontal (`blocks(fromX)`), pisotón sólo en recuperación (`stompable: 'recover'`), aturdimiento (`dazed`) y daño con gracia por golpe (`hit(dmg, { grace, fromX })`).
   - Los jefes son la única entidad con clase propia: cada jefe tiene mecánicas únicas.
   - Para sumar uno: `registerBoss(tipo, Clase)` en `factories/EnemyFactory.js`.

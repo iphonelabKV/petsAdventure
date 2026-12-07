@@ -1,0 +1,128 @@
+[
+  {
+    "path": "assets/backgrounds/sendero_lunar.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "background"
+  },
+  {
+    "path": "assets/bosses/liria_source.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "status": "source_art_requires_slicing"
+  },
+  {
+    "path": "assets/fx/conductor.png",
+    "size": [
+      768,
+      128
+    ],
+    "mode": "RGBA",
+    "status": "technical_frames_128x128_6"
+  },
+  {
+    "path": "assets/fx/reflect.png",
+    "size": [
+      768,
+      128
+    ],
+    "mode": "RGBA",
+    "status": "technical_frames_128x128_6"
+  },
+  {
+    "path": "assets/fx/shield.png",
+    "size": [
+      768,
+      128
+    ],
+    "mode": "RGBA",
+    "status": "technical_frames_128x128_6"
+  },
+  {
+    "path": "assets/fx/wind.png",
+    "size": [
+      768,
+      128
+    ],
+    "mode": "RGBA",
+    "status": "technical_frames_128x128_6"
+  },
+  {
+    "path": "assets/reuse/jumperWireEstanito.png",
+    "size": [
+      522,
+      378
+    ],
+    "mode": "RGBA",
+    "status": "reuse_existing"
+  },
+  {
+    "path": "assets/reuse/level04_enemigos_bosque_sheet.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "reuse_existing"
+  },
+  {
+    "path": "assets/reuse/level04_objetos_fx_sheet.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "reuse_existing"
+  },
+  {
+    "path": "assets/reuse/level04_props_bosque_encantado.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "reuse_existing"
+  },
+  {
+    "path": "assets/reuse/paloma.png",
+    "size": [
+      522,
+      398
+    ],
+    "mode": "RGBA",
+    "status": "reuse_existing"
+  },
+  {
+    "path": "assets/tilesets/sendero_tiles_source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "status": "source_art_requires_slicing"
+  },
+  {
+    "path": "references/final_concept_NO_PUBLICAR.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "reference_only"
+  },
+  {
+    "path": "references/intro_concept_NO_PUBLICAR.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "status": "reference_only"
+  }
+]

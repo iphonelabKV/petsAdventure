@@ -44,10 +44,11 @@ export const CONTROL_GUIDE = Object.freeze([
     rows: [
       { action: 'Moverse', keys: [...GAMEPLAY_KEYS.left, ...GAMEPLAY_KEYS.right] },
       { action: 'Saltar (mantener = más alto)', keys: [...GAMEPLAY_KEYS.jump, 'UP', 'W'] },
-      { action: 'Habilidad de la mascota', keys: GAMEPLAY_KEYS.ability },
+      { action: 'Habilidad de la mascota (Paloma: Llamado junto a un receptor; si no, escudo de viento)', keys: GAMEPLAY_KEYS.ability },
+      { action: 'Planear en el aire (Paloma: mantener salto al caer)', keys: [...GAMEPLAY_KEYS.jump, 'UP', 'W'] },
       { action: 'Atacar con el arma', keys: GAMEPLAY_KEYS.attack },
       { action: 'Rayo eléctrico de Jumper Wire Estanito (al completar el nivel 4)', keys: GAMEPLAY_KEYS.secondary },
-      { action: 'Usar (palancas, runas, núcleo)', keys: GAMEPLAY_KEYS.interact },
+      { action: 'Usar (palancas, runas, santuarios, cristales, núcleo)', keys: GAMEPLAY_KEYS.interact },
       { action: 'Cambiar de mascota', keys: ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', ...GAMEPLAY_KEYS.nextPet] },
       { action: 'Trepar / bajar por paredes (Poli)', keys: [...GAMEPLAY_KEYS.up, ...GAMEPLAY_KEYS.down] },
       { action: 'Misiones: compacto / expandido', keys: ['M'], scene: 'HUDScene' },

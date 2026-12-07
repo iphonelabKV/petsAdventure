@@ -35,7 +35,7 @@ export default class ProjectileFactory {
     if (useArt) p.setTexture(atlas, def.art);
     else p.setTexture(`projectile-${def.id}`);
     p.enableBody(true, x, y, true, true);
-    p.setDepth(DEPTH.PLAYER + 1).setAngle(0).setAlpha(1);
+    p.setDepth(DEPTH.PLAYER + 1).setAngle(0).setAlpha(1).clearTint();
     p.body.setAllowGravity(def.gravity);
     if (useArt) {
       const scale = def.displayHeight / p.frame.height;
@@ -46,7 +46,7 @@ export default class ProjectileFactory {
       p.setScale(1);
       p.body.setCircle(def.size / 2);
     }
-    p.setData({ spin: useArt, burst: useArt && !def.atlas ? 'seed_burst' : null, expires: this.scene.time.now + def.lifeMs });
+    p.setData({ reflected: false, spin: useArt, burst: useArt && !def.atlas ? 'seed_burst' : null, expires: this.scene.time.now + def.lifeMs });
     p.setVelocity(vx, vy);
     if (!def.gravity && !useArt) this.scene.tweens.add({ targets: p, angle: 360, duration: 900, repeat: -1 });
     return p;

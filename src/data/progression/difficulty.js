@@ -45,6 +45,15 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Desafiante', stars: 3,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1.04, aggroRange: 1.15, telegraphMs: 0.9, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
   },
+  /**
+   * Mundo 2 · Nivel 5 — paquete 05 (5/15). Respecto del nivel 4 (`forest`):
+   * vida ×1,10, daño ×1,05, velocidad ×1,03 (sin acumular con otros perfiles).
+   * Los avisos no se acortan más: las ventanas de reacción quedan ≥ 0,6 s.
+   */
+  moonpath: {
+    label: 'Desafiante', stars: 3,
+    enemyHp: 1.1, enemyDamage: 1.05, enemySpeed: 1.07, aggroRange: 1.15, telegraphMs: 0.9, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

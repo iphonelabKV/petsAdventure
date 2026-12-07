@@ -37,7 +37,7 @@ export const ROADMAP = Object.freeze([
     id: 'world2',
     title: 'Mundo 2 — Bosque de los Susurros',
     status: 'inProgress',
-    items: ['Nivel 4 · Sendero Encantado: jugable, con el minijefe Guardián Ciervo Místico', 'Primer rayo eléctrico de Jumper Wire Estanito (tecla K) al completar el nivel 4', 'Próximo: Raíces profundas y el Guardián de las raíces'],
+    items: ['Nivel 4 · Sendero Encantado: jugable, con el minijefe Guardián Ciervo Místico', 'Primer rayo eléctrico de Jumper Wire Estanito (tecla K) al completar el nivel 4', 'Nivel 5 · Sendero Encantado II: escudo y planeo de Paloma, minijefe Liria', 'Próximo: El Árbol Ancestral y el Guardián de las raíces'],
   },
   {
     id: 'world3',

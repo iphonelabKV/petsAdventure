@@ -87,6 +87,23 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 140, coins: 70, items: { spiritCrystal: 1 } },
   },
+  /** Mundo 2 · Nivel 5 — Sendero Encantado II (paquete 05). */
+  'world2-level2': {
+    main: [
+      { id: 'shrines', type: 'activate', target: 'windShrine', count: 4, text: 'Despertá los 4 santuarios de viento', short: 'Santuarios' },
+      { id: 'conductors', type: 'activate', target: 'conductor', count: 3, text: 'Energizá los 3 cristales conductores', short: 'Cristales' },
+      { id: 'liria', type: 'defeat', target: 'boss:liria', count: 1, text: 'Liberá a Liria de la tormenta', short: 'Liria' },
+      { id: 'core', type: 'collect', target: 'stormCore', count: 1, text: 'Recuperá el núcleo de la tormenta', short: 'Núcleo' },
+      { id: 'door', type: 'reach', target: 'door', count: 1, text: 'Cruzá el santuario aéreo', short: 'Santuario' },
+    ],
+    secondary: [
+      { id: 'coins', type: 'collect', target: 'coin', count: 80, text: 'Juntá 80 monedas', short: 'Monedas', reward: { xp: 50, coins: 25 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 3, text: 'Encontrá las 3 huellas doradas', short: 'Huellas', reward: { xp: 65, coins: 30 } },
+      { id: 'secrets', type: 'reach', target: 'secret', count: 2, text: 'Descubrí los 2 secretos del sendero', short: 'Secretos', reward: { xp: 65, coins: 30 } },
+      { id: 'liriaFlawless', type: 'defeat', target: 'boss:liria', count: 1, failOn: 'bossDamage', text: 'Liberá a Liria sin recibir daño', short: 'Liria sin daño', reward: { xp: 95, coins: 45 } },
+    ],
+    completionReward: { xp: 155, coins: 75, items: { stormCore: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */

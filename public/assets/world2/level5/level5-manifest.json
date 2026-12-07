@@ -1,0 +1,196 @@
+{
+  "generatedBy": "scripts/art/prepare-level5.mjs",
+  "zoom": 3,
+  "sources": {
+    "PATARIA_LEVEL_05/assets/bosses/liria_source.png": "5a4ebae77a2c26a863296781abf75710c9a80c1d48d2d1d6141c7f391c4d818f",
+    "PATARIA_LEVEL_05/assets/tilesets/sendero_tiles_source.png": "7279bf32a7bd77657045e0482c3b1bfab6e374e77afef1e9f36c373d72343ccd",
+    "PATARIA_LEVEL_05/assets/fx/shield.png": "2030fda276615ec4b2d992f766088676a244cb787ce47f47f31f5a7dd3c978e5",
+    "PATARIA_LEVEL_05/assets/fx/reflect.png": "eb378c6aea86a5fb758a17fd23975f9d04a6d686df1a8a497f3ac8c106470d29",
+    "PATARIA_LEVEL_05/assets/fx/wind.png": "2be209d35de30f977fe89eb4386b153c0962596b7564341587ba5da7b0f7cab9",
+    "PATARIA_LEVEL_05/assets/fx/conductor.png": "b81a5e7efd908c1bcb2165442844e37406d7b1f439df40737e9fba6d5cd65f97",
+    "PATARIA_LEVEL_05/assets/backgrounds/sendero_lunar.png": "e28e37cbcbe144b8b34e71912c7e8a3620b09935f70e6c67fba36e647f61e519",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb"
+  },
+  "atlases": {
+    "boss": {
+      "image": "assets/world2/level5/boss.png",
+      "json": "assets/world2/level5/boss.json",
+      "size": {
+        "w": 2022,
+        "h": 268
+      },
+      "frames": 11
+    },
+    "objects": {
+      "image": "assets/world2/level5/objects.png",
+      "json": "assets/world2/level5/objects.json",
+      "size": {
+        "w": 2015,
+        "h": 404
+      },
+      "frames": 33
+    }
+  },
+  "images": {
+    "bg_lunar": {
+      "path": "assets/world2/level5/bg_lunar.webp",
+      "size": [
+        2006,
+        1129
+      ],
+      "upscale": 1.2
+    },
+    "cutscene_07_path": {
+      "path": "assets/world2/level5/cutscene_07_path.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_08_liria": {
+      "path": "assets/world2/level5/cutscene_08_liria.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_09_dawn": {
+      "path": "assets/world2/level5/cutscene_09_dawn.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 200,
+      "h": 131
+    },
+    "pivot": {
+      "x": 0.46,
+      "y": 0.9847
+    },
+    "scale": 1.0769,
+    "frames": [
+      "idle_0",
+      "idle_1",
+      "glide_0",
+      "glide_1",
+      "dive_0",
+      "dive_1",
+      "cast_0",
+      "cast_1",
+      "hurt",
+      "rest",
+      "defeat"
+    ]
+  },
+  "objects": {
+    "wind_shrine": {
+      "group": "props",
+      "size": [
+        43,
+        84
+      ]
+    },
+    "conductor_crystal": {
+      "group": "props",
+      "size": [
+        49,
+        66
+      ]
+    },
+    "wind_vent": {
+      "group": "props",
+      "size": [
+        40,
+        36
+      ]
+    },
+    "liria_shrine": {
+      "group": "props",
+      "size": [
+        272,
+        200
+      ]
+    },
+    "lantern_small": {
+      "group": "props",
+      "size": [
+        30,
+        50
+      ]
+    },
+    "moon_banner": {
+      "group": "props",
+      "size": [
+        40,
+        84
+      ]
+    },
+    "root_island": {
+      "group": "props",
+      "size": [
+        113,
+        72
+      ]
+    },
+    "ancient_tree": {
+      "group": "props",
+      "size": [
+        146,
+        270
+      ]
+    },
+    "stepping_stones": {
+      "group": "props",
+      "size": [
+        124,
+        60
+      ]
+    },
+    "shield": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "reflect": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "wind": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "conductor": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    }
+  },
+  "notes": [
+    "references/*_NO_PUBLICAR.png no se usan (mascotas ajenas al juego).",
+    "Enemigos, terreno y props del bosque se reutilizan de public/assets/world2/level4."
+  ]
+}

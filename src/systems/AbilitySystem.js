@@ -43,12 +43,14 @@ export default class AbilitySystem extends Emitter {
     return { ok: true, reason: null };
   }
 
-  /** Registra un uso exitoso: inicia cooldown y consume una carga. */
-  commit(characterId, abilityId, now) {
+  /** Registra un uso exitoso: inicia cooldown (el de la habilidad u otro dado) y consume una carga. */
+  commit(characterId, abilityId, now, cooldownMs = null) {
     const ability = this.#ability(abilityId);
     if (!this.canUse(characterId, abilityId, now).ok) return false;
     const state = this.#stateFor(characterId, ability);
-    state.readyAt = now + (ability.cooldownMs ?? 0);
+    // Una habilidad contextual puede pedir otro cooldown para este uso (escudo de Paloma).
+    state.cooldownMs = cooldownMs ?? ability.cooldownMs ?? 0;
+    state.readyAt = now + state.cooldownMs;
     if (Number.isFinite(state.charges)) state.charges -= 1;
     this.emit('used', { characterId, abilityId });
     return true;
@@ -60,7 +62,7 @@ export default class AbilitySystem extends Emitter {
     if (ability.type !== 'active') return { type: ability.type, ready: true, remainingMs: 0, progress: 1 };
     const state = this.#stateFor(characterId, ability);
     const remainingMs = Math.max(0, state.readyAt - now);
-    const cooldown = ability.cooldownMs || 1;
+    const cooldown = state.cooldownMs || ability.cooldownMs || 1;
     return {
       type: ability.type,
       ready: remainingMs === 0 && state.charges > 0,

@@ -16,6 +16,7 @@ const BASE = 'assets/art';
 const L2 = 'assets/world1/level2';
 const L3 = 'assets/world1/level3';
 const L4 = 'assets/world2/level4';
+const L5 = 'assets/world2/level5';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -36,6 +37,9 @@ export const ATLASES = Object.freeze({
   L4_ENEMIES: { key: 'art-l4-enemies', image: `${L4}/enemies.png`, json: `${L4}/enemies.json` },
   L4_BOSS: { key: 'art-l4-boss', image: `${L4}/boss.png`, json: `${L4}/boss.json` },
   L4_OBJECTS: { key: 'art-l4-objects', image: `${L4}/objects.png`, json: `${L4}/objects.json` },
+  // Paquete 05 — Mundo 2, nivel 5 (scripts/art/prepare-level5.mjs). Enemigos y terreno: los del 04.
+  L5_BOSS: { key: 'art-l5-boss', image: `${L5}/boss.png`, json: `${L5}/boss.json` },
+  L5_OBJECTS: { key: 'art-l5-objects', image: `${L5}/objects.png`, json: `${L5}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
@@ -43,6 +47,7 @@ export const JSON_FILES = Object.freeze({
   L2_MANIFEST: { key: 'art-l2-manifest', path: `${L2}/level2-manifest.json` },
   L3_MANIFEST: { key: 'art-l3-manifest', path: `${L3}/level3-manifest.json` },
   L4_MANIFEST: { key: 'art-l4-manifest', path: `${L4}/level4-manifest.json` },
+  L5_MANIFEST: { key: 'art-l5-manifest', path: `${L5}/level5-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -114,6 +119,11 @@ export const IMAGES = Object.freeze({
   CUTSCENE_FOREST_INTRO: { key: 'art-cutscene-forest-intro', path: `${L4}/cutscene_04_intro.webp` },
   CUTSCENE_FOREST_SHRINE: { key: 'art-cutscene-forest-shrine', path: `${L4}/cutscene_05_shrine.webp` },
   CUTSCENE_FOREST_CRYSTAL: { key: 'art-cutscene-forest-crystal', path: `${L4}/cutscene_06_crystal.webp` },
+  // Paquete 05
+  BG_LUNAR: { key: 'art-l5-bg-lunar', path: `${L5}/bg_lunar.webp` },
+  CUTSCENE_LUNAR_PATH: { key: 'art-cutscene-lunar-path', path: `${L5}/cutscene_07_path.webp` },
+  CUTSCENE_LUNAR_LIRIA: { key: 'art-cutscene-lunar-liria', path: `${L5}/cutscene_08_liria.webp` },
+  CUTSCENE_LUNAR_DAWN: { key: 'art-cutscene-lunar-dawn', path: `${L5}/cutscene_09_dawn.webp` },
 });
 
 /**
@@ -171,7 +181,7 @@ export function addArtImage(scene, x, y, { atlas, frame, scale = 1, origin = [0.
  * de bloque del tema base sin tocar hitboxes ni lógica. Si el atlas del tema
  * no cargó, se usa el arte base (y si tampoco, el placeholder).
  */
-export const LEVEL_THEMES = Object.freeze({
+const THEMES = {
   garden: {
     objects: {
       checkpoint: { atlas: ATLASES.L2_OBJECTS.key, frame: 'banner', scale: 0.62, origin: [0.5, 1] },
@@ -241,6 +251,39 @@ export const LEVEL_THEMES = Object.freeze({
     background: { base: IMAGES.BG_FOREST.key },
     backdrops: { shrine: IMAGES.BG_SHRINE.key },
   },
+};
+
+/**
+ * Nivel 2-2 (nivel 5) — Sendero lunar (paquete 05): terreno y objetos del
+ * bosque (04) con fondo lunar propio, santuarios de viento (`windShrine`),
+ * cristales conductores (`conductor`), brasero de corriente (`fan`) y el
+ * santuario de Liria como puerta final.
+ */
+const L5_OBJ = (frame, scale = 1, origin = [0.5, 1]) => ({ atlas: ATLASES.L5_OBJECTS.key, frame, scale, origin });
+THEMES.moonpath = {
+  ...THEMES.forest,
+  objects: {
+    ...THEMES.forest.objects,
+    door: L5_OBJ('liria_shrine'),
+    fan: L5_OBJ('wind_vent'),
+    windShrine: L5_OBJ('wind_shrine', 0.8),
+    conductor: L5_OBJ('conductor_crystal', 0.8),
+  },
+  background: { base: IMAGES.BG_LUNAR.key },
+  /** Santuario aéreo: el mismo fondo, oscurecido por el nivel (`tint`) para leer a Liria. */
+  backdrops: { sky: IMAGES.BG_LUNAR.key },
+};
+export const LEVEL_THEMES = Object.freeze(THEMES);
+
+/**
+ * Efectos animados (tiras de 6 cuadros del paquete 05). Las animaciones se
+ * registran en core/AnimationRegistry (`fx-<id>`).
+ */
+export const FX_ANIMATIONS = Object.freeze({
+  shield: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'shield_', frames: 6, fps: 12, repeat: 0 },
+  reflect: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'reflect_', frames: 6, fps: 12, repeat: 0 },
+  wind: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'wind_', frames: 6, fps: 10, repeat: -1 },
+  conductor: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'conductor_', frames: 6, fps: 8, repeat: -1 },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -265,6 +308,8 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   emerald: { atlas: ATLASES.L3_OBJECTS.key, frame: 'emerald', height: 16, color: 0x5fe08a },
   /** Paquete 04: cristal espiritual del Sendero Encantado. */
   crystal: { atlas: ATLASES.L4_OBJECTS.key, frame: 'spirit_crystal', height: 16, color: 0x8ef0ff },
+  /** Paquete 05: núcleo de la tormenta (cuadro del efecto conductor). */
+  stormCore: { atlas: ATLASES.L5_OBJECTS.key, frame: 'conductor_0', height: 18, color: 0x9ffcff },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

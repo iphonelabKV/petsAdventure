@@ -2,7 +2,8 @@ import { DEPTH } from '../core/constants.js';
 import { ensureEnemyAnimations } from '../entities/enemies/Enemy.js';
 import { createEnemy, createBoss } from '../factories/EnemyFactory.js';
 import ProjectileFactory from '../factories/ProjectileFactory.js';
-import { ATLASES } from '../data/art/artAssets.js';
+import { ATLASES, ART_SCALE } from '../data/art/artAssets.js';
+import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { burst } from '../factories/EffectFactory.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 
@@ -59,9 +60,16 @@ export default class EnemyManager {
     this.pet = pet;
     this.scene.physics.add.overlap(pet, this.group, (p, enemy) => this.#onContact(enemy));
     this.scene.physics.add.overlap(pet, this.projectiles, (p, projectile) => {
-      if (!projectile.active) return;
+      if (!projectile.active || projectile.getData('reflected')) return;
+      if (this.#guarded(projectile)) return;
       this.shots.pop(projectile);
       this.callbacks.onPlayerHit?.(projectile);
+    });
+    // Proyectiles reflejados por el escudo de Paloma: dañan una vez al primer enemigo.
+    this.scene.physics.add.overlap(this.projectiles, this.group, (projectile, enemy) => {
+      if (!projectile.active || !projectile.getData('reflected') || !enemy.alive) return;
+      enemy.hit(1, { fromX: projectile.x });
+      this.shots.pop(projectile);
     });
     this.scene.physics.add.overlap(pet, this.hazards, (p, zone) => {
       if (zone.getData('armed')) this.callbacks.onPlayerHit?.(zone);
@@ -70,6 +78,35 @@ export default class EnemyManager {
 
   get enemies() {
     return this.group.getChildren();
+  }
+
+  /**
+   * Escudo de viento (`pet.guard`, habilidad de Paloma): bloquea lo que llega
+   * de frente; en la ventana inicial refleja UN proyectil (sin cadenas: uno
+   * reflejado ya no vuelve a reflejarse ni daña a la mascota).
+   */
+  #guarded(projectile) {
+    const guard = this.pet?.guard;
+    const now = this.scene.time.now;
+    if (!guard || now >= guard.until) return false;
+    const side = Math.sign(projectile.x - this.pet.x) || guard.facing;
+    if (side !== guard.facing) return false;
+    if (now < guard.reflectUntil && !guard.reflected) {
+      guard.reflected = true;
+      const v = projectile.body.velocity;
+      projectile.setVelocity(-v.x || guard.facing * 160, -v.y);
+      projectile.setData({ reflected: true, expires: now + 1500 }).setTint(0x9ffcff);
+      burst(this.scene, projectile.x, projectile.y, 0x9ffcff, 10);
+      if (this.scene.anims.exists(fxAnimKey('reflect'))) {
+        const fx = this.scene.add.sprite(this.pet.x + guard.facing * 10, this.pet.y - 10, ATLASES.L5_OBJECTS.key, 'reflect_0')
+          .setScale(ART_SCALE * 0.6).setFlipX(guard.facing < 0).setDepth(DEPTH.PLAYER + 2);
+        fx.play(fxAnimKey('reflect')).once('animationcomplete', () => fx.destroy());
+      }
+    } else {
+      this.shots.pop(projectile);
+      burst(this.scene, projectile.x, projectile.y, 0xbff4ff, 6);
+    }
+    return true;
   }
 
   #spawnEnemy(spec) {
@@ -234,6 +271,9 @@ export default class EnemyManager {
 
   #applyWind(dt) {
     if (!this.pet?.body || !(this.scene.time.now < (this.windUntil ?? 0))) return;
+    // El escudo de viento de Paloma, de cara a la ráfaga, la corta.
+    const guard = this.pet.guard;
+    if (guard && this.scene.time.now < guard.until && guard.facing === -Math.sign(this.windForce)) return;
     const v = this.pet.body.velocity;
     v.x = Math.max(-260, Math.min(260, v.x + this.windForce * dt));
   }

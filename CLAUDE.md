@@ -571,8 +571,10 @@ Cuando leas este archivo, hacé lo siguiente:
 - **Mundo 2 · Nivel 4 — Sendero Encantado: integrado** (ver `docs/ACTUALIZACION_04_SENDERO.md`):
   tema `forest`, 6 enemigos, minijefe Guardián Ciervo Místico, 3 runas, rayo eléctrico de Jumper (K).
 - Diseño de juego vigente: `docs/GDD.md`.
-- Próximo paso: Nivel 5 (Raíces profundas) o Fase 4, sólo tras validación del usuario.
-  **No iniciar el nivel 5 sin autorización.**
+- **Mundo 2 · Nivel 5 — Sendero Encantado II: integrado** (ver `docs/ACTUALIZACION_05_SENDERO_LUNAR.md`):
+  escudo/planeo de Paloma, santuarios de viento, cristales conductores, minijefe Liria.
+- Próximo paso: Nivel 6 (El Árbol Ancestral, jefe del Mundo 2) o Fase 4, sólo tras validación del usuario.
+  **No iniciar el nivel 6 sin autorización.** Sonido: después de los niveles 4–6.
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
@@ -582,7 +584,9 @@ Cuando leas este archivo, hacé lo siguiente:
   secundario (hoy sólo el rayo eléctrico de Jumper, desbloqueado al completar el nivel 4). H en el mapa: historia.
 - **Roles intercambiados (actualización 03):** Alma = fuerza (Embestida + martillo); Lilo =
   exploradora ágil (Impulso + dagas). Sin cambiar ids, arte ni partidas.
-- Habilidades: Alma Embestida · Zulu Rastreo · Lilo Impulso · Paloma Llamado ·
+- Habilidades: Alma Embestida · Zulu Rastreo · Lilo Impulso · Paloma Llamado/Escudo de viento
+  (Q contextual: receptor cerca → Llamado; si no, escudo 1,2 s que bloquea de frente y refleja uno;
+  cooldown propio 5 s) + Planeo pasivo (mantener salto al caer, 1,3 s por salto) ·
   Jumper Wire Estanito Doble salto (pasiva) · Manchis Ronroneo (2 usos) · Poli Trepar (pasiva).
   Cooldowns y usos son por mascota y no se reinician al cambiar.
 - Armas (`data/weapons.js`): Alma martillo · Zulu ballesta · Lilo dagas · Paloma escudo ·
@@ -593,6 +597,9 @@ Cuando leas este archivo, hacé lo siguiente:
 - Jefes nuevos reutilizan `ScarecrowBoss` vía `BOSS_CLASSES` + datos (`art`, `summonType`, `projectile`).
 - Palancas con `group` abren sus `gates` cuando todas están activas. Un tema puede traer su fondo
   propio (`background.base`). Escenas por nivel: `cutscenes.intro` / `beforeBoss` / `after`.
+- Variantes de enemigo por comportamiento: `enemies[].pattern` elige otro patrón de la misma especie.
+- Palancas con `art` (santuario, cristal) y `missionTarget`; `conductor: true` → también las activa
+  el rayo de Jumper (`energizes`). Efectos animados: `FX_ANIMATIONS` (`fx-<id>`).
 - Ninguna ruta principal exige una mascota ni un arma concreta.
 - Compañero IA secundario desde el Mundo 3: preparado en `data/companionAi.js`, no implementado.
 - Guardado v3 (`cutscenesSeen`, `worldsCompleted`). Un mundo se completa con sus 3 niveles.

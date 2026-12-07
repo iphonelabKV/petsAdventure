@@ -36,11 +36,18 @@ export const ABILITIES = Object.freeze({
   },
   command: {
     id: 'command',
-    name: 'Llamado',
-    description: 'Activa los receptores de huella cercanos.',
+    name: 'Llamado · Escudo de viento',
+    description: 'Cerca de un receptor de huella lo activa; si no, escudo de viento que bloquea '
+      + 'proyectiles de frente (y refleja uno al instante). En el aire, mantener SALTO para planear.',
     type: 'active',
     cooldownMs: 1500,
-    params: { radius: 80 },
+    params: {
+      radius: 80,
+      /** Escudo (paquete 05): 1,2 s; los primeros 0,25 s reflejan un proyectil. Cooldown propio. */
+      shield: { durationMs: 1200, reflectMs: 250, cooldownMs: 5000 },
+      /** Planeo: hasta 1,3 s por salto, caída limitada a `maxFall` px/s. */
+      glide: { durationMs: 1300, maxFall: 70 },
+    },
   },
   doubleJump: {
     id: 'doubleJump',

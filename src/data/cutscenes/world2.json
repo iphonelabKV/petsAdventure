@@ -3,40 +3,220 @@
     "id": "intro_2_1",
     "title": "El Sendero Encantado",
     "world": "world2",
-    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.07, "x": 0.58, "y": 0.42 } },
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.07,
+        "x": 0.58,
+        "y": 0.42
+      }
+    },
     "image": "cutscenes/04_intro.png",
     "pages": [
-      { "speaker": "Narrador", "text": "Más allá del molino, la luz de la Esmeralda guía al equipo hasta el Bosque de los Susurros." },
-      { "speaker": "Zulu", "text": "Los árboles hablan bajito... y hay un rastro de magia que se esconde entre las raíces." },
-      { "speaker": "Poli", "text": "Hongos que brillan, niebla que susurra. Encantador. Si algo me toca la cola, se arrepiente." },
-      { "speaker": "Paloma", "text": "Tres runas protegen el santuario del claro. Si las despertamos, el camino se abrirá." }
+      {
+        "speaker": "Narrador",
+        "text": "Más allá del molino, la luz de la Esmeralda guía al equipo hasta el Bosque de los Susurros."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "Los árboles hablan bajito... y hay un rastro de magia que se esconde entre las raíces."
+      },
+      {
+        "speaker": "Poli",
+        "text": "Hongos que brillan, niebla que susurra. Encantador. Si algo me toca la cola, se arrepiente."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Tres runas protegen el santuario del claro. Si las despertamos, el camino se abrirá."
+      }
     ]
   },
   {
     "id": "before_guardian_2_1",
     "title": "El claro ritual",
     "world": "world2",
-    "camera": { "from": { "zoom": 1.06, "x": 0.4, "y": 0.45 }, "to": { "zoom": 1.0, "x": 0.5, "y": 0.5 } },
+    "camera": {
+      "from": {
+        "zoom": 1.06,
+        "x": 0.4,
+        "y": 0.45
+      },
+      "to": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
     "image": "cutscenes/05_shrine.png",
     "pages": [
-      { "speaker": "Narrador", "text": "Las runas brillan y el santuario despierta. Entre la niebla aparece un ciervo de astas luminosas." },
-      { "speaker": "Manchis", "text": "No es malvado: una sombra lo atrapó. Hay que calmarlo sin perder la calma nosotros." },
-      { "speaker": "Jumper Wire Estanito", "text": "Siento una chispa en la espada... como si el bosque me estuviera prestando su energía." },
-      { "speaker": "Guardián Ciervo", "text": "Nadie cruza el claro mientras la sombra siga hablando dentro de mí." }
+      {
+        "speaker": "Narrador",
+        "text": "Las runas brillan y el santuario despierta. Entre la niebla aparece un ciervo de astas luminosas."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "No es malvado: una sombra lo atrapó. Hay que calmarlo sin perder la calma nosotros."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Siento una chispa en la espada... como si el bosque me estuviera prestando su energía."
+      },
+      {
+        "speaker": "Guardián Ciervo",
+        "text": "Nadie cruza el claro mientras la sombra siga hablando dentro de mí."
+      }
     ]
   },
   {
     "id": "after_2_1",
     "title": "El cristal espiritual",
     "world": "world2",
-    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.06, "x": 0.5, "y": 0.4 } },
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
     "image": "cutscenes/06_crystal.png",
     "pages": [
-      { "speaker": "Narrador", "text": "El guardián se recuesta en paz. Del corazón del santuario sube el cristal espiritual." },
-      { "speaker": "Jumper Wire Estanito", "text": "¡La chispa despertó! Ahora puedo lanzar un rayo eléctrico con K." },
-      { "speaker": "Alma", "text": "Bien ahí. Yo sigo prefiriendo el martillo, pero un rayo nunca viene mal." },
-      { "speaker": "Lilo", "text": "El cristal señala más adentro. Las raíces se hunden en la oscuridad..." },
-      { "speaker": "Narrador", "text": "Próximo nivel: Raíces profundas." }
+      {
+        "speaker": "Narrador",
+        "text": "El guardián se recuesta en paz. Del corazón del santuario sube el cristal espiritual."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "¡La chispa despertó! Ahora puedo lanzar un rayo eléctrico con K."
+      },
+      {
+        "speaker": "Alma",
+        "text": "Bien ahí. Yo sigo prefiriendo el martillo, pero un rayo nunca viene mal."
+      },
+      {
+        "speaker": "Lilo",
+        "text": "El cristal señala más adentro. Las raíces se hunden en la oscuridad..."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Próximo nivel: Sendero Encantado II."
+      }
+    ]
+  },
+  {
+    "id": "intro_2_2",
+    "title": "Sendero Encantado II",
+    "world": "world2",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.62,
+        "y": 0.4
+      }
+    },
+    "image": "cutscenes/07_path.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "El Guardián Ciervo, ya libre, les advirtió que la sombra sube hacia las copas. El sendero lunar asciende entre raíces y viento."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "El guardián nos indicó el camino, pero el sendero termina en las copas."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "El viento puede llevarnos más lejos. Síganme."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Estos cristales reaccionan a la energía que desperté."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Paloma: Q cerca de un receptor lo activa; si no, levanta un escudo de viento. En el aire, mantené SALTO para planear."
+      }
+    ]
+  },
+  {
+    "id": "before_liria_2_2",
+    "title": "El santuario aéreo",
+    "world": "world2",
+    "camera": {
+      "from": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.35
+      },
+      "to": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "image": "cutscenes/08_liria.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "Sobre el santuario, una lechuza de plumas violetas gira dentro de la tormenta."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "No está atacando por voluntad propia. La tormenta la tiene atrapada."
+      },
+      {
+        "speaker": "Liria",
+        "text": "Nadie... sube... Las raíces... duelen..."
+      }
+    ]
+  },
+  {
+    "id": "after_2_2",
+    "title": "La advertencia de Liria",
+    "world": "world2",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.38
+      }
+    },
+    "image": "cutscenes/09_dawn.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "La tormenta se disuelve. Liria vuelve a ver con claridad y el núcleo de la tormenta se apaga en las patas del equipo."
+      },
+      {
+        "speaker": "Liria",
+        "text": "La oscuridad viene de las raíces del Árbol Ancestral. Aún pueden salvarlo."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "Entonces debemos llegar a su corazón."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Próximo nivel: El Árbol Ancestral."
+      }
     ]
   }
 ]

@@ -30,12 +30,14 @@ const FX_HEIGHT = 18;
  * No conoce teclas: recibe `input.attackPressed` / `secondaryPressed` de InputSystem.
  */
 export default class WeaponController {
-  constructor({ scene, pet, level, enemies, isUnlocked = () => false }) {
+  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false }) {
     this.scene = scene;
     this.pet = pet;
     this.level = level;
     this.enemies = enemies;
     this.isUnlocked = isUnlocked;
+    /** Disparos con `energizes` (rayo eléctrico) activan cristales conductores (MechanismSystem.energize). */
+    this.energize = energize;
     this.system = new WeaponSystem({ ...WEAPONS, ...SECONDARY_WEAPONS });
     this.swing = null;
     this.hasArt = scene.textures.exists(ATLASES.L3_OBJECTS.key);
@@ -211,6 +213,10 @@ export default class WeaponController {
       const { weapon, expires, spawnedAt, baseY, dir } = shot.data.values;
       const def = weapon.projectile;
       if (now > expires) {
+        this.#popShot(shot);
+        return;
+      }
+      if (def.energizes && this.energize(shot.x, shot.y)) {
         this.#popShot(shot);
         return;
       }

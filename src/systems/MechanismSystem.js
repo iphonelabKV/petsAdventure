@@ -1,5 +1,6 @@
 import { TILE_SIZE, DEPTH } from '../core/constants.js';
-import { TILE_ART, ART_SCALE, hasArt, addArtImage, objectArt } from '../data/art/artAssets.js';
+import { TILE_ART, ATLASES, ART_SCALE, hasArt, addArtImage, objectArt } from '../data/art/artAssets.js';
+import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { SOLID_KIND, setGateOpen } from './LevelBuilder.js';
 import { burst } from '../factories/EffectFactory.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
@@ -89,7 +90,8 @@ export default class MechanismSystem {
 
   #addLever(l) {
     const feet = { x: l.x * TILE_SIZE + TILE_SIZE / 2, y: (l.y + 1) * TILE_SIZE };
-    const art = objectArt(this.scene, this.theme, 'lever');
+    // `art`: objeto del tema en lugar de la palanca (santuario de viento, cristal conductor).
+    const art = (l.art && objectArt(this.scene, this.theme, l.art)) || objectArt(this.scene, this.theme, 'lever');
     const sprite = hasArt(this.scene, art.atlas, art.frame)
       ? addArtImage(this.scene, feet.x, feet.y + 1, art)
       : this.scene.add.image(feet.x, feet.y, 'sign-post').setOrigin(0.5, 1);
@@ -98,6 +100,7 @@ export default class MechanismSystem {
       .setOrigin(0.5, 1).setDepth(DEPTH.UI - 1).setVisible(false);
     this.scene.tweens.add({ targets: prompt, y: prompt.y - 2, duration: 400, yoyo: true, repeat: -1 });
     const lever = { def: l, sprite, prompt, ...feet, on: false };
+    if (l.art) sprite.setTint(0x6f6a90); // apagado hasta activarlo
     if (this.run.activated.has(l.id)) this.#setLever(lever, true, { silent: true });
     return lever;
   }
@@ -225,7 +228,15 @@ export default class MechanismSystem {
 
   #setLever(lever, on, { silent = false } = {}) {
     lever.on = on;
-    lever.sprite.setFlipX(on);
+    if (lever.def.art) {
+      if (on) lever.sprite.clearTint();
+      if (on && lever.def.conductor && this.scene.anims.exists(fxAnimKey('conductor')) && !lever.glow) {
+        lever.glow = this.scene.add.sprite(lever.x, lever.y - 14, ATLASES.L5_OBJECTS.key, 'conductor_0')
+          .setScale(ART_SCALE * 0.35).setAlpha(0.85).setDepth(DEPTH.DECOR + 1).play(fxAnimKey('conductor'));
+      }
+    } else {
+      lever.sprite.setFlipX(on);
+    }
     lever.prompt.setVisible(false);
     (lever.def.movers ?? []).forEach((id) => {
       const mover = this.movers.get(id);
@@ -244,8 +255,21 @@ export default class MechanismSystem {
     (lever.def.fans ?? []).forEach((id) => this.run.activated.add(id));
     burst(this.scene, lever.x, lever.y - 10, 0xffd84a, 12);
     this.scene.cameras.main.shake(80, 0.002);
-    this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false });
+    this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false, target: lever.def.missionTarget });
     this.#openLeverGroups({ silent: false });
+  }
+
+  /**
+   * Energía a distancia (rayo eléctrico de Jumper): activa un cristal
+   * conductor (`levers[].conductor`) tocado por el disparo. Devuelve true si
+   * activó alguno. Siempre hay alternativa: el mismo cristal se usa con E.
+   */
+  energize(x, y) {
+    const lever = this.levers.find((l) => l.def.conductor && !l.on
+      && Math.abs(l.x - x) <= 12 && y >= l.y - 30 && y <= l.y + 2);
+    if (!lever) return false;
+    this.#setLever(lever, true);
+    return true;
   }
 
   /** Grupos de palancas completos → abren sus rejas (una vez). */

@@ -402,6 +402,8 @@ export const ENEMY_TYPES = Object.freeze({
           { id: 'hop', params: { range: 50, cooldownMs: 1500, jumpVelocity: 220, telegraphMs: 360, recoverMs: 550 } },
         ],
       },
+      /** Nivel 5: salto largo con aviso marcado (aplastado visible ~0,7 s). */
+      anticipate: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'leap', params: { range: 115, cooldownMs: 2500, jumpVelocity: 320, telegraphMs: 720, recoverMs: 700 } }] },
     },
   },
 
@@ -430,6 +432,8 @@ export const ENEMY_TYPES = Object.freeze({
       normal: { movement: { id: 'fly', params: { bob: 6 } }, attacks: [{ id: 'swoop', params: { range: 90, cooldownMs: 2500, speed: 230, telegraphMs: 460, recoverMs: 480 } }] },
       veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'swoop', params: { range: 100, cooldownMs: 2200, speed: 245, telegraphMs: 420, recoverMs: 440, chain: 2 } }] },
       elite: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'swoop', params: { range: 110, cooldownMs: 2000, speed: 255, telegraphMs: 400, recoverMs: 420, chain: 3 } }] },
+      /** Nivel 5: picado doble con aviso legible. */
+      twin: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'swoop', params: { range: 100, cooldownMs: 2600, speed: 235, telegraphMs: 680, recoverMs: 520, chain: 2 } }] },
     },
   },
 
@@ -498,6 +502,8 @@ export const ENEMY_TYPES = Object.freeze({
           { id: 'hop', params: { range: 50, cooldownMs: 2200, jumpVelocity: 260, telegraphMs: 400, recoverMs: 600 } },
         ],
       },
+      /** Nivel 5: viaja bajo tierra y avisa en el suelo (tiembla) antes de salir. */
+      warned: { movement: { id: 'burrow', params: { hiddenMs: 1600, warnMs: 720, upMs: 1300, follow: 45, range: 110 } }, attacks: [] },
     },
   },
 
@@ -537,6 +543,11 @@ export const ENEMY_TYPES = Object.freeze({
           { id: 'swoop', params: { range: 120, cooldownMs: 2100, speed: 240, telegraphMs: 450, recoverMs: 450, chain: 2 } },
           { id: 'drop', params: { range: 26, cooldownMs: 1600, telegraphMs: 300, recoverMs: 200, projectile: 'feather' } },
         ],
+      },
+      /** Nivel 5: dispara ráfagas de viento lentas (Paloma las bloquea o refleja). */
+      gale: {
+        movement: { id: 'fly', params: { bob: 3 } },
+        attacks: [{ id: 'shoot', params: { range: 140, cooldownMs: 2800, speed: 105, telegraphMs: 700, recoverMs: 500, projectile: 'windGust' } }],
       },
     },
   },
@@ -722,6 +733,62 @@ export const BOSS_TYPES = Object.freeze({
       },
     ],
   },
+
+  /**
+   * Liria, la Lechuza del Sendero — minijefe del nivel 5 (no es el jefe del
+   * mundo). Reutiliza ScarecrowBoss: `slam` = picado sobre la mascota con
+   * aviso de aterrizaje y descanso vulnerable en el suelo; `swipe` = vuelo
+   * rasante; desde 50 %, `wind` (ráfaga con señal) y `leaves` (ráfagas de
+   * viento: el escudo de Paloma las bloquea). Sin invocaciones.
+   * Vida base 15 × mundo 2 (1,35) × nivel 5 (1,1) ≈ 22.
+   */
+  liria: {
+    id: 'liria',
+    name: 'Liria, la Lechuza del Sendero',
+    title: 'Guardiana del sendero lunar',
+    rank: 'miniboss',
+    phaseTitles: { 2: '¡la tormenta la envuelve!' },
+    defeatText: '¡Liria se libera de la tormenta!',
+    hp: 15,
+    maxHitDamage: 2,
+    body: { width: 28, height: 26 },
+    scale: 1,
+    displayHeight: 48,
+    handsY: 26,
+    maxSummons: 0,
+    projectile: 'windGust',
+    art: {
+      atlas: 'art-l5-boss',
+      prefix: 'liria',
+      manifest: 'art-l5-manifest',
+      anims: {
+        idle: { frames: ['idle_0', 'idle_1'], fps: 2, repeat: -1 },
+        walk: { frames: ['glide_0', 'glide_1'], fps: 5, repeat: -1 },
+        windup: { frames: ['cast_0', 'cast_1'], fps: 4, repeat: 0 },
+        attack: { frames: ['dive_0', 'dive_1'], fps: 6, repeat: -1 },
+        hurt: { frames: ['rest'], fps: 1, repeat: 0 },
+        defeat: { frames: ['hurt', 'defeat'], fps: 3, repeat: 0 },
+      },
+    },
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['slam'], ['swipe'], ['slam', 'swipe']],
+        idleMs: 1100, windupMs: 820, recoverMs: 2200,
+        slam: { jumpVelocity: 400, waveWidth: 30, waveMs: 380 },
+        swipe: { speed: 220, durationMs: 620 },
+      },
+      {
+        id: 2, fromHpRatio: 0.5,
+        sequence: [['wind', 'slam'], ['leaves'], ['slam', 'leaves'], ['wind', 'swipe']],
+        idleMs: 950, windupMs: 760, recoverMs: 2000,
+        slam: { jumpVelocity: 420, waveWidth: 32, waveMs: 380 },
+        swipe: { speed: 235, durationMs: 640 },
+        leaves: { count: 3, spread: 0.28, speed: 105 },
+        wind: { force: 320, durationMs: 1300 },
+      },
+    ],
+  },
 });
 
 /** Proyectiles: arte del atlas de objetos del nivel 2 (con respaldo dibujado). */
@@ -737,6 +804,8 @@ export const PROJECTILES = Object.freeze({
   spore: { id: 'spore', gravity: false, size: 7, color: 0x9dff8a, lifeMs: 3400, art: 'fx_mist', atlas: 'art-l4-objects', displayHeight: 9 },
   /** Runa mágica del Guardián Ciervo (fase 2). */
   runeOrb: { id: 'runeOrb', gravity: false, size: 6, color: 0xb48cff, lifeMs: 3200, art: 'fx_orb', atlas: 'art-l4-objects', displayHeight: 7 },
+  /** Ráfaga de viento (búho 'gale' y Liria, nivel 5). */
+  windGust: { id: 'windGust', gravity: false, size: 8, color: 0x9ffcff, lifeMs: 3000, art: 'wind_0', atlas: 'art-l5-objects', displayHeight: 9 },
 });
 
 export function getEnemyType(id) {
@@ -762,7 +831,8 @@ export function resolveEnemy(spec, difficulty) {
   const type = getEnemyType(spec.type);
   const rankId = promoteRank(spec.rank ?? 'normal', difficulty?.rankShift ?? 0);
   const rank = getRank(rankId);
-  const pattern = type.patterns[rankId] ?? type.patterns.normal;
+  // `spec.pattern`: variante de comportamiento de la misma especie (p. ej. 'gale').
+  const pattern = (spec.pattern && type.patterns[spec.pattern]) || type.patterns[rankId] || type.patterns.normal;
   const d = difficulty ?? {};
   const scaleAttack = (attack) => ({
     id: attack.id,

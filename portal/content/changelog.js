@@ -9,6 +9,22 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world2-level2',
+    title: 'Mundo 2 · Nivel 5 — Sendero Encantado II',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Sendero lunar con cuatro santuarios de viento, corrientes ascendentes y tres cristales conductores',
+      'Paloma: escudo de viento (Q) que bloquea y refleja ráfagas, y planeo manteniendo el salto',
+      'El rayo de Jumper Wire Estanito energiza los cristales a distancia',
+      'Minijefe Liria, la Lechuza del Sendero (picado, descanso vulnerable y ráfagas)',
+      'Escenas de entrada, de Liria y de cierre, que llevan hacia El Árbol Ancestral',
+    ],
+    improved: ['Nuevas variantes de comportamiento de las criaturas del bosque'],
+    fixed: [],
+  },
+  {
     id: 'world2-level1',
     title: 'Mundo 2 · Nivel 4 — Sendero Encantado',
     version: '0.1.0 · sin publicar',

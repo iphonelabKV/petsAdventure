@@ -20,6 +20,7 @@ const BOSS_CLASSES = new Map([
   ['scarecrow', ScarecrowBoss],
   // Mismo patrón de fases del Espantapájaros, con arte y ataques propios por datos.
   ['mysticStag', ScarecrowBoss],
+  ['liria', ScarecrowBoss],
 ]);
 
 export function registerBoss(typeId, BossClass) {

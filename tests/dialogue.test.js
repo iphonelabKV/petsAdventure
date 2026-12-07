@@ -55,7 +55,7 @@ describe('Escenas narrativas (datos)', () => {
   });
 
   it('los hablantes son del roster canónico de siete (o narrador/villano)', () => {
-    const allowed = new Set(['Narrador', 'Espantapájaros', 'Guardián Ciervo', 'Alma', 'Zulu', 'Lilo', 'Paloma', 'Jumper Wire Estanito', 'Manchis', 'Poli']);
+    const allowed = new Set(['Narrador', 'Espantapájaros', 'Guardián Ciervo', 'Liria', 'Alma', 'Zulu', 'Lilo', 'Paloma', 'Jumper Wire Estanito', 'Manchis', 'Poli']);
     Object.values(CUTSCENES).forEach((c) => c.pages.forEach((p) => expect(allowed.has(p.speaker)).toBe(true)));
   });
 });

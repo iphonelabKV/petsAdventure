@@ -19,6 +19,8 @@ export const ITEMS = Object.freeze({
   emeraldOfLife: { id: 'emeraldOfLife', name: 'Esmeralda de la Vida', kind: 'key', stack: 1 },
   /** Cristal del Sendero Encantado (Mundo 2, nivel 4). Se entrega una sola vez. */
   spiritCrystal: { id: 'spiritCrystal', name: 'Cristal Espiritual', kind: 'key', stack: 1 },
+  /** Núcleo de la tormenta (Mundo 2, nivel 5). Objeto de misión: NO es un fragmento de la Gran Huella. */
+  stormCore: { id: 'stormCore', name: 'Núcleo de la Tormenta', kind: 'key', stack: 1 },
   storyPage: { id: 'storyPage', name: 'Página de la crónica', kind: 'lore', stack: 99 },
   treat: { id: 'treat', name: 'Galletita', kind: 'consumable', stack: 9, effect: { heal: 1 } },
 });

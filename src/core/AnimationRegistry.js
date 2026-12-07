@@ -1,4 +1,4 @@
-import { ATLASES, ENEMY_PACKS } from '../data/art/artAssets.js';
+import { ATLASES, ENEMY_PACKS, FX_ANIMATIONS } from '../data/art/artAssets.js';
 import { ENEMY_TYPES, BOSS_TYPES } from '../data/enemies/enemyTypes.js';
 import { CHARACTER_ORDER } from '../data/characters.js';
 import { PET_ART, petAnimKey } from '../data/art/petArt.js';
@@ -20,6 +20,21 @@ export function registerAllAnimations(scene) {
   ensureEnemyAnimations(scene);
   ensureScarecrowAnimations(scene);
   Object.values(BOSS_TYPES).forEach((type) => type.art && ensureBossAnimations(scene, type));
+  ensureFxAnimations(scene);
+}
+
+/** Clave de la animación de un efecto (data/art FX_ANIMATIONS). */
+export const fxAnimKey = (id) => `fx-${id}`;
+
+/** Efectos animados `fx-<id>` (escudo, reflejo, viento, conductor). Sin atlas: no se crean. */
+export function ensureFxAnimations(scene) {
+  Object.entries(FX_ANIMATIONS).forEach(([id, { atlas, prefix, frames, fps, repeat }]) => {
+    const key = fxAnimKey(id);
+    if (scene.anims.exists(key) || !scene.textures.exists(atlas)) return;
+    const texture = scene.textures.get(atlas);
+    const names = Array.from({ length: frames }, (_, i) => `${prefix}${i}`).filter((f) => texture.has(f));
+    if (names.length) scene.anims.create({ key, frames: names.map((frame) => ({ key: atlas, frame })), frameRate: fps, repeat });
+  });
 }
 
 /** Animaciones `pet-<id>-<estado>`. Se omiten cuadros ausentes (con aviso). */

@@ -1,0 +1,234 @@
+{
+ "frames": {
+  "liria_idle_0": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_idle_1": {
+   "frame": {
+    "x": 204,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_glide_0": {
+   "frame": {
+    "x": 406,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_glide_1": {
+   "frame": {
+    "x": 608,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_dive_0": {
+   "frame": {
+    "x": 810,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_dive_1": {
+   "frame": {
+    "x": 1012,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_cast_0": {
+   "frame": {
+    "x": 1214,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_cast_1": {
+   "frame": {
+    "x": 1416,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_hurt": {
+   "frame": {
+    "x": 1618,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_rest": {
+   "frame": {
+    "x": 1820,
+    "y": 2,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  },
+  "liria_defeat": {
+   "frame": {
+    "x": 2,
+    "y": 135,
+    "w": 200,
+    "h": 131
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 131
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 131
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2022,
+   "h": 268
+  },
+  "scale": "1"
+ }
+}

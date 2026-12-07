@@ -101,6 +101,7 @@ export default class GameScene extends Phaser.Scene {
     this.weapons = new WeaponController({
       scene: this, pet: this.pet, level, enemies: this.session.enemies,
       isUnlocked: (levelId) => this.progression.isCompleted(levelId),
+      energize: (x, y) => this.session.mechanisms.energize(x, y),
     });
 
     this.#setupCollisions();
