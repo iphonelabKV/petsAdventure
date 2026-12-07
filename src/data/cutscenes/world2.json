@@ -218,5 +218,109 @@
         "text": "Próximo nivel: El Árbol Ancestral."
       }
     ]
+  },
+  {
+    "id": "intro_2_3",
+    "title": "Las raíces enfermas",
+    "world": "world2",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
+    "image": "cutscenes/10_roots.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "Siguiendo la advertencia de Liria, el equipo desciende hasta las raíces del Árbol Ancestral."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "Liria tenía razón. El árbol todavía respira, pero sus raíces están enfermas."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Restauraremos sus tres núcleos. No dejemos que la oscuridad nos separe."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "La Esmeralda reacciona. El segundo fragmento está cerca."
+      }
+    ]
+  },
+  {
+    "id": "before_guardian_2_3",
+    "title": "El corazón del árbol",
+    "world": "world2",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.08,
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    "image": "cutscenes/11_guardian.png",
+    "pages": [
+      {
+        "speaker": "Zulu",
+        "text": "Los núcleos están activos. La corrupción se concentra en el guardián."
+      },
+      {
+        "speaker": "Alma",
+        "text": "Liberémoslo. Este bosque necesita su protector."
+      }
+    ]
+  },
+  {
+    "id": "after_2_3",
+    "title": "El Fragmento del Equilibrio",
+    "world": "world2",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.05,
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    "image": "cutscenes/12_balance.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "La corrupción se disuelve. El Guardián de las Raíces despierta en calma y el corazón del árbol vuelve a brillar."
+      },
+      {
+        "speaker": "Guardián de las Raíces",
+        "text": "La Gran Huella vuelve a latir. Lleven el Fragmento del Equilibrio hacia la costa. Las mareas ya no obedecen a la luna."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Dos fragmentos. Todavía hay mucho reino por salvar."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Nuestro próximo destino: la Costa de las Mareas."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Mundo 3 desbloqueado: Costa de las Mareas (próximamente)."
+      }
+    ]
   }
 ]

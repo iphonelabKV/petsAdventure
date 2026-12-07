@@ -9,6 +9,23 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world2-level3',
+    title: 'Mundo 2 · Nivel 6 — El Árbol Ancestral',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Cuatro zonas: raíces profundas, ramas elevadas, cámara de vitalidad y corazón del árbol',
+      'Tres núcleos de vitalidad que abren el corazón (uno se enciende con el rayo de Jumper)',
+      'Seis enemigos nuevos: raíz corrupta, hongo somnífero, escarabajo rúnico, enredadera trampa, espíritu del bosque y guardián del árbol',
+      'Jefe del Mundo 2: el Guardián de las Raíces, en tres fases, con avisos y descansos claros',
+      'Fragmento del Equilibrio al purificarlo; se abre el acceso al Mundo 3: Costa de las Mareas (próximamente)',
+      'Escenas de entrada, del Guardián y de cierre; música y sonido del capítulo',
+    ],
+    improved: [],
+    fixed: [],
+  },
+  {
     id: 'audio',
     title: 'Sonido del reino',
     version: '0.1.0 · sin publicar',

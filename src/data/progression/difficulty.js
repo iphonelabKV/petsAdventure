@@ -54,6 +54,15 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Desafiante', stars: 3,
     enemyHp: 1.1, enemyDamage: 1.05, enemySpeed: 1.07, aggroRange: 1.15, telegraphMs: 0.9, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
   },
+  /**
+   * Mundo 2 · Nivel 6 — paquete 06 (42/100 de la campaña). Respecto del nivel 5
+   * (`moonpath`): vida ×1,12, daño ×1,08, velocidad ×1,03 (sin acumular). Los
+   * avisos casi no se acortan: el jefe necesita ≥ 0,8 s.
+   */
+  ancientTree: {
+    label: 'Desafiante', stars: 3,
+    enemyHp: 1.23, enemyDamage: 1.13, enemySpeed: 1.1, aggroRange: 1.15, telegraphMs: 0.97, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

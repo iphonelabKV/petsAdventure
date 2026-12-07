@@ -1,0 +1,134 @@
+{
+ "frames": {
+  "guardian_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 248,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 210
+   }
+  },
+  "guardian_attack": {
+   "frame": {
+    "x": 252,
+    "y": 2,
+    "w": 248,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 210
+   }
+  },
+  "guardian_slam": {
+   "frame": {
+    "x": 502,
+    "y": 2,
+    "w": 248,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 210
+   }
+  },
+  "guardian_cast": {
+   "frame": {
+    "x": 752,
+    "y": 2,
+    "w": 248,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 210
+   }
+  },
+  "guardian_hurt": {
+   "frame": {
+    "x": 1002,
+    "y": 2,
+    "w": 248,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 210
+   }
+  },
+  "guardian_purified": {
+   "frame": {
+    "x": 1252,
+    "y": 2,
+    "w": 248,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 210
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1502,
+   "h": 214
+  },
+  "scale": "1"
+ }
+}

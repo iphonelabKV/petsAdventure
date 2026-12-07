@@ -1,5 +1,5 @@
 import { TILE_SIZE, DEPTH } from '../core/constants.js';
-import { TILE_ART, ATLASES, ART_SCALE, hasArt, addArtImage, objectArt } from '../data/art/artAssets.js';
+import { TILE_ART, ATLASES, ART_SCALE, FX_ANIMATIONS, hasArt, addArtImage, objectArt } from '../data/art/artAssets.js';
 import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { SOLID_KIND, setGateOpen } from './LevelBuilder.js';
 import { burst } from '../factories/EffectFactory.js';
@@ -231,9 +231,13 @@ export default class MechanismSystem {
     lever.on = on;
     if (lever.def.art) {
       if (on) lever.sprite.clearTint();
-      if (on && lever.def.conductor && this.scene.anims.exists(fxAnimKey('conductor')) && !lever.glow) {
-        lever.glow = this.scene.add.sprite(lever.x, lever.y - 14, ATLASES.L5_OBJECTS.key, 'conductor_0')
-          .setScale(ART_SCALE * 0.35).setAlpha(0.85).setDepth(DEPTH.DECOR + 1).play(fxAnimKey('conductor'));
+      // Brillo al encenderse: el del cristal conductor o el que pida la palanca (`glow`, FX_ANIMATIONS).
+      const glowId = lever.def.conductor ? 'conductor' : lever.def.glow;
+      const fx = glowId && FX_ANIMATIONS[glowId];
+      if (on && fx && this.scene.anims.exists(fxAnimKey(glowId)) && !lever.glow) {
+        const big = glowId !== 'conductor';
+        lever.glow = this.scene.add.sprite(lever.x, lever.y - (big ? 12 : 14), fx.atlas, `${fx.prefix}0`)
+          .setScale(ART_SCALE * (big ? 0.45 : 0.35)).setAlpha(0.85).setDepth(DEPTH.DECOR + 1).play(fxAnimKey(glowId));
       }
     } else {
       lever.sprite.setFlipX(on);

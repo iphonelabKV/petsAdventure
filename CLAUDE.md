@@ -576,8 +576,11 @@ Cuando leas este archivo, hacé lo siguiente:
 - **Sistema de audio: integrado** (ver `docs/ACTUALIZACION_06_AUDIO.md`): `AudioManager` único,
   música por mundo y jefe, ambientes, efectos por evento, cinemáticas, ajustes (tecla O) y silencio
   guardados, botón del portal. Los niveles 1–5 tienen sonido.
-- Próximo paso: Nivel 6 (El Árbol Ancestral, jefe del Mundo 2) o Fase 4, sólo tras validación del usuario.
-  **No iniciar el nivel 6 sin autorización.**
+- **Mundo 2 · Nivel 6 — El Árbol Ancestral: integrado** (ver `docs/ACTUALIZACION_07_ARBOL.md`):
+  tema `ancientTree`, 6 enemigos, jefe Guardián de las Raíces (3 fases), 3 núcleos, Fragmento del
+  Equilibrio. **Mundo 2 completo**; el Mundo 3 queda desbloqueado como "próximamente".
+- Próximo paso: Nivel 7 (Mundo 3) o Fase 4, sólo tras validación del usuario.
+  **No iniciar el nivel 7 ni el compañero autónomo sin autorización.**
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
@@ -598,7 +601,8 @@ Cuando leas este archivo, hacé lo siguiente:
 - **Jumper Wire Estanito es el más fuerte** (espada ≈ +25 % DPS sobre la siguiente, mejor salto).
   Evolución eléctrica prevista en datos (`implemented: false`); su primer poder, `thunderBolt`
   (`SECONDARY_WEAPONS`), ya funciona tras completar `world2-level1`.
-- Jefes nuevos reutilizan `ScarecrowBoss` vía `BOSS_CLASSES` + datos (`art`, `summonType`, `projectile`).
+- Jefes nuevos reutilizan `ScarecrowBoss` vía `BOSS_CLASSES` + datos (`art`, `summonType`, `projectile`,
+  `defeatFx`, `fx.warning`/`fx.shockwave`). Las plataformas de un arena dejan libre el alto del jefe.
 - Palancas con `group` abren sus `gates` cuando todas están activas. Un tema puede traer su fondo
   propio (`background.base`). Escenas por nivel: `cutscenes.intro` / `beforeBoss` / `after`.
 - Variantes de enemigo por comportamiento: `enemies[].pattern` elige otro patrón de la misma especie.

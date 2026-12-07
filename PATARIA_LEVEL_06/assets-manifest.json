@@ -1,0 +1,152 @@
+[
+  {
+    "path": "assets/backgrounds/arena.png",
+    "width": 1536,
+    "height": 385,
+    "mode": "RGB",
+    "role": "background_crop"
+  },
+  {
+    "path": "assets/backgrounds/corazon.png",
+    "width": 755,
+    "height": 373,
+    "mode": "RGB",
+    "role": "background_crop"
+  },
+  {
+    "path": "assets/backgrounds/raices.png",
+    "width": 759,
+    "height": 404,
+    "mode": "RGB",
+    "role": "background_crop"
+  },
+  {
+    "path": "assets/frames_review/boss.png",
+    "width": 890,
+    "height": 626,
+    "mode": "RGB",
+    "role": "crop_review"
+  },
+  {
+    "path": "assets/frames_review/enemies.png",
+    "width": 623,
+    "height": 626,
+    "mode": "RGB",
+    "role": "crop_review"
+  },
+  {
+    "path": "assets/frames_review/terrain.png",
+    "width": 759,
+    "height": 375,
+    "mode": "RGB",
+    "role": "crop_review"
+  },
+  {
+    "path": "assets/frames_review/terrain_alt.png",
+    "width": 757,
+    "height": 404,
+    "mode": "RGB",
+    "role": "crop_review"
+  },
+  {
+    "path": "assets/fx/core_pulse.png",
+    "width": 768,
+    "height": 128,
+    "mode": "RGBA",
+    "role": "spritesheet_rgba",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 10
+  },
+  {
+    "path": "assets/fx/corruption_orb.png",
+    "width": 768,
+    "height": 128,
+    "mode": "RGBA",
+    "role": "spritesheet_rgba",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 10
+  },
+  {
+    "path": "assets/fx/purify.png",
+    "width": 768,
+    "height": 128,
+    "mode": "RGBA",
+    "role": "spritesheet_rgba",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 10
+  },
+  {
+    "path": "assets/fx/root_strike.png",
+    "width": 768,
+    "height": 128,
+    "mode": "RGBA",
+    "role": "spritesheet_rgba",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 10
+  },
+  {
+    "path": "assets/fx/root_warning.png",
+    "width": 768,
+    "height": 128,
+    "mode": "RGBA",
+    "role": "spritesheet_rgba",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 10
+  },
+  {
+    "path": "assets/fx/shockwave.png",
+    "width": 768,
+    "height": 128,
+    "mode": "RGBA",
+    "role": "spritesheet_rgba",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 10
+  },
+  {
+    "path": "assets/source/sheet_01.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "role": "reference_only"
+  },
+  {
+    "path": "assets/source/sheet_02.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "role": "reference_only"
+  },
+  {
+    "path": "assets/source/sheet_03.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "role": "reference_only"
+  },
+  {
+    "path": "assets/source/sheet_04.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "role": "reference_only"
+  },
+  {
+    "path": "references/concepto_NO_PUBLICAR.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "role": "reference_only"
+  }
+]

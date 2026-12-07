@@ -180,6 +180,8 @@ export default class ScarecrowBoss extends Enemy {
       });
       this.pending.jump = jump;
       this.#previewLanding(jump.landX, phase.slam.waveWidth, ms);
+      // Aviso animado del paquete del jefe (datos: `fx.warning`), mientras dura el aviso.
+      this.manager?.playFx(this.type.fx?.warning, jump.landX, this.body.bottom, { originY: 1, scale: 0.45, ms });
     } else if (kind === 'swipe') {
       this.pending.dir = sign(target.x - this.x);
       this.telegraph(ms, 'flash');
@@ -241,7 +243,7 @@ export default class ScarecrowBoss extends Enemy {
       if (p.airborne && this.onGround) {
         this.setVelocity(0, 0);
         const s = this.phase.slam;
-        this.manager?.spawnShockwave({ x: this.x, w: s.waveWidth, groundY: this.body.bottom, ms: s.waveMs });
+        this.manager?.spawnShockwave({ x: this.x, w: s.waveWidth, groundY: this.body.bottom, ms: s.waveMs, fx: this.type.fx?.shockwave });
         this.scene.cameras.main.shake(160, 0.006);
         this.pending = null;
         return this.queue.length ? 'combo' : 'recover';

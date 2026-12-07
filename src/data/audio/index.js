@@ -142,6 +142,8 @@ export const CUTSCENE_MUSIC = Object.freeze({
   after_1_3: 'cinematic_hope',
   after_2_1: 'cinematic_hope',
   after_2_2: 'cinematic_hope',
+  before_guardian_2_3: 'cinematic_sad',
+  after_2_3: 'cinematic_hope',
 });
 
 /**
@@ -157,7 +159,7 @@ export const LEVEL_AUDIO = Object.freeze({
   'world1-level3': { music: 'villa_patitas', ambience: 'mill', steps: 'wood', boss: 'boss_1' },
   'world2-level1': { music: 'bosque_susurros', ambience: 'forest', steps: 'grass', boss: 'boss_2' },
   'world2-level2': { music: 'bosque_susurros', ambience: 'forest', steps: 'grass', boss: 'boss_2' },
-  'world2-level3': { music: 'bosque_susurros', ambience: 'forest', steps: 'grass', boss: 'boss_2' },
+  'world2-level3': { music: 'bosque_susurros', ambience: 'forest', steps: 'wood', boss: 'boss_2' },
   'world3-level1': { music: 'costa_mareas', ambience: 'waves', steps: 'sand' },
   'world3-level2': { music: 'costa_mareas', ambience: 'waves', steps: 'sand' },
   'world3-level3': { music: 'costa_mareas', ambience: 'waves', steps: 'wood', boss: 'boss_3' },

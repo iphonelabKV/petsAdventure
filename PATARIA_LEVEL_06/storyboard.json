@@ -1,0 +1,52 @@
+[
+  {
+    "id": "intro06",
+    "background": "assets/backgrounds/raices.png",
+    "lines": [
+      {
+        "speaker": "Manchis",
+        "text": "Liria tenía razón. El árbol todavía respira, pero sus raíces están enfermas."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Restauraremos sus tres núcleos. No dejemos que la oscuridad nos separe."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "La Esmeralda reacciona. El segundo fragmento está cerca."
+      }
+    ]
+  },
+  {
+    "id": "preboss06",
+    "background": "assets/backgrounds/corazon.png",
+    "lines": [
+      {
+        "speaker": "Zulu",
+        "text": "Los núcleos están activos. La corrupción se concentra en el guardián."
+      },
+      {
+        "speaker": "Alma",
+        "text": "Liberémoslo. Este bosque necesita su protector."
+      }
+    ]
+  },
+  {
+    "id": "outro06",
+    "background": "assets/backgrounds/corazon.png",
+    "lines": [
+      {
+        "speaker": "Guardián de las Raíces",
+        "text": "La Gran Huella vuelve a latir. Lleven el Fragmento del Equilibrio hacia la costa. Las mareas ya no obedecen a la luna."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Dos fragmentos. Todavía hay mucho reino por salvar."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Nuestro próximo destino: la Costa de las Mareas."
+      }
+    ]
+  }
+]

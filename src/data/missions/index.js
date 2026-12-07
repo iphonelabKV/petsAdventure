@@ -104,6 +104,28 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 155, coins: 75, items: { stormCore: 1 } },
   },
+
+  /**
+   * Mundo 2 · Nivel 6 — El Árbol Ancestral (paquete 06). La purificación es el
+   * resultado de vencer al Guardián (no es una misión aparte). El fragmento se
+   * entrega una sola vez (ProgressionSystem no repite recompensas).
+   */
+  'world2-level3': {
+    main: [
+      { id: 'vitality', type: 'activate', target: 'vitalityCore', count: 3, text: 'Restaurá los 3 núcleos de vitalidad', short: 'Núcleos' },
+      { id: 'guardian', type: 'defeat', target: 'boss:rootGuardian', count: 1, text: 'Purificá al Guardián de las Raíces', short: 'Guardián' },
+      { id: 'balanceFragment', type: 'collect', target: 'balanceFragment', count: 1, text: 'Recuperá el Fragmento del Equilibrio', short: 'Fragmento' },
+    ],
+    secondary: [
+      { id: 'ancientSeeds', type: 'collect', target: 'ancientSeed', count: 3, text: 'Juntá las 3 semillas ancestrales', short: 'Semillas', reward: { xp: 60, coins: 30 } },
+      { id: 'rescues', type: 'rescue', target: 'animal', count: 2, text: 'Rescatá a los 2 animales atrapados', short: 'Rescates', reward: { xp: 60, coins: 30 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 3, text: 'Encontrá las 3 huellas doradas', short: 'Huellas', reward: { xp: 70, coins: 30 } },
+      { id: 'coins', type: 'collect', target: 'coin', count: 100, text: 'Juntá 100 monedas', short: 'Monedas', reward: { xp: 55, coins: 25 } },
+      { id: 'secrets', type: 'reach', target: 'secret', count: 2, text: 'Descubrí el mirador y la raíz secreta', short: 'Secretos', reward: { xp: 65, coins: 30 } },
+      { id: 'guardianFlawless', type: 'defeat', target: 'boss:rootGuardian', count: 1, failOn: 'bossDamage', text: 'Purificá al Guardián sin recibir daño', short: 'Guardián sin daño', reward: { xp: 110, coins: 50 } },
+    ],
+    completionReward: { xp: 175, coins: 85, items: { balanceFragment: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */

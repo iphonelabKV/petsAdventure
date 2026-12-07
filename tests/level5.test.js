@@ -42,7 +42,7 @@ describe('Nivel 5 (Mundo 2 · 2) — Sendero Encantado II', () => {
     expect(entry.name).toBe('Sendero Encantado II');
     expect(LEVEL_SEQUENCE.find((l) => l.id === 'world2-level1').name).toBe('Sendero Encantado');
     expect(requirementsOf('world2-level2')).toEqual(['world2-level1']);
-    expect(LEVEL_SEQUENCE.find((l) => l.id === 'world2-level3').levelDataId).toBeNull();
+    expect(requirementsOf('world2-level3')).toEqual(['world2-level2']);
     Object.values(entry.cutscenes).forEach((id) => expect(CUTSCENES[id], id).toBeTruthy());
   });
 
@@ -143,7 +143,7 @@ describe('Nivel 5 (Mundo 2 · 2) — Sendero Encantado II', () => {
     Object.values(LEVEL_THEMES.moonpath.objects).filter((o) => o.atlas === ATLASES.L5_OBJECTS.key)
       .forEach(({ frame }) => expect(objects.has(frame), frame).toBe(true));
     expect(Object.values(IMAGES).some((img) => img.key === LEVEL_THEMES.moonpath.background.base)).toBe(true);
-    Object.values(FX_ANIMATIONS).forEach(({ prefix, frames: n }) => {
+    Object.values(FX_ANIMATIONS).filter((fx) => fx.atlas === ATLASES.L5_OBJECTS.key).forEach(({ prefix, frames: n }) => {
       for (let i = 0; i < n; i++) expect(objects.has(`${prefix}${i}`), `${prefix}${i}`).toBe(true);
     });
     const liria = BOSS_TYPES.liria;

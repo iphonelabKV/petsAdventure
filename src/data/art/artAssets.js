@@ -17,6 +17,7 @@ const L2 = 'assets/world1/level2';
 const L3 = 'assets/world1/level3';
 const L4 = 'assets/world2/level4';
 const L5 = 'assets/world2/level5';
+const L6 = 'assets/world2/level6';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -40,6 +41,10 @@ export const ATLASES = Object.freeze({
   // Paquete 05 — Mundo 2, nivel 5 (scripts/art/prepare-level5.mjs). Enemigos y terreno: los del 04.
   L5_BOSS: { key: 'art-l5-boss', image: `${L5}/boss.png`, json: `${L5}/boss.json` },
   L5_OBJECTS: { key: 'art-l5-objects', image: `${L5}/objects.png`, json: `${L5}/objects.json` },
+  // Paquete 06 — Mundo 2, nivel 6 (scripts/art/prepare-level6.mjs). Terreno: el del 04.
+  L6_ENEMIES: { key: 'art-l6-enemies', image: `${L6}/enemies.png`, json: `${L6}/enemies.json` },
+  L6_BOSS: { key: 'art-l6-boss', image: `${L6}/boss.png`, json: `${L6}/boss.json` },
+  L6_OBJECTS: { key: 'art-l6-objects', image: `${L6}/objects.png`, json: `${L6}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
@@ -48,6 +53,7 @@ export const JSON_FILES = Object.freeze({
   L3_MANIFEST: { key: 'art-l3-manifest', path: `${L3}/level3-manifest.json` },
   L4_MANIFEST: { key: 'art-l4-manifest', path: `${L4}/level4-manifest.json` },
   L5_MANIFEST: { key: 'art-l5-manifest', path: `${L5}/level5-manifest.json` },
+  L6_MANIFEST: { key: 'art-l6-manifest', path: `${L6}/level6-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -65,6 +71,7 @@ export const ENEMY_PACKS = Object.freeze({
   l2: { atlas: ATLASES.L2_ENEMIES, manifest: JSON_FILES.L2_MANIFEST },
   l3: { atlas: ATLASES.L3_ENEMIES, manifest: JSON_FILES.L3_MANIFEST },
   l4: { atlas: ATLASES.L4_ENEMIES, manifest: JSON_FILES.L4_MANIFEST },
+  l6: { atlas: ATLASES.L6_ENEMIES, manifest: JSON_FILES.L6_MANIFEST },
 });
 
 /** Pivote de pies de una especie según su paquete. */
@@ -124,6 +131,12 @@ export const IMAGES = Object.freeze({
   CUTSCENE_LUNAR_PATH: { key: 'art-cutscene-lunar-path', path: `${L5}/cutscene_07_path.webp` },
   CUTSCENE_LUNAR_LIRIA: { key: 'art-cutscene-lunar-liria', path: `${L5}/cutscene_08_liria.webp` },
   CUTSCENE_LUNAR_DAWN: { key: 'art-cutscene-lunar-dawn', path: `${L5}/cutscene_09_dawn.webp` },
+  // Paquete 06
+  BG_ROOTS: { key: 'art-l6-bg-roots', path: `${L6}/bg_roots.webp` },
+  BG_HEART: { key: 'art-l6-bg-heart', path: `${L6}/bg_heart.webp` },
+  CUTSCENE_TREE_ROOTS: { key: 'art-cutscene-tree-roots', path: `${L6}/cutscene_10_roots.webp` },
+  CUTSCENE_TREE_GUARDIAN: { key: 'art-cutscene-tree-guardian', path: `${L6}/cutscene_11_guardian.webp` },
+  CUTSCENE_TREE_BALANCE: { key: 'art-cutscene-tree-balance', path: `${L6}/cutscene_12_balance.webp` },
 });
 
 /**
@@ -273,6 +286,26 @@ THEMES.moonpath = {
   /** Santuario aéreo: el mismo fondo, oscurecido por el nivel (`tint`) para leer a Liria. */
   backdrops: { sky: IMAGES.BG_LUNAR.key },
 };
+
+/**
+ * Nivel 2-3 (nivel 6) — El Árbol Ancestral (paquete 06): terreno del bosque
+ * (04), fondo de raíces, núcleos de vitalidad (`vitalityCore`), cristal
+ * conductor del 05 y la puerta del árbol. El corazón (arena) usa su propio fondo.
+ */
+const L6_OBJ = (frame, scale = 1, origin = [0.5, 1]) => ({ atlas: ATLASES.L6_OBJECTS.key, frame, scale, origin });
+THEMES.ancientTree = {
+  ...THEMES.forest,
+  objects: {
+    ...THEMES.forest.objects,
+    door: L6_OBJ('tree_door', 0.85),
+    checkpoint: L6_OBJ('rune_stone', 1),
+    vitalityCore: L6_OBJ('vitality_core', 0.75),
+    conductor: L5_OBJ('conductor_crystal', 0.8),
+    fan: L5_OBJ('wind_vent'),
+  },
+  background: { base: IMAGES.BG_ROOTS.key },
+  backdrops: { heart: IMAGES.BG_HEART.key },
+};
 export const LEVEL_THEMES = Object.freeze(THEMES);
 
 /**
@@ -284,6 +317,13 @@ export const FX_ANIMATIONS = Object.freeze({
   reflect: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'reflect_', frames: 6, fps: 12, repeat: 0 },
   wind: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'wind_', frames: 6, fps: 10, repeat: -1 },
   conductor: { atlas: ATLASES.L5_OBJECTS.key, prefix: 'conductor_', frames: 6, fps: 8, repeat: -1 },
+  // Paquete 06 (los tiempos de daño los decide el juego, no los fps).
+  corePulse: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'core_pulse_', frames: 6, fps: 8, repeat: -1 },
+  purify: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'purify_', frames: 6, fps: 10, repeat: 0 },
+  shockwave: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'shockwave_', frames: 6, fps: 12, repeat: 0 },
+  rootWarning: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'root_warning_', frames: 6, fps: 10, repeat: -1 },
+  rootStrike: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'root_strike_', frames: 6, fps: 12, repeat: 0 },
+  corruptionOrb: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'corruption_orb_', frames: 6, fps: 10, repeat: -1 },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -310,6 +350,9 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   crystal: { atlas: ATLASES.L4_OBJECTS.key, frame: 'spirit_crystal', height: 16, color: 0x8ef0ff },
   /** Paquete 05: núcleo de la tormenta (cuadro del efecto conductor). */
   stormCore: { atlas: ATLASES.L5_OBJECTS.key, frame: 'conductor_0', height: 18, color: 0x9ffcff },
+  /** Paquete 06: semilla ancestral y Fragmento del Equilibrio (2.º fragmento de la Gran Huella). */
+  ancientSeed: { atlas: ATLASES.L6_OBJECTS.key, frame: 'ancient_seed', height: 12, color: 0xffe066 },
+  balanceFragment: { atlas: ATLASES.L6_OBJECTS.key, frame: 'balance_fragment', height: 18, color: 0xffb347 },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

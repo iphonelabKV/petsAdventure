@@ -1,0 +1,418 @@
+{
+  "generatedBy": "scripts/art/prepare-level6.mjs",
+  "zoom": 3,
+  "sources": {
+    "PATARIA_LEVEL_06/assets/frames_review/enemies.png": "957d194b6b1b6d01b0206ec8f62c57f380f82dc3af85f4b156ff7fb83d5acdab",
+    "PATARIA_LEVEL_06/assets/frames_review/boss.png": "5f406df4da68cd806ab9e15c45efca5d3150f28c3240b6420b6591882a1c0675",
+    "PATARIA_LEVEL_06/assets/frames_review/terrain.png": "4a42278e444bcf7aebbe503e134b2c193e605a992193475004c689396ef13524",
+    "PATARIA_LEVEL_06/assets/frames_review/terrain_alt.png": "ca62380c0533e77bd747808c866f8ffd802a04362345b4bd0f81f191c5a0daca",
+    "PATARIA_LEVEL_06/assets/fx/shockwave.png": "05bd5b5e32bae09d09f15b72d093480b93e2f5e7235cdadc8b1d008018345617",
+    "PATARIA_LEVEL_06/assets/fx/corruption_orb.png": "ac4cd6c51731606b92e4d60aa661f525e83be069d71facd10f8fcc4664d6a6b3",
+    "PATARIA_LEVEL_06/assets/fx/root_warning.png": "fa7748fa396b7673b8c717aa545aa3e4aaf90db7667e1081a55dcbdeb71fe0a2",
+    "PATARIA_LEVEL_06/assets/fx/purify.png": "cce79aa31ae25d7f6f8ee672d49eb6ec2e93f8e18275bb2d4048d2fdc71bee6a",
+    "PATARIA_LEVEL_06/assets/fx/core_pulse.png": "cce79aa31ae25d7f6f8ee672d49eb6ec2e93f8e18275bb2d4048d2fdc71bee6a",
+    "PATARIA_LEVEL_06/assets/fx/root_strike.png": "a4023eb014cb7c77e5da3165384b7e8ce27e1d468326678023b0737400397d4d",
+    "PATARIA_LEVEL_06/assets/backgrounds/raices.png": "158592bfe0326e88c555200a2a6ad7f26b1543269adefc72bd836e3846a2db2a",
+    "PATARIA_LEVEL_06/assets/backgrounds/corazon.png": "e9d019daacf00598177f06bd60680a469b10a52ddc2dccafb063e00630acd127",
+    "PATARIA_LEVEL_06/assets/backgrounds/arena.png": "db9cecd96a492946151983d0ee608d01a8a3c5904c5789af907988c949212f22",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world2/level6/enemies.png",
+      "json": "assets/world2/level6/enemies.json",
+      "size": {
+        "w": 2037,
+        "h": 127
+      },
+      "frames": 24
+    },
+    "boss": {
+      "image": "assets/world2/level6/boss.png",
+      "json": "assets/world2/level6/boss.json",
+      "size": {
+        "w": 1502,
+        "h": 214
+      },
+      "frames": 6
+    },
+    "objects": {
+      "image": "assets/world2/level6/objects.png",
+      "json": "assets/world2/level6/objects.json",
+      "size": {
+        "w": 1982,
+        "h": 526
+      },
+      "frames": 57
+    }
+  },
+  "images": {
+    "bg_roots": {
+      "path": "assets/world2/level6/bg_roots.webp",
+      "size": [
+        1932,
+        1028
+      ],
+      "upscale": 2.55
+    },
+    "bg_heart": {
+      "path": "assets/world2/level6/bg_heart.webp",
+      "size": [
+        3456,
+        866
+      ],
+      "upscale": 2.25
+    },
+    "cutscene_10_roots": {
+      "path": "assets/world2/level6/cutscene_10_roots.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_11_guardian": {
+      "path": "assets/world2/level6/cutscene_11_guardian.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_12_balance": {
+      "path": "assets/world2/level6/cutscene_12_balance.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "enemies": {
+    "corruptedRoot": {
+      "cell": {
+        "w": 80,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5625,
+        "y": 0.9615
+      },
+      "scale": 0.5952,
+      "frames": [
+        "idle",
+        "walk",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "sleepShroom": {
+      "cell": {
+        "w": 93,
+        "h": 51
+      },
+      "pivot": {
+        "x": 0.4086,
+        "y": 0.9608
+      },
+      "scale": 0.6154,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "runeBeetle": {
+      "cell": {
+        "w": 81,
+        "h": 51
+      },
+      "pivot": {
+        "x": 0.4691,
+        "y": 0.9608
+      },
+      "scale": 0.6462,
+      "frames": [
+        "idle",
+        "walk",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "vineTrap": {
+      "cell": {
+        "w": 80,
+        "h": 59
+      },
+      "pivot": {
+        "x": 0.5125,
+        "y": 0.9661
+      },
+      "scale": 0.6279,
+      "frames": [
+        "idle",
+        "telegraph",
+        "attack_0",
+        "attack"
+      ]
+    },
+    "forestSpirit": {
+      "cell": {
+        "w": 71,
+        "h": 46
+      },
+      "pivot": {
+        "x": 0.5915,
+        "y": 0.9565
+      },
+      "scale": 0.557,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "treeGuard": {
+      "cell": {
+        "w": 110,
+        "h": 75
+      },
+      "pivot": {
+        "x": 0.4545,
+        "y": 0.9733
+      },
+      "scale": 0.6486,
+      "frames": [
+        "idle",
+        "telegraph",
+        "walk",
+        "attack"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 248,
+      "h": 210
+    },
+    "pivot": {
+      "x": 0.4597,
+      "y": 0.9905
+    },
+    "scale": 0.751,
+    "frames": [
+      "idle",
+      "attack",
+      "slam",
+      "cast",
+      "hurt",
+      "purified"
+    ]
+  },
+  "objects": {
+    "vitality_core": {
+      "group": "props",
+      "size": [
+        159,
+        96
+      ]
+    },
+    "ancient_seed": {
+      "group": "props",
+      "size": [
+        44,
+        40
+      ]
+    },
+    "balance_fragment": {
+      "group": "props",
+      "size": [
+        47,
+        50
+      ]
+    },
+    "tree_door": {
+      "group": "props",
+      "size": [
+        279,
+        200
+      ]
+    },
+    "crystal_blue": {
+      "group": "props",
+      "size": [
+        54,
+        56
+      ]
+    },
+    "roots_arch": {
+      "group": "props",
+      "size": [
+        165,
+        96
+      ]
+    },
+    "tree_stump": {
+      "group": "props",
+      "size": [
+        119,
+        60
+      ]
+    },
+    "hanging_vines": {
+      "group": "props",
+      "size": [
+        123,
+        80
+      ]
+    },
+    "rune_pillar": {
+      "group": "props",
+      "size": [
+        36,
+        84
+      ]
+    },
+    "rune_stone": {
+      "group": "props",
+      "size": [
+        60,
+        50
+      ]
+    },
+    "mossy_rock": {
+      "group": "props",
+      "size": [
+        66,
+        34
+      ]
+    },
+    "shroom_purple": {
+      "group": "props",
+      "size": [
+        67,
+        56
+      ]
+    },
+    "flower_blue": {
+      "group": "props",
+      "size": [
+        39,
+        36
+      ]
+    },
+    "flower_purple": {
+      "group": "props",
+      "size": [
+        57,
+        48
+      ]
+    },
+    "thorn_vine": {
+      "group": "props",
+      "size": [
+        174,
+        50
+      ]
+    },
+    "rope_bridge": {
+      "group": "props",
+      "size": [
+        197,
+        56
+      ]
+    },
+    "twisted_tree": {
+      "group": "props",
+      "size": [
+        112,
+        110
+      ]
+    },
+    "tree_trunk": {
+      "group": "props",
+      "size": [
+        94,
+        100
+      ]
+    },
+    "root_branch": {
+      "group": "props",
+      "size": [
+        237,
+        70
+      ]
+    },
+    "ferns_teal": {
+      "group": "props",
+      "size": [
+        55,
+        36
+      ]
+    },
+    "crystal_rock": {
+      "group": "props",
+      "size": [
+        81,
+        60
+      ]
+    },
+    "shockwave": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "corruption_orb": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "root_warning": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "purify": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "core_pulse": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "root_strike": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    }
+  },
+  "notes": [
+    "Fondos: recortes de baja resolución agrandados ×2,25–2,55 (sin deformar); conviene reemplazarlos por capas nativas.",
+    "references/concepto_NO_PUBLICAR.png y assets/source no se usan ni se publican."
+  ]
+}

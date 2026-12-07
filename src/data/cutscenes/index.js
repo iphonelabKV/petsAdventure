@@ -29,6 +29,10 @@ const IMAGE_KEYS = Object.freeze({
   'cutscenes/07_path.png': IMAGES.CUTSCENE_LUNAR_PATH.key,
   'cutscenes/08_liria.png': IMAGES.CUTSCENE_LUNAR_LIRIA.key,
   'cutscenes/09_dawn.png': IMAGES.CUTSCENE_LUNAR_DAWN.key,
+  // Paquete 06: fondos del árbol + Guardián + las 7 mascotas (scripts/art/prepare-level6.mjs).
+  'cutscenes/10_roots.png': IMAGES.CUTSCENE_TREE_ROOTS.key,
+  'cutscenes/11_guardian.png': IMAGES.CUTSCENE_TREE_GUARDIAN.key,
+  'cutscenes/12_balance.png': IMAGES.CUTSCENE_TREE_BALANCE.key,
 });
 
 export const CUTSCENES = Object.freeze(Object.fromEntries(

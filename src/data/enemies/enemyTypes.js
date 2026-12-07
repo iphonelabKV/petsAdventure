@@ -579,6 +579,189 @@ export const ENEMY_TYPES = Object.freeze({
       elite: { movement: { id: 'hover', params: { radius: 18, chase: 80, leash: 140 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 1900, speed: 230, durationMs: 500, telegraphMs: 480, recoverMs: 420, chain: 2 } }] },
     },
   },
+
+  // ─── Paquete 06 — El Árbol Ancestral (atlas l6; 4 poses por especie) ──
+  // Avisos ≥ 0,8 s y pausas largas: amenazas legibles para el 42/100.
+
+  /** Raíz corrompida: patrulla y carga corta con aviso; queda expuesta al terminar. */
+  corruptedRoot: {
+    id: 'corruptedRoot',
+    pack: 'l6',
+    name: 'Raíz corrompida',
+    gravity: true,
+    body: { width: 16, height: 13 },
+    displayHeight: 17,
+    speed: 30,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['idle'], fps: 1 },
+      move: { frames: ['idle', 'walk'], fps: 5 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['walk'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2600, speed: 200, durationMs: 420, telegraphMs: 820, recoverMs: 1000 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 80, cooldownMs: 2300, speed: 215, durationMs: 450, telegraphMs: 800, recoverMs: 950 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 85, cooldownMs: 2100, speed: 225, durationMs: 460, telegraphMs: 800, recoverMs: 900 } }] },
+    },
+  },
+
+  /** Hongo somnífero: quieto; esporas lentas cada ~3 s. */
+  sleepShroom: {
+    id: 'sleepShroom',
+    pack: 'l6',
+    name: 'Hongo somnífero',
+    gravity: true,
+    body: { width: 14, height: 14 },
+    displayHeight: 17,
+    speed: 0,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['idle_0', 'idle_1'], fps: 2 },
+      move: { frames: ['idle_0', 'idle_1'], fps: 2 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['idle_1'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'shoot', params: { range: 150, cooldownMs: 3000, speed: 70, telegraphMs: 850, recoverMs: 600, projectile: 'sleepSpore' } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 160 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 2700, speed: 78, telegraphMs: 820, recoverMs: 550, projectile: 'sleepSpore' } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 170 } }, attacks: [{ id: 'shoot', params: { range: 170, cooldownMs: 2500, speed: 82, telegraphMs: 800, recoverMs: 550, projectile: 'sleepSpore' } }] },
+    },
+  },
+
+  /** Escarabajo rúnico: caparazón frontal; embiste y queda expuesto en la pausa (o por detrás). */
+  runeBeetle: {
+    id: 'runeBeetle',
+    pack: 'l6',
+    name: 'Escarabajo rúnico',
+    armor: 'front',
+    gravity: true,
+    body: { width: 18, height: 11 },
+    displayHeight: 14,
+    speed: 26,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['idle'], fps: 1 },
+      move: { frames: ['idle', 'walk'], fps: 5 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['idle'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 90, cooldownMs: 2800, speed: 230, durationMs: 520, telegraphMs: 850, recoverMs: 1400 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 95, cooldownMs: 2500, speed: 240, durationMs: 540, telegraphMs: 820, recoverMs: 1300 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 100, cooldownMs: 2300, speed: 250, durationMs: 560, telegraphMs: 800, recoverMs: 1250 } }] },
+    },
+  },
+
+  /** Enredadera trampa: escondida en su lugar; avisa en el suelo y muerde (alcance fijo). */
+  vineTrap: {
+    id: 'vineTrap',
+    pack: 'l6',
+    name: 'Enredadera trampa',
+    gravity: true,
+    body: { width: 14, height: 16 },
+    displayHeight: 19,
+    speed: 0,
+    damage: 1,
+    stompable: false,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['idle'], fps: 1 },
+      move: { frames: ['idle'], fps: 1 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack_0', 'attack'], fps: 6 },
+      recover: { frames: ['idle'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'burrow', params: { hiddenMs: 1800, warnMs: 850, upMs: 1400, follow: 0, range: 70 } }, attacks: [] },
+      veteran: { movement: { id: 'burrow', params: { hiddenMs: 1600, warnMs: 820, upMs: 1400, follow: 0, range: 80 } }, attacks: [] },
+      // Élite: al asomar lanza un terrón espinoso (aviso largo).
+      elite: {
+        movement: { id: 'burrow', params: { hiddenMs: 1500, warnMs: 800, upMs: 1500, follow: 0, range: 80 } },
+        attacks: [{ id: 'throw', params: { range: 130, cooldownMs: 2400, telegraphMs: 820, recoverMs: 600, projectile: 'clod', count: 1 } }],
+      },
+    },
+  },
+
+  /** Espíritu del bosque: flota y lanza un orbe lento con pausa larga. */
+  forestSpirit: {
+    id: 'forestSpirit',
+    pack: 'l6',
+    name: 'Espíritu del bosque',
+    gravity: false,
+    body: { width: 11, height: 13 },
+    displayHeight: 15,
+    speed: 18,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: {
+      idle: { frames: ['idle_0', 'idle_1'], fps: 4 },
+      move: { frames: ['idle_0', 'idle_1'], fps: 5 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['idle_1'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 10 } }, attacks: [{ id: 'shoot', params: { range: 150, cooldownMs: 3200, speed: 75, telegraphMs: 850, recoverMs: 700, projectile: 'corruptionOrb' } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 12, chase: 35, leash: 100 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 2900, speed: 82, telegraphMs: 820, recoverMs: 650, projectile: 'corruptionOrb' } }] },
+      elite: { movement: { id: 'hover', params: { radius: 12, chase: 40, leash: 110 } }, attacks: [{ id: 'shoot', params: { range: 170, cooldownMs: 2700, speed: 86, telegraphMs: 800, recoverMs: 650, projectile: 'corruptionOrb' } }] },
+    },
+  },
+
+  /** Guardia del árbol (élite): golpe de suelo muy anunciado y recuperación larga. */
+  treeGuard: {
+    id: 'treeGuard',
+    pack: 'l6',
+    name: 'Guardia del árbol',
+    gravity: true,
+    body: { width: 18, height: 22 },
+    displayHeight: 26,
+    speed: 22,
+    damage: 1,
+    stompable: true,
+    toughness: 3,
+    anims: {
+      idle: { frames: ['idle'], fps: 1 },
+      move: { frames: ['idle', 'walk'], fps: 4 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      land: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['walk'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'hop', params: { range: 55, cooldownMs: 2800, jumpVelocity: 220, telegraphMs: 950, recoverMs: 1600 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'hop', params: { range: 60, cooldownMs: 2600, jumpVelocity: 230, telegraphMs: 900, recoverMs: 1500 } }] },
+      elite: {
+        movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } },
+        attacks: [
+          { id: 'hop', params: { range: 60, cooldownMs: 2600, jumpVelocity: 240, telegraphMs: 900, recoverMs: 1500 } },
+          { id: 'swipe', params: { range: 70, cooldownMs: 3000, speed: 170, durationMs: 380, telegraphMs: 850, recoverMs: 1300 } },
+        ],
+      },
+    },
+  },
 });
 
 /** Minijefes / jefes: entidades con máquina de estados por fases. */
@@ -789,6 +972,79 @@ export const BOSS_TYPES = Object.freeze({
       },
     ],
   },
+
+  /**
+   * Jefe del Mundo 2 · Nivel 6: Guardián de las Raíces (paquete 06). Reutiliza
+   * ScarecrowBoss con datos. Umbrales 65 % y 30 %. Avisos ≥ 0,8 s y núcleo
+   * expuesto (descanso vulnerable) ≥ 2,4 s tras cada secuencia: se le pega
+   * cuerpo a cuerpo a la altura del suelo; no exige electricidad ni reflejo.
+   *  1: golpe de suelo (onda) y raíces que avanzan (`swipe`, con marca).
+   *  2: orbes de corrupción en abanico e invocación limitada (máx. 2 raíces).
+   *  3: combina lo enseñado, de a un ataque por vez, con descanso.
+   * Vida base 24 × mundo 2 (1,35) × nivel 6 (1,23) ≈ 40: 2–4 min con armas.
+   */
+  rootGuardian: {
+    id: 'rootGuardian',
+    name: 'Guardián de las Raíces',
+    title: 'Protector del Árbol Ancestral',
+    rank: 'boss',
+    phaseTitles: { 2: 'la corrupción despierta', 3: '¡el corazón del árbol late!' },
+    defeatText: '¡El Guardián de las Raíces se purifica!',
+    defeatFx: 'purify',
+    // Efectos del paquete 06: aviso bajo el salto y onda al aterrizar (FX_ANIMATIONS).
+    fx: { warning: 'rootWarning', shockwave: 'shockwave' },
+    hp: 32,
+    maxHitDamage: 2,
+    body: { width: 34, height: 40 },
+    scale: 1,
+    displayHeight: 64,
+    handsY: 40,
+    maxSummons: 2,
+    summonType: 'corruptedRoot',
+    projectile: 'corruptionOrb',
+    art: {
+      atlas: 'art-l6-boss',
+      prefix: 'guardian',
+      manifest: 'art-l6-manifest',
+      anims: {
+        idle: { frames: ['idle'], fps: 1, repeat: -1 },
+        walk: { frames: ['attack'], fps: 1, repeat: -1 },
+        windup: { frames: ['cast'], fps: 1, repeat: 0 },
+        attack: { frames: ['slam'], fps: 1, repeat: 0 },
+        hurt: { frames: ['hurt'], fps: 1, repeat: 0 },
+        defeat: { frames: ['hurt', 'purified'], fps: 2, repeat: 0 },
+      },
+    },
+    // Jefe del Mundo 2: más presión que Liria. Embestidas que cruzan el arena y
+    // abanicos desde la fase 1 (no se lo vence de lejos sin moverse); viento en la 3.
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['slam'], ['leaves'], ['swipe', 'slam']],
+        idleMs: 800, windupMs: 900, recoverMs: 2400,
+        slam: { jumpVelocity: 380, waveWidth: 56, waveMs: 450 },
+        swipe: { speed: 260, durationMs: 900 },
+        leaves: { count: 3, spread: 0.25, speed: 110 },
+      },
+      {
+        id: 2, fromHpRatio: 0.65,
+        sequence: [['slam', 'leaves'], ['summon'], ['swipe', 'slam'], ['leaves', 'swipe']],
+        idleMs: 700, windupMs: 900, recoverMs: 2400,
+        slam: { jumpVelocity: 400, waveWidth: 64, waveMs: 460 },
+        swipe: { speed: 280, durationMs: 950 },
+        leaves: { count: 5, spread: 0.22, speed: 120 },
+      },
+      {
+        id: 3, fromHpRatio: 0.3,
+        sequence: [['wind', 'slam'], ['leaves', 'swipe'], ['summon', 'slam', 'leaves'], ['swipe', 'slam']],
+        idleMs: 600, windupMs: 880, recoverMs: 2400,
+        slam: { jumpVelocity: 420, waveWidth: 72, waveMs: 480 },
+        swipe: { speed: 300, durationMs: 1000 },
+        leaves: { count: 6, spread: 0.2, speed: 130 },
+        wind: { force: 300, durationMs: 1200 },
+      },
+    ],
+  },
 });
 
 /** Proyectiles: arte del atlas de objetos del nivel 2 (con respaldo dibujado). */
@@ -806,6 +1062,10 @@ export const PROJECTILES = Object.freeze({
   runeOrb: { id: 'runeOrb', gravity: false, size: 6, color: 0xb48cff, lifeMs: 3200, art: 'fx_orb', atlas: 'art-l4-objects', displayHeight: 7 },
   /** Ráfaga de viento (búho 'gale' y Liria, nivel 5). */
   windGust: { id: 'windGust', gravity: false, size: 8, color: 0x9ffcff, lifeMs: 3000, art: 'wind_0', atlas: 'art-l5-objects', displayHeight: 9 },
+  /** Esporas lentas del hongo somnífero (nivel 6). */
+  sleepSpore: { id: 'sleepSpore', gravity: false, size: 7, color: 0xc08aff, lifeMs: 3600, art: 'fx_mist', atlas: 'art-l4-objects', displayHeight: 9 },
+  /** Orbe de corrupción (espíritu del bosque y Guardián, nivel 6). */
+  corruptionOrb: { id: 'corruptionOrb', gravity: false, size: 7, color: 0xb05cff, lifeMs: 3400, art: 'corruption_orb_0', atlas: 'art-l6-objects', displayHeight: 9 },
 });
 
 export function getEnemyType(id) {

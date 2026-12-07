@@ -50,7 +50,10 @@ export const WORLDS = Object.freeze([
         id: 'world2-level2', number: 2, name: 'Sendero Encantado II', levelDataId: 'sendero-lunar', missionsId: 'world2-level2',
         difficulty: 'moonpath', cutscenes: { intro: 'intro_2_2', beforeBoss: 'before_liria_2_2', after: 'after_2_2' },
       },
-      { id: 'world2-level3', number: 3, name: 'El Árbol Ancestral', levelDataId: null, difficulty: 'hard', bossLevel: true },
+      {
+        id: 'world2-level3', number: 3, name: 'El Árbol Ancestral', levelDataId: 'arbol-ancestral', missionsId: 'world2-level3',
+        difficulty: 'ancientTree', bossLevel: true, cutscenes: { intro: 'intro_2_3', beforeBoss: 'before_guardian_2_3', after: 'after_2_3' },
+      },
     ],
   },
   {

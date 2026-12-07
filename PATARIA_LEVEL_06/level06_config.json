@@ -1,0 +1,63 @@
+{
+  "level": 6,
+  "world": 2,
+  "name": "El Árbol Ancestral",
+  "difficultyCampaign": 42,
+  "nextLevel": 7,
+  "durationMinutes": [
+    15,
+    20
+  ],
+  "mainObjectives": [
+    {
+      "id": "vitality",
+      "target": 3
+    },
+    {
+      "id": "guardian",
+      "target": 1
+    },
+    {
+      "id": "balanceFragment",
+      "target": 1
+    }
+  ],
+  "secondaryObjectives": [
+    {
+      "id": "ancientSeed",
+      "target": 3
+    },
+    {
+      "id": "rescue",
+      "target": 2
+    },
+    {
+      "id": "goldenPaw",
+      "target": 3
+    },
+    {
+      "id": "coins",
+      "target": 100
+    }
+  ],
+  "boss": {
+    "id": "rootGuardian",
+    "thresholds": [
+      0.65,
+      0.3
+    ],
+    "telegraphMs": 800,
+    "vulnerableMs": 2400
+  },
+  "balanceRelativeToLevel5": {
+    "hp": 1.12,
+    "damage": 1.08,
+    "speed": 1.03
+  },
+  "checkpoints": [
+    "deepRoots",
+    "vitalityChamber",
+    "bossEntry"
+  ],
+  "reward": "Fragmento del Equilibrio"
+}

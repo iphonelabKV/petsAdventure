@@ -1,0 +1,4 @@
+# PATARIA_LEVEL_06 — El Árbol Ancestral
+Mundo 2, capítulo 6 de 15. Cierre del Bosque de los Susurros. Leer docs/IMPLEMENTACION.md, level06_config.json, storyboard.json y assets-manifest.json. Los JSON son especificaciones de diseño, no módulos directamente compatibles con el motor. Los cinco niveles previos ya fueron probados por el usuario; conservarlos. El sonido se está incorporando en paralelo: reutilizar su sistema existente, no reemplazarlo.
+
+Cuatro láminas originales de arte nuevo, tres recortes panorámicos, cuatro recortes de láminas para revisión, seis tiras de FX transparentes y un póster conceptual. Las láminas son RGB con damero dibujado, no transparencia auténtica; limpiar y recortar antes de publicar. Los panoramas son recortes, no Full HD nativo ni capas parallax. No publicar las fuentes ni el póster. El póster contiene una dificultad incorrecta: prevalece 42/100. No hay animaciones nuevas de las mascotas: reutilizar sus atlas reales.

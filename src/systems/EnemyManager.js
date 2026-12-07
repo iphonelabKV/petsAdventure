@@ -2,7 +2,7 @@ import { DEPTH } from '../core/constants.js';
 import { ensureEnemyAnimations } from '../entities/enemies/Enemy.js';
 import { createEnemy, createBoss } from '../factories/EnemyFactory.js';
 import ProjectileFactory from '../factories/ProjectileFactory.js';
-import { ATLASES, ART_SCALE } from '../data/art/artAssets.js';
+import { ATLASES, ART_SCALE, FX_ANIMATIONS } from '../data/art/artAssets.js';
 import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { burst } from '../factories/EffectFactory.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
@@ -162,7 +162,24 @@ export default class EnemyManager {
 
   onEnemyDefeated(enemy) {
     burst(this.scene, enemy.x, enemy.y - 6, enemy.isBoss ? 0xffd84a : 0xc8f08f, enemy.isBoss ? 24 : 12);
+    // Efecto de derrota del jefe por datos (p. ej. purificación del Guardián de las Raíces).
+    this.playFx(enemy.type?.defeatFx, enemy.x, enemy.y - 24, { scale: 0.8 });
     this.callbacks.onDefeated?.(enemy);
+  }
+
+  /**
+   * Efecto animado por datos (`FX_ANIMATIONS`). Sin arte cargado no hace nada.
+   * Los que no terminan solos (repeat -1) se quitan a los `ms`.
+   */
+  playFx(fxId, x, y, { scale = 0.5, ms = 0, originY = 0.5 } = {}) {
+    const fx = fxId && FX_ANIMATIONS[fxId];
+    if (!fx || !this.scene.anims.exists(fxAnimKey(fxId))) return null;
+    const s = this.scene.add.sprite(x, y, fx.atlas, `${fx.prefix}0`).setOrigin(0.5, originY)
+      .setScale(ART_SCALE * scale).setDepth(DEPTH.PLAYER + 2);
+    s.play(fxAnimKey(fxId));
+    if (ms > 0) this.scene.time.delayedCall(ms, () => s.destroy());
+    else s.once('animationcomplete', () => s.destroy());
+    return s;
   }
 
   onBossHurt(boss) {
@@ -247,7 +264,8 @@ export default class EnemyManager {
    * Onda de choque al aterrizar (Espantapájaros): franja baja que daña
    * durante `ms` a ambos lados del impacto. Se esquiva saltando.
    */
-  spawnShockwave({ x, w, groundY, ms }) {
+  spawnShockwave({ x, w, groundY, ms, fx = null }) {
+    this.playFx(fx, x, groundY, { originY: 1, scale: 0.6 });
     [-1, 1].forEach((dir) => {
       const cx = x + dir * (w / 2 + 6);
       const zone = this.scene.add.zone(cx, groundY - 5, w, 10);

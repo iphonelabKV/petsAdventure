@@ -216,10 +216,11 @@ export default class LevelBuilder {
    *  { obj, set: 'l3', … }              atlas de objetos del paquete 03
    *  { obj, set: 'l4', … }              atlas de objetos y decoración del paquete 04
    *  { obj, set: 'l5', … }              piezas sueltas del paquete 05
+   *  { obj, set: 'l6', … }              piezas del paquete 06 (Árbol Ancestral)
    * `front`: delante de la mascota (follaje bajo); se usa poco y nunca tapa caminos.
    */
   #addDecor({ prop, obj, set, x, y, flip = false, scale = 1, front = false, alpha = 1 }) {
-    const objects = { l3: ATLASES.L3_OBJECTS.key, l4: ATLASES.L4_OBJECTS.key, l5: ATLASES.L5_OBJECTS.key }[set] ?? ATLASES.L2_OBJECTS.key;
+    const objects = { l3: ATLASES.L3_OBJECTS.key, l4: ATLASES.L4_OBJECTS.key, l5: ATLASES.L5_OBJECTS.key, l6: ATLASES.L6_OBJECTS.key }[set] ?? ATLASES.L2_OBJECTS.key;
     const atlas = obj ? objects : ATLASES.PROPS.key;
     const frame = obj ?? prop;
     if (!hasArt(this.scene, atlas, frame)) return;
