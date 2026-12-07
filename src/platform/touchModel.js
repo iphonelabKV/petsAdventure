@@ -31,6 +31,7 @@ export const PAUSE_ACTIONS = Object.freeze([
   { id: 'resume', label: 'Continuar', code: null },
   { id: 'missions', label: 'Misiones', code: 'KeyM' },
   { id: 'audio', label: 'Sonido', code: 'KeyO' },
+  { id: 'companion', label: 'Compañero', code: 'KeyC' },
   { id: 'restart', label: 'Reiniciar nivel', code: 'KeyR' },
   { id: 'map', label: 'Salir al mapa', code: 'Escape' },
 ]);

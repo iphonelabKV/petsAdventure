@@ -8,6 +8,8 @@ import { cutscenesOfWorld } from '../data/cutscenes/index.js';
 import { IMAGES, ART_SCALE, hasArt } from '../data/art/artAssets.js';
 import ProgressionSystem from '../systems/ProgressionSystem.js';
 import { getSave } from '../systems/SaveSystem.js';
+import { CHARACTER_ORDER, getCharacter } from '../data/characters.js';
+import { isCompanionAiEnabled, nextCompanionChoice } from '../data/companionAi.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, panel, textButton } from '../ui/medievalUi.js';
@@ -107,6 +109,7 @@ export default class WorldMapScene extends Phaser.Scene {
     kb.on('keydown-SPACE', map(() => this.#play()));
     kb.on('keydown-C', map(() => this.#continue()));
     kb.on('keydown-H', () => this.#toggleStory());
+    kb.on('keydown-A', () => this.#cycleCompanion());
     kb.on('keydown-O', () => openAudioSettings(this));
     kb.on('keydown-ESC', () => (this.storyPanel ? this.#toggleStory() : this.#back()));
   }
@@ -196,6 +199,10 @@ export default class WorldMapScene extends Phaser.Scene {
       const pawTotal = level.levelDataId ? (getLevel(level.levelDataId).collectibles ?? []).filter((c) => c.kind === 'goldenPaw').length : 0;
       const best = record?.bestTimeMs ? `Mejor tiempo: ${formatTime(record.bestTimeMs)}` : 'Sin completar todavía';
       lines.push(`${pawTotal ? `Huellas doradas: ${paws}/${pawTotal} · ` : ''}${best} · Monedas del reino: ${this.progression.data.coins}`);
+      if (isCompanionAiEnabled(WORLDS[this.worldIndex].id)) {
+        const chosen = this.progression.data.settings?.companionId;
+        lines.push(`Compañero: ${chosen ? getCharacter(chosen).name : 'ninguno (solitario)'} · A para cambiar (opcional)`);
+      }
     }
     const sub = this.add.text(x + 222, y - 31, stars, ink).setOrigin(1, 0);
     const body = this.add.text(x - 222, y - 12, lines.join('\n'), { ...ink, wordWrap: { width: 444 }, lineSpacing: 3 });
@@ -208,6 +215,15 @@ export default class WorldMapScene extends Phaser.Scene {
     this.continueButton.setVisible(Boolean(run) && playable);
     const seen = cutscenesOfWorld(WORLDS[this.worldIndex].id).some((c) => this.progression.hasSeenCutscene(c.id));
     this.storyButton.setEnabled(seen);
+  }
+
+  /** A: elegir el compañero autónomo del Mundo 3+ (o ninguno). Se guarda en la partida. */
+  #cycleCompanion() {
+    if (!isCompanionAiEnabled(WORLDS[this.worldIndex].id)) return;
+    const settings = this.progression.data.settings;
+    settings.companionId = nextCompanionChoice(settings.companionId ?? null, { activeId: null, rosterIds: CHARACTER_ORDER });
+    getSave().save();
+    this.#renderInfo();
   }
 
   // ─── Historia (repetir escenas vistas) ────────────────────────────────

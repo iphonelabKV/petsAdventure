@@ -21,6 +21,9 @@ import Pet from '../entities/Pet.js';
 import EventBus from '../core/EventBus.js';
 import { REGISTRY_SECONDARY } from '../platform/touchModel.js';
 import AssetStreamer from '../systems/AssetStreamer.js';
+import GrappleController from '../abilities/GrappleController.js';
+import CompanionSystem from '../systems/CompanionSystem.js';
+import { resolveCompanion, nextCompanionChoice, isCompanionAiEnabled } from '../data/companionAi.js';
 import { levelAssets } from '../data/art/assetGroups.js';
 
 /** Margen bajo el mundo para considerar que el personaje cayó a un pozo. */
@@ -116,7 +119,11 @@ export default class GameScene extends Phaser.Scene {
     this.weapons = new WeaponController({
       scene: this, pet: this.pet, level, enemies: this.session.enemies,
       isUnlocked: (levelId) => this.progression.isCompleted(levelId),
-      energize: (x, y) => this.session.mechanisms.energize(x, y),
+      energize: (x, y, flag) => this.session.mechanisms.energize(x, y, flag),
+      // Gancho de Zulu: sólo en niveles con anclas (nivel 7).
+      grapple: this.levelData.anchors?.length
+        ? new GrappleController({ scene: this, pet: this.pet, level, anchors: this.levelData.anchors, theme: this.levelData.artTheme })
+        : null,
     });
     // Botón táctil K: visible sólo si la mascota activa tiene el ataque secundario.
     this.registry.set(REGISTRY_SECONDARY, this.weapons.secondaryReady());
@@ -126,6 +133,7 @@ export default class GameScene extends Phaser.Scene {
       levelId: this.session.entry?.id ?? this.levelData.id, pet: () => this.pet, health: this.health.current,
     });
 
+    this.#setupCompanion();
     this.#setupCollisions();
     this.#setupCamera();
     this.#bindSystemEvents();
@@ -147,6 +155,7 @@ export default class GameScene extends Phaser.Scene {
       this.weapons.update(input);
     }
     this.pet.update(time, delta, input);
+    if (!this.isLevelComplete) this.companion?.update(time, delta);
     if (!this.isLevelComplete && !this.isRestarting) this.session.update(delta, input);
     this.#updateCameraLookahead(delta);
     this.#updateCheckpoints();
@@ -275,8 +284,10 @@ export default class GameScene extends Phaser.Scene {
     return bodies.some((body) => body.enable && this.level.solids.contains(body.gameObject));
   }
 
-  #applySwitch({ activeId }) {
+  #applySwitch({ previousId, activeId }) {
     const character = getCharacter(activeId);
+    // Cambiar a la mascota del compañero intercambia los papeles (nunca se duplica).
+    if (this.companion?.characterId === activeId) this.companion.swapTo(previousId);
     // Primero se desconecta la habilidad saliente (usa los stats de la mascota anterior).
     this.abilities.detachCurrent();
     this.weapons.interrupt();
@@ -298,6 +309,35 @@ export default class GameScene extends Phaser.Scene {
     });
     this.pet.setScale(1.25, 0.8);
     this.tweens.add({ targets: this.pet, scaleX: 1, scaleY: 1, duration: 180, ease: 'Back.easeOut' });
+  }
+
+  // ─── Compañero autónomo (data/companionAi.js) ─────────────────────────
+
+  get companionWorldId() {
+    return this.session?.entry?.worldId ?? null;
+  }
+
+  #setupCompanion() {
+    if (this.companion?.scene === this && this.companion.alive) this.companion.destroy();
+    this.companion = null;
+    const id = resolveCompanion({
+      chosen: getSave().data.settings.companionId, activeId: this.team.activeId,
+      rosterIds: this.team.rosterIds, worldId: this.companionWorldId,
+    });
+    if (!id) return;
+    this.companion = new CompanionSystem(this, { level: this.level, enemies: this.session.enemies, player: this.pet, characterId: id });
+  }
+
+  #cycleCompanion() {
+    if (this.isLevelComplete || this.isRestarting || !isCompanionAiEnabled(this.companionWorldId)) return;
+    const save = getSave();
+    const next = nextCompanionChoice(this.companion?.characterId ?? null, { activeId: this.team.activeId, rosterIds: this.team.rosterIds });
+    save.data.settings.companionId = next;
+    save.save();
+    this.#setupCompanion();
+    EventBus.emit(EVENTS.ABILITY_FEEDBACK, {
+      message: next ? `Compañero: ${getCharacter(next).name} (C para cambiar)` : 'Compañero apagado: modo solitario',
+    });
   }
 
   // ─── Cámara ───────────────────────────────────────────────────────────
@@ -326,6 +366,7 @@ export default class GameScene extends Phaser.Scene {
     this.#refreshCheckpointMarkers();
     const { x, y } = this.checkpoints.respawnPoint;
     burst(this, x, y - 16, 0x5fd17a, 10);
+    this.companion?.onCheckpoint();
     this.#saveRun();
     EventBus.emit(EVENTS.CHECKPOINT_REACHED, { index: this.checkpoints.activeIndex });
   }
@@ -351,7 +392,10 @@ export default class GameScene extends Phaser.Scene {
   #bindSystemEvents() {
     let lastHealth = this.health.current;
     this.health.on('changed', (current, max) => {
-      if (current < lastHealth) this.session?.onDamaged();
+      if (current < lastHealth) {
+        this.session?.onDamaged();
+        this.weapons?.grapple?.cancel(); // el daño corta el gancho
+      }
       lastHealth = current;
       EventBus.emit(EVENTS.PET_HEALTH_CHANGED, { current, max });
     });
@@ -369,12 +413,16 @@ export default class GameScene extends Phaser.Scene {
       this.scene.start(this.session.entry ? SCENES.WORLD_MAP : SCENES.MENU);
     });
     this.input.keyboard.on('keydown-R', () => this.#restartLevel());
+    // Compañero autónomo (Mundo 3+): C cambia de compañero o lo apaga (modo solitario).
+    this.input.keyboard.on('keydown-C', () => this.#cycleCompanion());
     // Ajustes de sonido: pausa el nivel y el HUD hasta cerrarlos.
     this.input.keyboard.on('keydown-O', () => {
       if (this.isLevelComplete || this.isRestarting) return;
       openAudioSettings(this, [SCENES.GAME, SCENES.HUD]);
     });
     this.events.on(Phaser.Scenes.Events.RESUME, () => this.inputSystem.keyboard.resetKeys());
+    // Pausa (menú, ajustes, pestaña oculta): el gancho nunca queda colgado.
+    this.events.on(Phaser.Scenes.Events.PAUSE, () => this.weapons?.grapple?.cancel());
   }
 
   /** Pozos: quitar 1 corazón y volver al último checkpoint. */
@@ -386,6 +434,7 @@ export default class GameScene extends Phaser.Scene {
     if (!this.health.isDepleted) {
       const { x, y } = this.checkpoints.respawnPoint;
       this.pet.respawnAt(x, y);
+      this.session?.tide?.reset(); // la marea reinicia su ciclo al reaparecer
       this.cameras.main.flash(150, 255, 255, 255);
     }
   }
@@ -435,6 +484,8 @@ export default class GameScene extends Phaser.Scene {
   }
 
   #cleanup() {
+    this.companion?.destroy();
+    this.companion = null;
     this.session?.destroy();
     this.abilities?.destroy();
     this.weapons?.destroy();
