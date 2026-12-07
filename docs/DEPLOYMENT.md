@@ -60,7 +60,7 @@ npm run dev        # http://localhost:5173
 
 ```jsonc
 {
-  "name": "salchilandia",
+  "name": "petsadventure",
   "compatibility_date": "2026-12-06",
   "assets": {
     "directory": "./dist",
@@ -94,7 +94,7 @@ Vite copia el archivo a `dist/_headers`, que no se sirve como archivo.
 
 | Variable | Dónde | Efecto |
 |---|---|---|
-| `SITE_URL` | Workers Builds (variables de compilación) | URL pública, por ejemplo `https://salchilandia.<subdominio>.workers.dev`. Con ella `npm run build` genera Open Graph con URLs absolutas, `<link rel="canonical">` y `sitemap.xml` (y lo anuncia en `robots.txt`). |
+| `SITE_URL` | Workers Builds (variables de compilación) | URL pública, por ejemplo `https://petsadventure.<subdominio>.workers.dev`. Con ella `npm run build` genera Open Graph con URLs absolutas, `<link rel="canonical">` y `sitemap.xml` (y lo anuncia en `robots.txt`). |
 
 Workers Builds expone `WORKERS_CI_COMMIT_SHA`. El portal lo usa para mostrar el commit de la versión publicada.
 
@@ -115,7 +115,7 @@ npm run build
 npx wrangler deploy
 ```
 
-Wrangler muestra la URL publicada: `https://salchilandia.<subdominio>.workers.dev`.
+Wrangler muestra la URL publicada: `https://petsadventure.<subdominio>.workers.dev`.
 
 ### 5.3 Opción B: Workers Builds (recomendada, publicación continua)
 
@@ -125,7 +125,7 @@ Wrangler muestra la URL publicada: `https://salchilandia.<subdominio>.workers.de
 
    | Campo | Valor |
    |---|---|
-   | Worker name | `salchilandia` (tiene que coincidir con `name` en `wrangler.jsonc`, o la compilación falla) |
+   | Worker name | `petsadventure` (tiene que coincidir con `name` en `wrangler.jsonc`, o la compilación falla) |
    | Production branch | `main` |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` |
@@ -165,7 +165,7 @@ Workers Builds instala las dependencias con `npm ci` y usa la versión de Wrangl
 
 ## 8. Restaurar una versión anterior
 
-- **Desde el panel:** Worker `salchilandia` → **Deployments**. Elegir una versión anterior y usar **Rollback**.
+- **Desde el panel:** Worker `petsadventure` → **Deployments**. Elegir una versión anterior y usar **Rollback**.
 - **Por consola:**
 
   ```bash
@@ -179,7 +179,7 @@ Workers Builds instala las dependencias con `npm ci` y usa la versión de Wrangl
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| La compilación de Workers Builds falla con un error de nombre | El nombre del Worker no coincide con `wrangler.jsonc` | Usar `salchilandia` en ambos |
+| La compilación de Workers Builds falla con un error de nombre | El nombre del Worker no coincide con `wrangler.jsonc` | Usar `petsadventure` en ambos |
 | `check:dist` falla | Se coló un archivo privado o pesado en `public/` | Sacarlo de `public/` (los originales van en `PATARIA_*`, fuera de `public/`) |
 | La página carga pero el juego no | Ruta de assets o CSP | Ver la consola. Los assets van con ruta absoluta (`/assets/...`). Probar con `npm run cf:dev`, que aplica las cabeceras reales |
 | `/seccion` sin barra da 307 | Es lo esperado (`auto-trailing-slash`) | Enlazar con barra final: `/jugar/` |

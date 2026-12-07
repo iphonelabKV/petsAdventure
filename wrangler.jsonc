@@ -6,7 +6,7 @@
 // consume la cuota de 100.000 peticiones diarias de Workers.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "salchilandia",
+  "name": "petsadventure",
   "compatibility_date": "2026-12-06",
   "assets": {
     // Salida de `npm run build`.
