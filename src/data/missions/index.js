@@ -65,6 +65,28 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 120, coins: 60, items: { emeraldOfLife: 1 } },
   },
+
+  /**
+   * Mundo 2 · Nivel 4 — Sendero Encantado (paquete 04). Al completarlo por
+   * primera vez se entrega el Cristal Espiritual y Jumper Wire Estanito
+   * despierta su primer ataque eléctrico a distancia (data/weapons.js).
+   */
+  'world2-level1': {
+    main: [
+      { id: 'runes', type: 'activate', target: 'mechanism', count: 3, text: 'Activá las 3 runas del sendero', short: 'Runas' },
+      { id: 'guardian', type: 'defeat', target: 'boss:mysticStag', count: 1, text: 'Calmá al Guardián Ciervo Místico', short: 'Guardián' },
+      { id: 'crystal', type: 'collect', target: 'crystal', count: 1, text: 'Recuperá el cristal espiritual', short: 'Cristal' },
+      { id: 'door', type: 'reach', target: 'door', count: 1, text: 'Cruzá la puerta del santuario', short: 'Santuario' },
+    ],
+    secondary: [
+      { id: 'coins', type: 'collect', target: 'coin', count: 75, text: 'Juntá 75 monedas', short: 'Monedas', reward: { xp: 45, coins: 25 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 3, text: 'Encontrá las 3 huellas doradas', short: 'Huellas', reward: { xp: 60, coins: 30 } },
+      { id: 'rescue', type: 'rescue', target: 'animal', count: 1, text: 'Liberá al espíritu atrapado', short: 'Espíritu', reward: { xp: 50, coins: 20 } },
+      { id: 'secrets', type: 'reach', target: 'secret', count: 2, text: 'Descubrí los 2 secretos del bosque', short: 'Secretos', reward: { xp: 60, coins: 30 } },
+      { id: 'guardianFlawless', type: 'defeat', target: 'boss:mysticStag', count: 1, failOn: 'bossDamage', text: 'Calmá al guardián sin recibir daño', short: 'Guardián sin daño', reward: { xp: 90, coins: 45 } },
+    ],
+    completionReward: { xp: 140, coins: 70, items: { spiritCrystal: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */

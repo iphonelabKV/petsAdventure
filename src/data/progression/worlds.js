@@ -9,10 +9,12 @@
  *  - requires     niveles que hay que completar para desbloquearlo
  *                 (por defecto: el anterior en orden). [] = libre desde el inicio.
  *  - bossLevel    el nivel termina con el jefe del mundo
- *  - cutscenes    escenas narrativas (data/cutscenes): { after, beforeBoss }
+ *  - cutscenes    escenas narrativas (data/cutscenes): { intro, beforeBoss, after }
+ *                 (`intro`: al entrar al nivel por primera vez)
  *
  * El orden de este arreglo es el orden de progresión del juego.
- * Mundos 2–5: sólo referencia futura (sin niveles construidos).
+ * Mundo 2: el nivel 4 (world2-level1) está construido; el resto, referencia futura.
+ * Mundos 3–5: sólo referencia futura (sin niveles construidos).
  */
 export const WORLDS = Object.freeze([
   {
@@ -39,7 +41,10 @@ export const WORLDS = Object.freeze([
     difficulty: 'world2',
     bossId: 'rootGuardian',
     levels: [
-      { id: 'world2-level1', number: 1, name: 'Sendero de hongos', levelDataId: null, difficulty: 'normal' },
+      {
+        id: 'world2-level1', number: 1, name: 'Sendero Encantado', levelDataId: 'sendero-encantado', missionsId: 'world2-level1',
+        difficulty: 'forest', cutscenes: { intro: 'intro_2_1', beforeBoss: 'before_guardian_2_1', after: 'after_2_1' },
+      },
       { id: 'world2-level2', number: 2, name: 'Raíces profundas', levelDataId: null, difficulty: 'normal' },
       { id: 'world2-level3', number: 3, name: 'Corazón del bosque', levelDataId: null, difficulty: 'hard', bossLevel: true },
     ],

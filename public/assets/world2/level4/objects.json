@@ -1,0 +1,1014 @@
+{
+ "frames": {
+  "tree_arch": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 275,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 275,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 275,
+    "h": 210
+   }
+  },
+  "ruin_arch": {
+   "frame": {
+    "x": 279,
+    "y": 2,
+    "w": 172,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 172,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 172,
+    "h": 160
+   }
+  },
+  "statue_stag": {
+   "frame": {
+    "x": 453,
+    "y": 2,
+    "w": 78,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 150
+   }
+  },
+  "shrine": {
+   "frame": {
+    "x": 533,
+    "y": 2,
+    "w": 191,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 191,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 191,
+    "h": 132
+   }
+  },
+  "mushroom_tree": {
+   "frame": {
+    "x": 726,
+    "y": 2,
+    "w": 190,
+    "h": 130
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 190,
+    "h": 130
+   },
+   "sourceSize": {
+    "w": 190,
+    "h": 130
+   }
+  },
+  "ruins_pillars": {
+   "frame": {
+    "x": 918,
+    "y": 2,
+    "w": 256,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 120
+   }
+  },
+  "mushroom_big": {
+   "frame": {
+    "x": 1176,
+    "y": 2,
+    "w": 125,
+    "h": 110
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 125,
+    "h": 110
+   },
+   "sourceSize": {
+    "w": 125,
+    "h": 110
+   }
+  },
+  "statue_owl": {
+   "frame": {
+    "x": 1303,
+    "y": 2,
+    "w": 104,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 104
+   }
+  },
+  "statue_fox": {
+   "frame": {
+    "x": 1409,
+    "y": 2,
+    "w": 87,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 87,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 87,
+    "h": 104
+   }
+  },
+  "mushroom_cluster": {
+   "frame": {
+    "x": 1498,
+    "y": 2,
+    "w": 146,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 146,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 146,
+    "h": 100
+   }
+  },
+  "ruins_arch": {
+   "frame": {
+    "x": 1646,
+    "y": 2,
+    "w": 267,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 100
+   }
+  },
+  "lantern_flower": {
+   "frame": {
+    "x": 1915,
+    "y": 2,
+    "w": 113,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 113,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 113,
+    "h": 90
+   }
+  },
+  "waterfall": {
+   "frame": {
+    "x": 2,
+    "y": 214,
+    "w": 179,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 179,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 179,
+    "h": 86
+   }
+  },
+  "roots_big": {
+   "frame": {
+    "x": 183,
+    "y": 214,
+    "w": 175,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 175,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 175,
+    "h": 86
+   }
+  },
+  "lantern_post": {
+   "frame": {
+    "x": 360,
+    "y": 214,
+    "w": 69,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 69,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 69,
+    "h": 84
+   }
+  },
+  "banner_post": {
+   "frame": {
+    "x": 431,
+    "y": 214,
+    "w": 46,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 46,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 46,
+    "h": 84
+   }
+  },
+  "vines_a": {
+   "frame": {
+    "x": 479,
+    "y": 214,
+    "w": 52,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 52,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 52,
+    "h": 76
+   }
+  },
+  "vines_b": {
+   "frame": {
+    "x": 533,
+    "y": 214,
+    "w": 56,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 76
+   }
+  },
+  "portal": {
+   "frame": {
+    "x": 591,
+    "y": 214,
+    "w": 92,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 92,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 92,
+    "h": 72
+   }
+  },
+  "chimes": {
+   "frame": {
+    "x": 685,
+    "y": 214,
+    "w": 45,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 45,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 45,
+    "h": 70
+   }
+  },
+  "log_hollow": {
+   "frame": {
+    "x": 732,
+    "y": 214,
+    "w": 140,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 70
+   }
+  },
+  "rune_stone_moon": {
+   "frame": {
+    "x": 874,
+    "y": 214,
+    "w": 72,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 66
+   }
+  },
+  "waterfall_small": {
+   "frame": {
+    "x": 948,
+    "y": 214,
+    "w": 102,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 102,
+    "h": 66
+   }
+  },
+  "sign": {
+   "frame": {
+    "x": 1052,
+    "y": 214,
+    "w": 45,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 45,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 45,
+    "h": 64
+   }
+  },
+  "cobweb": {
+   "frame": {
+    "x": 1099,
+    "y": 214,
+    "w": 60,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 64
+   }
+  },
+  "vines_glow": {
+   "frame": {
+    "x": 1161,
+    "y": 214,
+    "w": 38,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 38,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 38,
+    "h": 64
+   }
+  },
+  "spirit_cage": {
+   "frame": {
+    "x": 1201,
+    "y": 214,
+    "w": 44,
+    "h": 60
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 44,
+    "h": 60
+   },
+   "sourceSize": {
+    "w": 44,
+    "h": 60
+   }
+  },
+  "rune_stone_spiral": {
+   "frame": {
+    "x": 1247,
+    "y": 214,
+    "w": 44,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 44,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 44,
+    "h": 58
+   }
+  },
+  "sign_arrows": {
+   "frame": {
+    "x": 1293,
+    "y": 214,
+    "w": 45,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 45,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 45,
+    "h": 58
+   }
+  },
+  "fx_mist": {
+   "frame": {
+    "x": 1340,
+    "y": 214,
+    "w": 87,
+    "h": 56
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 87,
+    "h": 56
+   },
+   "sourceSize": {
+    "w": 87,
+    "h": 56
+   }
+  },
+  "moon_seal": {
+   "frame": {
+    "x": 1429,
+    "y": 214,
+    "w": 62,
+    "h": 54
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 62,
+    "h": 54
+   },
+   "sourceSize": {
+    "w": 62,
+    "h": 54
+   }
+  },
+  "rune_stone_tree": {
+   "frame": {
+    "x": 1493,
+    "y": 214,
+    "w": 45,
+    "h": 54
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 45,
+    "h": 54
+   },
+   "sourceSize": {
+    "w": 45,
+    "h": 54
+   }
+  },
+  "crystal_violet": {
+   "frame": {
+    "x": 1540,
+    "y": 214,
+    "w": 69,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 69,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 69,
+    "h": 52
+   }
+  },
+  "rune_switch": {
+   "frame": {
+    "x": 1611,
+    "y": 214,
+    "w": 46,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 46,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 46,
+    "h": 50
+   }
+  },
+  "crystal_teal": {
+   "frame": {
+    "x": 1659,
+    "y": 214,
+    "w": 56,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 46
+   }
+  },
+  "spirit_crystal": {
+   "frame": {
+    "x": 1717,
+    "y": 214,
+    "w": 37,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 37,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 37,
+    "h": 44
+   }
+  },
+  "fern": {
+   "frame": {
+    "x": 1756,
+    "y": 214,
+    "w": 74,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 74,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 74,
+    "h": 44
+   }
+  },
+  "bush_violet": {
+   "frame": {
+    "x": 1832,
+    "y": 214,
+    "w": 79,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 79,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 79,
+    "h": 42
+   }
+  },
+  "mushrooms_small": {
+   "frame": {
+    "x": 1913,
+    "y": 214,
+    "w": 54,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 40
+   }
+  },
+  "stump_glow": {
+   "frame": {
+    "x": 2,
+    "y": 302,
+    "w": 98,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 40
+   }
+  },
+  "forest_key": {
+   "frame": {
+    "x": 102,
+    "y": 302,
+    "w": 28,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 36
+   }
+  },
+  "fx_pollen": {
+   "frame": {
+    "x": 132,
+    "y": 302,
+    "w": 69,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 69,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 69,
+    "h": 36
+   }
+  },
+  "firefly_jar": {
+   "frame": {
+    "x": 203,
+    "y": 302,
+    "w": 34,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 36
+   }
+  },
+  "flowers_glow": {
+   "frame": {
+    "x": 239,
+    "y": 302,
+    "w": 60,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 34
+   }
+  },
+  "forest_paw": {
+   "frame": {
+    "x": 301,
+    "y": 302,
+    "w": 34,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 32
+   }
+  },
+  "roots_small": {
+   "frame": {
+    "x": 337,
+    "y": 302,
+    "w": 89,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 89,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 89,
+    "h": 32
+   }
+  },
+  "forest_heart": {
+   "frame": {
+    "x": 428,
+    "y": 302,
+    "w": 35,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 35,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 35,
+    "h": 28
+   }
+  },
+  "fx_orb": {
+   "frame": {
+    "x": 465,
+    "y": 302,
+    "w": 66,
+    "h": 26
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 66,
+    "h": 26
+   },
+   "sourceSize": {
+    "w": 66,
+    "h": 26
+   }
+  },
+  "fx_bolt": {
+   "frame": {
+    "x": 533,
+    "y": 302,
+    "w": 66,
+    "h": 26
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 66,
+    "h": 26
+   },
+   "sourceSize": {
+    "w": 66,
+    "h": 26
+   }
+  },
+  "leaf_coin": {
+   "frame": {
+    "x": 601,
+    "y": 302,
+    "w": 23,
+    "h": 24
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 23,
+    "h": 24
+   },
+   "sourceSize": {
+    "w": 23,
+    "h": 24
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "objects.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2030,
+   "h": 344
+  },
+  "scale": "1"
+ }
+}

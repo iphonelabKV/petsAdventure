@@ -36,8 +36,8 @@ export const ROADMAP = Object.freeze([
   {
     id: 'world2',
     title: 'Mundo 2 — Bosque de los Susurros',
-    status: 'planned',
-    items: ['Tres niveles', 'Guardián de las raíces', 'Evolución eléctrica de Jumper Wire Estanito'],
+    status: 'inProgress',
+    items: ['Nivel 4 · Sendero Encantado: jugable, con el minijefe Guardián Ciervo Místico', 'Primer rayo eléctrico de Jumper Wire Estanito (tecla K) al completar el nivel 4', 'Próximo: Raíces profundas y el Guardián de las raíces'],
   },
   {
     id: 'world3',

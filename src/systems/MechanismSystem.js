@@ -17,6 +17,8 @@ const DOOR_HINT_COOLDOWN_MS = 2500;
  *
  *  - Palanca (E): pone en marcha plataformas móviles. Queda activada.
  *      levers: [{ id, x, y, movers: [moverId], mission: true }]
+ *    Con `group` y `gates`: cuando TODAS las palancas del grupo están
+ *    activadas se abren esas rejas (p. ej. las 3 runas del santuario).
  *  - Plataforma móvil: va y viene entre su origen y `to`.
  *      movers: [{ id, x, y, w, to: { x?, y? }, speed, pauseMs, startsActive }]
  *  - Placa de presión: pisarla abre rejas por `openMs`. Al cruzar `latchX`
@@ -48,6 +50,7 @@ export default class MechanismSystem {
     this.fans = new Map();
     (levelData.fans ?? []).forEach((f) => this.#addFan(f));
     this.levers = (levelData.levers ?? []).map((l) => this.#addLever(l));
+    this.#openLeverGroups({ silent: true });
     this.cores = (levelData.cores ?? []).map((c) => this.#addCore(c));
     this.plates = (levelData.plates ?? []).map((p) => this.#addPlate(p));
     this.doorHintAt = -Infinity;
@@ -242,6 +245,25 @@ export default class MechanismSystem {
     burst(this.scene, lever.x, lever.y - 10, 0xffd84a, 12);
     this.scene.cameras.main.shake(80, 0.002);
     this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false });
+    this.#openLeverGroups({ silent: false });
+  }
+
+  /** Grupos de palancas completos → abren sus rejas (una vez). */
+  #openLeverGroups({ silent }) {
+    const groups = new Set(this.levers.map((l) => l.def.group).filter(Boolean));
+    groups.forEach((group) => {
+      const members = this.levers.filter((l) => l.def.group === group);
+      if (!members.every((l) => l.on)) return;
+      members.flatMap((l) => l.def.gates ?? []).forEach((id) => {
+        const gate = this.level.gates.get(id);
+        if (!gate || gate.getData('open')) return;
+        setGateOpen(this.scene, gate, true, { instant: silent });
+        if (!silent) {
+          this.scene.cameras.main.flash(180, 140, 240, 255);
+          burst(this.scene, gate.x + gate.width / 2, gate.y + gate.height / 2, 0x8ef0ff, 18);
+        }
+      });
+    });
   }
 
   /** Corriente de aire: empuja hacia arriba hasta `maxRise` px/s. */

@@ -3,7 +3,7 @@ import { ATLASES } from '../../data/art/artAssets.js';
 import { getRank } from '../../data/enemies/enemyRanks.js';
 import { scaleHp } from '../../data/progression/difficulty.js';
 import { DEPTH } from '../../core/constants.js';
-import { enemyAnimKey, ensureScarecrowAnimations } from '../../core/AnimationRegistry.js';
+import { enemyAnimKey, ensureScarecrowAnimations, ensureBossAnimations } from '../../core/AnimationRegistry.js';
 import StateMachine from '../../ai/StateMachine.js';
 import { phaseForRatio, slamJump, leafFan, canSummon, summonX } from '../../ai/scarecrowPatterns.js';
 
@@ -18,6 +18,24 @@ const HIT_GRACE_MS = 400;
 const HANDS_Y = 30;
 
 /**
+ * Arte del jefe: el Espantapájaros usa el atlas del paquete 1; otro jefe con
+ * la misma IA (p. ej. el Guardián Ciervo Místico) trae `art` en sus datos.
+ */
+function bossArt(scene, type) {
+  if (!type.art) {
+    return { animId: 'scarecrow', hasArt: ensureScarecrowAnimations(scene), texture: ATLASES.BOSS.key, frame: 'scarecrow_idle_0', pivot: type.pivot };
+  }
+  const { atlas, prefix, manifest } = type.art;
+  return {
+    animId: type.id,
+    hasArt: ensureBossAnimations(scene, type),
+    texture: atlas,
+    frame: `${prefix}_idle`,
+    pivot: type.pivot ?? scene.cache.json.get(manifest)?.boss?.pivot ?? { x: 0.5, y: 0.96 },
+  };
+}
+
+/**
  * Jefe del Mundo 1: Espantapájaros Encantado (BOSS_TYPES.scarecrow).
  *
  *   dormant → idle → windup (aviso) → attack → [combo → windup …] → recover → idle …
@@ -30,22 +48,25 @@ const HANDS_Y = 30;
  *  - leaves: abanico de hojas lentas apuntado (proyectiles del pool).
  *  - wind:   ráfaga que empuja a la mascota (aviso con hojas que vuelan).
  *  - summon: invoca un muñeco de paja (máx. `maxSummons` vivos).
+ * Otro jefe puede reutilizarla con datos: `art`, `summonType`, `projectile`,
+ * `handsY` y `displayHeight` (ver BOSS_TYPES.mysticStag).
  * Sólo recibe daño en `recover` (aturdido, con estrellitas). El daño por
  * golpe se limita a `maxHitDamage`.
  */
 export default class ScarecrowBoss extends Enemy {
   constructor(scene, { id, x, y, type, arena, manager, difficulty }) {
     const rank = getRank(type.rank);
-    const hasArt = ensureScarecrowAnimations(scene);
+    const art = bossArt(scene, type);
     const config = {
-      type: type.id, name: type.name, art: 'scarecrow', rank: type.rank,
+      type: type.id, name: type.name, art: art.animId === 'scarecrow' ? 'scarecrow' : type.id, rank: type.rank,
       hp: scaleHp(type.hp, difficulty?.enemyHp ?? 1), xp: rank.xp, scale: type.scale, look: 'none',
-      gravity: true, stompable: true, body: type.body, displayHeight: 52, speed: 0,
-      movement: { id: 'patrol', params: {} }, attacks: [], pivot: type.pivot,
-      artSource: hasArt ? 'boss' : 'fallback', texture: ATLASES.BOSS.key, frame: 'scarecrow_idle_0',
+      gravity: true, stompable: true, body: type.body, displayHeight: type.displayHeight ?? 52, speed: 0,
+      movement: { id: 'patrol', params: {} }, attacks: [], pivot: art.pivot,
+      artSource: art.hasArt ? 'boss' : 'fallback', texture: art.texture, frame: art.frame,
     };
     super(scene, { id, x, y, config, range: { minX: arena.minX, maxX: arena.maxX }, manager });
     this.type = type;
+    this.animId = art.animId;
     this.isBoss = true;
     this.difficulty = difficulty ?? {};
     this.maxHp = config.hp;
@@ -192,10 +213,10 @@ export default class ScarecrowBoss extends Enemy {
     }
     if (kind === 'leaves') {
       const t = this.target ?? { x: this.x - 60, y: this.y - 10 };
-      const y0 = this.body.bottom - HANDS_Y;
+      const y0 = this.body.bottom - (this.type.handsY ?? HANDS_Y);
       const speed = phase.leaves.speed * (this.difficulty.projectileSpeed ?? 1);
       leafFan({ x: this.x, y: y0, targetX: t.x, targetY: t.y, count: phase.leaves.count, spread: phase.leaves.spread, speed })
-        .forEach((v) => this.manager?.spawnProjectile('leaf', this.x + this.facing * 10, y0, v.vx, v.vy));
+        .forEach((v) => this.manager?.spawnProjectile(this.type.projectile ?? 'leaf', this.x + this.facing * 10, y0, v.vx, v.vy));
       return 520;
     }
     if (kind === 'wind') {
@@ -247,7 +268,7 @@ export default class ScarecrowBoss extends Enemy {
     const tx0 = Math.floor(x / tile);
     const ty = Math.floor((this.body.bottom - 1) / tile);
     manager.summon({
-      id: `${this.enemyId}-puppet-${this.summonCount}`, type: 'strawPuppet', rank: 'normal',
+      id: `${this.enemyId}-${this.type.summonType ? 'summon' : 'puppet'}-${this.summonCount}`, type: this.type.summonType ?? 'strawPuppet', rank: 'normal',
       x: tx0, y: ty, range: [Math.floor(this.range.minX / tile), Math.floor(this.range.maxX / tile)],
     });
     manager.dust(x, this.body.bottom);
@@ -310,7 +331,7 @@ export default class ScarecrowBoss extends Enemy {
 
   #anim(state) {
     if (this.source !== 'boss') return;
-    const key = enemyAnimKey('scarecrow', state);
+    const key = enemyAnimKey(this.animId, state);
     if (this.scene.anims.exists(key)) this.play(key, true);
   }
 

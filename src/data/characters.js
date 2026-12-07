@@ -98,8 +98,9 @@ export const CHARACTERS = Object.freeze({
     description: 'Gato gris',
     role: 'Campeón acróbata',
     stats: { ...DEFAULT_STATS, maxSpeed: 205, acceleration: 1700, airControl: 0.92, jumpVelocity: 480 },
-    // Preparado, no implementado: evolución eléctrica en un mundo posterior.
-    evolution: { id: 'jumperElectric', element: 'electric', unlockWorld: 'world2', implemented: false },
+    // Evolución eléctrica: el primer poder (rayo a distancia, K) se despierta al
+    // completar el nivel 4 (data/weapons.js → SECONDARY_WEAPONS). La evolución completa sigue prevista.
+    evolution: { id: 'jumperElectric', element: 'electric', unlockWorld: 'world2', implemented: false, firstPower: 'thunderBolt', firstPowerLevel: 'world2-level1' },
     placeholder: { silhouette: SILHOUETTES.CAT, main: 0x9aa0a8, secondary: 0x767c85, detail: 0x2a6b3a },
     sprite: null,
   },

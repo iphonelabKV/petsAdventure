@@ -9,6 +9,22 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world2-level1',
+    title: 'Mundo 2 · Nivel 4 — Sendero Encantado',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Nuevo nivel en el Bosque de los Susurros: tres runas, santuario y puerta final',
+      'Minijefe Guardián Ciervo Místico (tres fases, invoca raicitas y lanza orbes rúnicos)',
+      'Seis criaturas del bosque: slime espinoso, murciélago del susurro, duende de esporas, raicita, búho vigía maldito y enjambre embrujado',
+      'Escenas de entrada, santuario y cierre que enlazan el molino con Raíces profundas',
+      'Primer rayo eléctrico de Jumper Wire Estanito (tecla K) al completar el nivel',
+    ],
+    improved: [],
+    fixed: [],
+  },
+  {
     id: 'portal',
     title: 'Portal oficial y publicación (en preparación)',
     version: '0.1.0 · sin publicar',

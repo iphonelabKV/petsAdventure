@@ -5,6 +5,8 @@ import { JARDINES_PERDIDOS } from './jardinesPerdidos.js';
 import { JARDINES_PERDIDOS_DECOR } from './decor/jardinesPerdidosDecor.js';
 import { MOLINO_ABANDONADO } from './molinoAbandonado.js';
 import { MOLINO_ABANDONADO_DECOR } from './decor/molinoAbandonadoDecor.js';
+import { SENDERO_ENCANTADO } from './senderoEncantado.js';
+import { SENDERO_ENCANTADO_DECOR } from './decor/senderoEncantadoDecor.js';
 
 /**
  * Decoración por nivel (sólo visual). Vive aparte de la geometría para que la
@@ -14,6 +16,7 @@ export const LEVEL_DECOR = Object.freeze({
   [TRAINING_LEVEL.id]: TRAINING_DECOR,
   [JARDINES_PERDIDOS.id]: JARDINES_PERDIDOS_DECOR,
   [MOLINO_ABANDONADO.id]: MOLINO_ABANDONADO_DECOR,
+  [SENDERO_ENCANTADO.id]: SENDERO_ENCANTADO_DECOR,
 });
 
 /** Registro de niveles disponibles. Se elige uno con ?level=<id> en la URL. */
@@ -21,6 +24,7 @@ export const LEVELS = Object.freeze({
   [TRAINING_LEVEL.id]: TRAINING_LEVEL,
   [JARDINES_PERDIDOS.id]: JARDINES_PERDIDOS,
   [MOLINO_ABANDONADO.id]: MOLINO_ABANDONADO,
+  [SENDERO_ENCANTADO.id]: SENDERO_ENCANTADO,
   [TEST_LEVEL.id]: TEST_LEVEL,
 });
 

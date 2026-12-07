@@ -36,6 +36,15 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Desafiante', stars: 3,
     enemyHp: 1.3, enemyDamage: 1, enemySpeed: 1.12, aggroRange: 1.1, telegraphMs: 0.92, attackCooldown: 0.92, projectileSpeed: 1.08, rankShift: 0,
   },
+  /**
+   * Mundo 2 · Nivel 4 — paquete 04 (dificultad 3/5). La escala del Mundo 2
+   * (vida ×1,35, velocidad ×1,1) ya lo vuelve más duro que el molino; el
+   * perfil suma timing más exigente y más alcance de detección.
+   */
+  forest: {
+    label: 'Desafiante', stars: 3,
+    enemyHp: 1, enemyDamage: 1, enemySpeed: 1.04, aggroRange: 1.15, telegraphMs: 0.9, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

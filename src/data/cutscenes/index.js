@@ -1,4 +1,5 @@
 import WORLD1 from './world1.json';
+import WORLD2 from './world2.json';
 import { IMAGES } from '../art/artAssets.js';
 
 /**
@@ -14,16 +15,20 @@ import { IMAGES } from '../art/artAssets.js';
  *  - pages   diálogo; el texto NO va dentro de la imagen.
  *
  * Cuándo se muestran: data/progression/worlds.js → cutscenes de cada nivel
- * ({ after, beforeBoss }). Una escena vista se puede repetir desde el mapa.
+ * ({ intro, beforeBoss, after }). Una escena vista se puede repetir desde el mapa.
  */
 const IMAGE_KEYS = Object.freeze({
   'cutscenes/01_gardens_to_mill.png': IMAGES.CUTSCENE_GARDENS_TO_MILL.key,
   'cutscenes/02_mill_entrance.png': IMAGES.CUTSCENE_MILL_ENTRANCE.key,
   'cutscenes/03_victory.png': IMAGES.CUTSCENE_VICTORY_W1.key,
+  // Paquete 04: ilustraciones recompuestas con las 7 mascotas del juego (scripts/art/prepare-level4.mjs).
+  'cutscenes/04_intro.png': IMAGES.CUTSCENE_FOREST_INTRO.key,
+  'cutscenes/05_shrine.png': IMAGES.CUTSCENE_FOREST_SHRINE.key,
+  'cutscenes/06_crystal.png': IMAGES.CUTSCENE_FOREST_CRYSTAL.key,
 });
 
 export const CUTSCENES = Object.freeze(Object.fromEntries(
-  [...WORLD1].map((c) => [c.id, Object.freeze({ ...c, imageKey: IMAGE_KEYS[c.image] ?? null })]),
+  [...WORLD1, ...WORLD2].map((c) => [c.id, Object.freeze({ ...c, imageKey: IMAGE_KEYS[c.image] ?? null })]),
 ));
 
 export function getCutscene(id) {

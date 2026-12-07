@@ -15,7 +15,12 @@ import ScarecrowBoss from '../entities/enemies/ScarecrowBoss.js';
  * dificultad). Cada jefe tiene su clase propia, registrada por id de tipo:
  * para sumar el jefe de otro mundo basta con `registerBoss('<tipo>', ClaseDelJefe)`.
  */
-const BOSS_CLASSES = new Map([['devouringFlower', FlowerBoss], ['scarecrow', ScarecrowBoss]]);
+const BOSS_CLASSES = new Map([
+  ['devouringFlower', FlowerBoss],
+  ['scarecrow', ScarecrowBoss],
+  // Mismo patrón de fases del Espantapájaros, con arte y ataques propios por datos.
+  ['mysticStag', ScarecrowBoss],
+]);
 
 export function registerBoss(typeId, BossClass) {
   BOSS_CLASSES.set(typeId, BossClass);

@@ -1,0 +1,114 @@
+{
+ "frames": {
+  "stag_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 279,
+    "h": 186
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 279,
+    "h": 186
+   },
+   "sourceSize": {
+    "w": 279,
+    "h": 186
+   }
+  },
+  "stag_run": {
+   "frame": {
+    "x": 283,
+    "y": 2,
+    "w": 279,
+    "h": 186
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 279,
+    "h": 186
+   },
+   "sourceSize": {
+    "w": 279,
+    "h": 186
+   }
+  },
+  "stag_cast": {
+   "frame": {
+    "x": 564,
+    "y": 2,
+    "w": 279,
+    "h": 186
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 279,
+    "h": 186
+   },
+   "sourceSize": {
+    "w": 279,
+    "h": 186
+   }
+  },
+  "stag_hurt": {
+   "frame": {
+    "x": 845,
+    "y": 2,
+    "w": 279,
+    "h": 186
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 279,
+    "h": 186
+   },
+   "sourceSize": {
+    "w": 279,
+    "h": 186
+   }
+  },
+  "stag_rest": {
+   "frame": {
+    "x": 1126,
+    "y": 2,
+    "w": 279,
+    "h": 186
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 279,
+    "h": 186
+   },
+   "sourceSize": {
+    "w": 279,
+    "h": 186
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1407,
+   "h": 190
+  },
+  "scale": "1"
+ }
+}

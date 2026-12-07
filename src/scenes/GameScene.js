@@ -98,7 +98,10 @@ export default class GameScene extends Phaser.Scene {
       onArenaIntro: (done) => this.#playStoryBeat(this.session?.entry?.cutscenes?.beforeBoss, done),
     });
     this.session.bindPet(this.pet);
-    this.weapons = new WeaponController({ scene: this, pet: this.pet, level, enemies: this.session.enemies });
+    this.weapons = new WeaponController({
+      scene: this, pet: this.pet, level, enemies: this.session.enemies,
+      isUnlocked: (levelId) => this.progression.isCompleted(levelId),
+    });
 
     this.#setupCollisions();
     this.#setupCamera();
@@ -107,6 +110,9 @@ export default class GameScene extends Phaser.Scene {
 
     this.scene.launch(SCENES.HUD);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.#cleanup());
+    // Escena de entrada del nivel (`cutscenes.intro`), sólo la primera vez.
+    const intro = this.session?.entry?.cutscenes?.intro;
+    if (intro) this.time.delayedCall(60, () => this.#playStoryBeat(intro, () => {}));
   }
 
   update(time, delta) {

@@ -17,6 +17,8 @@ export const ITEMS = Object.freeze({
   greatPawShard: { id: 'greatPawShard', name: 'Fragmento de la Gran Huella', kind: 'key', stack: 5 },
   /** Reliquia del jefe del Mundo 1 (nivel 1-3). Se entrega una sola vez. */
   emeraldOfLife: { id: 'emeraldOfLife', name: 'Esmeralda de la Vida', kind: 'key', stack: 1 },
+  /** Cristal del Sendero Encantado (Mundo 2, nivel 4). Se entrega una sola vez. */
+  spiritCrystal: { id: 'spiritCrystal', name: 'Cristal Espiritual', kind: 'key', stack: 1 },
   storyPage: { id: 'storyPage', name: 'Página de la crónica', kind: 'lore', stack: 99 },
   treat: { id: 'treat', name: 'Galletita', kind: 'consumable', stack: 9, effect: { heal: 1 } },
 });

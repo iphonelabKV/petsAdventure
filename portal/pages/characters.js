@@ -15,7 +15,9 @@ export function render(main) {
 
 function card(c) {
   const evolution = c.evolution && !c.evolution.implemented
-    ? h('p', null, h('strong', null, 'Evolución futura: '), 'poderes eléctricos y ataques a distancia (prevista, todavía no disponible).')
+    ? h('p', null, h('strong', null, 'Evolución futura: '), c.evolution.firstPower
+      ? 'poderes eléctricos. El primero, un rayo a distancia (tecla K), se desbloquea al completar el Sendero Encantado.'
+      : 'poderes eléctricos y ataques a distancia (prevista, todavía no disponible).')
     : null;
   return h('article', { class: 'panel character', id: c.id, 'aria-labelledby': `${c.id}-name` },
     h('div', { class: 'character__art' },

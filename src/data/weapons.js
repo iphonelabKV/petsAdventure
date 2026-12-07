@@ -4,7 +4,8 @@
  *
  * Los ataques son INDEPENDIENTES de las habilidades (Q): J ataca con el arma
  * de la mascota activa; K queda reservada para un ataque secundario que se
- * desbloqueará más adelante (`secondary`, hoy siempre bloqueado).
+ * desbloquea por mascota (SECONDARY_WEAPONS): hoy sólo el rayo de Jumper
+ * Wire Estanito, al completar el Sendero Encantado (nivel 4).
  *
  * Cada golpe tiene tres fases: windup (preparación, sin daño) → active
  * (la hitbox o el proyectil existe) → recover (no se puede volver a atacar).
@@ -107,8 +108,11 @@ export const WEAPONS = Object.freeze({
     art: 'weapon_sword',
     fx: 'fx_slash',
     color: 0x9af0ff,
-    /** Preparado para la evolución eléctrica (no implementada todavía). */
-    evolution: { element: 'electric', implemented: false },
+    /**
+     * Evolución eléctrica: el primer poder (rayo a distancia, tecla K) se
+     * despierta al completar el nivel 4. La evolución completa sigue prevista.
+     */
+    evolution: { element: 'electric', implemented: false, firstPower: 'thunderBolt' },
   },
   orbs: {
     id: 'orbs',
@@ -143,6 +147,37 @@ export const WEAPONS = Object.freeze({
     color: 0xc8ff9a,
   },
 });
+
+/**
+ * Ataques secundarios (tecla K). Usan las mismas reglas que las armas, con
+ * cooldown propio (no comparten el de J) y se desbloquean al completar el
+ * nivel `unlockedBy` (id de progresión). Proyectil con arte del paquete 04.
+ */
+export const SECONDARY_WEAPONS = Object.freeze({
+  thunderBolt: {
+    id: 'thunderBolt',
+    name: 'Rayo de Estanito',
+    owner: 'jumperWireEstanito',
+    kind: 'projectile',
+    element: 'electric',
+    damage: 2,
+    cooldownMs: 1500,
+    windupMs: 120,
+    activeMs: 0,
+    recoverMs: 200,
+    projectile: { id: 'bolt', speed: 320, lifeMs: 650, size: 8, color: 0x9af0ff, pierce: true, art: 'fx_bolt', atlas: 'art-l4-objects', displayHeight: 9 },
+    knockback: 110,
+    art: 'weapon_sword',
+    fx: 'fx_spark',
+    color: 0x9af0ff,
+    unlockedBy: 'world2-level1',
+  },
+});
+
+/** Ataque secundario de una mascota (o null). */
+export function secondaryWeaponOf(characterId) {
+  return Object.values(SECONDARY_WEAPONS).find((w) => w.owner === characterId) ?? null;
+}
 
 /** Golpes de arma: gracia corta del enemigo (deja que el DPS del arma cuente). */
 export const WEAPON_HIT_GRACE_MS = 120;

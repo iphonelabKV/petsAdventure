@@ -155,6 +155,14 @@ export default class LevelBuilder {
     ts.setTilePosition((block.x * TILE_SIZE) / ART_SCALE, 0);
     ts.setData('kind', SOLID_KIND.TERRAIN);
     group.add(ts);
+    // Borde visual (pasto) sobre los bloques del estilo, si el tema lo define.
+    const top = LEVEL_THEMES[this.theme]?.tops?.[block.style];
+    if (top && hasArt(this.scene, top)) {
+      const edge = this.scene.add.tileSprite(block.x * TILE_SIZE, block.y * TILE_SIZE - 3, block.w * TILE_SIZE, TILE_SIZE, top)
+        .setOrigin(0).setDepth(DEPTH.PLATFORMS + 1);
+      edge.setTileScale(ART_SCALE);
+      edge.setTilePosition((block.x * TILE_SIZE) / ART_SCALE, 0);
+    }
     return ts;
   }
 
@@ -206,10 +214,11 @@ export default class LevelBuilder {
    *  { prop, x, y, flip }               atlas de props del paquete 1
    *  { obj, x, y, flip, scale, front }  atlas de objetos del paquete 02
    *  { obj, set: 'l3', … }              atlas de objetos del paquete 03
+   *  { obj, set: 'l4', … }              atlas de objetos y decoración del paquete 04
    * `front`: delante de la mascota (follaje bajo); se usa poco y nunca tapa caminos.
    */
   #addDecor({ prop, obj, set, x, y, flip = false, scale = 1, front = false, alpha = 1 }) {
-    const objects = set === 'l3' ? ATLASES.L3_OBJECTS.key : ATLASES.L2_OBJECTS.key;
+    const objects = { l3: ATLASES.L3_OBJECTS.key, l4: ATLASES.L4_OBJECTS.key }[set] ?? ATLASES.L2_OBJECTS.key;
     const atlas = obj ? objects : ATLASES.PROPS.key;
     const frame = obj ?? prop;
     if (!hasArt(this.scene, atlas, frame)) return;
@@ -219,10 +228,14 @@ export default class LevelBuilder {
   }
 
   /** Zarzas: visual de 1 tile, zona de daño algo más baja y angosta (justa al jugar). */
-  #addHazard(group, { x, y, w }) {
+  #addHazard(group, { x, y, w, style }) {
+    // `style`: textura del tema (p. ej. pozas luminosas del bosque); si no, zarzas.
+    const themed = LEVEL_THEMES[this.theme]?.hazards?.[style];
+    const useArt = themed && hasArt(this.scene, themed);
     const ts = this.scene.add
-      .tileSprite(x * TILE_SIZE, y * TILE_SIZE, w * TILE_SIZE, TILE_SIZE, 'hazard-thorns')
+      .tileSprite(x * TILE_SIZE, y * TILE_SIZE, w * TILE_SIZE, TILE_SIZE, useArt ? themed : 'hazard-thorns')
       .setOrigin(0).setDepth(DEPTH.DECOR);
+    if (useArt) ts.setTileScale(ART_SCALE);
     group.add(ts);
     ts.body.setSize(w * TILE_SIZE - 4, TILE_SIZE - 6).setOffset(2, 6);
     return ts;

@@ -15,6 +15,7 @@ export const ART_SCALE = 1 / DISPLAY.ZOOM;
 const BASE = 'assets/art';
 const L2 = 'assets/world1/level2';
 const L3 = 'assets/world1/level3';
+const L4 = 'assets/world2/level4';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -31,12 +32,17 @@ export const ATLASES = Object.freeze({
   // Paquete 03 — Mundo 1, nivel 3 (scripts/art/prepare-level3.mjs).
   L3_ENEMIES: { key: 'art-l3-enemies', image: `${L3}/enemies.png`, json: `${L3}/enemies.json` },
   L3_OBJECTS: { key: 'art-l3-objects', image: `${L3}/objects.png`, json: `${L3}/objects.json` },
+  // Paquete 04 — Mundo 2, nivel 4 (scripts/art/prepare-level4.mjs).
+  L4_ENEMIES: { key: 'art-l4-enemies', image: `${L4}/enemies.png`, json: `${L4}/enemies.json` },
+  L4_BOSS: { key: 'art-l4-boss', image: `${L4}/boss.png`, json: `${L4}/boss.json` },
+  L4_OBJECTS: { key: 'art-l4-objects', image: `${L4}/objects.png`, json: `${L4}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
 export const JSON_FILES = Object.freeze({
   L2_MANIFEST: { key: 'art-l2-manifest', path: `${L2}/level2-manifest.json` },
   L3_MANIFEST: { key: 'art-l3-manifest', path: `${L3}/level3-manifest.json` },
+  L4_MANIFEST: { key: 'art-l4-manifest', path: `${L4}/level4-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -53,6 +59,7 @@ export function level2Pivot(scene, group, id) {
 export const ENEMY_PACKS = Object.freeze({
   l2: { atlas: ATLASES.L2_ENEMIES, manifest: JSON_FILES.L2_MANIFEST },
   l3: { atlas: ATLASES.L3_ENEMIES, manifest: JSON_FILES.L3_MANIFEST },
+  l4: { atlas: ATLASES.L4_ENEMIES, manifest: JSON_FILES.L4_MANIFEST },
 });
 
 /** Pivote de pies de una especie según su paquete. */
@@ -96,6 +103,17 @@ export const IMAGES = Object.freeze({
   CUTSCENE_GARDENS_TO_MILL: { key: 'art-cutscene-gardens-to-mill', path: `${L3}/cutscene_01_gardens_to_mill.webp` },
   CUTSCENE_MILL_ENTRANCE: { key: 'art-cutscene-mill-entrance', path: `${L3}/cutscene_02_mill_entrance.webp` },
   CUTSCENE_VICTORY_W1: { key: 'art-cutscene-victory-w1', path: `${L3}/cutscene_03_victory.webp` },
+  // Paquete 04
+  BG_FOREST: { key: 'art-l4-bg-forest', path: `${L4}/bg_forest.webp` },
+  BG_SHRINE: { key: 'art-l4-bg-shrine', path: `${L4}/bg_shrine.webp` },
+  TERRAIN_FOREST_SOIL: { key: 'art-l4-soil', path: `${L4}/forest_soil.png` },
+  TERRAIN_FOREST_TOP: { key: 'art-l4-top', path: `${L4}/forest_top.png` },
+  TERRAIN_FOREST_RUIN: { key: 'art-l4-ruin', path: `${L4}/forest_ruin.png` },
+  TERRAIN_FOREST_ROOT: { key: 'art-l4-root', path: `${L4}/forest_root.png` },
+  TERRAIN_FOREST_WATER: { key: 'art-l4-water', path: `${L4}/forest_water.png` },
+  CUTSCENE_FOREST_INTRO: { key: 'art-cutscene-forest-intro', path: `${L4}/cutscene_04_intro.webp` },
+  CUTSCENE_FOREST_SHRINE: { key: 'art-cutscene-forest-shrine', path: `${L4}/cutscene_05_shrine.webp` },
+  CUTSCENE_FOREST_CRYSTAL: { key: 'art-cutscene-forest-crystal', path: `${L4}/cutscene_06_crystal.webp` },
 });
 
 /**
@@ -197,6 +215,32 @@ export const LEVEL_THEMES = Object.freeze({
       catacombs: IMAGES.BG_CATACOMBS.key,
     },
   },
+  /**
+   * Nivel 2-1 (nivel 4) — Sendero Encantado (paquete 04): bosque nocturno
+   * bioluminiscente. `tops`: borde de pasto sobre los bloques de ese estilo;
+   * `hazards`: textura de las zonas de daño con `style` (pozas luminosas).
+   */
+  forest: {
+    objects: {
+      checkpoint: { atlas: ATLASES.L4_OBJECTS.key, frame: 'rune_stone_moon', scale: 0.62, origin: [0.5, 1] },
+      lever: { atlas: ATLASES.L4_OBJECTS.key, frame: 'rune_switch', scale: 0.8, origin: [0.5, 1] },
+      plate: { atlas: ATLASES.L2_OBJECTS.key, frame: 'plate', scale: 1, origin: [0.5, 1] },
+      lock: { atlas: ATLASES.L4_OBJECTS.key, frame: 'forest_key', scale: 0.8, origin: [0.5, 0.5] },
+      door: { atlas: ATLASES.L4_OBJECTS.key, frame: 'shrine', scale: 0.8, origin: [0.5, 1] },
+      cage: { atlas: ATLASES.L4_OBJECTS.key, frame: 'spirit_cage', scale: 0.8, origin: [0.5, 1] },
+      sign: { atlas: ATLASES.L4_OBJECTS.key, frame: 'sign', scale: 0.7, origin: [0.5, 1] },
+      goal: { atlas: ATLASES.L4_OBJECTS.key, frame: 'portal', scale: 0.9, origin: [0.5, 1] },
+    },
+    tiles: {
+      soil: IMAGES.TERRAIN_FOREST_SOIL.key,
+      ruin: IMAGES.TERRAIN_FOREST_RUIN.key,
+      root: IMAGES.TERRAIN_FOREST_ROOT.key,
+    },
+    tops: { soil: IMAGES.TERRAIN_FOREST_TOP.key },
+    hazards: { water: IMAGES.TERRAIN_FOREST_WATER.key },
+    background: { base: IMAGES.BG_FOREST.key },
+    backdrops: { shrine: IMAGES.BG_SHRINE.key },
+  },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -219,6 +263,8 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   gear: { atlas: ATLASES.L3_OBJECTS.key, frame: 'gear_bronze', height: 12, color: 0xd9a040 },
   /** Gema del paquete 02 recoloreada a verde (scripts/art/prepare-level3.mjs). */
   emerald: { atlas: ATLASES.L3_OBJECTS.key, frame: 'emerald', height: 16, color: 0x5fe08a },
+  /** Paquete 04: cristal espiritual del Sendero Encantado. */
+  crystal: { atlas: ATLASES.L4_OBJECTS.key, frame: 'spirit_crystal', height: 16, color: 0x8ef0ff },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

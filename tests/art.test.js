@@ -72,12 +72,12 @@ describe('arte del mundo y la interfaz', () => {
     });
   });
 
-  it('la decoración usa props existentes (paquete 1, 02 o 03)', () => {
+  it('la decoración usa props existentes (paquete 1, 02, 03 o 04)', () => {
     const props = framesOf(ATLASES.PROPS.json);
     const objects = framesOf(ATLASES.L2_OBJECTS.json);
-    const l3 = framesOf(ATLASES.L3_OBJECTS.json);
+    const sets = { l3: framesOf(ATLASES.L3_OBJECTS.json), l4: framesOf(ATLASES.L4_OBJECTS.json) };
     Object.values(LEVEL_DECOR).flat().forEach(({ prop, obj, set }) => {
-      if (obj) expect(set === 'l3' ? l3 : objects, obj).toContain(obj);
+      if (obj) expect(sets[set] ?? objects, obj).toContain(obj);
       else expect(props, prop).toContain(prop);
     });
   });

@@ -365,6 +365,209 @@ export const ENEMY_TYPES = Object.freeze({
       },
     },
   },
+
+  // ─── Mundo 2 · Nivel 4: Sendero Encantado (paquete 04, atlas `art-l4-enemies`) ───
+  // Más rápidos y con más amenaza aérea que Villa Patitas. El slime espinoso
+  // no se puede pisar (pide arma o esquivarlo); el resto sí.
+
+  /** Slime espinoso: emboscada corta; las espinas lastiman si se lo pisa. */
+  thornSlime: {
+    id: 'thornSlime',
+    pack: 'l4',
+    name: 'Slime espinoso',
+    gravity: true,
+    body: { width: 16, height: 11 },
+    displayHeight: 16,
+    speed: 28,
+    damage: 1,
+    stompable: false,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['idle', 'move'], fps: 3 },
+      move: { frames: ['idle', 'move'], fps: 5 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      land: { frames: ['move'], fps: 1 },
+      recover: { frames: ['move'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 80 } }, attacks: [{ id: 'hop', params: { range: 60, cooldownMs: 2200, jumpVelocity: 240, telegraphMs: 500, recoverMs: 700 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'leap', params: { range: 110, cooldownMs: 2200, jumpVelocity: 320, telegraphMs: 480, recoverMs: 650 } }] },
+      elite: {
+        movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } },
+        attacks: [
+          { id: 'leap', params: { range: 120, cooldownMs: 2000, jumpVelocity: 330, telegraphMs: 450, recoverMs: 600 } },
+          { id: 'hop', params: { range: 50, cooldownMs: 1500, jumpVelocity: 220, telegraphMs: 360, recoverMs: 550 } },
+        ],
+      },
+    },
+  },
+
+  /** Murciélago del susurro: veloz; aviso y picado en diagonal. */
+  whisperBat: {
+    id: 'whisperBat',
+    pack: 'l4',
+    name: 'Murciélago del susurro',
+    gravity: false,
+    body: { width: 12, height: 9 },
+    displayHeight: 14,
+    speed: 56,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: {
+      idle: { frames: ['fly_0', 'fly_1'], fps: 8 },
+      move: { frames: ['fly_0', 'fly_1'], fps: 10 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['dive'], fps: 1 },
+      recover: { frames: ['fly_1'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'dive'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 6 } }, attacks: [{ id: 'swoop', params: { range: 90, cooldownMs: 2500, speed: 230, telegraphMs: 460, recoverMs: 480 } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'swoop', params: { range: 100, cooldownMs: 2200, speed: 245, telegraphMs: 420, recoverMs: 440, chain: 2 } }] },
+      elite: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'swoop', params: { range: 110, cooldownMs: 2000, speed: 255, telegraphMs: 400, recoverMs: 420, chain: 3 } }] },
+    },
+  },
+
+  /** Duende de esporas: flota y dispara nubes lentas de esporas. */
+  sporeSprite: {
+    id: 'sporeSprite',
+    pack: 'l4',
+    name: 'Duende de esporas',
+    gravity: false,
+    body: { width: 12, height: 13 },
+    displayHeight: 17,
+    speed: 20,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: {
+      idle: { frames: ['idle_0', 'idle_1'], fps: 4 },
+      move: { frames: ['idle_0', 'idle_1'], fps: 5 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['idle_1'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 10 } }, attacks: [{ id: 'shoot', params: { range: 140, cooldownMs: 2700, speed: 80, telegraphMs: 720, recoverMs: 500, projectile: 'spore' } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 12, chase: 40, leash: 100 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 2300, speed: 90, telegraphMs: 640, recoverMs: 450, projectile: 'spore' } }] },
+      elite: {
+        movement: { id: 'hover', params: { radius: 12, chase: 50, leash: 110 } },
+        attacks: [
+          { id: 'shoot', params: { range: 170, cooldownMs: 2100, speed: 95, telegraphMs: 600, recoverMs: 450, projectile: 'spore' } },
+          { id: 'drop', params: { range: 24, cooldownMs: 1800, telegraphMs: 320, recoverMs: 200, projectile: 'spore' } },
+        ],
+      },
+    },
+  },
+
+  /** Raicita: criatura de raíces que carga a ras del suelo. */
+  rootling: {
+    id: 'rootling',
+    pack: 'l4',
+    name: 'Raicita',
+    gravity: true,
+    body: { width: 13, height: 15 },
+    displayHeight: 17,
+    speed: 36,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['idle'], fps: 1 },
+      move: { frames: ['walk', 'run'], fps: 7 },
+      telegraph: { frames: ['idle'], fps: 1 },
+      attack: { frames: ['run', 'attack'], fps: 10 },
+      recover: { frames: ['idle'], fps: 1 },
+      hurt: { frames: ['walk'], fps: 1 },
+      defeat: { frames: ['walk', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2200, speed: 190, durationMs: 420, telegraphMs: 540, recoverMs: 750 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 80, cooldownMs: 1900, speed: 210, durationMs: 460, telegraphMs: 480, recoverMs: 700 } }] },
+      elite: {
+        movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } },
+        attacks: [
+          { id: 'swipe', params: { range: 80, cooldownMs: 1900, speed: 220, durationMs: 460, telegraphMs: 460, recoverMs: 650 } },
+          { id: 'hop', params: { range: 50, cooldownMs: 2200, jumpVelocity: 260, telegraphMs: 400, recoverMs: 600 } },
+        ],
+      },
+    },
+  },
+
+  /** Búho vigía maldito: vigila desde lo alto, picada doble y plumas. */
+  owlScout: {
+    id: 'owlScout',
+    pack: 'l4',
+    name: 'Búho vigía maldito',
+    gravity: false,
+    body: { width: 14, height: 14 },
+    displayHeight: 21,
+    speed: 44,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: {
+      idle: { frames: ['perch', 'alert'], fps: 2 },
+      move: { frames: ['fly'], fps: 1 },
+      telegraph: { frames: ['alert'], fps: 1 },
+      attack: { frames: ['dive'], fps: 1 },
+      recover: { frames: ['fly'], fps: 1 },
+      hurt: { frames: ['alert'], fps: 1 },
+      defeat: { frames: ['alert', 'dive'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 3 } }, attacks: [{ id: 'swoop', params: { range: 100, cooldownMs: 2600, speed: 215, telegraphMs: 520, recoverMs: 520 } }] },
+      veteran: {
+        movement: { id: 'fly', params: { bob: 3 } },
+        attacks: [
+          { id: 'swoop', params: { range: 110, cooldownMs: 2300, speed: 230, telegraphMs: 480, recoverMs: 480, chain: 2 } },
+          { id: 'drop', params: { range: 24, cooldownMs: 1800, telegraphMs: 320, recoverMs: 200, projectile: 'feather' } },
+        ],
+      },
+      elite: {
+        movement: { id: 'fly', params: { bob: 3 } },
+        attacks: [
+          { id: 'swoop', params: { range: 120, cooldownMs: 2100, speed: 240, telegraphMs: 450, recoverMs: 450, chain: 2 } },
+          { id: 'drop', params: { range: 26, cooldownMs: 1600, telegraphMs: 300, recoverMs: 200, projectile: 'feather' } },
+        ],
+      },
+    },
+  },
+
+  /** Enjambre de luciérnagas embrujadas: persigue y embiste en línea recta. */
+  fireflySwarm: {
+    id: 'fireflySwarm',
+    pack: 'l4',
+    name: 'Enjambre embrujado',
+    gravity: false,
+    body: { width: 14, height: 12 },
+    displayHeight: 15,
+    speed: 40,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: {
+      idle: { frames: ['idle_0', 'idle_1'], fps: 8 },
+      move: { frames: ['idle_0', 'idle_1'], fps: 10 },
+      telegraph: { frames: ['telegraph'], fps: 1 },
+      attack: { frames: ['attack'], fps: 1 },
+      recover: { frames: ['idle_1'], fps: 1 },
+      hurt: { frames: ['telegraph'], fps: 1 },
+      defeat: { frames: ['telegraph', 'attack'], fps: 6, repeat: 0 },
+    },
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 20, chase: 60, leash: 120 } }, attacks: [{ id: 'dart', params: { range: 100, cooldownMs: 2600, speed: 200, durationMs: 450, telegraphMs: 580, recoverMs: 520 } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 18, chase: 75, leash: 130 } }, attacks: [{ id: 'dart', params: { range: 110, cooldownMs: 2200, speed: 215, durationMs: 480, telegraphMs: 520, recoverMs: 480 } }] },
+      elite: { movement: { id: 'hover', params: { radius: 18, chase: 80, leash: 140 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 1900, speed: 230, durationMs: 500, telegraphMs: 480, recoverMs: 420, chain: 2 } }] },
+    },
+  },
 });
 
 /** Minijefes / jefes: entidades con máquina de estados por fases. */
@@ -453,6 +656,72 @@ export const BOSS_TYPES = Object.freeze({
       },
     ],
   },
+
+  /**
+   * Minijefe del Mundo 2 · Nivel 4: Guardián Ciervo Místico. Usa la máquina de
+   * estados del Espantapájaros (ScarecrowBoss) con su propio arte (`art`).
+   * Sólo recibe daño en su "descanso vulnerable" (se echa al suelo).
+   *  1 (100–60 %): embestida (carrera) y pisotón con onda.
+   *  2 (60–30 %):  runas en abanico e invoca raicitas (máx. 2).
+   *  3 (30–0 %):   combina todo con pausas más cortas.
+   */
+  mysticStag: {
+    id: 'mysticStag',
+    name: 'Guardián Ciervo Místico',
+    title: 'Guardián del claro ritual',
+    rank: 'miniboss',
+    phaseTitles: { 2: 'las runas despiertan', 3: '¡furia del bosque!' },
+    defeatText: '¡El Guardián Ciervo se calma!',
+    /** Base 14 × vida del mundo 2 (1,35) → 19 de vida en el nivel 4. */
+    hp: 14,
+    maxHitDamage: 2,
+    body: { width: 30, height: 34 },
+    scale: 1,
+    displayHeight: 55,
+    handsY: 34,
+    maxSummons: 2,
+    summonType: 'rootling',
+    projectile: 'runeOrb',
+    /** Arte: atlas del paquete 04 (cuadros `stag_<pose>`), pivote del manifiesto. */
+    art: {
+      atlas: 'art-l4-boss',
+      prefix: 'stag',
+      manifest: 'art-l4-manifest',
+      anims: {
+        idle: { frames: ['idle'], fps: 1, repeat: -1 },
+        walk: { frames: ['run'], fps: 1, repeat: -1 },
+        windup: { frames: ['cast'], fps: 1, repeat: 0 },
+        attack: { frames: ['run'], fps: 1, repeat: 0 },
+        hurt: { frames: ['rest'], fps: 1, repeat: 0 },
+        defeat: { frames: ['hurt', 'rest'], fps: 3, repeat: 0 },
+      },
+    },
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['swipe'], ['slam'], ['swipe', 'slam']],
+        idleMs: 1000, windupMs: 820, recoverMs: 2100,
+        slam: { jumpVelocity: 360, waveWidth: 36, waveMs: 420 },
+        swipe: { speed: 240, durationMs: 650 },
+      },
+      {
+        id: 2, fromHpRatio: 0.6,
+        sequence: [['leaves'], ['swipe', 'leaves'], ['summon'], ['slam', 'leaves']],
+        idleMs: 850, windupMs: 740, recoverMs: 1900,
+        slam: { jumpVelocity: 380, waveWidth: 40, waveMs: 420 },
+        swipe: { speed: 255, durationMs: 650 },
+        leaves: { count: 3, spread: 0.3, speed: 115 },
+      },
+      {
+        id: 3, fromHpRatio: 0.3,
+        sequence: [['swipe', 'leaves'], ['slam', 'swipe'], ['summon', 'leaves'], ['leaves', 'slam']],
+        idleMs: 680, windupMs: 660, recoverMs: 1600,
+        slam: { jumpVelocity: 400, waveWidth: 42, waveMs: 400 },
+        swipe: { speed: 270, durationMs: 680 },
+        leaves: { count: 5, spread: 0.25, speed: 125 },
+      },
+    ],
+  },
 });
 
 /** Proyectiles: arte del atlas de objetos del nivel 2 (con respaldo dibujado). */
@@ -464,6 +733,10 @@ export const PROJECTILES = Object.freeze({
   wisp: { id: 'wisp', gravity: false, size: 7, color: 0xc07aff, lifeMs: 3600, art: 'millSpirit_attack', atlas: 'art-l3-enemies', displayHeight: 9 },
   /** Hoja del Espantapájaros (fase 2). */
   leaf: { id: 'leaf', gravity: false, size: 6, color: 0xd9a040, lifeMs: 3000, art: 'fx_leaf_0', atlas: 'art-l3-objects', displayHeight: 7 },
+  /** Nube de esporas del duende (nivel 4). */
+  spore: { id: 'spore', gravity: false, size: 7, color: 0x9dff8a, lifeMs: 3400, art: 'fx_mist', atlas: 'art-l4-objects', displayHeight: 9 },
+  /** Runa mágica del Guardián Ciervo (fase 2). */
+  runeOrb: { id: 'runeOrb', gravity: false, size: 6, color: 0xb48cff, lifeMs: 3200, art: 'fx_orb', atlas: 'art-l4-objects', displayHeight: 7 },
 });
 
 export function getEnemyType(id) {

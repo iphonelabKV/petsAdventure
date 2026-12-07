@@ -1,0 +1,609 @@
+{
+  "generatedBy": "scripts/art/prepare-level4.mjs",
+  "zoom": 3,
+  "tilePx": 48,
+  "sources": {
+    "PATARIA_LEVEL_04/assets/enemies/level04_enemigos_bosque_sheet.png": "5fe7ec14c3f5d35b70136c3212cc7c8bb9f988e18a8c71e82f6619bc8011e832",
+    "PATARIA_LEVEL_04/assets/bosses/level04_guardian_ciervo_sheet.png": "b4e642c40097ed13f417e4c6ef6e0e1217a47615868bd0d086c241bdbf67aacf",
+    "PATARIA_LEVEL_04/assets/ui_fx/level04_objetos_fx_sheet.png": "d0e5919d67a457dd151d9e9c68735c4687abf0c114ccc8e8bb413ef9561a1d0f",
+    "PATARIA_LEVEL_04/assets/props/level04_props_bosque_encantado.png": "42a611848cf3a75343e4ba86e7a680370f71385cc15df275e75018c1cb7a9916",
+    "PATARIA_LEVEL_04/assets/tilesets/level04_tileset_bosque_encantado.png": "6e757b7078155767c80fc0f86e1bbd25bb91fd83ab93535148456545360ea489",
+    "PATARIA_LEVEL_04/assets/backgrounds/level04_bosque_susurros_main_bg.png": "7cc106e32f4e2ad632b8ed6c036015ad31b0f9b7a6de39d105cdeae4a9bae980",
+    "PATARIA_LEVEL_04/assets/cinematics/level04_intro_sendero_encantado.png": "8eb6edcc2a138dff62c26df6d29d98795bd868cee140f3ac36030e823b993ae5",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world2/level4/enemies.png",
+      "json": "assets/world2/level4/enemies.json",
+      "size": {
+        "w": 1638,
+        "h": 68
+      },
+      "frames": 24
+    },
+    "boss": {
+      "image": "assets/world2/level4/boss.png",
+      "json": "assets/world2/level4/boss.json",
+      "size": {
+        "w": 1407,
+        "h": 190
+      },
+      "frames": 5
+    },
+    "objects": {
+      "image": "assets/world2/level4/objects.png",
+      "json": "assets/world2/level4/objects.json",
+      "size": {
+        "w": 2030,
+        "h": 344
+      },
+      "frames": 50
+    }
+  },
+  "images": {
+    "forest_soil": {
+      "path": "assets/world2/level4/forest_soil.png",
+      "size": [
+        228,
+        48
+      ]
+    },
+    "forest_top": {
+      "path": "assets/world2/level4/forest_top.png",
+      "size": [
+        298,
+        48
+      ]
+    },
+    "forest_ruin": {
+      "path": "assets/world2/level4/forest_ruin.png",
+      "size": [
+        310,
+        48
+      ]
+    },
+    "forest_root": {
+      "path": "assets/world2/level4/forest_root.png",
+      "size": [
+        516,
+        48
+      ]
+    },
+    "forest_water": {
+      "path": "assets/world2/level4/forest_water.png",
+      "size": [
+        142,
+        48
+      ]
+    },
+    "bg_forest": {
+      "path": "assets/world2/level4/bg_forest.webp",
+      "size": [
+        2006,
+        840
+      ],
+      "upscale": 1.2
+    },
+    "bg_shrine": {
+      "path": "assets/world2/level4/bg_shrine.webp",
+      "size": [
+        1555,
+        832
+      ],
+      "upscale": 1.6
+    },
+    "cutscene_04_intro": {
+      "path": "assets/world2/level4/cutscene_04_intro.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_05_shrine": {
+      "path": "assets/world2/level4/cutscene_05_shrine.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_06_crystal": {
+      "path": "assets/world2/level4/cutscene_06_crystal.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "enemies": {
+    "thornSlime": {
+      "cell": {
+        "w": 75,
+        "h": 49
+      },
+      "pivot": {
+        "x": 0.52,
+        "y": 0.9592
+      },
+      "scale": 0.3538,
+      "frames": [
+        "idle",
+        "move",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "whisperBat": {
+      "cell": {
+        "w": 81,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5309,
+        "y": 0.9615
+      },
+      "scale": 0.4074,
+      "frames": [
+        "fly_0",
+        "fly_1",
+        "telegraph",
+        "dive"
+      ]
+    },
+    "sporeSprite": {
+      "cell": {
+        "w": 50,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9615
+      },
+      "scale": 0.3497,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "rootling": {
+      "cell": {
+        "w": 64,
+        "h": 61
+      },
+      "pivot": {
+        "x": 0.4688,
+        "y": 0.9672
+      },
+      "scale": 0.3623,
+      "frames": [
+        "idle",
+        "walk",
+        "run",
+        "attack"
+      ]
+    },
+    "owlScout": {
+      "cell": {
+        "w": 67,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.4627,
+        "y": 0.9688
+      },
+      "scale": 0.287,
+      "frames": [
+        "perch",
+        "alert",
+        "fly",
+        "dive"
+      ]
+    },
+    "fireflySwarm": {
+      "cell": {
+        "w": 60,
+        "h": 55
+      },
+      "pivot": {
+        "x": 0.5333,
+        "y": 0.9636
+      },
+      "scale": 0.3151,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "telegraph",
+        "attack"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 279,
+      "h": 186
+    },
+    "pivot": {
+      "x": 0.4982,
+      "y": 0.9892
+    },
+    "scale": 0.3423,
+    "frames": [
+      "idle",
+      "run",
+      "cast",
+      "hurt",
+      "rest"
+    ]
+  },
+  "objects": {
+    "forest_key": {
+      "group": "objects",
+      "size": [
+        28,
+        36
+      ]
+    },
+    "moon_seal": {
+      "group": "objects",
+      "size": [
+        62,
+        54
+      ]
+    },
+    "rune_switch": {
+      "group": "objects",
+      "size": [
+        46,
+        50
+      ]
+    },
+    "spirit_crystal": {
+      "group": "objects",
+      "size": [
+        37,
+        44
+      ]
+    },
+    "forest_paw": {
+      "group": "objects",
+      "size": [
+        34,
+        32
+      ]
+    },
+    "forest_heart": {
+      "group": "objects",
+      "size": [
+        35,
+        28
+      ]
+    },
+    "leaf_coin": {
+      "group": "objects",
+      "size": [
+        23,
+        24
+      ]
+    },
+    "spirit_cage": {
+      "group": "objects",
+      "size": [
+        44,
+        60
+      ]
+    },
+    "shrine": {
+      "group": "objects",
+      "size": [
+        191,
+        132
+      ]
+    },
+    "fx_mist": {
+      "group": "objects",
+      "size": [
+        87,
+        56
+      ]
+    },
+    "fx_pollen": {
+      "group": "objects",
+      "size": [
+        69,
+        36
+      ]
+    },
+    "fx_orb": {
+      "group": "objects",
+      "size": [
+        66,
+        26
+      ]
+    },
+    "portal": {
+      "group": "objects",
+      "size": [
+        92,
+        72
+      ]
+    },
+    "lantern_flower": {
+      "group": "props",
+      "size": [
+        113,
+        90
+      ]
+    },
+    "lantern_post": {
+      "group": "props",
+      "size": [
+        69,
+        84
+      ]
+    },
+    "chimes": {
+      "group": "props",
+      "size": [
+        45,
+        70
+      ]
+    },
+    "rune_stone_spiral": {
+      "group": "props",
+      "size": [
+        44,
+        58
+      ]
+    },
+    "rune_stone_moon": {
+      "group": "props",
+      "size": [
+        72,
+        66
+      ]
+    },
+    "rune_stone_tree": {
+      "group": "props",
+      "size": [
+        45,
+        54
+      ]
+    },
+    "sign": {
+      "group": "props",
+      "size": [
+        45,
+        64
+      ]
+    },
+    "sign_arrows": {
+      "group": "props",
+      "size": [
+        45,
+        58
+      ]
+    },
+    "banner_post": {
+      "group": "props",
+      "size": [
+        46,
+        84
+      ]
+    },
+    "mushroom_big": {
+      "group": "props",
+      "size": [
+        125,
+        110
+      ]
+    },
+    "mushroom_cluster": {
+      "group": "props",
+      "size": [
+        146,
+        100
+      ]
+    },
+    "ruins_pillars": {
+      "group": "props",
+      "size": [
+        256,
+        120
+      ]
+    },
+    "ruins_arch": {
+      "group": "props",
+      "size": [
+        267,
+        100
+      ]
+    },
+    "log_hollow": {
+      "group": "props",
+      "size": [
+        140,
+        70
+      ]
+    },
+    "mushrooms_small": {
+      "group": "props",
+      "size": [
+        54,
+        40
+      ]
+    },
+    "fern": {
+      "group": "props",
+      "size": [
+        74,
+        44
+      ]
+    },
+    "bush_violet": {
+      "group": "props",
+      "size": [
+        79,
+        42
+      ]
+    },
+    "flowers_glow": {
+      "group": "props",
+      "size": [
+        60,
+        34
+      ]
+    },
+    "firefly_jar": {
+      "group": "props",
+      "size": [
+        34,
+        36
+      ]
+    },
+    "crystal_violet": {
+      "group": "props",
+      "size": [
+        69,
+        52
+      ]
+    },
+    "crystal_teal": {
+      "group": "props",
+      "size": [
+        56,
+        46
+      ]
+    },
+    "waterfall_small": {
+      "group": "props",
+      "size": [
+        102,
+        66
+      ]
+    },
+    "waterfall": {
+      "group": "props",
+      "size": [
+        179,
+        86
+      ]
+    },
+    "statue_stag": {
+      "group": "props",
+      "size": [
+        78,
+        150
+      ]
+    },
+    "statue_owl": {
+      "group": "props",
+      "size": [
+        104,
+        104
+      ]
+    },
+    "statue_fox": {
+      "group": "props",
+      "size": [
+        87,
+        104
+      ]
+    },
+    "roots_big": {
+      "group": "props",
+      "size": [
+        175,
+        86
+      ]
+    },
+    "roots_small": {
+      "group": "props",
+      "size": [
+        89,
+        32
+      ]
+    },
+    "cobweb": {
+      "group": "props",
+      "size": [
+        60,
+        64
+      ]
+    },
+    "tree_arch": {
+      "group": "props",
+      "size": [
+        275,
+        210
+      ]
+    },
+    "ruin_arch": {
+      "group": "props",
+      "size": [
+        172,
+        160
+      ]
+    },
+    "mushroom_tree": {
+      "group": "props",
+      "size": [
+        190,
+        130
+      ]
+    },
+    "vines_a": {
+      "group": "props",
+      "size": [
+        52,
+        76
+      ]
+    },
+    "vines_b": {
+      "group": "props",
+      "size": [
+        56,
+        76
+      ]
+    },
+    "vines_glow": {
+      "group": "props",
+      "size": [
+        38,
+        64
+      ]
+    },
+    "stump_glow": {
+      "group": "props",
+      "size": [
+        98,
+        40
+      ]
+    },
+    "fx_bolt": {
+      "group": "objects",
+      "size": [
+        66,
+        26
+      ],
+      "derivedFrom": "fx_orb (hue +250°)"
+    }
+  },
+  "upscaled": [
+    {
+      "name": "forest_top",
+      "factor": 1.043
+    }
+  ],
+  "notes": [
+    "Las ilustraciones del paquete muestran mascotas ajenas al juego: se usan sólo fondos y el santuario; el equipo se compone con las 7 mascotas reales.",
+    "level04_equipo_bosque_moonlit.png no se usa (todas sus zonas incluyen mascotas que no son del juego)."
+  ]
+}

@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { DEPTH, EVENTS } from '../core/constants.js';
 import EventBus from '../core/EventBus.js';
-import { WEAPONS, WEAPON_HIT_GRACE_MS, getWeapon } from '../data/weapons.js';
+import { WEAPONS, SECONDARY_WEAPONS, WEAPON_HIT_GRACE_MS, getWeapon, secondaryWeaponOf } from '../data/weapons.js';
 import { ATLASES } from '../data/art/artAssets.js';
 import WeaponSystem from './WeaponSystem.js';
 import { SOLID_KIND } from './LevelBuilder.js';
@@ -24,15 +24,19 @@ const FX_HEIGHT = 18;
  *  - Arte: icono del arma (atlas del nivel 3) que se balancea, y efecto
  *    (fx_slash / fx_burst / fx_magic). Sin arte: formas dibujadas.
  *
- * No conoce teclas: recibe `input.attackPressed` de InputSystem.
+ * K: ataque secundario de la mascota (SECONDARY_WEAPONS) si ya se desbloqueó
+ * (`isUnlocked(levelId)`); usa su propio cooldown.
+ *
+ * No conoce teclas: recibe `input.attackPressed` / `secondaryPressed` de InputSystem.
  */
 export default class WeaponController {
-  constructor({ scene, pet, level, enemies }) {
+  constructor({ scene, pet, level, enemies, isUnlocked = () => false }) {
     this.scene = scene;
     this.pet = pet;
     this.level = level;
     this.enemies = enemies;
-    this.system = new WeaponSystem(WEAPONS);
+    this.isUnlocked = isUnlocked;
+    this.system = new WeaponSystem({ ...WEAPONS, ...SECONDARY_WEAPONS });
     this.swing = null;
     this.hasArt = scene.textures.exists(ATLASES.L3_OBJECTS.key);
     this.#ensureTextures();
@@ -54,6 +58,7 @@ export default class WeaponController {
   update(input, now = this.scene.time.now) {
     const character = this.pet.character;
     if (input.attackPressed && character.weaponId) this.#start(now);
+    else if (input.secondaryPressed) this.#startSecondary(now);
     if (this.swing) this.#updateSwing(now);
     this.#updateShots(now);
   }
@@ -79,9 +84,19 @@ export default class WeaponController {
 
   // ─── Golpe ────────────────────────────────────────────────────────────
 
-  #start(now) {
-    const weapon = this.weapon;
-    const swing = this.system.attack(this.pet.character.id, weapon.id, now);
+  /** K: ataque secundario (bloqueado → aviso con cómo desbloquearlo). */
+  #startSecondary(now) {
+    const weapon = secondaryWeaponOf(this.pet.character.id);
+    if (!weapon) return;
+    if (!this.isUnlocked(weapon.unlockedBy)) {
+      EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: 'La chispa todavía duerme: completá el Sendero Encantado' });
+      return;
+    }
+    this.#start(now, weapon, `${this.pet.character.id}:secondary`);
+  }
+
+  #start(now, weapon = this.weapon, slot = this.pet.character.id) {
+    const swing = this.system.attack(slot, weapon.id, now);
     if (!swing) return;
     this.swing = swing;
     this.facing = this.pet.movement.facing;
@@ -167,8 +182,12 @@ export default class WeaponController {
     if (!shot) return null;
     this.scene.tweens.killTweensOf(shot);
     shot.enableBody(true, x, y, true, true);
+    const ownArt = def.atlas && this.scene.textures.exists(def.atlas) && this.scene.textures.get(def.atlas).has(def.art);
     const useArt = this.hasArt && weapon.kind === 'boomerang';
-    if (useArt) {
+    if (ownArt) {
+      shot.setTexture(def.atlas, def.art);
+      shot.setScale(def.displayHeight / shot.frame.height);
+    } else if (useArt) {
       shot.setTexture(ATLASES.L3_OBJECTS.key, weapon.art);
       shot.setScale(def.size / shot.frame.height * 1.4);
     } else {
@@ -300,7 +319,7 @@ export default class WeaponController {
     };
     make('weapon-fallback', 4, 14, (g) => g.fillStyle(0xffffff).fillRect(1, 0, 2, 14).fillRect(0, 10, 4, 2));
     make('weapon-slash-fallback', 20, 20, (g) => g.lineStyle(2, 0xffffff).beginPath().arc(4, 10, 12, -1.2, 1.2).strokePath());
-    Object.values(WEAPONS).forEach((w) => {
+    [...Object.values(WEAPONS), ...Object.values(SECONDARY_WEAPONS)].forEach((w) => {
       const def = w.projectile;
       if (!def) return;
       const key = `weapon-shot-${def.id}`;

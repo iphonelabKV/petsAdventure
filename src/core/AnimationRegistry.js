@@ -1,5 +1,5 @@
 import { ATLASES, ENEMY_PACKS } from '../data/art/artAssets.js';
-import { ENEMY_TYPES } from '../data/enemies/enemyTypes.js';
+import { ENEMY_TYPES, BOSS_TYPES } from '../data/enemies/enemyTypes.js';
 import { CHARACTER_ORDER } from '../data/characters.js';
 import { PET_ART, petAnimKey } from '../data/art/petArt.js';
 
@@ -19,6 +19,7 @@ export function registerAllAnimations(scene) {
   registerPetAnimations(scene);
   ensureEnemyAnimations(scene);
   ensureScarecrowAnimations(scene);
+  Object.values(BOSS_TYPES).forEach((type) => type.art && ensureBossAnimations(scene, type));
 }
 
 /** Animaciones `pet-<id>-<estado>`. Se omiten cuadros ausentes (con aviso). */
@@ -74,6 +75,24 @@ export function ensureScarecrowAnimations(scene) {
     if (scene.anims.exists(animKey)) return;
     const frames = [0, 1, 2, 3, 4, 5].map((i) => `scarecrow_${state}_${i}`).filter((f) => texture.has(f));
     if (frames.length) scene.anims.create({ key: animKey, frames: frames.map((frame) => ({ key, frame })), frameRate: fps, repeat });
+  });
+  return true;
+}
+
+/**
+ * Animaciones de un jefe con arte propio en los datos (BOSS_TYPES[*].art):
+ * `enemy-<jefe>-<estado>` con cuadros `<prefix>_<pose>` de `art.atlas`.
+ * Devuelve false si el atlas no cargó (el jefe usa la figura de respaldo).
+ */
+export function ensureBossAnimations(scene, type) {
+  const { atlas, prefix, anims } = type.art;
+  if (!scene.textures.exists(atlas)) return false;
+  const texture = scene.textures.get(atlas);
+  Object.entries(anims).forEach(([state, { frames, fps = 6, repeat = -1 }]) => {
+    const animKey = enemyAnimKey(type.id, state);
+    if (scene.anims.exists(animKey)) return;
+    const names = frames.map((f) => `${prefix}_${f}`).filter((f) => texture.has(f));
+    if (names.length) scene.anims.create({ key: animKey, frames: names.map((frame) => ({ key: atlas, frame })), frameRate: fps, repeat });
   });
   return true;
 }

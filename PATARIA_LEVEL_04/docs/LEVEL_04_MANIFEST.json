@@ -1,0 +1,33 @@
+{
+  "world": 2,
+  "level": 4,
+  "name": "Sendero Encantado",
+  "theme": "Bosque de los Susurros",
+  "palette": ["#0B1020", "#17304B", "#38D8E7", "#8E64FF", "#7DFF9B"],
+  "assets": {
+    "background": "assets/backgrounds/level04_bosque_susurros_main_bg.png",
+    "tileset": "assets/tilesets/level04_tileset_bosque_encantado.png",
+    "props": "assets/props/level04_props_bosque_encantado.png",
+    "enemies": "assets/enemies/level04_enemigos_bosque_sheet.png",
+    "boss": "assets/bosses/level04_guardian_ciervo_sheet.png",
+    "ui_fx": "assets/ui_fx/level04_objetos_fx_sheet.png",
+    "cinematics": [
+      "assets/cinematics/level04_intro_sendero_encantado.png",
+      "assets/cinematics/level04_equipo_bosque_moonlit.png"
+    ]
+  },
+  "missions": [
+    "Entrar al Bosque de los Susurros",
+    "Activar 3 runas del sendero",
+    "Recuperar el cristal espiritual",
+    "Superar el encuentro con el Guardián Ciervo Místico"
+  ],
+  "enemies": [
+    "Thorn Slime",
+    "Whisper Bat",
+    "Spore Sprite",
+    "Rootling",
+    "Cursed Owl Scout",
+    "Haunted Firefly Swarm"
+  ]
+}

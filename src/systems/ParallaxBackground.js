@@ -33,7 +33,11 @@ export default class ParallaxBackground {
   constructor(scene, { worldWidth, worldHeight } = {}, themeId = null, backdrops = []) {
     this.camera = scene.cameras.main;
     this.layers = [];
-    if (hasArt(scene, IMAGES.BG_LEVEL.key)) this.#createPainted(scene, worldWidth, worldHeight);
+    // El tema puede traer su propio paisaje completo (`background.base`, p. ej.
+    // el bosque del Mundo 2); si no, el de Villa Patitas.
+    const base = LEVEL_THEMES[themeId]?.background?.base;
+    const baseKey = base && hasArt(scene, base) ? base : IMAGES.BG_LEVEL.key;
+    if (hasArt(scene, baseKey)) this.#createPainted(scene, worldWidth, worldHeight, baseKey);
     else this.#createFallback(scene);
     const mid = LEVEL_THEMES[themeId]?.background?.mid;
     if (mid && hasArt(scene, mid)) this.#createBand(scene, mid, worldWidth);
@@ -73,9 +77,10 @@ export default class ParallaxBackground {
     this.layers.push({ sprite: image, static: true }, { sprite: haze, static: true });
   }
 
-  #createPainted(scene, worldWidth = GAME_WIDTH, worldHeight = GAME_HEIGHT) {
-    const image = scene.add.image(0, 0, IMAGES.BG_LEVEL.key).setOrigin(0).setScale(ART_SCALE)
-      .setDepth(DEPTH.BACKGROUND);
+  #createPainted(scene, worldWidth = GAME_WIDTH, worldHeight = GAME_HEIGHT, key = IMAGES.BG_LEVEL.key) {
+    const image = scene.add.image(0, 0, key).setOrigin(0).setDepth(DEPTH.BACKGROUND);
+    // Nunca más chica que la pantalla (si la ilustración es baja, se agranda para cubrirla).
+    image.setScale(Math.max(ART_SCALE, GAME_WIDTH / image.width, GAME_HEIGHT / image.height));
     // Margen sobrante de la imagen respecto de la pantalla → recorrido del parallax.
     const spareX = Math.max(0, image.displayWidth - GAME_WIDTH);
     const spareY = Math.max(0, image.displayHeight - GAME_HEIGHT);

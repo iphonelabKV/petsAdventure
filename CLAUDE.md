@@ -568,16 +568,18 @@ Cuando leas este archivo, hacé lo siguiente:
 - **Mundo 1 · Nivel 3 — El molino abandonado: integrado** (ver `docs/ACTUALIZACION_03_MOLINO.md`):
   escenas narrativas, armas, cambio de roles Alma/Lilo, 6 enemigos, jefe Espantapájaros,
   Esmeralda de la Vida. **Mundo 1 completo.**
+- **Mundo 2 · Nivel 4 — Sendero Encantado: integrado** (ver `docs/ACTUALIZACION_04_SENDERO.md`):
+  tema `forest`, 6 enemigos, minijefe Guardián Ciervo Místico, 3 runas, rayo eléctrico de Jumper (K).
 - Diseño de juego vigente: `docs/GDD.md`.
-- Próximo paso: Mundo 2 o Fase 4 (equipo y compañeros), sólo tras validación del usuario.
-  **No desarrollar el Mundo 2 sin autorización.**
+- Próximo paso: Nivel 5 (Raíces profundas) o Fase 4, sólo tras validación del usuario.
+  **No iniciar el nivel 5 sin autorización.**
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
 - El cambio conserva posición, velocidad y estado de salto; se bloquea si la mascota nueva no
   entra en el espacio disponible; cooldown de 350 ms.
-- Teclas de cambio: 1–7 y TAB. Q: habilidad. E: usar. J: atacar con el arma. K: reservada
-  (ataque secundario). H en el mapa: historia.
+- Teclas de cambio: 1–7 y TAB. Q: habilidad. E: usar. J: atacar con el arma. K: ataque
+  secundario (hoy sólo el rayo eléctrico de Jumper, desbloqueado al completar el nivel 4). H en el mapa: historia.
 - **Roles intercambiados (actualización 03):** Alma = fuerza (Embestida + martillo); Lilo =
   exploradora ágil (Impulso + dagas). Sin cambiar ids, arte ni partidas.
 - Habilidades: Alma Embestida · Zulu Rastreo · Lilo Impulso · Paloma Llamado ·
@@ -586,7 +588,11 @@ Cuando leas este archivo, hacé lo siguiente:
 - Armas (`data/weapons.js`): Alma martillo · Zulu ballesta · Lilo dagas · Paloma escudo ·
   Jumper espada · Manchis orbes · Poli garras. Cada golpe daña una vez por objetivo.
 - **Jumper Wire Estanito es el más fuerte** (espada ≈ +25 % DPS sobre la siguiente, mejor salto).
-  Evolución eléctrica prevista en datos (`implemented: false`).
+  Evolución eléctrica prevista en datos (`implemented: false`); su primer poder, `thunderBolt`
+  (`SECONDARY_WEAPONS`), ya funciona tras completar `world2-level1`.
+- Jefes nuevos reutilizan `ScarecrowBoss` vía `BOSS_CLASSES` + datos (`art`, `summonType`, `projectile`).
+- Palancas con `group` abren sus `gates` cuando todas están activas. Un tema puede traer su fondo
+  propio (`background.base`). Escenas por nivel: `cutscenes.intro` / `beforeBoss` / `after`.
 - Ninguna ruta principal exige una mascota ni un arma concreta.
 - Compañero IA secundario desde el Mundo 3: preparado en `data/companionAi.js`, no implementado.
 - Guardado v3 (`cutscenesSeen`, `worldsCompleted`). Un mundo se completa con sus 3 niveles.

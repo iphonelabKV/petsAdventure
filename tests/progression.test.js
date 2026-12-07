@@ -30,8 +30,10 @@ describe('Mundos', () => {
     expect(requirementsOf('world2-level1')).toEqual(['world1-level3']);
   });
 
-  it('el Mundo 2 todavía no tiene niveles construidos', () => {
-    WORLDS.slice(1).forEach((w) => w.levels.forEach((l) => expect(l.levelDataId).toBeNull()));
+  it('del Mundo 2 sólo está construido el nivel 4 (world2-level1); los mundos 3–5, ninguno', () => {
+    const [w2, ...rest] = WORLDS.slice(1);
+    expect(w2.levels.map((l) => l.levelDataId)).toEqual(['sendero-encantado', null, null]);
+    rest.forEach((w) => w.levels.forEach((l) => expect(l.levelDataId).toBeNull()));
   });
 });
 
@@ -107,12 +109,17 @@ describe('ProgressionSystem', () => {
     const r2 = p.completeLevel({ levelId: 'world1-level2', usedPets: ['lilo'] });
     expect(r2.newlyUnlocked).toEqual(['world1-level3']);
     expect(p.levelStatus('world1-level3')).toBe('available');
-    // Completar el Mundo 1 desbloquea el Mundo 2, que todavía no está construido.
+    // Completar el Mundo 1 desbloquea el nivel 4 (Mundo 2), ya construido.
     const r3 = p.completeLevel({ levelId: 'world1-level3', usedPets: ['alma'] });
     expect(r3.newlyUnlocked).toEqual(['world2-level1']);
     expect(r3.worldCompleted).toBe('world1');
-    expect(p.levelStatus('world2-level1')).toBe('soon');
-    expect(p.isPlayable('world2-level1')).toBe(false);
+    expect(p.levelStatus('world2-level1')).toBe('available');
+    expect(p.isPlayable('world2-level1')).toBe(true);
+    // Completar el nivel 4 desbloquea el 5, que todavía no está construido.
+    const r4 = p.completeLevel({ levelId: 'world2-level1', usedPets: ['jumperWireEstanito'] });
+    expect(r4.newlyUnlocked).toEqual(['world2-level2']);
+    expect(p.levelStatus('world2-level2')).toBe('soon');
+    expect(p.isPlayable('world2-level2')).toBe(false);
   });
 
   it('XP: cierre a cada mascota usada + bonus a la que termina + lo ganado en el nivel', () => {

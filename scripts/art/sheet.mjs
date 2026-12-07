@@ -8,8 +8,13 @@ import {
 } from './lib.mjs';
 
 /** Recorte limpio: rectángulo → componente principal (y lo que lo toca). */
-export function cut(board, [x, y, w, h], { clean = removeEnclosedBackground } = {}) {
+export function cut(board, [x, y, w, h], { clean = removeEnclosedBackground, keepAll = false } = {}) {
   const piece = clean(crop(board, { x, y, w, h }));
+  if (keepAll) {
+    // Figuras formadas por varias piezas (enjambres, efectos): se conserva todo.
+    const b = alphaBounds(piece);
+    return b ? crop(piece, b) : piece;
+  }
   const { list, label } = components(piece, { gap: 3 });
   if (!list.length) return piece;
   const main = list.reduce((a, b) => (b.n > a.n ? b : a));
@@ -27,6 +32,12 @@ export function cut(board, [x, y, w, h], { clean = removeEnclosedBackground } = 
  */
 export async function normalizeFrames(board, prefix, { frames, target, ref }, cutOpts = {}) {
   const raw = Object.fromEntries(Object.entries(frames).map(([name, rect]) => [name, cut(board, rect, cutOpts)]));
+  return normalizeImages(raw, prefix, { target, ref });
+}
+
+/** Igual que normalizeFrames, con los cuadros ya recortados ({ pose: imagen }). */
+export async function normalizeImages(raw, prefix, { target, ref }) {
+  const frames = raw;
   const scale = target / raw[ref].height;
   const scaledFrames = {};
   for (const [name, img] of Object.entries(raw)) scaledFrames[name] = await scaled(img, scale);

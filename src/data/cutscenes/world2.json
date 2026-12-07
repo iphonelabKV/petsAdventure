@@ -1,0 +1,42 @@
+[
+  {
+    "id": "intro_2_1",
+    "title": "El Sendero Encantado",
+    "world": "world2",
+    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.07, "x": 0.58, "y": 0.42 } },
+    "image": "cutscenes/04_intro.png",
+    "pages": [
+      { "speaker": "Narrador", "text": "Más allá del molino, la luz de la Esmeralda guía al equipo hasta el Bosque de los Susurros." },
+      { "speaker": "Zulu", "text": "Los árboles hablan bajito... y hay un rastro de magia que se esconde entre las raíces." },
+      { "speaker": "Poli", "text": "Hongos que brillan, niebla que susurra. Encantador. Si algo me toca la cola, se arrepiente." },
+      { "speaker": "Paloma", "text": "Tres runas protegen el santuario del claro. Si las despertamos, el camino se abrirá." }
+    ]
+  },
+  {
+    "id": "before_guardian_2_1",
+    "title": "El claro ritual",
+    "world": "world2",
+    "camera": { "from": { "zoom": 1.06, "x": 0.4, "y": 0.45 }, "to": { "zoom": 1.0, "x": 0.5, "y": 0.5 } },
+    "image": "cutscenes/05_shrine.png",
+    "pages": [
+      { "speaker": "Narrador", "text": "Las runas brillan y el santuario despierta. Entre la niebla aparece un ciervo de astas luminosas." },
+      { "speaker": "Manchis", "text": "No es malvado: una sombra lo atrapó. Hay que calmarlo sin perder la calma nosotros." },
+      { "speaker": "Jumper Wire Estanito", "text": "Siento una chispa en la espada... como si el bosque me estuviera prestando su energía." },
+      { "speaker": "Guardián Ciervo", "text": "Nadie cruza el claro mientras la sombra siga hablando dentro de mí." }
+    ]
+  },
+  {
+    "id": "after_2_1",
+    "title": "El cristal espiritual",
+    "world": "world2",
+    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.06, "x": 0.5, "y": 0.4 } },
+    "image": "cutscenes/06_crystal.png",
+    "pages": [
+      { "speaker": "Narrador", "text": "El guardián se recuesta en paz. Del corazón del santuario sube el cristal espiritual." },
+      { "speaker": "Jumper Wire Estanito", "text": "¡La chispa despertó! Ahora puedo lanzar un rayo eléctrico con K." },
+      { "speaker": "Alma", "text": "Bien ahí. Yo sigo prefiriendo el martillo, pero un rayo nunca viene mal." },
+      { "speaker": "Lilo", "text": "El cristal señala más adentro. Las raíces se hunden en la oscuridad..." },
+      { "speaker": "Narrador", "text": "Próximo nivel: Raíces profundas." }
+    ]
+  }
+]
