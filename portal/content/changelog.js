@@ -1,0 +1,82 @@
+/**
+ * Novedades (changelog). Fechas = fecha real del commit en el repositorio;
+ * `date: null` cuando el trabajo es anterior al repositorio o no está
+ * publicado. No hay todavía versiones PUBLICADAS: `version` indica la versión
+ * de desarrollo de package.json. Al publicar, agregar la entrada arriba.
+ *
+ * Cuando llegue CHANGELOG.md (paquete PATARIA_WEB_PORTAL) esta lista puede
+ * reemplazarse por ese documento.
+ */
+export const RELEASES = Object.freeze([
+  {
+    id: 'portal',
+    title: 'Portal oficial y publicación (en preparación)',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Portal web con secciones de historia, personajes, mundos, bestiario, armamento, manual, galería y documentación',
+      'Página Jugar con pantalla completa, indicador de carga y guía de controles',
+      'Exportar e importar la partida como archivo JSON',
+      'Configuración para Cloudflare Workers (recursos estáticos)',
+    ],
+    improved: [
+      'Los controles del juego salen de una única configuración que también usa el manual',
+      'El teclado del juego sólo actúa con el juego enfocado: no mueve la página',
+    ],
+    fixed: [],
+  },
+  {
+    id: 'world1',
+    title: 'Mundo 1 completo: El molino abandonado',
+    version: '0.1.0 · desarrollo',
+    date: '2026-12-06',
+    status: 'available',
+    added: [
+      'Nivel 1-3 "El molino abandonado" en cinco zonas',
+      'Jefe Espantapájaros Encantado con tres fases',
+      'Seis enemigos nuevos con versiones veterana y élite',
+      'Sistema de armas: una por mascota, ataque con J',
+      'Escenas narrativas entre capítulos, repetibles desde el mapa',
+      'Esmeralda de la Vida y finalización del Mundo 1',
+    ],
+    improved: [
+      'Alma y Lilo intercambian roles: Alma fuerza (Embestida y martillo), Lilo velocidad (Impulso y dagas)',
+      'Jumper Wire Estanito pasa a ser el héroe más poderoso',
+    ],
+    fixed: [
+      'La arena del jefe ya no se puede saltear por el techo ni cerrarse con la mascota afuera',
+      'La bandera final exige las misiones principales',
+    ],
+  },
+  {
+    id: 'world1-level2',
+    title: 'Los jardines perdidos y la arquitectura consolidada',
+    version: '0.1.0 · desarrollo',
+    date: '2026-12-06',
+    status: 'available',
+    added: [
+      'Nivel 1-2 "Los jardines perdidos" con misiones principales y secundarias',
+      'Minijefe Flor Devoradora',
+      'Mapa del reino, pantalla de resultados y guardado de progreso',
+      'Inventario y recompensas',
+    ],
+    improved: ['Arquitectura por capas: Event Bus, máquina de estados, pools de objetos y contenido por datos'],
+    fixed: [],
+  },
+  {
+    id: 'foundations',
+    title: 'Fases 1 a 3: base jugable, siete mascotas y habilidades',
+    version: '0.1.0 · desarrollo',
+    date: null,
+    status: 'available',
+    added: [
+      'Movimiento, salto, cámara y colisiones',
+      'Las siete mascotas con cambio en pleno nivel (1–7 y Tab)',
+      'Habilidades modulares: Impulso, Rastreo, Embestida, Llamado, Doble salto, Ronroneo y Trepar',
+      'Actualización gráfica de Villa Patitas',
+    ],
+    improved: [],
+    fixed: [],
+  },
+]);

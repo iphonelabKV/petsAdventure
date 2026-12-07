@@ -2,16 +2,22 @@
   "name": "salchilandia",
   "private": true,
   "version": "0.1.0",
-  "description": "Salchilandia — platformer 2D pixel art con Phaser",
+  "description": "Salchilandia — Pets Adventure: platformer 2D pixel art (Phaser) y su portal oficial",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run portal:pages && vite build && npm run check:dist",
     "preview": "vite preview",
     "test": "vitest run",
+    "check:dist": "node scripts/portal/check-dist.mjs",
+    "portal:pages": "node scripts/portal/generate-pages.mjs",
+    "portal:assets": "node scripts/portal/prepare-portal-assets.mjs",
     "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs && node scripts/art/prepare-level3.mjs",
     "art:level2": "node scripts/art/prepare-level2.mjs",
-    "art:level3": "node scripts/art/prepare-level3.mjs"
+    "art:level3": "node scripts/art/prepare-level3.mjs",
+    "cf:dev": "wrangler dev",
+    "cf:check": "wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "phaser": "^3.90.0"
@@ -19,6 +25,10 @@
   "devDependencies": {
     "sharp": "^0.35.6",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

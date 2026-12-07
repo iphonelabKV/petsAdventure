@@ -40,6 +40,7 @@ export default class PreloadScene extends Phaser.Scene {
       // No es fatal: cada elemento vuelve a su placeholder.
       console.warn('[Preload] Arte no cargado, se usa placeholder:', this.failed);
     }
+    this.game.events.emit('salchilandia:ready');
     this.scene.start(SCENES.MENU);
   }
 
@@ -49,7 +50,10 @@ export default class PreloadScene extends Phaser.Scene {
     const y = GAME_HEIGHT / 2;
     const frame = this.add.rectangle(x, y, w, 10).setOrigin(0, 0.5).setStrokeStyle(1, 0xffd98a);
     const bar = this.add.rectangle(x + 2, y, 0, 6, 0xffd98a).setOrigin(0, 0.5);
-    this.load.on('progress', (p) => { bar.width = (w - 4) * p; });
+    this.load.on('progress', (p) => {
+      bar.width = (w - 4) * p;
+      this.game.events.emit('salchilandia:load-progress', p); // indicador del portal
+    });
     this.load.once('complete', () => { frame.destroy(); bar.destroy(); });
   }
 

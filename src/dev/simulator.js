@@ -21,6 +21,8 @@ const FRAME_MS = 1000 / 60;
 const TILE = 16;
 
 export function installSimulator(game) {
+  // El teclado del juego escucha su contenedor (portal), no la ventana.
+  const keyTarget = () => game.input.keyboard?.target ?? window;
   const sim = {
     game,
     time: performance.now(),
@@ -35,6 +37,7 @@ export function installSimulator(game) {
         await new Promise((r) => setTimeout(r, 100));
       }
       game.loop.sleep();
+      this.active = true; // el portal no despierta el bucle mientras el simulador lo controla
       const from = game.scene.isActive('GameScene') ? 'GameScene' : 'MenuScene';
       game.scene.getScene(from).scene.start('GameScene', { characterId, ...data });
       this.sim(600);
@@ -51,14 +54,15 @@ export function installSimulator(game) {
       this.step(Math.round(ms / FRAME_MS));
     },
     resume() {
+      this.active = false;
       game.loop.wake();
     },
 
     down(code) {
-      window.dispatchEvent(new KeyboardEvent('keydown', { code, key: code, keyCode: KEY_CODES[code] }));
+      keyTarget().dispatchEvent(new KeyboardEvent('keydown', { code, key: code, keyCode: KEY_CODES[code] }));
     },
     up(code) {
-      window.dispatchEvent(new KeyboardEvent('keyup', { code, key: code, keyCode: KEY_CODES[code] }));
+      keyTarget().dispatchEvent(new KeyboardEvent('keyup', { code, key: code, keyCode: KEY_CODES[code] }));
     },
     tap(code, ms = 50) {
       this.down(code);

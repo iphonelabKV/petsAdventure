@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
+import { GAMEPLAY_KEYS } from '../data/controls.js';
 
 const K = Phaser.Input.Keyboard.KeyCodes;
-const NUMBER_KEYS = [K.ONE, K.TWO, K.THREE, K.FOUR, K.FIVE, K.SIX, K.SEVEN, K.EIGHT, K.NINE];
 
 /**
  * Traduce teclado → intención de juego. El resto del código lee el estado
@@ -18,25 +18,28 @@ const NUMBER_KEYS = [K.ONE, K.TWO, K.THREE, K.FOUR, K.FIVE, K.SIX, K.SEVEN, K.EI
  *  - E                     interactuar (palancas)
  *  - 1..n / TAB            cambiar de mascota
  *
- * Las teclas registradas capturan el evento: el navegador no hace scroll
- * ni mueve el foco mientras se juega.
+ * Las teclas salen de data/controls.js (fuente única, también la usa el
+ * manual del portal). Las teclas registradas capturan el evento: el
+ * navegador no hace scroll ni mueve el foco mientras se juega.
  */
 export default class InputSystem {
   constructor(scene, { switchSlots = 0 } = {}) {
     const kb = scene.input.keyboard;
     this.keyboard = kb;
+    const add = (names) => names.map((name) => kb.addKey(K[name]));
+    const G = GAMEPLAY_KEYS;
     this.keys = {
-      left: [kb.addKey(K.LEFT), kb.addKey(K.A)],
-      right: [kb.addKey(K.RIGHT), kb.addKey(K.D)],
-      up: [kb.addKey(K.UP), kb.addKey(K.W)],
-      down: [kb.addKey(K.DOWN), kb.addKey(K.S)],
-      space: kb.addKey(K.SPACE),
-      ability: kb.addKey(K.Q),
-      attack: kb.addKey(K.J),
-      secondary: kb.addKey(K.K),
-      interact: kb.addKey(K.E),
-      next: kb.addKey(K.TAB),
-      slots: NUMBER_KEYS.slice(0, switchSlots).map((code) => kb.addKey(code)),
+      left: add(G.left),
+      right: add(G.right),
+      up: add(G.up),
+      down: add(G.down),
+      space: add(G.jump),
+      ability: add(G.ability),
+      attack: add(G.attack),
+      secondary: add(G.secondary),
+      interact: add(G.interact),
+      next: add(G.nextPet),
+      slots: add(G.petSlots.slice(0, switchSlots)),
     };
     this.state = {
       left: false, right: false, up: false, down: false,
@@ -56,6 +59,8 @@ export default class InputSystem {
   update() {
     const JustDown = Phaser.Input.Keyboard.JustDown;
     const isDown = (list) => list.some((k) => k.isDown);
+    // Cada acción puede tener varias teclas: evaluar TODAS (JustDown consume).
+    const pressed = (list) => list.map((k) => JustDown(k)).some(Boolean);
     const s = this.state;
     s.left = isDown(this.keys.left);
     s.right = isDown(this.keys.right);
@@ -64,15 +69,15 @@ export default class InputSystem {
 
     // JustDown "consume" el evento: evaluar cada tecla una sola vez por frame.
     const upPressed = this.keys.up.map((k) => JustDown(k)).some(Boolean);
-    s.spacePressed = JustDown(this.keys.space);
+    s.spacePressed = pressed(this.keys.space);
     s.jumpPressed = upPressed || s.spacePressed;
-    s.jumpHeld = s.up || this.keys.space.isDown;
+    s.jumpHeld = s.up || isDown(this.keys.space);
 
-    s.abilityPressed = JustDown(this.keys.ability);
-    s.interactPressed = JustDown(this.keys.interact);
-    s.attackPressed = JustDown(this.keys.attack);
-    s.secondaryPressed = JustDown(this.keys.secondary);
-    s.switchNext = JustDown(this.keys.next);
+    s.abilityPressed = pressed(this.keys.ability);
+    s.interactPressed = pressed(this.keys.interact);
+    s.attackPressed = pressed(this.keys.attack);
+    s.secondaryPressed = pressed(this.keys.secondary);
+    s.switchNext = pressed(this.keys.next);
     const slot = this.keys.slots.findIndex((k) => JustDown(k));
     s.switchSlot = slot >= 0 ? slot : null;
     return s;

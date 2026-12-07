@@ -1,0 +1,19 @@
+# Cabeceras HTTP de Cloudflare Workers Static Assets (no se publica como archivo).
+# https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# Código compilado por Vite: el nombre lleva hash → caché permanente.
+/_app/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Arte del juego y del portal (sin hash): un día, revalidando en segundo plano.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/portal/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

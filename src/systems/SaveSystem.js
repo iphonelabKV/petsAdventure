@@ -193,3 +193,12 @@ export function getSave() {
   }
   return shared;
 }
+
+/**
+ * Olvida la instancia compartida: la próxima llamada a getSave() vuelve a
+ * leer el almacenamiento. Lo usa el portal después de importar una partida
+ * (el juego se vuelve a crear y debe ver los datos nuevos).
+ */
+export function resetSharedSave() {
+  shared = null;
+}

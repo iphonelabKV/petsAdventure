@@ -1,0 +1,60 @@
+/**
+ * Roadmap. Editar SÓLO este archivo para actualizar la página: cada etapa
+ * tiene un estado (available | inProgress | planned) y sus puntos.
+ */
+export const ROADMAP = Object.freeze([
+  {
+    id: 'phase1-3',
+    title: 'Base jugable, siete mascotas y habilidades',
+    status: 'available',
+    items: ['Movimiento, física y cámara', 'Cambio de mascota en el nivel', 'Habilidades modulares por mascota'],
+  },
+  {
+    id: 'world1',
+    title: 'Mundo 1 — Villa Patitas',
+    status: 'available',
+    items: ['Tres niveles', 'Minijefe Flor Devoradora', 'Jefe Espantapájaros Encantado', 'Armas, misiones, escenas y guardado'],
+  },
+  {
+    id: 'portal',
+    title: 'Portal oficial y primera publicación',
+    status: 'inProgress',
+    items: ['Portal con historia, personajes, mundos y documentación', 'Publicación gratuita en Cloudflare Workers', 'Textos y arte definitivos del paquete PATARIA_WEB_PORTAL'],
+  },
+  {
+    id: 'team',
+    title: 'Equipo y compañeros (Fase 4)',
+    status: 'planned',
+    items: ['Compañeros que siguen a la mascota activa', 'Equipo de hasta 4 mascotas'],
+  },
+  {
+    id: 'hub',
+    title: 'Refugio de Pataria',
+    status: 'planned',
+    items: ['Organizar el equipo y ver coleccionables', 'Historia de Paloma y sus crías', 'El refugio cambia al recuperar fragmentos'],
+  },
+  {
+    id: 'world2',
+    title: 'Mundo 2 — Bosque de los Susurros',
+    status: 'planned',
+    items: ['Tres niveles', 'Guardián de las raíces', 'Evolución eléctrica de Jumper Wire Estanito'],
+  },
+  {
+    id: 'world3',
+    title: 'Mundo 3 — Costa de las Mareas',
+    status: 'planned',
+    items: ['Tres niveles', 'Capitán Pulpo', 'Llega la mascota secundaria autónoma (IA): sigue, ataca, defiende, cura y asiste'],
+  },
+  {
+    id: 'world4-5',
+    title: 'Mundos 4 y 5 — Montañas de Cristal y Reino de las Sombras',
+    status: 'planned',
+    items: ['Seis niveles', 'Golem de hielo y Rey de las Sombras', 'Final de la aventura'],
+  },
+  {
+    id: 'online',
+    title: 'Servicios en línea (a evaluar)',
+    status: 'planned',
+    items: ['Guardado en la nube', 'Ranking', 'Estadísticas de jugadores'],
+  },
+]);
