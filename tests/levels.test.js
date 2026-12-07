@@ -293,4 +293,17 @@ describe('Nivel 1-3 — El molino abandonado', async () => {
     expect(level.breakables.some((b) => b.x === s.x - 1)).toBe(true);
     expect(byKind('goldenPaw').some((p) => p.x >= s.x && p.x < s.x + s.w)).toBe(true);
   });
+  it('la arena no se puede saltear por arriba: muro oeste sellado hasta el borde del mapa', () => {
+    const gateIn = level.gates.find((g) => g.id === 'gate-arena-in');
+    for (let y = 0; y < gateIn.y; y++) expect(solid.has(`${gateIn.x},${y}`), `hueco en (${gateIn.x},${y})`).toBe(true);
+  });
+
+  it('la arena sólo se activa con la mascota adentro', async () => {
+    const { isInsideArena } = await import('../src/systems/ArenaSystem.js');
+    const px = (t) => t * 16 + 8;
+    expect(isInsideArena(level.arena, px(270), px(35))).toBe(true);
+    expect(isInsideArena(level.arena, px(270), px(11))).toBe(false); // techo
+    expect(isInsideArena(level.arena, px(262), px(35))).toBe(false); // antes de la reja
+    expect(isInsideArena(level.arena, px(310), px(35))).toBe(false); // salida
+  });
 });

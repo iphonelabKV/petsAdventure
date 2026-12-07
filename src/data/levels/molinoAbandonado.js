@@ -81,8 +81,11 @@ export const MOLINO_ABANDONADO = Object.freeze({
     { x: 242, y: 13, w: 18, h: 1, style: 'gear' },
     { x: 258, y: 14, w: 2, h: 22, style: 'brick' },
     { x: 254, y: 4, w: 1, h: 4, style: 'brick' },
-    // 5 — Arena: columnas sobre las rejas, techo; muro de la puerta final
-    { x: 264, y: 14, w: 1, h: 17, style: 'brick' },
+    // 5 — Arena: columnas sobre las rejas, techo; muro de la puerta final.
+    // La columna oeste sube hasta el borde del mapa: el techo de la arena
+    // queda a la altura del piso alto de la torre y no debe poder caminarse
+    // (saltaba la arena y encerraba a la mascota afuera al activarla).
+    { x: 264, y: 0, w: 1, h: 31, style: 'brick' },
     { x: 300, y: 14, w: 1, h: 17, style: 'brick' },
     { x: 264, y: 13, w: 37, h: 1, style: 'brick' },
     { x: 306, y: 14, w: 2, h: 18, style: 'brick' },
@@ -221,7 +224,8 @@ export const MOLINO_ABANDONADO = Object.freeze({
   ],
 
   boss: { id: 'espantapajaros', type: 'scarecrow', x: 292, y: 35, arena: [264, 300] },
-  arena: { triggerX: 268, gates: ['gate-arena-in', 'gate-arena-out'] },
+  // bounds: la arena sólo se activa con la mascota adentro (entre rejas y bajo el techo).
+  arena: { triggerX: 268, gates: ['gate-arena-in', 'gate-arena-out'], bounds: { x: [265, 300], y: [14, 36] } },
 
   checkpoints: [
     { x: 71, y: 35 },    // fin de la zona 1

@@ -142,3 +142,15 @@ npm test           # 164 pruebas
 - El **Mundo 1** cuenta como completado sólo si están terminados los tres niveles. Esto está cubierto por pruebas unitarias; en el navegador se verificó el cierre del 1-3 con una partida de desarrollo.
 - La tecla **K** no hace nada todavía.
 - La evolución eléctrica de Jumper y el compañero IA están sólo como datos.
+
+---
+
+## 6. Correcciones posteriores
+
+- **Arena salteable por arriba / mascota encerrada afuera.**
+  - **Causa:** el techo de la arena estaba a la altura del piso alto de la torre. Se podía caminar por encima, llegar a la bandera sin pelear o activar la arena desde arriba; al bajar, las rejas quedaban cerradas con la mascota afuera.
+  - **Arreglo:**
+    - La columna oeste de la arena sube hasta el borde del mapa.
+    - `ArenaSystem` sólo se activa con la mascota dentro de `arena.bounds`.
+- **La bandera exige las misiones principales** (`LevelSession.canFinish`). Si falta alguna, se muestra "Todavía falta: …".
+- **Pruebas:** muro sellado y activación sólo desde adentro (`tests/levels.test.js`).

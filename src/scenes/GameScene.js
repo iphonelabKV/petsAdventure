@@ -354,6 +354,15 @@ export default class GameScene extends Phaser.Scene {
 
   #completeLevel() {
     if (this.isLevelComplete || this.isRestarting) return;
+    // La bandera exige las misiones principales (jefe incluido): no se puede saltear.
+    if (!this.session.canFinish) {
+      if (this.time.now - (this.goalBlockedAt ?? -Infinity) > 2000) {
+        this.goalBlockedAt = this.time.now;
+        const missing = this.session.missions.missingMain().map((o) => o.short ?? o.text).join(', ');
+        EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: `Todavía falta: ${missing}` });
+      }
+      return;
+    }
     this.isLevelComplete = true;
     this.abilities.interrupt();
     this.pet.movement.enabled = false;
