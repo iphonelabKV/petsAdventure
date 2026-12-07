@@ -9,6 +9,24 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world3-level1',
+    title: 'Mundo 3 · Nivel 7 — El naufragio de las almas',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Costa de las Mareas: playa, muelles, gruta, cueva del capitán y templo del abismo',
+      'Mareas dinámicas con aviso: el agua frena y, si cubre a la mascota demasiado tiempo, quita un corazón',
+      'Tres sellos marinos y el Prisma Marino, que se activa con la flecha de Zulu',
+      'Seis enemigos nuevos: cangrejo de coral, medusa eléctrica, raya sombría, piraña de cristal, tortuga corrupta y marinero espectral',
+      'Minijefe Krakor, Guardián del Arrecife, con dos fases',
+      'Zulu: gancho a anclas, flecha rastreadora que tira de poleas y marca enemigos (tecla K)',
+      'Compañero autónomo opcional (primera versión): sigue, ataca y se recupera; C para cambiarlo o apagarlo',
+    ],
+    improved: [],
+    fixed: [],
+  },
+  {
     id: 'mobile-architecture',
     title: 'Juego en el celular y carga más rápida',
     version: '0.1.0 · sin publicar',

@@ -54,8 +54,8 @@ export const ROADMAP = Object.freeze([
   {
     id: 'world3',
     title: 'Mundo 3 — Costa de las Mareas',
-    status: 'planned',
-    items: ['Tres niveles', 'Capitán Pulpo', 'Llega la mascota secundaria autónoma (IA): sigue, ataca, defiende, cura y asiste'],
+    status: 'inProgress',
+    items: ['Nivel 7 · El naufragio de las almas: mareas, sellos, Prisma Marino y minijefe Krakor (sin publicar)', 'Mejoras de Zulu: gancho, flecha rastreadora y marca (tecla K)', 'Compañero autónomo, primera versión opcional: sigue, ataca y se recupera', 'Próximamente: nivel 8 · Arrecifes Profundos, nivel 9 y el Capitán Pulpo'],
   },
   {
     id: 'world4-5',

@@ -68,7 +68,7 @@ export const WORLD_FRAGMENTS = Object.freeze({
 export const WORLD_STORIES = Object.freeze({
   world1: 'El viaje empieza en casa. Los jardines de Villa Patitas se llenaron de criaturas corrompidas y el viejo molino dejó de girar: dentro, un espantapájaros encantado custodia la Esmeralda de la Vida.',
   world2: 'Más allá de la aldea, el Bosque de los Susurros guarda santuarios de viento y runas antiguas. El equipo cruza el Sendero Encantado bajo la luna hasta el Árbol Ancestral, donde el Guardián de las Raíces protege el Fragmento del Equilibrio.',
-  world3: 'Playas, muelles y cuevas húmedas donde la marea mueve los mecanismos. Allí espera el Capitán Pulpo.',
+  world3: 'En la Costa de las Mareas, un barco naufragado guarda almas atrapadas. Zulu sigue el rastro entre playas, muelles y grutas inundadas; tres sellos y el Prisma Marino abren el abismo donde Krakor, el Guardián del Arrecife, custodia el paso hacia los Arrecifes Profundos. Más adelante espera el Capitán Pulpo.',
   world4: 'Cumbres heladas, viento y cristales: superficies resbaladizas y desafíos de precisión hasta el Golem de hielo.',
   world5: 'El castillo donde cayó la capital. Trampas, acertijos y todas las habilidades juntas contra el Rey de las Sombras.',
 });
@@ -77,7 +77,7 @@ export const WORLD_STORIES = Object.freeze({
 export const WORLD_MECHANICS = Object.freeze({
   world1: ['Plataformas y saltos', 'Palancas, placas y ascensores', 'Paredes rompibles y túneles', 'Corrientes de aire y engranajes'],
   world2: ['Santuarios de viento y corrientes ascendentes', 'Runas, cristales conductores y núcleos de vitalidad', 'Escudo y planeo de Paloma', 'Rayo eléctrico de Jumper (tecla K)', 'Raíces, ramas y zonas oscuras'],
-  world3: ['Muelles y barcos', 'Cuevas húmedas', 'Mecanismos de agua', 'Llega el compañero autónomo (IA)'],
+  world3: ['Mareas que suben y bajan: el agua frena y, si te cubre, quita un corazón', 'Sellos marinos y el Prisma Marino', 'Zulu: gancho, flecha rastreadora que tira de poleas y marca enemigos (tecla K)', 'Compañero autónomo opcional (C en el nivel, A en el mapa)'],
   world4: ['Hielo y superficies resbaladizas', 'Viento', 'Cristales y desafíos de precisión'],
   world5: ['Trampas y acertijos', 'Combinación de habilidades', 'Jefe final'],
 });
@@ -89,4 +89,5 @@ export const WORLD_MECHANICS = Object.freeze({
 export const WORLD_BANNERS = Object.freeze({
   world1: '/assets/art/world1/bg-villa-patitas.webp',
   world2: '/assets/world2/level4/bg_forest.webp',
+  world3: '/assets/world3/level7/bg_coast.webp',
 });
