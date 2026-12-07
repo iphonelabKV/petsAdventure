@@ -15,7 +15,6 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
   let game = null;
   let api = null;
   let starting = null;
-  let paused = false;
   let ready = false; // no pausar durante la carga (el cargador necesita el bucle)
   const cleanups = [];
 
@@ -26,24 +25,26 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
 
   /** El simulador de desarrollo (window.SIM) maneja el bucle a mano: no tocarlo. */
   const simActive = () => Boolean(import.meta.env.DEV && window.SIM?.active);
+  /**
+   * Pausa compartida del juego (src/platform/pause.js): el portal sólo agrega
+   * o quita su motivo ('foco'); los controles táctiles y el ciclo de vida
+   * agregan los suyos sin pisarse.
+   */
+  const pauseControl = () => (game ? api?.gamePauseOf?.(game) ?? null : null);
 
   function pause() {
-    if (!game || !ready || paused || simActive()) return;
-    paused = true;
-    game.loop.sleep();
-    api?.gameAudio?.(game)?.pauseAll();
-    // Soltar teclas: evita movimientos "pegados" al volver.
-    game.scene.getScenes(true).forEach((s) => s.input?.keyboard?.resetKeys());
+    const control = pauseControl();
+    if (!control || !ready || control.has('focus') || simActive()) return;
+    control.add('focus');
     onPause?.();
   }
 
   function resume() {
     if (!game) return;
     if (document.activeElement !== host) host.focus({ preventScroll: true });
-    if (!paused) return;
-    paused = false;
-    if (!simActive()) game.loop.wake();
-    api?.gameAudio?.(game)?.resumeAll();
+    const control = pauseControl();
+    if (!control?.has('focus')) return;
+    control.remove('focus');
     onResume?.();
   }
 
@@ -52,8 +53,8 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
     starting = (async () => {
       try {
         api = await import('../../src/main.js');
-        game = api.createGame(host);
-        paused = false;
+        // Pantalla completa táctil: el marco del portal (juego + controles).
+        game = api.createGame(host, { fullscreenTarget: host.parentElement ?? host });
         game.events.on(api.GAME_EVENTS.LOAD_PROGRESS, (p) => onProgress?.(p));
         game.events.once(api.GAME_EVENTS.READY, () => { ready = true; onReady?.(); });
         listen(host, 'keydown', (e) => {
@@ -91,7 +92,6 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
     cleanups.splice(0).forEach((fn) => fn());
     if (api) api.destroyGame();
     game = null;
-    paused = false;
     ready = false;
   }
 

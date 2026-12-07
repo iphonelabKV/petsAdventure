@@ -4,12 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { snapshotPlugin } from './scripts/dev/snapshotPlugin.js';
-import { PAGES, NOT_FOUND_PAGE } from './portal/site.config.js';
+import { PAGES, NOT_FOUND_PAGE, GAME_PAGE } from './portal/site.config.js';
 
 /**
  * Portal + juego, sitio estático multipágina (MPA):
  *  - una página HTML por sección (portal/site.config.js) en site/ → dist/<seccion>/index.html
  *  - el juego (Phaser) se carga sólo en /jugar/ (import dinámico, chunk propio)
+ *    y en /juego/ (juego sin portal, app/boot.js; comparte chunks y /assets/)
+ *  - la app Android se compila aparte: vite.app.config.js → dist-app/
  *  - base '/': el sitio se publica en la raíz de un Worker (Cloudflare Workers
  *    Static Assets). Las rutas absolutas funcionan en todas las secciones.
  */
@@ -25,7 +27,7 @@ function buildInfo() {
   }
   return { version, commit, date: new Date().toISOString().slice(0, 10) };
 }
-const input = Object.fromEntries([...PAGES, NOT_FOUND_PAGE].map((p) => [p.id, resolve(SITE, p.file)]));
+const input = Object.fromEntries([...PAGES, NOT_FOUND_PAGE, GAME_PAGE].map((p) => [p.id, resolve(SITE, p.file)]));
 
 export default defineConfig({
   // Las páginas HTML están en site/ (generadas); el código en portal/ y src/.
@@ -35,7 +37,11 @@ export default defineConfig({
   // El código del portal vive en portal/ (fuera de site/): /portal/*.js|css
   // apunta ahí. Las imágenes /portal/img/… siguen saliendo de public/portal.
   resolve: {
-    alias: [{ find: /^\/portal\/(.+\.(?:js|css))$/, replacement: `${resolve(ROOT, 'portal')}/$1` }],
+    alias: [
+      { find: /^\/portal\/(.+\.(?:js|css))$/, replacement: `${resolve(ROOT, 'portal')}/$1` },
+      // Página del juego sin portal (/juego/): su código vive en app/.
+      { find: /^\/app\/(.+\.(?:js|css))$/, replacement: `${resolve(ROOT, 'app')}/$1` },
+    ],
   },
   define: { __BUILD_INFO__: JSON.stringify(buildInfo()) },
   // Herramienta de desarrollo: capturas del canvas a resolución real (sólo `serve`).

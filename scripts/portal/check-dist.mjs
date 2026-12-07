@@ -8,11 +8,12 @@
  *    20.000 archivos por versión y 25 MiB por archivo.
  *
  *   npm run check:dist     (también corre al final de `npm run build`)
+ *   node scripts/portal/check-dist.mjs dist-app   (compilación del juego solo: `npm run build:app`)
  */
 import { readdir, stat, readFile } from 'node:fs/promises';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, NOT_FOUND_PAGE } from '../../portal/site.config.js';
+import { PAGES, NOT_FOUND_PAGE, GAME_PAGE } from '../../portal/site.config.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIST = join(ROOT, 'dist');
@@ -50,7 +51,11 @@ async function walk(dir) {
   return out;
 }
 
-export async function checkDist(dist = DIST) {
+/** Archivos que debe tener cada compilación. */
+export const PORTAL_FILES = Object.freeze([...PAGES, NOT_FOUND_PAGE, GAME_PAGE].map((p) => p.file));
+export const APP_FILES = Object.freeze(['index.html']);
+
+export async function checkDist(dist = DIST, { required = PORTAL_FILES } = {}) {
   const errors = [];
   const files = await walk(dist);
   let total = 0;
@@ -68,18 +73,20 @@ export async function checkDist(dist = DIST) {
     }
   }
   if (files.length > LIMITS.maxFiles) errors.push(`${files.length} archivos superan el límite de ${LIMITS.maxFiles}`);
-  for (const page of [...PAGES, NOT_FOUND_PAGE]) {
-    if (!files.some((f) => relative(dist, f).split('\\').join('/') === page.file)) errors.push(`falta la página ${page.file}`);
+  for (const file of required) {
+    if (!files.some((f) => relative(dist, f).split('\\').join('/') === file)) errors.push(`falta ${file}`);
   }
   return { errors, files: files.length, totalBytes: total, biggest };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { errors, files, totalBytes, biggest } = await checkDist();
-  console.log(`dist/: ${files} archivos, ${(totalBytes / 1048576).toFixed(1)} MiB. Mayor: ${biggest.file} (${(biggest.size / 1048576).toFixed(2)} MiB).`);
+  const target = process.argv[2] ? join(ROOT, process.argv[2]) : DIST;
+  const isApp = target !== DIST;
+  const { errors, files, totalBytes, biggest } = await checkDist(target, { required: isApp ? APP_FILES : PORTAL_FILES });
+  console.log(`${relative(ROOT, target)}/: ${files} archivos, ${(totalBytes / 1048576).toFixed(1)} MiB. Mayor: ${biggest.file} (${(biggest.size / 1048576).toFixed(2)} MiB).`);
   if (errors.length) {
     console.error(`✗ ${errors.length} problema(s):\n  - ${errors.join('\n  - ')}`);
     process.exit(1);
   }
-  console.log('✓ Sin archivos privados ni secretos; dentro de los límites de Cloudflare Workers (plan gratuito).');
+  console.log(isApp ? '✓ Sin archivos privados ni secretos (compilación del juego para la app).' : '✓ Sin archivos privados ni secretos; dentro de los límites de Cloudflare Workers (plan gratuito).');
 }

@@ -19,6 +19,7 @@ import { getLevelEntry } from '../data/progression/worlds.js';
 import { burst } from '../factories/EffectFactory.js';
 import Pet from '../entities/Pet.js';
 import EventBus from '../core/EventBus.js';
+import { REGISTRY_SECONDARY } from '../platform/touchModel.js';
 
 /** Margen bajo el mundo para considerar que el personaje cayó a un pozo. */
 const FALL_MARGIN = TILE_SIZE * 2;
@@ -105,6 +106,8 @@ export default class GameScene extends Phaser.Scene {
       isUnlocked: (levelId) => this.progression.isCompleted(levelId),
       energize: (x, y) => this.session.mechanisms.energize(x, y),
     });
+    // Botón táctil K: visible sólo si la mascota activa tiene el ataque secundario.
+    this.registry.set(REGISTRY_SECONDARY, this.weapons.secondaryReady());
 
     // Música, ambiente y efectos del nivel (data/audio LEVEL_AUDIO).
     this.audioDirector = new AudioDirector(this, {
@@ -269,6 +272,7 @@ export default class GameScene extends Phaser.Scene {
     this.#playSwitchEffect();
     this.registry.set('activeCharacterId', activeId);
     this.session?.onPetChanged(activeId);
+    this.registry.set(REGISTRY_SECONDARY, this.weapons.secondaryReady());
     EventBus.emit(EVENTS.PET_CHANGED, { character, activeId, rosterIds: this.team.rosterIds });
   }
 

@@ -37,6 +37,12 @@ export const PAGES = Object.freeze([
   { id: 'credits', path: '/creditos/', file: 'creditos/index.html', nav: 'more', label: 'Créditos', title: 'Créditos', description: 'Quiénes hacen Salchilandia y con qué herramientas.' },
 ]);
 
+/**
+ * Página exclusiva del juego (sin el portal): /juego/. Pantalla completa,
+ * controles táctiles; es también la base de la app Android (app/index.html).
+ */
+export const GAME_PAGE = Object.freeze({ id: 'game', path: '/juego/', file: 'juego/index.html', title: 'Salchilandia', description: 'Salchilandia a pantalla completa: el juego sin el portal, con teclado o controles táctiles.' });
+
 /** Página de error (Cloudflare `not_found_handling: "404-page"`). */
 export const NOT_FOUND_PAGE = Object.freeze({ id: 'notFound', path: '/404.html', file: '404.html', title: 'Página no encontrada', description: 'Esta página no existe.' });
 

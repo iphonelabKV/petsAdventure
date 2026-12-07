@@ -1,6 +1,9 @@
 # Dependencias y builds
 node_modules/
 dist/
+dist-app/
+# Proyecto nativo de Capacitor (se genera con `npx cap add android`, ver docs/ANDROID.md)
+android/
 
 # Sistema y logs
 .DS_Store

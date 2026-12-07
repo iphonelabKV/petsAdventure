@@ -86,6 +86,12 @@ export default class WeaponController {
 
   // ─── Golpe ────────────────────────────────────────────────────────────
 
+  /** ¿La mascota activa tiene un ataque secundario desbloqueado? (botón táctil K). */
+  secondaryReady() {
+    const weapon = secondaryWeaponOf(this.pet.character.id);
+    return Boolean(weapon && this.isUnlocked(weapon.unlockedBy));
+  }
+
   /** K: ataque secundario (bloqueado → aviso con cómo desbloquearlo). */
   #startSecondary(now) {
     const weapon = secondaryWeaponOf(this.pet.character.id);

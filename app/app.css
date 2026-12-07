@@ -1,0 +1,36 @@
+/* Página exclusiva del juego (/juego/ y app Android): pantalla completa, sin portal. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0e1022;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-text-size-adjust: 100%;
+}
+.app-game {
+  position: fixed;
+  inset: 0;
+  outline: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.app-loader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+  color: #ffe9b0;
+  font: 600 1.1rem system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 40%, #2b1a10, #0e1022 70%);
+}
+.app-loader[hidden] { display: none; }
+.app-loader__bar {
+  width: min(320px, 70vw);
+  height: 12px;
+  border: 2px solid #e0b866;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.app-loader__fill { display: block; height: 100%; width: 0; background: #e0b866; transition: width 120ms linear; }

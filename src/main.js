@@ -12,6 +12,8 @@ import ArtGalleryScene from './scenes/ArtGalleryScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import AudioSettingsScene from './scenes/AudioSettingsScene.js';
 import AudioManager from './systems/AudioManager.js';
+import TouchControls from './platform/TouchControls.js';
+import { gamePause, pauseWhenHidden } from './platform/pause.js';
 
 /**
  * Punto de entrada del JUEGO. No crea nada al importarse: el portal (página
@@ -30,15 +32,31 @@ const SCENES = [BootScene, PreloadScene, MenuScene, CharacterSelectScene, WorldM
 export const GAME_EVENTS = Object.freeze({ LOAD_PROGRESS: 'salchilandia:load-progress', READY: 'salchilandia:ready' });
 
 let current = null;
+const platformCleanups = new WeakMap();
 
 /**
  * @param {HTMLElement} parent  contenedor (recibe también el teclado)
+ * @param {object} [options]
+ * @param {boolean} [options.touch=true]  controles táctiles (aparecen sólo al tocar la pantalla)
+ * @param {HTMLElement} [options.fullscreenTarget]  elemento que pasa a pantalla completa
+ * @param {boolean} [options.pauseOnHide=true]  pausar al ocultar la página o minimizar la app
  * @returns {Phaser.Game}
  */
-export function createGame(parent, { assetBaseURL = import.meta.env.BASE_URL } = {}) {
+export function createGame(parent, { assetBaseURL = import.meta.env.BASE_URL, touch = true, fullscreenTarget = parent, pauseOnHide = true } = {}) {
   if (current) destroyGame();
   const game = new Phaser.Game(createGameConfig(SCENES, { parent, keyboardTarget: parent, assetBaseURL }));
   current = game;
+  // Plataforma: pausa compartida (portal, táctil, ciclo de vida) y controles táctiles.
+  const pause = gamePause(game);
+  game.events.once(GAME_EVENTS.READY, () => pause.markReady());
+  const cleanups = [];
+  if (pauseOnHide) cleanups.push(pauseWhenHidden(game));
+  if (touch && typeof window !== 'undefined') {
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    const controls = new TouchControls(game, parent, { fullscreenTarget });
+    cleanups.push(() => controls.destroy());
+  }
+  platformCleanups.set(game, cleanups);
   // Útil para depurar desde la consola del navegador en desarrollo.
   if (import.meta.env.DEV) {
     window.__SALCHILANDIA__ = game;
@@ -53,6 +71,7 @@ export function destroyGame() {
   if (!current) return;
   const game = current;
   current = null;
+  (platformCleanups.get(game) ?? []).splice(0).forEach((fn) => fn());
   if (import.meta.env.DEV) {
     if (window.__SALCHILANDIA__ === game) delete window.__SALCHILANDIA__;
     if (window.SIM?.game === game) delete window.SIM;
@@ -65,3 +84,6 @@ export const currentGame = () => current;
 
 /** Audio del juego (volúmenes, silencio, pausa) para el portal; null sin juego. */
 export const gameAudio = (game = current) => (game ? AudioManager.of(game) : null);
+
+/** Pausa del juego por motivos (platform/pause.js): `.add('foco')` / `.remove('foco')`. */
+export const gamePauseOf = (game = current) => (game ? gamePause(game) : null);
