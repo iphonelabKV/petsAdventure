@@ -20,6 +20,8 @@ import { burst } from '../factories/EffectFactory.js';
 import Pet from '../entities/Pet.js';
 import EventBus from '../core/EventBus.js';
 import { REGISTRY_SECONDARY } from '../platform/touchModel.js';
+import AssetStreamer from '../systems/AssetStreamer.js';
+import { levelAssets } from '../data/art/assetGroups.js';
 
 /** Margen bajo el mundo para considerar que el personaje cayó a un pozo. */
 const FALL_MARGIN = TILE_SIZE * 2;
@@ -60,6 +62,8 @@ export default class GameScene extends Phaser.Scene {
   }
 
   init(data = {}) {
+    this.startData = data;
+    this.waitingAssets = false;
     this.levelData = data.levelData ?? (data.levelId && levelDataFor(data.levelId)) ?? getLevel(levelFromUrl());
     this.runSnapshot = data.runState ?? null;
     this.characterId = data.characterId ?? this.registry.get('activeCharacterId');
@@ -69,6 +73,14 @@ export default class GameScene extends Phaser.Scene {
   }
 
   create() {
+    // Carga diferida: si falta el arte o el audio del nivel, pasar por la
+    // pantalla de carga y volver con los mismos datos (data/art/assetGroups.js).
+    const levelId = this.startData.levelId;
+    if (levelId && !AssetStreamer.of(this.game).isReady(levelAssets(levelId))) {
+      this.waitingAssets = true;
+      this.scene.start(SCENES.LOADING, { levelId, next: { scene: SCENES.GAME, data: this.startData } });
+      return;
+    }
     this.cameras.main.setBackgroundColor(this.levelData.backgroundColor);
     const level = new LevelBuilder(this).build(this.levelData, LEVEL_DECOR[this.levelData.id]);
     this.level = level;
@@ -127,6 +139,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   update(time, delta) {
+    if (this.waitingAssets) return;
     const input = this.inputSystem.update();
     this.#handleSwitchInput(input);
     if (!this.isLevelComplete) {

@@ -7,6 +7,10 @@ import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, petLarge, uiButton, textButton } from '../ui/medievalUi.js';
 import AudioManager from '../systems/AudioManager.js';
 import { openAudioSettings } from './AudioSettingsScene.js';
+import AssetStreamer from '../systems/AssetStreamer.js';
+import ProgressionSystem from '../systems/ProgressionSystem.js';
+import { getSave } from '../systems/SaveSystem.js';
+import { levelAssets } from '../data/art/assetGroups.js';
 
 /**
  * Menú principal: paisaje de Villa Patitas, título y las siete mascotas.
@@ -22,6 +26,8 @@ export default class MenuScene extends Phaser.Scene {
     const cx = GAME_WIDTH / 2;
     this.cameras.main.setBackgroundColor('#2a2550');
     this.cameras.main.fadeIn(250, 0, 0, 0);
+    // Precarga en segundo plano del nivel sugerido (el de "Continuar").
+    this.time.delayedCall(400, () => AssetStreamer.of(this.game).prefetch(levelAssets(new ProgressionSystem(getSave()).suggestedLevel())));
     this.#drawBackground();
 
     this.add.text(cx, 58, 'Salchilandia', TEXT_STYLES.title).setOrigin(0.5).setScale(1.5);
@@ -49,7 +55,7 @@ export default class MenuScene extends Phaser.Scene {
     // Sonido (O): fuera del "clic en cualquier parte" para no empezar el juego al tocarlo.
     const sound = textButton(this, GAME_WIDTH - 40, 18, '♪ Sonido', { kind: 'ok', width: 68, height: 20, onClick: () => openAudioSettings(this) });
     this.input.on('pointerdown', (pointer, over) => { if (!over.includes(sound)) start(); }); // clic en cualquier parte
-    this.input.keyboard.once('keydown-G', () => this.scene.start(SCENES.GALLERY));
+    this.input.keyboard.once('keydown-G', () => this.scene.start(SCENES.LOADING, { all: true, next: { scene: SCENES.GALLERY } }));
     this.input.keyboard.on('keydown-O', () => openAudioSettings(this));
   }
 

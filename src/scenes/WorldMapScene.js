@@ -13,6 +13,8 @@ import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, panel, textButton } from '../ui/medievalUi.js';
 import AudioManager from '../systems/AudioManager.js';
 import { openAudioSettings } from './AudioSettingsScene.js';
+import AssetStreamer from '../systems/AssetStreamer.js';
+import { levelAssets } from '../data/art/assetGroups.js';
 
 const NODE = { y: 132, gap: 150, radius: 22 };
 const STATUS_TEXT = {
@@ -129,6 +131,12 @@ export default class WorldMapScene extends Phaser.Scene {
 
   #render() {
     const world = WORLDS[this.worldIndex];
+    // Precarga del nivel elegido si se queda seleccionado un momento (y es jugable).
+    this.prefetchTimer?.remove();
+    const pick = this.selected;
+    if (pick?.levelDataId && this.progression.isPlayable(pick.id)) {
+      this.prefetchTimer = this.time.delayedCall(500, () => AssetStreamer.of(this.game).prefetch(levelAssets(pick.id)));
+    }
     this.tabs.forEach((tab, i) => {
       const active = i === this.worldIndex;
       tab.bg.setAlpha(active ? 1 : 0.6);

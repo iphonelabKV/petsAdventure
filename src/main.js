@@ -11,6 +11,8 @@ import VictoryScene from './scenes/VictoryScene.js';
 import ArtGalleryScene from './scenes/ArtGalleryScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import AudioSettingsScene from './scenes/AudioSettingsScene.js';
+import LoadingScene from './scenes/LoadingScene.js';
+import AssetLoaderScene from './scenes/AssetLoaderScene.js';
 import AudioManager from './systems/AudioManager.js';
 import TouchControls from './platform/TouchControls.js';
 import { gamePause, pauseWhenHidden } from './platform/pause.js';
@@ -26,7 +28,7 @@ import { gamePause, pauseWhenHidden } from './platform/pause.js';
  */
 
 // El orden importa: la primera escena es la que arranca.
-const SCENES = [BootScene, PreloadScene, MenuScene, CharacterSelectScene, WorldMapScene, GameScene, HUDScene, VictoryScene, ArtGalleryScene, CutsceneScene, AudioSettingsScene];
+const SCENES = [BootScene, PreloadScene, MenuScene, CharacterSelectScene, WorldMapScene, GameScene, HUDScene, VictoryScene, ArtGalleryScene, CutsceneScene, AudioSettingsScene, LoadingScene, AssetLoaderScene];
 
 /** Eventos de `game.events` que el portal escucha (carga del PreloadScene). */
 export const GAME_EVENTS = Object.freeze({ LOAD_PROGRESS: 'salchilandia:load-progress', READY: 'salchilandia:ready' });

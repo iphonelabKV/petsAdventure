@@ -9,6 +9,8 @@ import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, panel, textButton, petPortrait } from '../ui/medievalUi.js';
 import { formatTime } from './WorldMapScene.js';
 import AudioManager from '../systems/AudioManager.js';
+import AssetStreamer from '../systems/AssetStreamer.js';
+import { levelAssets, nextBuiltLevel } from '../data/art/assetGroups.js';
 
 /**
  * Resultados de un nivel: misiones (✔ cumplida · ✘ fallida · · pendiente),
@@ -28,6 +30,9 @@ export default class VictoryScene extends Phaser.Scene {
       this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x1b1030, 0.35).setOrigin(0);
     }
     const cx = GAME_WIDTH / 2;
+    // Mientras se leen los resultados, precargar el nivel siguiente.
+    const next = nextBuiltLevel(result?.levelId);
+    if (next) this.time.delayedCall(600, () => AssetStreamer.of(this.game).prefetch(levelAssets(next)));
     this.add.text(cx, 26, '¡Nivel completado!', TEXT_STYLES.title).setOrigin(0.5).setScale(0.9);
     this.add.text(cx, 48, levelName ?? '', TEXT_STYLES.subtitle).setOrigin(0.5);
     uiImage(this, cx, 62, 'divider_paw', { width: 160 });

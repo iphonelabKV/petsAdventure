@@ -10,6 +10,8 @@ import { setupScreenCamera } from '../ui/screenCamera.js';
 import { panel } from '../ui/medievalUi.js';
 import AudioManager from '../systems/AudioManager.js';
 import { CUTSCENE_MUSIC, AUDIO_FADE } from '../data/audio/index.js';
+import { cutsceneArt } from '../data/art/assetGroups.js';
+import AssetStreamer from '../systems/AssetStreamer.js';
 
 /** Alto de las franjas de cine (px lógicos). */
 const BAR = 16;
@@ -47,7 +49,24 @@ export default class CutsceneScene extends Phaser.Scene {
     this.closing = false;
   }
 
+  /**
+   * La ilustración se carga al abrir la escena y se libera al cerrarla: son
+   * las texturas más grandes del juego y cada una se ve una sola vez.
+   */
+  preload() {
+    const art = cutsceneArt(this.cutscene.id);
+    if (art && !this.textures.exists(art.key)) this.load.image(art.key, art.path);
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      if (art && this.textures.exists(art.key)) this.textures.get(art.key).setFilter(Phaser.Textures.FilterMode.LINEAR);
+    });
+  }
+
   create() {
+    const artKey = this.cutscene.imageKey;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      // Después de que la escena soltó sus imágenes.
+      setTimeout(() => AssetStreamer.of(this.game).release([artKey].filter(Boolean)), 0);
+    });
     setupScreenCamera(this);
     this.scene.bringToTop();
     this.cameras.main.setBackgroundColor('#0b0812').fadeIn(450, 0, 0, 0);

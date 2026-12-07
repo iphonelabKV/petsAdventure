@@ -1,15 +1,16 @@
 import Phaser from 'phaser';
 import { SCENES, GAME_WIDTH, GAME_HEIGHT } from '../core/constants.js';
-import { CHARACTER_ORDER } from '../data/characters.js';
 import { registerAllAnimations } from '../core/AnimationRegistry.js';
-import { ATLASES, IMAGES, JSON_FILES, petAtlas } from '../data/art/artAssets.js';
+import { bootAssets } from '../data/art/assetGroups.js';
+import AssetStreamer, { applyTextureFilters } from '../systems/AssetStreamer.js';
 import { generatePlaceholderTextures } from '../utils/placeholderTextures.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
-import { audioFiles } from '../data/audio/index.js';
 import AudioManager from '../systems/AudioManager.js';
 
 /**
- * Carga de assets con barra de progreso (arte y audio).
+ * Carga inicial con barra de progreso: SÓLO el arranque (data/art/assetGroups.js:
+ * arte base, Mundo 1, sonidos de menús, efectos y escenas). Los mundos
+ * siguientes y las ilustraciones se cargan al necesitarlos (AssetStreamer).
  *  - Arte de Villa Patitas (atlas y fondos generados por `npm run art`).
  *  - Placeholders procedurales: siempre se generan; son el fallback de
  *    cualquier recurso que no cargue y la base de las hitboxes.
@@ -25,27 +26,30 @@ export default class PreloadScene extends Phaser.Scene {
     this.failed = [];
     this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, (file) => this.failed.push(file.key));
 
-    CHARACTER_ORDER.forEach((id) => {
-      const atlas = petAtlas(id);
-      this.load.atlas(atlas.key, atlas.image, atlas.json);
+    const { art, audio } = bootAssets();
+    art.forEach((e) => {
+      if (e.type === 'atlas') this.load.atlas(e.key, e.image, e.json);
+      else if (e.type === 'image') this.load.image(e.key, e.path);
+      else this.load.json(e.key, e.path);
     });
-    Object.values(ATLASES).forEach(({ key, image, json }) => this.load.atlas(key, image, json));
-    Object.values(IMAGES).forEach(({ key, path }) => this.load.image(key, path));
-    Object.values(JSON_FILES).forEach(({ key, path }) => this.load.json(key, path));
     // Audio (data/audio): si un archivo falla, ese sonido simplemente no suena.
-    if (!this.sound.noAudio) audioFiles().forEach(({ key, path }) => this.load.audio(key, path));
+    if (!this.sound.noAudio) audio.forEach(({ key, path }) => this.load.audio(key, path));
   }
 
   create() {
     generatePlaceholderTextures(this);
-    this.#smoothArtTextures();
+    applyTextureFilters(this.textures);
     registerAllAnimations(this);
     if (this.failed.length) {
       // No es fatal: cada elemento vuelve a su placeholder.
       console.warn('[Preload] Recursos no cargados (placeholder o silencio):', this.failed);
+      // La carga diferida no los vuelve a pedir.
+      this.failed.forEach((key) => AssetStreamer.of(this.game).failed.add(key));
     }
     AudioManager.of(this.game); // uno por juego, compartido por todas las escenas
     this.game.events.emit('salchilandia:ready');
+    // Cargador de fondo (carga diferida y precargas) y menú.
+    this.scene.launch(SCENES.ASSET_LOADER);
     this.scene.start(SCENES.MENU);
   }
 
@@ -60,19 +64,5 @@ export default class PreloadScene extends Phaser.Scene {
       this.game.events.emit('salchilandia:load-progress', p); // indicador del portal
     });
     this.load.once('complete', () => { frame.destroy(); bar.destroy(); });
-  }
-
-  /**
-   * Filtros: el arte del pack (atlas `art-*` y `pet-*`) usa LINEAR (se ve 1:1
-   * en Full HD y suave cuando se reduce: retratos, íconos, ventanas chicas).
-   * Lo generado por código (placeholders y efectos, pixel art de 16 px que se
-   * agranda ×3) usa NEAREST para no verse borroso.
-   */
-  #smoothArtTextures() {
-    const { LINEAR, NEAREST } = Phaser.Textures.FilterMode;
-    this.textures.getTextureKeys().forEach((key) => {
-      const isArt = (key.startsWith('art-') || key.startsWith('pet-')) && !key.startsWith('pet-placeholder-');
-      this.textures.get(key).setFilter(isArt ? LINEAR : NEAREST);
-    });
   }
 }

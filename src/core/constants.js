@@ -37,6 +37,8 @@ export const SCENES = Object.freeze({
   GALLERY: 'ArtGalleryScene',
   CUTSCENE: 'CutsceneScene',
   AUDIO_SETTINGS: 'AudioSettingsScene',
+  LOADING: 'LoadingScene',
+  ASSET_LOADER: 'AssetLoaderScene',
 });
 
 /** Eventos del EventBus (comunicación desacoplada entre escenas). */
