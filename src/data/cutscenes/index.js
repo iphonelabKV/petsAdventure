@@ -1,5 +1,6 @@
 import WORLD1 from './world1.json';
 import WORLD2 from './world2.json';
+import WORLD3 from './world3.json';
 import { IMAGES } from '../art/artAssets.js';
 
 /**
@@ -33,10 +34,14 @@ const IMAGE_KEYS = Object.freeze({
   'cutscenes/10_roots.png': IMAGES.CUTSCENE_TREE_ROOTS.key,
   'cutscenes/11_guardian.png': IMAGES.CUTSCENE_TREE_GUARDIAN.key,
   'cutscenes/12_balance.png': IMAGES.CUTSCENE_TREE_BALANCE.key,
+  // Paquete 07: fondo de la costa sin texto + Krakor + las 7 mascotas (scripts/art/prepare-level7.mjs).
+  'cutscenes/13_coast.png': IMAGES.CUTSCENE_COAST_INTRO.key,
+  'cutscenes/14_krakor.png': IMAGES.CUTSCENE_COAST_KRAKOR.key,
+  'cutscenes/15_reef.png': IMAGES.CUTSCENE_COAST_REEF.key,
 });
 
 export const CUTSCENES = Object.freeze(Object.fromEntries(
-  [...WORLD1, ...WORLD2].map((c) => [c.id, Object.freeze({ ...c, imageKey: IMAGE_KEYS[c.image] ?? null })]),
+  [...WORLD1, ...WORLD2, ...WORLD3].map((c) => [c.id, Object.freeze({ ...c, imageKey: IMAGE_KEYS[c.image] ?? null })]),
 ));
 
 export function getCutscene(id) {

@@ -8,6 +8,7 @@ import MechanismSystem from './MechanismSystem.js';
 import EnemyManager from './EnemyManager.js';
 import ArenaSystem from './ArenaSystem.js';
 import LevelRunState from './LevelRunState.js';
+import TideSystem from './TideSystem.js';
 import EventBus from '../core/EventBus.js';
 import { audioCue } from '../core/audioCue.js';
 import { collectCue } from '../data/audio/index.js';
@@ -97,6 +98,9 @@ export default class LevelSession {
       },
     });
 
+    // Mareas (nivel 7): sólo si el nivel las declara.
+    this.tide = levelData.tide ? new TideSystem(scene, { levelData }) : null;
+
     // Jefe ya vencido en este intento: su botín sigue a la vista.
     if (levelData.boss && this.run.defeated.has(levelData.boss.id)) this.collectibles.revealBossLoot();
     this.secrets = (levelData.secrets ?? []).map((s) => ({
@@ -114,6 +118,7 @@ export default class LevelSession {
     this.collectibles.bindPet(pet);
     this.mechanisms.bindPet(pet);
     this.enemies.bindPet(pet);
+    this.tide?.bindPet(pet);
     this.run.usedPets.add(pet.character.id);
   }
 
@@ -127,6 +132,7 @@ export default class LevelSession {
     this.run.elapsedMs += delta;
     this.mechanisms.update(delta, input);
     this.enemies.update(delta);
+    this.tide?.update(delta);
     this.arena.update(this.pet);
     this.#checkSecrets();
     if (this.door && this.pet && this.pet.x > this.door.x + this.door.width + DOOR_PASS_PX) {
@@ -212,6 +218,7 @@ export default class LevelSession {
 
   destroy() {
     this.enemies.destroy();
+    this.tide?.destroy();
     this.missions.removeAllListeners?.();
   }
 

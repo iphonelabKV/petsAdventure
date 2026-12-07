@@ -18,6 +18,17 @@ import { scaleHp, scaleDamage } from '../progression/difficulty.js';
  *
  * Unidades: px lógicos, px/s y ms.
  */
+/** Paquete 07: una sola pose por especie (ver coralCrab). */
+const L7_ANIMS = Object.freeze({
+  idle: { frames: ['idle'], fps: 1 },
+  move: { frames: ['idle'], fps: 1 },
+  telegraph: { frames: ['idle'], fps: 1 },
+  attack: { frames: ['idle'], fps: 1 },
+  recover: { frames: ['idle'], fps: 1 },
+  hurt: { frames: ['idle'], fps: 1 },
+  defeat: { frames: ['idle'], fps: 1, repeat: 0 },
+});
+
 export const ENEMY_TYPES = Object.freeze({
   slime: {
     id: 'slime',
@@ -762,6 +773,135 @@ export const ENEMY_TYPES = Object.freeze({
       },
     },
   },
+  // ─── Mundo 3 · Nivel 7 (paquete 07): UNA pose por especie ─────────────
+  // Las seis láminas del paquete son poses preliminares, no ciclos: todas las
+  // animaciones usan `idle` y el aviso/ataque se lee por tween, tinte y efecto.
+  /** Cangrejo de coral: pinza frontal (defensa al frente); tras golpear se recupera expuesto. */
+  coralCrab: {
+    id: 'coralCrab',
+    pack: 'l7',
+    name: 'Cangrejo de coral',
+    armor: 'front',
+    gravity: true,
+    body: { width: 18, height: 11 },
+    displayHeight: 15,
+    speed: 28,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2700, speed: 190, durationMs: 380, telegraphMs: 850, recoverMs: 1300 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 80, cooldownMs: 2500, speed: 205, durationMs: 400, telegraphMs: 820, recoverMs: 1200 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 85, cooldownMs: 2300, speed: 215, durationMs: 420, telegraphMs: 800, recoverMs: 1150 } }] },
+    },
+  },
+
+  /** Medusa eléctrica: flota; descarga anunciada hacia abajo (zona de peligro). */
+  electricJelly: {
+    id: 'electricJelly',
+    pack: 'l7',
+    name: 'Medusa eléctrica',
+    gravity: false,
+    body: { width: 12, height: 14 },
+    displayHeight: 16,
+    speed: 14,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 8 } }, attacks: [{ id: 'drop', params: { range: 40, cooldownMs: 2800, telegraphMs: 900, recoverMs: 800, projectile: 'jellySpark' } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 10, chase: 25, leash: 80 } }, attacks: [{ id: 'drop', params: { range: 46, cooldownMs: 2500, telegraphMs: 860, recoverMs: 750, projectile: 'jellySpark' } }] },
+      elite: { movement: { id: 'hover', params: { radius: 10, chase: 30, leash: 90 } }, attacks: [{ id: 'drop', params: { range: 50, cooldownMs: 2300, telegraphMs: 850, recoverMs: 700, projectile: 'jellySpark' } }] },
+    },
+  },
+
+  /** Raya sombría: planea y embiste de costado tras un aviso claro. */
+  shadowRay: {
+    id: 'shadowRay',
+    pack: 'l7',
+    name: 'Raya sombría',
+    gravity: false,
+    body: { width: 20, height: 9 },
+    displayHeight: 14,
+    speed: 32,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 110, cooldownMs: 3200, speed: 170, durationMs: 650, telegraphMs: 900, recoverMs: 1000 } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 6 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 2900, speed: 180, durationMs: 680, telegraphMs: 870, recoverMs: 950 } }] },
+      elite: { movement: { id: 'fly', params: { bob: 6 } }, attacks: [{ id: 'dart', params: { range: 130, cooldownMs: 2700, speed: 190, durationMs: 700, telegraphMs: 850, recoverMs: 900, chain: 2 } }] },
+    },
+  },
+
+  /** Piraña de cristal: emboscada SÓLO en el agua (se esconde, avisa y salta). */
+  crystalPiranha: {
+    id: 'crystalPiranha',
+    pack: 'l7',
+    name: 'Piraña de cristal',
+    gravity: true,
+    body: { width: 14, height: 9 },
+    displayHeight: 12,
+    speed: 0,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'burrow', params: { hiddenMs: 1900, warnMs: 900, upMs: 1100, follow: 0, range: 60 } }, attacks: [] },
+      veteran: { movement: { id: 'burrow', params: { hiddenMs: 1700, warnMs: 860, upMs: 1100, follow: 0, range: 70 } }, attacks: [] },
+      // Élite (no se usa en el nivel 7): además salta del agua con aviso.
+      elite: {
+        movement: { id: 'burrow', params: { hiddenMs: 1600, warnMs: 850, upMs: 1200, follow: 20, range: 70 } },
+        attacks: [{ id: 'hop', params: { range: 40, cooldownMs: 2600, jumpVelocity: 240, telegraphMs: 850, recoverMs: 700 } }],
+      },
+    },
+  },
+
+  /** Tortuga corrupta: lenta, caparazón al frente; vulnerable por detrás o en la pausa. */
+  corruptTurtle: {
+    id: 'corruptTurtle',
+    pack: 'l7',
+    name: 'Tortuga corrupta',
+    armor: 'front',
+    gravity: true,
+    body: { width: 22, height: 13 },
+    displayHeight: 16,
+    speed: 16,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 90 } }, attacks: [{ id: 'swipe', params: { range: 60, cooldownMs: 3200, speed: 150, durationMs: 450, telegraphMs: 950, recoverMs: 1600 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'swipe', params: { range: 65, cooldownMs: 3000, speed: 160, durationMs: 460, telegraphMs: 900, recoverMs: 1500 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2800, speed: 170, durationMs: 480, telegraphMs: 880, recoverMs: 1400 } }] },
+    },
+  },
+
+  /** Marinero espectral: dispara un proyectil espectral con pausa entre tiros. */
+  spectralSailor: {
+    id: 'spectralSailor',
+    pack: 'l7',
+    name: 'Marinero espectral',
+    gravity: true,
+    body: { width: 12, height: 20 },
+    displayHeight: 22,
+    speed: 20,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'shoot', params: { range: 150, cooldownMs: 3200, speed: 80, telegraphMs: 900, recoverMs: 900, projectile: 'spectralShot' } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 160 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 2900, speed: 86, telegraphMs: 860, recoverMs: 850, projectile: 'spectralShot' } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 170 } }, attacks: [{ id: 'shoot', params: { range: 170, cooldownMs: 2700, speed: 90, telegraphMs: 850, recoverMs: 800, projectile: 'spectralShot' } }] },
+    },
+  },
+
 });
 
 /** Minijefes / jefes: entidades con máquina de estados por fases. */
@@ -1045,6 +1185,64 @@ export const BOSS_TYPES = Object.freeze({
       },
     ],
   },
+  /**
+   * Krakor (Mundo 3 · Nivel 7, minijefe, DOS fases). Reutiliza ScarecrowBoss.
+   *  1 (100–50 %): pinzas (embestida lateral) y ola (salto con onda); núcleo
+   *     expuesto tras cada ataque (recover 2,4 s).
+   *  2 (50–0 %): suma invocación (máx. 2 cangrejos), coral emergente marcado
+   *     en el suelo y burbujas lentas (Paloma puede reflejarlas).
+   * Aviso ≥ 850 ms con la dificultad del nivel. Todo se esquiva a pie.
+   */
+  krakor: {
+    id: 'krakor',
+    name: 'Krakor',
+    title: 'Guardián del Arrecife',
+    rank: 'miniboss',
+    phaseTitles: { 2: 'el coral despierta' },
+    defeatText: '¡Krakor se purifica!',
+    defeatFx: 'prismPulse',
+    fx: { warning: 'coralWarning', shockwave: 'splash', coral: 'coralWarning', coralSpike: 'splash' },
+    hp: 20,
+    maxHitDamage: 2,
+    body: { width: 40, height: 30 },
+    scale: 1,
+    displayHeight: 56,
+    handsY: 24,
+    maxSummons: 2,
+    summonType: 'coralCrab',
+    projectile: 'bubbleShot',
+    art: {
+      atlas: 'art-l7-boss',
+      prefix: 'krakor',
+      manifest: 'art-l7-manifest',
+      anims: {
+        idle: { frames: ['idle'], fps: 1, repeat: -1 },
+        walk: { frames: ['walk'], fps: 1, repeat: -1 },
+        windup: { frames: ['rage'], fps: 1, repeat: 0 },
+        attack: { frames: ['walk'], fps: 1, repeat: 0 },
+        hurt: { frames: ['idle'], fps: 1, repeat: 0 },
+        defeat: { frames: ['idle'], fps: 1, repeat: 0 },
+      },
+    },
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['swipe'], ['slam'], ['swipe', 'slam']],
+        idleMs: 900, windupMs: 880, recoverMs: 2400,
+        slam: { jumpVelocity: 360, waveWidth: 44, waveMs: 420 },
+        swipe: { speed: 230, durationMs: 800 },
+      },
+      {
+        id: 2, fromHpRatio: 0.5,
+        sequence: [['coral', 'swipe'], ['summon'], ['leaves', 'slam'], ['coral', 'slam']],
+        idleMs: 800, windupMs: 880, recoverMs: 2400,
+        slam: { jumpVelocity: 380, waveWidth: 50, waveMs: 430 },
+        swipe: { speed: 245, durationMs: 820 },
+        leaves: { count: 3, spread: 0.28, speed: 95 },
+        coral: { width: 26, ms: 750 },
+      },
+    ],
+  },
 });
 
 /** Proyectiles: arte del atlas de objetos del nivel 2 (con respaldo dibujado). */
@@ -1066,6 +1264,10 @@ export const PROJECTILES = Object.freeze({
   sleepSpore: { id: 'sleepSpore', gravity: false, size: 7, color: 0xc08aff, lifeMs: 3600, art: 'fx_mist', atlas: 'art-l4-objects', displayHeight: 9 },
   /** Orbe de corrupción (espíritu del bosque y Guardián, nivel 6). */
   corruptionOrb: { id: 'corruptionOrb', gravity: false, size: 7, color: 0xb05cff, lifeMs: 3400, art: 'corruption_orb_0', atlas: 'art-l6-objects', displayHeight: 9 },
+  // Paquete 07: chispa de medusa (cae), disparo espectral y burbuja de Krakor (reflejable).
+  jellySpark: { id: 'jellySpark', gravity: false, size: 6, color: 0x7ff0ff, lifeMs: 1800, art: 'current_2', atlas: 'art-l7-objects', displayHeight: 10 },
+  spectralShot: { id: 'spectralShot', gravity: false, size: 7, color: 0x9fe8ff, lifeMs: 3400, art: 'scan_2', atlas: 'art-l7-objects', displayHeight: 9 },
+  bubbleShot: { id: 'bubbleShot', gravity: false, size: 7, color: 0x8fdcff, lifeMs: 3200, art: 'bubbles_2', atlas: 'art-l7-objects', displayHeight: 10 },
 });
 
 export function getEnemyType(id) {

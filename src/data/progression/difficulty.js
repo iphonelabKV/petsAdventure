@@ -63,6 +63,15 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Desafiante', stars: 3,
     enemyHp: 1.23, enemyDamage: 1.13, enemySpeed: 1.1, aggroRange: 1.15, telegraphMs: 0.97, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
   },
+  /**
+   * Nivel 7 (Mundo 3, dificultad global 46/100): respecto del nivel 6 efectivo
+   * (ancientTree × mundo 2) da vida ×1,06, daño ×1,04 y velocidad ×1,02 una vez
+   * aplicada la escala del Mundo 3 (1,75 / 1,4 / 1,2). Ver tests/level7.test.js.
+   */
+  coast: {
+    label: 'Desafiante', stars: 3,
+    enemyHp: 1.006, enemyDamage: 1.007, enemySpeed: 1.029, aggroRange: 1.15, telegraphMs: 0.97, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

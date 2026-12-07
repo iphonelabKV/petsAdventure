@@ -53,7 +53,7 @@ describe('Especies', () => {
   it('cada estado de animación apunta a poses existentes del atlas de su paquete', async () => {
     const { readFileSync } = await import('node:fs');
     const atlasFrames = (dir) => new Set(Object.keys(JSON.parse(readFileSync(`public/assets/${dir}/enemies.json`, 'utf8')).frames));
-    const packs = { l2: atlasFrames('world1/level2'), l3: atlasFrames('world1/level3'), l4: atlasFrames('world2/level4'), l6: atlasFrames('world2/level6') };
+    const packs = { l2: atlasFrames('world1/level2'), l3: atlasFrames('world1/level3'), l4: atlasFrames('world2/level4'), l6: atlasFrames('world2/level6'), l7: atlasFrames('world3/level7') };
     Object.values(ENEMY_TYPES).forEach((type) => {
       const frames = packs[type.pack ?? 'l2'];
       Object.entries(type.anims).forEach(([state, anim]) => {

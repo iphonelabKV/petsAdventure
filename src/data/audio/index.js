@@ -100,6 +100,17 @@ export const AUDIO_CUES = Object.freeze({
   secret: { sound: 'unlock', category: 'ui', volume: 0.8, throttleMs: 500 },
   checkpoint: { sound: 'checkpoint', volume: 0.85, throttleMs: 500 },
   splash: { sound: 'water_splash', volume: 0.7, throttleMs: 300 },
+  // Nivel 7 — costa (sin audio nuevo: reutiliza el catálogo)
+  tideWarning: { sound: 'warning', volume: 0.35, rate: 0.8, throttleMs: 4000, max: 1 },
+  tideRise: { sound: 'water_splash', volume: 0.45, rate: 0.75, throttleMs: 4000, max: 1 },
+  seal: { sound: 'puzzle_solved', volume: 0.75, rate: 1.15, throttleMs: 300 },
+  pulley: { sound: 'platform', volume: 0.75, rate: 0.9, throttleMs: 300 },
+  hook: { sound: 'wind_gust', volume: 0.55, rate: 1.6, throttleMs: 200 },
+  hookDenied: { sound: 'button_back', category: 'ui', volume: 0.5, throttleMs: 400 },
+  mark: { sound: 'crystal', volume: 0.55, rate: 1.6, throttleMs: 300 },
+  trackerShot: { sound: 'attack', volume: 0.5, rate: 1.5, throttleMs: 150 },
+  companionAttack: { sound: 'attack', volume: 0.35, rate: 1.2, throttleMs: 250, max: 1 },
+  companionRecover: { sound: 'teleport', volume: 0.35, throttleMs: 1000 },
   mission: { sound: 'notification', category: 'ui', volume: 0.7, throttleMs: 300 },
   // Interfaz
   click: { sound: 'button_click', category: 'ui', volume: 0.8, throttleMs: 60 },
@@ -144,6 +155,8 @@ export const CUTSCENE_MUSIC = Object.freeze({
   after_2_2: 'cinematic_hope',
   before_guardian_2_3: 'cinematic_sad',
   after_2_3: 'cinematic_hope',
+  before_krakor_3_1: 'cinematic_sad',
+  after_3_1: 'cinematic_hope',
 });
 
 /**
@@ -160,7 +173,7 @@ export const LEVEL_AUDIO = Object.freeze({
   'world2-level1': { music: 'bosque_susurros', ambience: 'forest', steps: 'grass', boss: 'boss_2' },
   'world2-level2': { music: 'bosque_susurros', ambience: 'forest', steps: 'grass', boss: 'boss_2' },
   'world2-level3': { music: 'bosque_susurros', ambience: 'forest', steps: 'wood', boss: 'boss_2' },
-  'world3-level1': { music: 'costa_mareas', ambience: 'waves', steps: 'sand' },
+  'world3-level1': { music: 'costa_mareas', ambience: 'waves', steps: 'sand', boss: 'boss_3' },
   'world3-level2': { music: 'costa_mareas', ambience: 'waves', steps: 'sand' },
   'world3-level3': { music: 'costa_mareas', ambience: 'waves', steps: 'wood', boss: 'boss_3' },
   'world4-level1': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice' },

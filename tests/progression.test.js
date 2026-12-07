@@ -30,9 +30,10 @@ describe('Mundos', () => {
     expect(requirementsOf('world2-level1')).toEqual(['world1-level3']);
   });
 
-  it('el Mundo 2 está construido (niveles 4–6); los mundos 3–5, no', () => {
-    const [w2, ...rest] = WORLDS.slice(1);
+  it('el Mundo 2 está construido (niveles 4–6); del Mundo 3 sólo el nivel 7; los mundos 4–5, no', () => {
+    const [w2, w3, ...rest] = WORLDS.slice(1);
     expect(w2.levels.map((l) => l.levelDataId)).toEqual(['sendero-encantado', 'sendero-lunar', 'arbol-ancestral']);
+    expect(w3.levels.map((l) => l.levelDataId)).toEqual(['naufragio-almas', null, null]);
     rest.forEach((w) => w.levels.forEach((l) => expect(l.levelDataId).toBeNull()));
   });
 });
@@ -123,12 +124,17 @@ describe('ProgressionSystem', () => {
     const r5 = p.completeLevel({ levelId: 'world2-level2', usedPets: ['paloma'] });
     expect(r5.newlyUnlocked).toEqual(['world2-level3']);
     expect(p.isPlayable('world2-level3')).toBe(true);
-    // El nivel 6 cierra el Mundo 2 y desbloquea el Mundo 3, todavía sin construir.
+    // El nivel 6 cierra el Mundo 2 y desbloquea el nivel 7 (construido).
     const r6 = p.completeLevel({ levelId: 'world2-level3', usedPets: ['jumperWireEstanito'] });
     expect(r6.newlyUnlocked).toEqual(['world3-level1']);
     expect(r6.worldCompleted).toBe('world2');
-    expect(p.levelStatus('world3-level1')).toBe('soon');
-    expect(p.isPlayable('world3-level1')).toBe(false);
+    expect(p.levelStatus('world3-level1')).toBe('available');
+    expect(p.isPlayable('world3-level1')).toBe(true);
+    // El nivel 7 desbloquea el 8, que todavía no existe: queda "próximamente".
+    const r7 = p.completeLevel({ levelId: 'world3-level1', usedPets: ['zulu'] });
+    expect(r7.newlyUnlocked).toEqual(['world3-level2']);
+    expect(p.levelStatus('world3-level2')).toBe('soon');
+    expect(p.isPlayable('world3-level2')).toBe(false);
   });
 
   it('XP: cierre a cada mascota usada + bonus a la que termina + lo ganado en el nivel', () => {
@@ -338,15 +344,11 @@ describe('LevelRunState', () => {
   });
 });
 
-describe('compañero IA (preparado, no implementado)', () => {
-  it('está desactivado en todos los mundos', () => {
-    expect(COMPANION_AI.implemented).toBe(false);
-    ['world1', 'world2', 'world3', 'world5'].forEach((w) => expect(isCompanionAiEnabled(w)).toBe(false));
-  });
-  it('cuando se implemente, llega desde el Mundo 3', () => {
-    const on = { ...COMPANION_AI, implemented: true };
-    expect(isCompanionAiEnabled('world2', on)).toBe(false);
-    expect(isCompanionAiEnabled('world3', on)).toBe(true);
-    expect(isCompanionAiEnabled('world5', on)).toBe(true);
+describe('compañero IA (V1, opcional)', () => {
+  it('sólo desde el Mundo 3: los mundos 1 y 2 no cambian', () => {
+    expect(COMPANION_AI.implemented).toBe(true);
+    ['world1', 'world2'].forEach((w) => expect(isCompanionAiEnabled(w)).toBe(false));
+    ['world3', 'world5'].forEach((w) => expect(isCompanionAiEnabled(w)).toBe(true));
+    expect(isCompanionAiEnabled('world3', { ...COMPANION_AI, implemented: false })).toBe(false);
   });
 });

@@ -40,7 +40,7 @@ describe('Nivel 6 (Mundo 2 · 3) — El Árbol Ancestral', () => {
     expect(entry.bossLevel).toBe(true);
     expect(requirementsOf('world2-level3')).toEqual(['world2-level2']);
     expect(requirementsOf('world3-level1')).toEqual(['world2-level3']);
-    expect(LEVEL_SEQUENCE.find((l) => l.id === 'world3-level1').levelDataId).toBeNull();
+    expect(LEVEL_SEQUENCE.find((l) => l.id === 'world3-level1').levelDataId).toBe('naufragio-almas');
     ['intro_2_3', 'before_guardian_2_3', 'after_2_3'].forEach((id) => expect(CUTSCENES[id]?.imageKey, id).toBeTruthy());
     Object.values(entry.cutscenes).forEach((id) => expect(CUTSCENES[id], id).toBeTruthy());
     expect(LEVEL_AUDIO['world2-level3']).toMatchObject({ music: expect.any(String), ambience: expect.any(String), boss: expect.any(String) });

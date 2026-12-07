@@ -23,6 +23,11 @@ export const ITEMS = Object.freeze({
   stormCore: { id: 'stormCore', name: 'Núcleo de la Tormenta', kind: 'key', stack: 1 },
   /** Segundo fragmento de la Gran Huella (Mundo 2, nivel 6). Se entrega una sola vez. */
   balanceFragment: { id: 'balanceFragment', name: 'Fragmento del Equilibrio', kind: 'key', stack: 1 },
+  /**
+   * Prisma Marino (Mundo 3, nivel 7): llave de tránsito hacia los Arrecifes
+   * Profundos. NO es un fragmento de la Gran Huella (el tercero es del nivel 9).
+   */
+  marinePrism: { id: 'marinePrism', name: 'Prisma Marino', kind: 'key', stack: 1 },
   storyPage: { id: 'storyPage', name: 'Página de la crónica', kind: 'lore', stack: 99 },
   treat: { id: 'treat', name: 'Galletita', kind: 'consumable', stack: 9, effect: { heal: 1 } },
 });

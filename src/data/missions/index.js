@@ -126,6 +126,21 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 175, coins: 85, items: { balanceFragment: 1 } },
   },
+  // Mundo 3 · Nivel 7 — El naufragio de las almas (paquete 07). Ningún secundario bloquea la salida.
+  'world3-level1': {
+    main: [
+      { id: 'seals', type: 'activate', target: 'marineSeal', count: 3, text: 'Activá los 3 sellos marinos', short: 'Sellos' },
+      { id: 'prism', type: 'activate', target: 'marinePrism', count: 1, text: 'Liberá el Prisma Marino en el templo', short: 'Prisma' },
+      { id: 'krakor', type: 'defeat', target: 'boss:krakor', count: 1, text: 'Purificá a Krakor', short: 'Krakor' },
+    ],
+    secondary: [
+      { id: 'chests', type: 'collect', target: 'chest', count: 3, text: 'Abrí los 3 cofres de la expedición', short: 'Cofres', reward: { xp: 60, coins: 30 } },
+      { id: 'rescues', type: 'rescue', target: 'animal', count: 2, text: 'Rescatá a los 2 animales del naufragio', short: 'Rescates', reward: { xp: 60, coins: 30 } },
+      { id: 'coins', type: 'collect', target: 'coin', count: 120, text: 'Juntá 120 monedas', short: 'Monedas', reward: { xp: 60, coins: 25 } },
+      { id: 'captainTreasure', type: 'collect', target: 'captainTreasure', count: 1, text: 'Encontrá el tesoro del capitán', short: 'Tesoro', reward: { xp: 80, coins: 40 } },
+    ],
+    completionReward: { xp: 185, coins: 90, items: { marinePrism: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */
