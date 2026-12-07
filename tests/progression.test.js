@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import SaveSystem, { createMemoryStorage, migrate, SAVE_KEY, SAVE_VERSION } from '../src/systems/SaveSystem.js';
 import ProgressionSystem from '../src/systems/ProgressionSystem.js';
+import { COMPANION_AI, isCompanionAiEnabled } from '../src/data/companionAi.js';
 import MissionSystem from '../src/systems/MissionSystem.js';
 import LevelRunState from '../src/systems/LevelRunState.js';
 import { WORLDS, LEVEL_SEQUENCE, requirementsOf } from '../src/data/progression/worlds.js';
@@ -105,8 +106,13 @@ describe('ProgressionSystem', () => {
     expect(p.levelStatus('world1-level2')).toBe('available');
     const r2 = p.completeLevel({ levelId: 'world1-level2', usedPets: ['lilo'] });
     expect(r2.newlyUnlocked).toEqual(['world1-level3']);
-    expect(p.levelStatus('world1-level3')).toBe('soon');
-    expect(p.isPlayable('world1-level3')).toBe(false);
+    expect(p.levelStatus('world1-level3')).toBe('available');
+    // Completar el Mundo 1 desbloquea el Mundo 2, que todavía no está construido.
+    const r3 = p.completeLevel({ levelId: 'world1-level3', usedPets: ['alma'] });
+    expect(r3.newlyUnlocked).toEqual(['world2-level1']);
+    expect(r3.worldCompleted).toBe('world1');
+    expect(p.levelStatus('world2-level1')).toBe('soon');
+    expect(p.isPlayable('world2-level1')).toBe(false);
   });
 
   it('XP: cierre a cada mascota usada + bonus a la que termina + lo ganado en el nivel', () => {
@@ -146,12 +152,33 @@ describe('ProgressionSystem', () => {
     expect(save.data.coins).toBeGreaterThan(base);
   });
 
-  it('el nivel 2 desbloquea el 3 sólo como "próximamente" y nunca el Mundo 2', () => {
+  it('el nivel 2 desbloquea el 3 (jugable) y nunca el Mundo 2', () => {
     const p = new ProgressionSystem(fresh());
     p.completeLevel({ levelId: 'world1-level1' });
     p.completeLevel({ levelId: 'world1-level2' });
-    expect(p.levelStatus('world1-level3')).toBe('soon');
+    expect(p.levelStatus('world1-level3')).toBe('available');
     expect(p.levelStatus('world2-level1')).toBe('locked');
+  });
+
+  it('el Mundo 1 se registra completo una sola vez (repetir el 1-3 no lo duplica)', () => {
+    const save = fresh();
+    const p = new ProgressionSystem(save);
+    ['world1-level1', 'world1-level2', 'world1-level3'].forEach((id) => p.completeLevel({ levelId: id }));
+    const again = p.completeLevel({ levelId: 'world1-level3' });
+    expect(again.worldCompleted).toBeNull();
+    expect(again.newlyUnlocked).toEqual([]);
+    expect(save.data.worldsCompleted).toEqual(['world1']);
+  });
+
+  it('escenas: vistas una vez, la pendiente es la del nivel completado sin ver', () => {
+    const p = new ProgressionSystem(fresh());
+    expect(p.pendingCutscene()).toBeNull();
+    p.completeLevel({ levelId: 'world1-level1' });
+    p.completeLevel({ levelId: 'world1-level2' });
+    expect(p.pendingCutscene()).toBe('after_1_2');
+    expect(p.markCutsceneSeen('after_1_2')).toBe(true);
+    expect(p.markCutsceneSeen('after_1_2')).toBe(false);
+    expect(p.pendingCutscene()).toBeNull();
   });
 
   it('partida en curso: se guarda y se borra al completar', () => {
@@ -292,5 +319,18 @@ describe('LevelRunState', () => {
     const back = new LevelRunState(JSON.parse(JSON.stringify(run)));
     expect([...back.collected]).toEqual(['k1']);
     expect(back.xpEarned.alma).toBe(15);
+  });
+});
+
+describe('compañero IA (preparado, no implementado)', () => {
+  it('está desactivado en todos los mundos', () => {
+    expect(COMPANION_AI.implemented).toBe(false);
+    ['world1', 'world2', 'world3', 'world5'].forEach((w) => expect(isCompanionAiEnabled(w)).toBe(false));
+  });
+  it('cuando se implemente, llega desde el Mundo 3', () => {
+    const on = { ...COMPANION_AI, implemented: true };
+    expect(isCompanionAiEnabled('world2', on)).toBe(false);
+    expect(isCompanionAiEnabled('world3', on)).toBe(true);
+    expect(isCompanionAiEnabled('world5', on)).toBe(true);
   });
 });

@@ -40,6 +40,31 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 60, coins: 25 },
   },
+
+  /**
+   * Nivel 1-3 — El molino abandonado. El paquete proponía 500 XP y 250
+   * monedas por el jefe; adaptado a las unidades del juego (el 1-2 da 60 XP
+   * y 25 monedas) queda en 120 XP y 60 monedas + la Esmeralda de la Vida,
+   * que se entrega UNA sola vez (primer cierre del nivel).
+   */
+  'world1-level3': {
+    main: [
+      { id: 'gears', type: 'collect', target: 'gear', count: 4, text: 'Recuperá los 4 engranajes del molino', short: 'Engranajes' },
+      { id: 'mechanisms', type: 'activate', target: 'mechanism', count: 3, text: 'Activá los 3 mecanismos', short: 'Mecanismos' },
+      { id: 'core', type: 'activate', target: 'core', count: 1, text: 'Reactivá el núcleo del molino', short: 'Núcleo' },
+      { id: 'boss', type: 'defeat', target: 'boss:scarecrow', count: 1, text: 'Vencé al Espantapájaros Encantado', short: 'Espantapájaros' },
+      { id: 'emerald', type: 'collect', target: 'emerald', count: 1, text: 'Recuperá la Esmeralda de la Vida', short: 'Esmeralda' },
+      { id: 'door', type: 'reach', target: 'door', count: 1, text: 'Cruzá la puerta del molino', short: 'Puerta' },
+    ],
+    secondary: [
+      { id: 'coins', type: 'collect', target: 'coin', count: 75, text: 'Juntá 75 monedas', short: 'Monedas', reward: { xp: 40, coins: 25 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 3, text: 'Encontrá las 3 huellas doradas', short: 'Huellas', reward: { xp: 60, coins: 30 } },
+      { id: 'rescues', type: 'rescue', target: 'animal', count: 2, text: 'Rescatá a los 2 animalitos', short: 'Rescates', reward: { xp: 50, coins: 20 } },
+      { id: 'secret', type: 'reach', target: 'secret', count: 1, text: 'Descubrí la sala secreta', short: 'Sala secreta', reward: { xp: 40, coins: 20 } },
+      { id: 'bossFlawless', type: 'defeat', target: 'boss:scarecrow', count: 1, failOn: 'bossDamage', text: 'Vencé al jefe sin recibir daño', short: 'Jefe sin daño', reward: { xp: 80, coins: 40 } },
+    ],
+    completionReward: { xp: 120, coins: 60, items: { emeraldOfLife: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */

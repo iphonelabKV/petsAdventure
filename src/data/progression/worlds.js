@@ -9,6 +9,7 @@
  *  - requires     niveles que hay que completar para desbloquearlo
  *                 (por defecto: el anterior en orden). [] = libre desde el inicio.
  *  - bossLevel    el nivel termina con el jefe del mundo
+ *  - cutscenes    escenas narrativas (data/cutscenes): { after, beforeBoss }
  *
  * El orden de este arreglo es el orden de progresión del juego.
  * Mundos 2–5: sólo referencia futura (sin niveles construidos).
@@ -23,8 +24,11 @@ export const WORLDS = Object.freeze([
     bossId: 'scarecrow',
     levels: [
       { id: 'world1-level1', number: 1, name: 'Campo de entrenamiento', levelDataId: 'training', missionsId: 'world1-level1', difficulty: 'tutorial', requires: [] },
-      { id: 'world1-level2', number: 2, name: 'Los jardines perdidos', levelDataId: 'jardines-perdidos', missionsId: 'world1-level2', difficulty: 'garden' },
-      { id: 'world1-level3', number: 3, name: 'El molino del espantapájaros', levelDataId: null, missionsId: null, difficulty: 'garden', bossLevel: true },
+      { id: 'world1-level2', number: 2, name: 'Los jardines perdidos', levelDataId: 'jardines-perdidos', missionsId: 'world1-level2', difficulty: 'garden', cutscenes: { after: 'after_1_2' } },
+      {
+        id: 'world1-level3', number: 3, name: 'El molino abandonado', levelDataId: 'molino-abandonado', missionsId: 'world1-level3',
+        difficulty: 'mill', bossLevel: true, cutscenes: { beforeBoss: 'before_boss', after: 'after_1_3' },
+      },
     ],
   },
   {

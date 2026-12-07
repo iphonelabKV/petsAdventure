@@ -1,0 +1,534 @@
+{
+ "frames": {
+  "door": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 108,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 108,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 108,
+    "h": 96
+   }
+  },
+  "fan": {
+   "frame": {
+    "x": 112,
+    "y": 2,
+    "w": 42,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 42,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 42,
+    "h": 72
+   }
+  },
+  "hanging_platform": {
+   "frame": {
+    "x": 156,
+    "y": 2,
+    "w": 71,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 72
+   }
+  },
+  "weapon_hammer": {
+   "frame": {
+    "x": 229,
+    "y": 2,
+    "w": 50,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 50,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 50,
+    "h": 48
+   }
+  },
+  "weapon_daggers": {
+   "frame": {
+    "x": 281,
+    "y": 2,
+    "w": 52,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 52,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 52,
+    "h": 48
+   }
+  },
+  "weapon_crossbow": {
+   "frame": {
+    "x": 335,
+    "y": 2,
+    "w": 52,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 52,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 52,
+    "h": 48
+   }
+  },
+  "weapon_shield": {
+   "frame": {
+    "x": 389,
+    "y": 2,
+    "w": 46,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 46,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 46,
+    "h": 48
+   }
+  },
+  "weapon_sword": {
+   "frame": {
+    "x": 437,
+    "y": 2,
+    "w": 41,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 48
+   }
+  },
+  "weapon_orbs": {
+   "frame": {
+    "x": 480,
+    "y": 2,
+    "w": 50,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 50,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 50,
+    "h": 48
+   }
+  },
+  "weapon_claws": {
+   "frame": {
+    "x": 532,
+    "y": 2,
+    "w": 53,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 53,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 53,
+    "h": 48
+   }
+  },
+  "fx_slash": {
+   "frame": {
+    "x": 587,
+    "y": 2,
+    "w": 64,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 48
+   }
+  },
+  "fx_burst": {
+   "frame": {
+    "x": 653,
+    "y": 2,
+    "w": 56,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 48
+   }
+  },
+  "fx_magic": {
+   "frame": {
+    "x": 711,
+    "y": 2,
+    "w": 69,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 69,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 69,
+    "h": 48
+   }
+  },
+  "fx_spark": {
+   "frame": {
+    "x": 782,
+    "y": 2,
+    "w": 77,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 48
+   }
+  },
+  "fx_wind": {
+   "frame": {
+    "x": 861,
+    "y": 2,
+    "w": 65,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 42
+   }
+  },
+  "fx_dust": {
+   "frame": {
+    "x": 928,
+    "y": 2,
+    "w": 63,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 63,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 63,
+    "h": 42
+   }
+  },
+  "lever": {
+   "frame": {
+    "x": 993,
+    "y": 2,
+    "w": 38,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 38,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 38,
+    "h": 42
+   }
+  },
+  "gear_bronze": {
+   "frame": {
+    "x": 1033,
+    "y": 2,
+    "w": 40,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 40
+   }
+  },
+  "chest": {
+   "frame": {
+    "x": 1075,
+    "y": 2,
+    "w": 52,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 52,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 52,
+    "h": 40
+   }
+  },
+  "gear_silver": {
+   "frame": {
+    "x": 1129,
+    "y": 2,
+    "w": 41,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 41,
+    "h": 40
+   }
+  },
+  "key": {
+   "frame": {
+    "x": 1172,
+    "y": 2,
+    "w": 25,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 25,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 25,
+    "h": 36
+   }
+  },
+  "emerald": {
+   "frame": {
+    "x": 1199,
+    "y": 2,
+    "w": 24,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 36
+   }
+  },
+  "fx_leaf_0": {
+   "frame": {
+    "x": 1225,
+    "y": 2,
+    "w": 20,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 18
+   }
+  },
+  "fx_leaf_1": {
+   "frame": {
+    "x": 1247,
+    "y": 2,
+    "w": 16,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 18
+   }
+  },
+  "fx_leaf_2": {
+   "frame": {
+    "x": 1265,
+    "y": 2,
+    "w": 17,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 17,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 17,
+    "h": 18
+   }
+  },
+  "fx_leaf_3": {
+   "frame": {
+    "x": 1284,
+    "y": 2,
+    "w": 15,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 15,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 15,
+    "h": 18
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "objects.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1301,
+   "h": 100
+  },
+  "scale": "1"
+ }
+}

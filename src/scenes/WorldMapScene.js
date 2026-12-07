@@ -4,6 +4,7 @@ import { WORLDS, getLevelEntry } from '../data/progression/worlds.js';
 import { LEVEL_DIFFICULTY } from '../data/progression/difficulty.js';
 import { getMissions } from '../data/missions/index.js';
 import { getLevel } from '../data/levels/index.js';
+import { cutscenesOfWorld } from '../data/cutscenes/index.js';
 import { IMAGES, ART_SCALE, hasArt } from '../data/art/artAssets.js';
 import ProgressionSystem from '../systems/ProgressionSystem.js';
 import { getSave } from '../systems/SaveSystem.js';
@@ -21,7 +22,9 @@ const STATUS_TEXT = {
  * construidos) y los 3 niveles del mundo elegido con su estado:
  * bloqueado, disponible, completado o "próximamente".
  *
- * Teclado: ← → nivel · ↑ ↓ mundo · ENTER jugar · C continuar · ESC volver.
+ * Teclado: ← → nivel · ↑ ↓ mundo · ENTER jugar · C continuar · H historia · ESC volver.
+ * Historia: repite las escenas narrativas ya vistas del mundo elegido. Si un
+ * nivel completado tiene una escena "al terminar" sin ver, se muestra al abrir.
  * Mouse: clic en un nivel o en los botones.
  */
 export default class WorldMapScene extends Phaser.Scene {
@@ -30,10 +33,16 @@ export default class WorldMapScene extends Phaser.Scene {
   }
 
   create() {
+    this.progression = new ProgressionSystem(getSave());
+    const pending = this.progression.pendingCutscene();
+    if (pending) {
+      this.scene.start(SCENES.CUTSCENE, { id: pending, next: { scene: SCENES.WORLD_MAP } });
+      return;
+    }
     setupScreenCamera(this);
     this.cameras.main.setBackgroundColor('#2a2550').fadeIn(200, 0, 0, 0);
-    this.progression = new ProgressionSystem(getSave());
     this.isLeaving = false;
+    this.storyPanel = null;
     if (hasArt(this, IMAGES.BG_MENU.key)) {
       this.add.image(0, 0, IMAGES.BG_MENU.key).setOrigin(0).setScale(ART_SCALE);
       this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x1b1030, 0.28).setOrigin(0);
@@ -50,7 +59,7 @@ export default class WorldMapScene extends Phaser.Scene {
     this.#createWorldTabs();
     this.#createButtons();
     this.add.text(GAME_WIDTH / 2, GAME_HEIGHT - 5,
-      '← → nivel · ↑ ↓ mundo · ENTER jugar · C continuar · ESC volver', TEXT_STYLES.tiny).setOrigin(0.5, 1).setAlpha(0.85);
+      '← → nivel · ↑ ↓ mundo · ENTER jugar · C continuar · H historia · ESC volver', TEXT_STYLES.tiny).setOrigin(0.5, 1).setAlpha(0.85);
     this.#bindKeys();
     this.#render();
   }
@@ -77,18 +86,22 @@ export default class WorldMapScene extends Phaser.Scene {
     this.playButton = textButton(this, GAME_WIDTH / 2 + 196, 318, 'Jugar', { kind: 'play', width: 104, onClick: () => this.#play() });
     this.continueButton = textButton(this, GAME_WIDTH / 2 + 84, 318, 'Continuar', { kind: 'ok', width: 104, onClick: () => this.#continue() });
     textButton(this, GAME_WIDTH / 2 - 196, 318, 'Volver', { kind: 'back', width: 104, onClick: () => this.#back() });
+    this.storyButton = textButton(this, GAME_WIDTH / 2 - 84, 318, 'Historia', { kind: 'ok', width: 104, onClick: () => this.#toggleStory() });
   }
 
   #bindKeys() {
     const kb = this.input.keyboard;
-    kb.on('keydown-LEFT', () => this.#moveLevel(-1));
-    kb.on('keydown-RIGHT', () => this.#moveLevel(1));
-    kb.on('keydown-UP', () => this.#moveWorld(-1));
-    kb.on('keydown-DOWN', () => this.#moveWorld(1));
-    kb.on('keydown-ENTER', () => this.#play());
-    kb.on('keydown-SPACE', () => this.#play());
-    kb.on('keydown-C', () => this.#continue());
-    kb.on('keydown-ESC', () => this.#back());
+    // Con el panel de historia abierto, el mapa no responde (sólo H/ESC lo cierran).
+    const map = (fn) => () => { if (!this.storyPanel) fn(); };
+    kb.on('keydown-LEFT', map(() => this.#moveLevel(-1)));
+    kb.on('keydown-RIGHT', map(() => this.#moveLevel(1)));
+    kb.on('keydown-UP', map(() => this.#moveWorld(-1)));
+    kb.on('keydown-DOWN', map(() => this.#moveWorld(1)));
+    kb.on('keydown-ENTER', map(() => this.#play()));
+    kb.on('keydown-SPACE', map(() => this.#play()));
+    kb.on('keydown-C', map(() => this.#continue()));
+    kb.on('keydown-H', () => this.#toggleStory());
+    kb.on('keydown-ESC', () => (this.storyPanel ? this.#toggleStory() : this.#back()));
   }
 
   #moveLevel(step) {
@@ -180,6 +193,41 @@ export default class WorldMapScene extends Phaser.Scene {
     this.playButton.label.setText(status === 'completed' ? 'Repetir' : 'Jugar');
     const run = this.progression.runFor(level.id);
     this.continueButton.setVisible(Boolean(run) && playable);
+    const seen = cutscenesOfWorld(WORLDS[this.worldIndex].id).some((c) => this.progression.hasSeenCutscene(c.id));
+    this.storyButton.setEnabled(seen);
+  }
+
+  // ─── Historia (repetir escenas vistas) ────────────────────────────────
+
+  #toggleStory() {
+    if (this.storyPanel) {
+      this.storyPanel.destroy(true);
+      this.storyPanel = null;
+      return;
+    }
+    const list = cutscenesOfWorld(WORLDS[this.worldIndex].id);
+    if (!list.some((c) => this.progression.hasSeenCutscene(c.id))) return;
+    const c = this.add.container(0, 0).setDepth(10);
+    const h = 64 + list.length * 30;
+    c.add(this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x0b0812, 0.6).setOrigin(0).setInteractive());
+    c.add(panel(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 300, h, 'wood'));
+    c.add(this.add.text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - h / 2 + 18, `Historia · ${WORLDS[this.worldIndex].name}`, TEXT_STYLES.hud).setOrigin(0.5));
+    list.forEach((scene, i) => {
+      const seen = this.progression.hasSeenCutscene(scene.id);
+      const y = GAME_HEIGHT / 2 - h / 2 + 46 + i * 30;
+      const btn = textButton(this, GAME_WIDTH / 2, y, seen ? scene.title : '? ? ?', {
+        kind: 'play', width: 230, onClick: () => seen && this.#replay(scene.id),
+      }).setEnabled(seen);
+      c.add(btn);
+    });
+    c.add(textButton(this, GAME_WIDTH / 2, GAME_HEIGHT / 2 + h / 2 - 16, 'Cerrar', { kind: 'back', width: 90, onClick: () => this.#toggleStory() }));
+    this.storyPanel = c;
+  }
+
+  #replay(id) {
+    if (this.isLeaving) return;
+    this.isLeaving = true;
+    this.scene.start(SCENES.CUTSCENE, { id, next: { scene: SCENES.WORLD_MAP } });
   }
 
   // ─── Acciones ────────────────────────────────────────────────────────

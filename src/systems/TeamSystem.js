@@ -6,6 +6,8 @@ import Emitter from '../core/Emitter.js';
  *
  * Fase 2: el roster son las mascotas disponibles en el nivel.
  * Fase 4: se sumará el límite de party (líder + 3) y los compañeros.
+ * Mundo 3: compañero IA secundario — preparado en `data/companionAi.js`
+ * (`implemented: false`); TeamSystem todavía no lo usa.
  *
  * Emite 'changed' ({ previousId, activeId }).
  */

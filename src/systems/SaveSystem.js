@@ -15,7 +15,7 @@ import { CHARACTER_ORDER, DEFAULT_CHARACTER_ID } from '../data/characters.js';
  *  - Mascotas o niveles nuevos que no estaban en la partida se agregan solos.
  */
 export const SAVE_KEY = 'salchilandia.save';
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export function createDefaultSave(now = Date.now()) {
   return {
@@ -32,6 +32,10 @@ export function createDefaultSave(now = Date.now()) {
     run: null,
     /** Inventario: { [itemId]: cantidad } (catálogo en data/items) */
     inventory: {},
+    /** Escenas narrativas ya vistas (ids de data/cutscenes). Se pueden repetir desde el mapa. */
+    cutscenesSeen: [],
+    /** Mundos completados (ids). El desbloqueo de niveles se deriva de `levels`. */
+    worldsCompleted: [],
     settings: { missionLogExpanded: false },
   };
 }
@@ -60,6 +64,8 @@ const MIGRATIONS = {
   },
   // v1 → v2: aparece el inventario. No se toca nada más.
   1: (old) => ({ ...old, inventory: {} }),
+  // v2 → v3: escenas vistas y mundos completados. No se toca nada más.
+  2: (old) => ({ ...old, cutscenesSeen: [], worldsCompleted: [] }),
 };
 
 /** Lleva cualquier objeto a una partida válida de la versión actual. */
@@ -88,6 +94,9 @@ function normalize(save) {
   });
   out.settings = { ...defaults.settings, ...(save.settings ?? {}) };
   out.coins = Math.max(0, Number(save.coins) || 0);
+  const ids = (list) => [...new Set((Array.isArray(list) ? list : []).filter((v) => typeof v === 'string'))];
+  out.cutscenesSeen = ids(save.cutscenesSeen);
+  out.worldsCompleted = ids(save.worldsCompleted);
   out.inventory = {};
   Object.entries(save.inventory ?? {}).forEach(([id, n]) => {
     const count = Math.floor(Number(n));

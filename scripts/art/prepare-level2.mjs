@@ -20,6 +20,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import { cut, normalizeFrames, writeAtlas as writeAtlasTo } from './sheet.mjs';
 import {
   loadRGBA, crop, createImage, blit, components, alphaBounds, medianX, baselineY,
   resize, scaled, mirror, packAtlas, savePNG, removeBoardBackground, removeEnclosedBackground, despeckle,
@@ -114,56 +115,7 @@ const TERRAIN = {
 
 const sha = async (file) => createHash('sha256').update(await readFile(file)).digest('hex');
 
-/** Recorte limpio: rectángulo → componente principal (y lo que lo toca). */
-function cut(board, [x, y, w, h]) {
-  const piece = removeEnclosedBackground(crop(board, { x, y, w, h }));
-  const { list, label } = components(piece, { gap: 3 });
-  if (!list.length) return piece;
-  const main = list.reduce((a, b) => (b.n > a.n ? b : a));
-  // Conservar componentes chicos que estén dentro de la caja principal (brillos, hojitas).
-  const keep = new Set(list.filter((c) => c.id === main.id
-    || (c.x >= main.x - 6 && c.x + c.w <= main.x + main.w + 6 && c.y >= main.y - 6 && c.y + c.h <= main.y + main.h + 6)).map((c) => c.id));
-  for (let i = 0; i < label.length; i++) if (label[i] >= 0 && !keep.has(label[i])) piece.data[i * 4 + 3] = 0;
-  const b = alphaBounds(piece);
-  return b ? crop(piece, b) : piece;
-}
-
-/**
- * Normaliza cuadros de animación a una celda común con pivote de pies fijo.
- * Devuelve entradas de atlas + meta (celda, pivote, escala).
- */
-async function normalizeFrames(board, prefix, { frames, target, ref }) {
-  const raw = Object.fromEntries(Object.entries(frames).map(([name, rect]) => [name, cut(board, rect)]));
-  const scale = target / raw[ref].height;
-  const scaledFrames = {};
-  for (const [name, img] of Object.entries(raw)) scaledFrames[name] = await scaled(img, scale);
-  const anchors = Object.fromEntries(Object.entries(scaledFrames).map(([name, img]) => {
-    const r = { x: 0, y: 0, w: img.width, h: img.height };
-    return [name, { x: medianX(img, r), y: baselineY(img, r, 2) }];
-  }));
-  const left = Math.max(...Object.entries(scaledFrames).map(([n]) => anchors[n].x));
-  const right = Math.max(...Object.entries(scaledFrames).map(([n, img]) => img.width - anchors[n].x));
-  const up = Math.max(...Object.entries(scaledFrames).map(([n]) => anchors[n].y));
-  const down = Math.max(...Object.entries(scaledFrames).map(([n, img]) => img.height - 1 - anchors[n].y));
-  const cell = { w: Math.ceil(left + right) + 2, h: Math.ceil(up + down) + 3 };
-  const pivot = { x: Math.ceil(left) + 1, y: Math.ceil(up) + 1 };
-  const entries = Object.entries(scaledFrames).map(([name, img]) => {
-    const out = createImage(cell.w, cell.h);
-    blit(out, img, pivot.x - anchors[name].x, pivot.y - anchors[name].y);
-    return { name: `${prefix}_${name}`, img: out };
-  });
-  return {
-    entries,
-    meta: { cell, pivot: { x: +(pivot.x / cell.w).toFixed(4), y: +(pivot.y / cell.h).toFixed(4) }, scale: +scale.toFixed(4), frames: Object.keys(frames) },
-  };
-}
-
-async function writeAtlas(name, entries, opts = {}) {
-  const { image, json } = packAtlas(entries, `${name}.png`, { maxWidth: opts.maxWidth ?? 2048 });
-  await savePNG(image, `${OUT}/${name}.png`);
-  await writeFile(`${OUT}/${name}.json`, JSON.stringify(json, null, 1));
-  return { image: `assets/world1/level2/${name}.png`, json: `assets/world1/level2/${name}.json`, size: json.meta.size, frames: Object.keys(json.frames).length };
-}
+const writeAtlas = (name, entries, opts) => writeAtlasTo(OUT, 'assets/world1/level2', name, entries, opts);
 
 /** Textura repetible sin costuras: rectángulo interior escalado a N tiles de alto + espejos. */
 async function terrainTexture(board, { rect: [x, y, w, h], tiles, mirror: mode, opaque = false }) {

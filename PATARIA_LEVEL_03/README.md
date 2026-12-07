@@ -1,0 +1,2 @@
+# PATARIA_LEVEL_03
+Descomprimir en raíz del proyecto y pedir a Claude Code leer ART_INTEGRATION.md, assets-manifest.json, level03_config.json y storyboard.json. Incluye ilustraciones originales, una hoja de enemigos, recortes de referencia y recursos reutilizados. No son atlas finales ni parallax separado. Las ilustraciones de historia son estáticas. No contiene animaciones de armas completas para las siete mascotas; preparar efectos y reutilizar sprites existentes. No reemplazar archivos actuales sin inspección.

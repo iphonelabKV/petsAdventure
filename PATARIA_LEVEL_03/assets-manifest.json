@@ -1,0 +1,165 @@
+[
+  {
+    "path": "concepts/boss_arena.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "status": "reference_only",
+    "origin": "new"
+  },
+  {
+    "path": "concepts/fields.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "status": "reference_only",
+    "origin": "new"
+  },
+  {
+    "path": "concepts/mill_interior.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "status": "reference_only",
+    "origin": "new"
+  },
+  {
+    "path": "concepts/catacombs_tower.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "status": "reference_only",
+    "origin": "new"
+  },
+  {
+    "path": "cutscenes/01_gardens_to_mill.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "status": "source_requires_review",
+    "origin": "new"
+  },
+  {
+    "path": "cutscenes/02_mill_entrance.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "status": "source_requires_review",
+    "origin": "new"
+  },
+  {
+    "path": "cutscenes/03_victory.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "new"
+  },
+  {
+    "path": "cutscenes/alternate_intro.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "new"
+  },
+  {
+    "path": "cutscenes/fields_arrival.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "new"
+  },
+  {
+    "path": "originals/enemies.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "new"
+  },
+  {
+    "path": "concepts/asset_board.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "status": "reference_only",
+    "origin": "new"
+  },
+  {
+    "path": "reuse/scarecrow.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "reuse"
+  },
+  {
+    "path": "reuse/terrain.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "reuse"
+  },
+  {
+    "path": "reuse/props.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "reuse"
+  },
+  {
+    "path": "reuse/ui.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "reuse"
+  },
+  {
+    "path": "reuse/items.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "status": "source_requires_review",
+    "origin": "reuse"
+  },
+  {
+    "path": "sections/weapons_strip.png",
+    "width": 585,
+    "height": 120,
+    "mode": "RGBA",
+    "status": "reference_crop_not_atlas"
+  },
+  {
+    "path": "sections/mechanisms_strip.png",
+    "width": 550,
+    "height": 95,
+    "mode": "RGBA",
+    "status": "reference_crop_not_atlas"
+  },
+  {
+    "path": "sections/terrain_strip.png",
+    "width": 468,
+    "height": 109,
+    "mode": "RGBA",
+    "status": "reference_crop_not_atlas"
+  },
+  {
+    "path": "sections/effects_strip.png",
+    "width": 314,
+    "height": 134,
+    "mode": "RGBA",
+    "status": "reference_crop_not_atlas"
+  },
+  {
+    "path": "sections/ui_strip.png",
+    "width": 780,
+    "height": 140,
+    "mode": "RGBA",
+    "status": "reference_crop_not_atlas"
+  }
+]

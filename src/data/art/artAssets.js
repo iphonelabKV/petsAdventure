@@ -14,6 +14,7 @@ export const ART_SCALE = 1 / DISPLAY.ZOOM;
 
 const BASE = 'assets/art';
 const L2 = 'assets/world1/level2';
+const L3 = 'assets/world1/level3';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -27,11 +28,15 @@ export const ATLASES = Object.freeze({
   L2_ENEMIES: { key: 'art-l2-enemies', image: `${L2}/enemies.png`, json: `${L2}/enemies.json` },
   L2_BOSS: { key: 'art-l2-boss', image: `${L2}/boss.png`, json: `${L2}/boss.json` },
   L2_OBJECTS: { key: 'art-l2-objects', image: `${L2}/objects.png`, json: `${L2}/objects.json` },
+  // Paquete 03 — Mundo 1, nivel 3 (scripts/art/prepare-level3.mjs).
+  L3_ENEMIES: { key: 'art-l3-enemies', image: `${L3}/enemies.png`, json: `${L3}/enemies.json` },
+  L3_OBJECTS: { key: 'art-l3-objects', image: `${L3}/objects.png`, json: `${L3}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
 export const JSON_FILES = Object.freeze({
   L2_MANIFEST: { key: 'art-l2-manifest', path: `${L2}/level2-manifest.json` },
+  L3_MANIFEST: { key: 'art-l3-manifest', path: `${L3}/level3-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -39,6 +44,21 @@ export function level2Pivot(scene, group, id) {
   const manifest = scene.cache.json.get(JSON_FILES.L2_MANIFEST.key);
   const entry = group === 'boss' ? manifest?.boss : manifest?.enemies?.[id];
   return entry?.pivot ?? { x: 0.5, y: 0.96 };
+}
+
+/**
+ * Atlas y manifiesto de enemigos por paquete (ENEMY_TYPES[*].pack).
+ * Cada paquete normaliza sus celdas con un pivote de pies propio por especie.
+ */
+export const ENEMY_PACKS = Object.freeze({
+  l2: { atlas: ATLASES.L2_ENEMIES, manifest: JSON_FILES.L2_MANIFEST },
+  l3: { atlas: ATLASES.L3_ENEMIES, manifest: JSON_FILES.L3_MANIFEST },
+});
+
+/** Pivote de pies de una especie según su paquete. */
+export function enemyPivot(scene, packId, species) {
+  const pack = ENEMY_PACKS[packId] ?? ENEMY_PACKS.l2;
+  return scene.cache.json.get(pack.manifest.key)?.enemies?.[species]?.pivot ?? { x: 0.5, y: 0.96 };
 }
 
 /** Atlas de cada mascota: clave `pet-<id>`. */
@@ -66,6 +86,16 @@ export const IMAGES = Object.freeze({
   TERRAIN_RUIN: { key: 'art-l2-ruin-stone', path: `${L2}/terrain_ruin_stone.png` },
   TERRAIN_MOSS_BRIDGE: { key: 'art-l2-moss-bridge', path: `${L2}/terrain_moss_bridge.png` },
   TERRAIN_WOOD_BRIDGE: { key: 'art-l2-wood-bridge', path: `${L2}/terrain_wood_bridge.png` },
+  // Paquete 03
+  TERRAIN_PURPLE_BRICK: { key: 'art-l3-purple-brick', path: `${L3}/terrain_purple_brick.png` },
+  TERRAIN_GEAR_PLATE: { key: 'art-l3-gear-plate', path: `${L3}/terrain_gear_plate.png` },
+  BG_MILL_FIELDS: { key: 'art-l3-bg-fields', path: `${L3}/bg_mill_fields.webp` },
+  BG_MILL_INTERIOR: { key: 'art-l3-bg-interior', path: `${L3}/bg_mill_interior.webp` },
+  BG_CATACOMBS: { key: 'art-l3-bg-catacombs', path: `${L3}/bg_catacombs.webp` },
+  // Ilustraciones de historia (CutsceneScene; claves usadas por data/cutscenes).
+  CUTSCENE_GARDENS_TO_MILL: { key: 'art-cutscene-gardens-to-mill', path: `${L3}/cutscene_01_gardens_to_mill.webp` },
+  CUTSCENE_MILL_ENTRANCE: { key: 'art-cutscene-mill-entrance', path: `${L3}/cutscene_02_mill_entrance.webp` },
+  CUTSCENE_VICTORY_W1: { key: 'art-cutscene-victory-w1', path: `${L3}/cutscene_03_victory.webp` },
 });
 
 /**
@@ -141,6 +171,32 @@ export const LEVEL_THEMES = Object.freeze({
     },
     background: { mid: IMAGES.BG_GARDEN.key },
   },
+  /** Nivel 1-3 — El molino abandonado (paquete 03 + pack 1 + paquete 02). */
+  mill: {
+    objects: {
+      checkpoint: { atlas: ATLASES.L2_OBJECTS.key, frame: 'banner', scale: 0.62, origin: [0.5, 1] },
+      lever: { atlas: ATLASES.L3_OBJECTS.key, frame: 'lever', scale: 1, origin: [0.5, 1] },
+      plate: { atlas: ATLASES.L2_OBJECTS.key, frame: 'plate', scale: 1, origin: [0.5, 1] },
+      lock: { atlas: ATLASES.L3_OBJECTS.key, frame: 'gear_bronze', scale: 0.8, origin: [0.5, 0.5] },
+      door: { atlas: ATLASES.L3_OBJECTS.key, frame: 'door', scale: 1, origin: [0.5, 1] },
+      cage: { atlas: ATLASES.L2_OBJECTS.key, frame: 'cage', scale: 0.8, origin: [0.5, 1] },
+      core: { atlas: ATLASES.L3_OBJECTS.key, frame: 'gear_silver', scale: 1.2, origin: [0.5, 0.5] },
+      fan: { atlas: ATLASES.L3_OBJECTS.key, frame: 'fan', scale: 0.6, origin: [0.5, 1] },
+    },
+    tiles: {
+      ruin: IMAGES.TERRAIN_RUIN.key,
+      brick: IMAGES.TERRAIN_PURPLE_BRICK.key,
+      gear: IMAGES.TERRAIN_GEAR_PLATE.key,
+      bridge: IMAGES.TERRAIN_WOOD_BRIDGE.key,
+      moss: IMAGES.TERRAIN_MOSS_BRIDGE.key,
+    },
+    background: { mid: IMAGES.BG_MILL_FIELDS.key },
+    /** Fondos por zona (LevelBuilder: levelData.backdrops). */
+    backdrops: {
+      interior: IMAGES.BG_MILL_INTERIOR.key,
+      catacombs: IMAGES.BG_CATACOMBS.key,
+    },
+  },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -159,4 +215,14 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
     sky: { atlas: ATLASES.L2_OBJECTS.key, frame: 'key_sky', height: 12, color: 0x8ad0ff },
   },
   rescue: { atlas: ATLASES.L2_OBJECTS.key, frame: 'cage', height: 22, color: 0xc8a070 },
+  /** Paquete 03: engranajes del molino y la Esmeralda de la Vida. */
+  gear: { atlas: ATLASES.L3_OBJECTS.key, frame: 'gear_bronze', height: 12, color: 0xd9a040 },
+  /** Gema del paquete 02 recoloreada a verde (scripts/art/prepare-level3.mjs). */
+  emerald: { atlas: ATLASES.L3_OBJECTS.key, frame: 'emerald', height: 16, color: 0x5fe08a },
+});
+
+/** Íconos de armas (atlas de objetos del paquete 03). */
+export const WEAPON_ART = Object.freeze({
+  hammer: 'weapon_hammer', daggers: 'weapon_daggers', crossbow: 'weapon_crossbow', shield: 'weapon_shield',
+  sword: 'weapon_sword', orbs: 'weapon_orbs', claws: 'weapon_claws',
 });

@@ -2,6 +2,7 @@ import { TILE_SIZE } from '../core/constants.js';
 import { resolveEnemy, getBossType } from '../data/enemies/enemyTypes.js';
 import Enemy from '../entities/enemies/Enemy.js';
 import FlowerBoss from '../entities/enemies/FlowerBoss.js';
+import ScarecrowBoss from '../entities/enemies/ScarecrowBoss.js';
 
 /**
  * Factory de enemigos y jefes. Convierte una entrada de datos de nivel
@@ -12,9 +13,9 @@ import FlowerBoss from '../entities/enemies/FlowerBoss.js';
  *
  * Un enemigo común es siempre `Enemy` configurado por datos (tipo + rango +
  * dificultad). Cada jefe tiene su clase propia, registrada por id de tipo:
- * para sumar el jefe de otro mundo basta con `registerBoss('scarecrow', ScarecrowBoss)`.
+ * para sumar el jefe de otro mundo basta con `registerBoss('<tipo>', ClaseDelJefe)`.
  */
-const BOSS_CLASSES = new Map([['devouringFlower', FlowerBoss]]);
+const BOSS_CLASSES = new Map([['devouringFlower', FlowerBoss], ['scarecrow', ScarecrowBoss]]);
 
 export function registerBoss(typeId, BossClass) {
   BOSS_CLASSES.set(typeId, BossClass);

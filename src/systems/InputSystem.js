@@ -13,6 +13,8 @@ const NUMBER_KEYS = [K.ONE, K.TWO, K.THREE, K.FOUR, K.FIVE, K.SIX, K.SEVEN, K.EI
  *  - ↓ / S                 bajar trepando (Poli)
  *  - ESPACIO               saltar · saltar desde la pared
  *  - Q                     habilidad de la mascota activa
+ *  - J                     atacar con el arma de la mascota activa
+ *  - K                     ataque secundario (reservado: se desbloquea más adelante)
  *  - E                     interactuar (palancas)
  *  - 1..n / TAB            cambiar de mascota
  *
@@ -30,6 +32,8 @@ export default class InputSystem {
       down: [kb.addKey(K.DOWN), kb.addKey(K.S)],
       space: kb.addKey(K.SPACE),
       ability: kb.addKey(K.Q),
+      attack: kb.addKey(K.J),
+      secondary: kb.addKey(K.K),
       interact: kb.addKey(K.E),
       next: kb.addKey(K.TAB),
       slots: NUMBER_KEYS.slice(0, switchSlots).map((code) => kb.addKey(code)),
@@ -37,7 +41,7 @@ export default class InputSystem {
     this.state = {
       left: false, right: false, up: false, down: false,
       jumpHeld: false, jumpPressed: false, spacePressed: false,
-      abilityPressed: false, interactPressed: false, switchSlot: null, switchNext: false,
+      abilityPressed: false, attackPressed: false, secondaryPressed: false, interactPressed: false, switchSlot: null, switchNext: false,
     };
 
     // Al perder el foco, soltar todo: evita teclas "pegadas" al volver.
@@ -66,6 +70,8 @@ export default class InputSystem {
 
     s.abilityPressed = JustDown(this.keys.ability);
     s.interactPressed = JustDown(this.keys.interact);
+    s.attackPressed = JustDown(this.keys.attack);
+    s.secondaryPressed = JustDown(this.keys.secondary);
     s.switchNext = JustDown(this.keys.next);
     const slot = this.keys.slots.findIndex((k) => JustDown(k));
     s.switchSlot = slot >= 0 ? slot : null;

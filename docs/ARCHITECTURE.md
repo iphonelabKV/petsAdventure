@@ -56,7 +56,7 @@ scenes ─► systems ─► factories ─► entities ─► components / ai / 
 | `AnimationRegistry.js` | **Registro central de animaciones.** Crea `pet-<id>-<estado>` y `enemy-<especie>-<estado>` desde los datos, una sola vez, al terminar la carga. |
 
 ### 1.2 `scenes/`
-Flujo: `Boot → Preload → Menu → CharacterSelect → WorldMap → Game (+ HUD) → Victory → WorldMap`.
+Flujo: `Boot → Preload → Menu → CharacterSelect → WorldMap → Game (+ HUD) → Victory → [Cutscene] → WorldMap`.
 
 | Escena | Qué hace |
 |---|---|
@@ -64,9 +64,10 @@ Flujo: `Boot → Preload → Menu → CharacterSelect → WorldMap → Game (+ H
 | `PreloadScene` | Carga todos los atlas, imágenes y JSON declarados en `data/art/artAssets.js`. Genera los placeholders, aplica los filtros y registra las animaciones. |
 | `MenuScene`, `ArtGalleryScene` | Menú principal y galería de arte (tecla G). |
 | `CharacterSelectScene` | Elige la mascota. Muestra stats, habilidad y nivel de experiencia. |
-| `WorldMapScene` | Mapa del reino: 5 mundos × 3 niveles, con estados bloqueado, disponible, completado y próximamente. Permite continuar desde un checkpoint. |
+| `WorldMapScene` | Mapa del reino: 5 mundos × 3 niveles, con estados bloqueado, disponible, completado y próximamente. Permite continuar desde un checkpoint y repetir escenas vistas (panel *Historia*, tecla H). |
+| `CutsceneScene` | Escena narrativa por datos (`{ id, next?, resume? }`). Con `resume` se superpone a `GameScene` pausada (antes del jefe) y emite `CUTSCENE_FINISHED`. Marca la escena como vista. |
 | `GameScene` | **Escena de juego única y reutilizable.** Recibe `{ levelId, characterId, checkpointIndex, runState }` y arma cualquier nivel desde sus datos. |
-| `HUDScene` | Vida, mascota activa, equipo, cooldown, misiones (compacto o expandido con M), barra de jefe y avisos. Sólo escucha eventos. |
+| `HUDScene` | Vida, mascota activa, equipo, cooldown, arma (J) con recarga, misiones (compacto o expandido con M), barra de jefe y avisos. Sólo escucha eventos. |
 | `VictoryScene` | Resultado: misiones, botín, objetos, tiempo, XP por mascota y desbloqueos. |
 
 Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio de Pataria) y `PauseScene`.
@@ -79,8 +80,9 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 - `Enemy` es un enemigo común configurado **sólo por datos**:
   - lo definen tipo, rango y dificultad;
   - el movimiento y el ataque salen de `ai/behaviors.js`;
-  - el arte puede ser el atlas del paquete 02, el del paquete 1 o una figura dibujada (respaldo).
-- `FlowerBoss` extiende `Enemy`. Su IA es una `StateMachine`.
+  - el arte puede ser el atlas de un paquete de nivel (`pack: 'l2' | 'l3'`, ver `ENEMY_PACKS`), el del paquete 1 o una figura dibujada (respaldo).
+- `FlowerBoss` y `ScarecrowBoss` extienden `Enemy`. Su IA es una `StateMachine`.
+- `Enemy` soporta además blindaje frontal (`blocks(fromX)`), pisotón sólo en recuperación (`stompable: 'recover'`), aturdimiento (`dazed`) y daño con gracia por golpe (`hit(dmg, { grace, fromX })`).
   - Los jefes son la única entidad con clase propia: cada jefe tiene mecánicas únicas.
   - Para sumar uno: `registerBoss(tipo, Clase)` en `factories/EnemyFactory.js`.
 
@@ -90,10 +92,13 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `LevelSession` | — | **Orquesta un nivel**: crea y conecta misiones, coleccionables, mecanismos, enemigos y arena. Traduce sus hechos a misiones y eventos. `GameScene` sólo le pasa la mascota y el input. |
 | `LevelBuilder` | — | Construye la geometría desde `data/levels` y su decoración: sólidos con estilo, túneles, rompibles, ocultos, trepables, portones y puertas. |
 | `ParallaxBackground` | — | Fondo por capas según el tema de arte del nivel. |
-| `MechanismSystem` / `LevelMechanics` | — | Palancas, placas, plataformas móviles, puertas y efectos de habilidad sobre el nivel. |
-| `CollectibleSystem` | — | Monedas, huellas, llaves, corazones, cofres y rescates. |
-| `EnemyManager` | — | Actualiza enemigos y jefes y resuelve el combate (pisotón, embestida, daño). Maneja los peligros temporales (raíces). Crea las entidades a través de las factories. |
-| `ArenaSystem` | — | Cierra y abre la arena del minijefe. |
+| `MechanismSystem` / `LevelMechanics` | — | Palancas, placas, plataformas móviles (no aplastan: invierten), ventiladores (`fans`), núcleos (`cores`, piden N objetos), puertas y efectos de habilidad sobre el nivel. |
+| `CollectibleSystem` | — | Monedas, huellas, llaves, engranajes, corazones, cofres, rescates y botín del jefe (`appearsOn: 'boss'`). |
+| `EnemyManager` | — | Actualiza enemigos y jefes y resuelve el combate (pisotón, embestida, daño). Maneja los peligros temporales (raíces, ondas expansivas), el viento y las invocaciones del jefe. Crea las entidades a través de las factories. |
+| `ArenaSystem` | — | Cierra y abre la arena del jefe. Estado `intro` opcional para mostrar una escena narrativa antes de pelear. |
+| `WeaponSystem` | sí | Ciclo de ataque por arma: preparación → activo → recuperación, cooldown y un golpe por objetivo (`Swing.tryHit`). |
+| `WeaponController` | — | Conecta `WeaponSystem` con la escena: hitbox cuerpo a cuerpo, proyectiles reciclados con tiempo de vida, rotura de paredes, ícono y efectos. |
+| `DialogueRunner` | sí | Páginas y máquina de escribir de las escenas narrativas. |
 | `CheckpointSystem` | sí | Último checkpoint alcanzado. |
 | `MissionSystem` | sí | Objetivos principales y secundarios por datos: progreso, compuertas y fallo (`failOn`). |
 | `LevelRunState` | sí | Estado de la partida en curso (llaves, mecanismos, enemigos vencidos…) que sobrevive a un reinicio desde checkpoint. |
@@ -101,15 +106,15 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `HealthSystem` | sí | Vida compartida del equipo (3 corazones). |
 | `AbilitySystem` / `AbilityController` | sí / — | Cooldowns y usos por mascota, y su conexión con la escena. |
 | `InputSystem` | — | Teclado abstracto: las acciones no conocen teclas. |
-| `SaveSystem` | sí | Guardado versionado en LocalStorage con migraciones (v2). |
-| `ProgressionSystem` | sí | Desbloqueos, partida en curso y cierre de nivel (misiones, monedas, XP, objetos). |
+| `SaveSystem` | sí | Guardado versionado en LocalStorage con migraciones (v3). |
+| `ProgressionSystem` | sí | Desbloqueos, partida en curso, cierre de nivel (misiones, monedas, XP, objetos), escenas vistas y mundos completados. |
 | `InventorySystem` | sí | Inventario persistente (`save.inventory`) con tope por objeto. |
 | `RewardSystem` | sí | Formato único de recompensa `{ coins, xp, items }`: se combina con `mergeRewards` y se cobra con `applyReward`. |
 
 ### 1.5 `abilities/` — Strategy
 - `Ability` es la interfaz común: `canActivate`, `activate`, `update` y `cancel`, más el flag pasivo.
 - Cada mascota tiene una estrategia en `data/abilities.js`, resuelta por `abilities/index.js`:
-  - `BurstAbility`, con `DashAbility` (Alma) y `ChargeAbility` (Lilo)
+  - `BurstAbility`, con `DashAbility` (Lilo) y `ChargeAbility` (Alma)
   - `ScentAbility` (Zulu), `CommandAbility` (Paloma), `DoubleJumpAbility` (Jumper Wire Estanito), `PurrAbility` (Manchis), `ClimbAbility` (Poli)
 - Las habilidades actúan sobre el nivel sólo a través de `LevelMechanics`.
 
@@ -117,8 +122,9 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 - `StateMachine.js`: máquina de estados finita y pura. Cada estado tiene `enter`, `update`, `exit` y `duration` + `next`/`done`. La usa `FlowerBoss` con los estados `dormant`, `idle`, `windup`, `attack`, `combo`, `recover`, `hurt` y `defeat`.
 - `behaviors.js`: catálogo de **movimientos** y **ataques** de los enemigos comunes, elegidos por nombre desde los datos.
   - movimientos: patrol, hover, burrow…
-  - ataques: hop, leap, dart, dive…
+  - ataques: hop, leap, dart, dive (con `chain`), swipe, roll, shoot…
   - Cada ataque sigue un ciclo corto aviso → acción → recuperación con sus propios temporizadores. Todavía no usa `StateMachine`: migrarlo es opcional y no cambia el comportamiento.
+- `scarecrowPatterns.js`: cálculos puros del Espantapájaros (fase según vida, salto hacia la mascota, abanico de hojas, límite y posición de invocaciones).
 - `flowerPatterns.js`: cálculos puros de los ataques de la Flor. Calcula las zonas de raíces dejando siempre suelo libre, y las trayectorias de semillas que caen donde las marca el aviso.
 
 ### 1.7 `factories/` — Factory + Object Pool
@@ -133,7 +139,10 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 ### 1.8 `data/` — Data-Driven
 | Carpeta / archivo | Contenido |
 |---|---|
-| `characters.js`, `abilities.js` | Las 7 mascotas: stats, hitbox, colores placeholder y habilidad. |
+| `characters.js`, `abilities.js` | Las 7 mascotas: stats, hitbox, colores placeholder, habilidad, arma (`weaponId`) y evolución prevista. |
+| `weapons.js` | Las 7 armas: daño, fases, hitbox o proyectil. `weaponDps()` para balance. |
+| `cutscenes/*.json` + `index.js` | Escenas narrativas (ilustración, cámara y diálogo). Se asignan a niveles en `worlds.js` (`cutscenes: { after, beforeBoss }`). |
+| `companionAi.js` | Compañero IA del Mundo 3: **sólo configuración** (`implemented: false`). |
 | `art/artAssets.js` | **Centralización de texturas**: atlas, imágenes y JSON, temas de nivel (`LEVEL_THEMES`: tiles, objetos y fondos) y `objectArt()`. |
 | `art/petArt.js` | Cuadros y animaciones de cada mascota. |
 | `levels/*.js` + `levels/decor/*.js` | Geometría y contenido jugable de cada nivel, separados de su decoración visual. |
@@ -226,8 +235,16 @@ Agregar una entrada en `ENEMY_TYPES` con `anims`, `patterns` por rango y movimie
 3. `registerBoss('<tipo>', Clase)` en `factories/EnemyFactory.js`.
 4. Agregar en el nivel `boss: { id, type, x, y, arena }` y `arena: { triggerX, gates }`.
 
+### Una escena narrativa
+Agregar la entrada al JSON del mundo en `data/cutscenes/` (y su ilustración en `artAssets.js` +
+`IMAGE_KEYS`). Asignarla a un nivel en `worlds.js` con `cutscenes: { after }` o `{ beforeBoss }`.
+
+### Un arma
+Agregarla a `data/weapons.js` (`melee`, `projectile` o `boomerang`) y asignarla con `weaponId` en
+`data/characters.js`. Mantener la espada de Jumper como el arma de más DPS (`tests/weapons.test.js`).
+
 ### Una mascota nueva
-Agregarla a `data/characters.js`, `data/abilities.js` y `data/art/petArt.js`. Si su habilidad es
+Agregarla a `data/characters.js`, `data/abilities.js`, `data/weapons.js` y `data/art/petArt.js`. Si su habilidad es
 nueva, crear la estrategia en `abilities/` y registrarla en `abilities/index.js`.
 
 ### Un objeto de inventario o una recompensa
@@ -238,15 +255,17 @@ misión: `ProgressionSystem` y `RewardSystem` lo entregan y `VictoryScene` lo mu
 
 ## 5. Guardado
 
-- Clave: `salchilandia.save`. Versión actual: **2**.
+- Clave: `salchilandia.save`. Versión actual: **3**.
 - Campos:
   - `selectedCharacterId`, `coins`
   - `levels[levelId]`: `{ completed, timesCompleted, bestTimeMs, missions, collected }`
   - `pets[id].xp`, `run` (checkpoint), `inventory`
   - `settings` (`missionLogExpanded`)
+  - `cutscenesSeen` (ids de escenas vistas), `worldsCompleted` (ids de mundos)
 - Migraciones:
   - v0 → v1: partidas del prototipo, que sólo guardaban la mascota.
   - v1 → v2: se agrega `inventory`, sin tocar nada más.
+  - v2 → v3: se agregan `cutscenesSeen` y `worldsCompleted`.
 - Los campos desconocidos se conservan. Las mascotas o niveles nuevos se agregan solos.
 
 ---
@@ -255,7 +274,9 @@ misión: `ProgressionSystem` y `RewardSystem` lo entregan y `VictoryScene` lo mu
 
 - La integración con **Tiled** no está hecha: los niveles son JS. El formato de datos está pensado para que un exportador de Tiled lo genere.
 - **Fase 4** (compañeros que siguen a la mascota) no está implementada. `TeamSystem` ya maneja el equipo.
+- **Compañero IA (Mundo 3):** preparado en `data/companionAi.js` con los pasos de implementación; ningún sistema lo usa todavía.
+- **Tecla K** (ataque secundario) está leída por `InputSystem` (`secondaryPressed`) pero sin uso.
 - `HubScene` (Refugio) y `PauseScene` no existen todavía.
 - Ataques de enemigos comunes: ver §1.6 (todavía no usan `StateMachine`).
-- `InventorySystem` y los objetos están listos, pero ninguna misión actual entrega objetos (no se cambió el diseño de los niveles 1 y 2).
+- `InventorySystem`: la primera misión que entrega un objeto es el cierre del 1-3 (Esmeralda de la Vida).
 - `GameScene` (~360 líneas) y `behaviors.js` (~390) son los archivos más grandes. Si crecen, el próximo paso es separar la conexión de input y cámara de `GameScene` en un sistema propio.

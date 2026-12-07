@@ -24,9 +24,9 @@ export const PET_FRAME_ORIGIN = Object.freeze({
  *  ability_b: olfateo/aviso (perros), giro acrobático (Jumper), huella (Manchis), zarpazo alto (Poli)
  */
 const ABILITY_POSE = Object.freeze({
-  alma: 'ability_a',            // Impulso → carrera con estela
+  alma: 'ability_a',            // Embestida → carrera con estela
   zulu: 'ability_b',            // Rastreo → olfatea
-  lilo: 'ability_a',            // Embestida → carrera con estela
+  lilo: 'ability_a',            // Impulso → carrera con estela
   paloma: 'ability_b',          // Llamado → aviso
   jumperWireEstanito: 'ability_b', // Doble salto → giro en el aire
   manchis: 'ability_a',         // Ronroneo → aura sanadora

@@ -11,7 +11,7 @@ import {
  */
 export const SOLID_KIND = Object.freeze({
   TERRAIN: 'terrain',
-  BREAKABLE: 'breakable',     // Lilo (embestida)
+  BREAKABLE: 'breakable',     // Alma (embestida)
   HIDDEN: 'hidden',           // Zulu (rastreo) — sin colisión hasta revelarse
   GATE: 'gate',               // Paloma (receptores)
   CLIMBABLE: 'climbable',     // Poli (trepar)
@@ -205,10 +205,12 @@ export default class LevelBuilder {
    * Decoración sin física, detrás del terreno (las bases quedan tras el pasto).
    *  { prop, x, y, flip }               atlas de props del paquete 1
    *  { obj, x, y, flip, scale, front }  atlas de objetos del paquete 02
+   *  { obj, set: 'l3', … }              atlas de objetos del paquete 03
    * `front`: delante de la mascota (follaje bajo); se usa poco y nunca tapa caminos.
    */
-  #addDecor({ prop, obj, x, y, flip = false, scale = 1, front = false, alpha = 1 }) {
-    const atlas = obj ? ATLASES.L2_OBJECTS.key : ATLASES.PROPS.key;
+  #addDecor({ prop, obj, set, x, y, flip = false, scale = 1, front = false, alpha = 1 }) {
+    const objects = set === 'l3' ? ATLASES.L3_OBJECTS.key : ATLASES.L2_OBJECTS.key;
+    const atlas = obj ? objects : ATLASES.PROPS.key;
     const frame = obj ?? prop;
     if (!hasArt(this.scene, atlas, frame)) return;
     const feet = this.#toFeet({ x, y });

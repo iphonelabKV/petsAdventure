@@ -1,0 +1,159 @@
+/**
+ * Armas de las mascotas (actualización 03). Sólo datos: la lógica vive en
+ * systems/WeaponSystem.js (reglas puras) y systems/WeaponController.js (Phaser).
+ *
+ * Los ataques son INDEPENDIENTES de las habilidades (Q): J ataca con el arma
+ * de la mascota activa; K queda reservada para un ataque secundario que se
+ * desbloqueará más adelante (`secondary`, hoy siempre bloqueado).
+ *
+ * Cada golpe tiene tres fases: windup (preparación, sin daño) → active
+ * (la hitbox o el proyectil existe) → recover (no se puede volver a atacar).
+ * Un mismo golpe daña UNA sola vez a cada objetivo.
+ *
+ * kind:
+ *  - 'melee'      hitbox delante de la mascota durante `activeMs`
+ *  - 'projectile' dispara `projectile` en línea recta (pool + TTL)
+ *  - 'boomerang'  proyectil que vuelve a la mascota (atraviesa enemigos)
+ *
+ * Unidades: px lógicos, px/s, ms. `hitbox.offsetX` se mide hacia donde mira.
+ * Balance (DPS = damage / cooldown): Jumper Wire Estanito es el más fuerte,
+ * ≈ 25 % por encima del siguiente (prueba en tests/weapons.test.js).
+ * Ninguna ruta del juego exige un arma: los enemigos también se pisan.
+ *
+ * Arte: icono `art` en el atlas de objetos del nivel 3; efecto `fx` del mismo
+ * atlas. Si faltan, se dibuja un placeholder.
+ */
+export const WEAPON_KINDS = Object.freeze({ MELEE: 'melee', PROJECTILE: 'projectile', BOOMERANG: 'boomerang' });
+
+export const WEAPONS = Object.freeze({
+  hammer: {
+    id: 'hammer',
+    name: 'Martillo mágico',
+    owner: 'alma',
+    kind: 'melee',
+    damage: 2,
+    cooldownMs: 900,
+    windupMs: 200,
+    activeMs: 110,
+    recoverMs: 260,
+    hitbox: { width: 26, height: 24, offsetX: 14, offsetY: -12 },
+    knockback: 170,
+    /** El martillo también rompe paredes agrietadas (igual que la Embestida). */
+    breaksWalls: true,
+    art: 'weapon_hammer',
+    fx: 'fx_burst',
+    color: 0xffb35a,
+  },
+  daggers: {
+    id: 'daggers',
+    name: 'Dagas gemelas',
+    owner: 'lilo',
+    kind: 'melee',
+    damage: 1,
+    cooldownMs: 380,
+    windupMs: 50,
+    activeMs: 90,
+    recoverMs: 100,
+    hitbox: { width: 18, height: 16, offsetX: 11, offsetY: -9 },
+    knockback: 90,
+    art: 'weapon_daggers',
+    fx: 'fx_slash',
+    color: 0xd8e6ff,
+  },
+  crossbow: {
+    id: 'crossbow',
+    name: 'Ballesta',
+    owner: 'zulu',
+    kind: 'projectile',
+    damage: 1,
+    cooldownMs: 650,
+    windupMs: 120,
+    activeMs: 0,
+    recoverMs: 200,
+    projectile: { id: 'bolt', speed: 340, lifeMs: 900, size: 5, length: 10, color: 0xe8d6a8, pierce: false },
+    knockback: 80,
+    art: 'weapon_crossbow',
+    fx: 'fx_spark',
+    color: 0xe8d6a8,
+  },
+  shield: {
+    id: 'shield',
+    name: 'Escudo mágico',
+    owner: 'paloma',
+    kind: 'boomerang',
+    damage: 1,
+    cooldownMs: 950,
+    windupMs: 120,
+    activeMs: 0,
+    recoverMs: 200,
+    projectile: { id: 'shield', speed: 260, lifeMs: 1500, size: 10, returnAfterMs: 360, color: 0x8ac8ff, pierce: true },
+    knockback: 120,
+    art: 'weapon_shield',
+    fx: 'fx_magic',
+    color: 0x8ac8ff,
+  },
+  sword: {
+    id: 'sword',
+    name: 'Espada ancestral',
+    owner: 'jumperWireEstanito',
+    kind: 'melee',
+    damage: 2,
+    cooldownMs: 525,
+    windupMs: 70,
+    activeMs: 130,
+    recoverMs: 140,
+    hitbox: { width: 28, height: 24, offsetX: 14, offsetY: -12 },
+    knockback: 150,
+    art: 'weapon_sword',
+    fx: 'fx_slash',
+    color: 0x9af0ff,
+    /** Preparado para la evolución eléctrica (no implementada todavía). */
+    evolution: { element: 'electric', implemented: false },
+  },
+  orbs: {
+    id: 'orbs',
+    name: 'Orbes mágicos',
+    owner: 'manchis',
+    kind: 'projectile',
+    damage: 1,
+    cooldownMs: 600,
+    windupMs: 140,
+    activeMs: 0,
+    recoverMs: 180,
+    projectile: { id: 'orb', speed: 210, lifeMs: 1100, size: 8, wave: 10, color: 0xd8a8ff, pierce: false },
+    knockback: 60,
+    art: 'weapon_orbs',
+    fx: 'fx_magic',
+    color: 0xd8a8ff,
+  },
+  claws: {
+    id: 'claws',
+    name: 'Garras encantadas',
+    owner: 'poli',
+    kind: 'melee',
+    damage: 1,
+    cooldownMs: 330,
+    windupMs: 40,
+    activeMs: 80,
+    recoverMs: 90,
+    hitbox: { width: 17, height: 17, offsetX: 10, offsetY: -9 },
+    knockback: 80,
+    art: 'weapon_claws',
+    fx: 'fx_slash',
+    color: 0xc8ff9a,
+  },
+});
+
+/** Golpes de arma: gracia corta del enemigo (deja que el DPS del arma cuente). */
+export const WEAPON_HIT_GRACE_MS = 120;
+
+export function getWeapon(id) {
+  const weapon = WEAPONS[id];
+  if (!weapon) throw new Error(`Arma desconocida: "${id}"`);
+  return weapon;
+}
+
+/** Daño por segundo teórico (un objetivo, un impacto por ataque). */
+export function weaponDps(weapon) {
+  return (weapon.damage * 1000) / weapon.cooldownMs;
+}

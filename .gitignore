@@ -6,7 +6,7 @@ dist/
 .DS_Store
 *.log
 
-# Paquetes comprimidos (ya están descomprimidos en PATARIA_ART_PACK/ y PATARIA_LEVEL_02/)
+# Paquetes comprimidos (ya están descomprimidos en PATARIA_ART_PACK/, PATARIA_LEVEL_02/ y PATARIA_LEVEL_03/)
 *.zip
 
 # Videos de prueba (pesados, no son parte del juego)

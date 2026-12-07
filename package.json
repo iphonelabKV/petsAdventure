@@ -9,8 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs",
-    "art:level2": "node scripts/art/prepare-level2.mjs"
+    "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs && node scripts/art/prepare-level3.mjs",
+    "art:level2": "node scripts/art/prepare-level2.mjs",
+    "art:level3": "node scripts/art/prepare-level3.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

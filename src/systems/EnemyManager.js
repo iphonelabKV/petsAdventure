@@ -21,7 +21,7 @@ const ROOT_FRAMES = ['root_0', 'root_1', 'root_2', 'root_3', 'root_4', 'root_5']
  * Actualiza enemigos, jefes y proyectiles de un nivel, y resuelve el
  * contacto con la mascota:
  *  - cae encima de un enemigo pisable → lo golpea y rebota
- *  - Impulso (Alma) / Embestida (Lilo) en curso → lo golpea (Embestida: 2)
+ *  - Impulso (Lilo) / Embestida (Alma) en curso → lo golpea (Embestida: 2)
  *  - cualquier otro contacto con un enemigo dañino → daño al jugador
  *
  * Datos de nivel (tiles): enemies: [{ id, type, rank, x, y, range: [minX, maxX] }]
@@ -90,6 +90,7 @@ export default class EnemyManager {
     const dt = Math.min(delta, 50) / 1000;
     const target = this.pet && this.pet.active ? { x: this.pet.x, y: this.pet.y - 6 } : null;
     this.enemies.forEach((enemy) => enemy.tick({ target, dt }));
+    this.#applyWind(dt);
     this.shots.update(this.scene.time.now);
   }
 
@@ -200,6 +201,58 @@ export default class EnemyManager {
 
   clearProjectiles() {
     this.shots.popAll();
+  }
+
+  /**
+   * Onda de choque al aterrizar (Espantapájaros): franja baja que daña
+   * durante `ms` a ambos lados del impacto. Se esquiva saltando.
+   */
+  spawnShockwave({ x, w, groundY, ms }) {
+    [-1, 1].forEach((dir) => {
+      const cx = x + dir * (w / 2 + 6);
+      const zone = this.scene.add.zone(cx, groundY - 5, w, 10);
+      this.hazards.add(zone);
+      zone.setData('armed', true);
+      const dust = this.scene.add.rectangle(cx, groundY - 3, w, 6, 0xd9b26a, 0.7).setDepth(DEPTH.PLAYER + 1);
+      this.scene.tweens.add({ targets: dust, scaleX: 1.3, alpha: 0, duration: ms });
+      for (let i = 0; i < 3; i++) burst(this.scene, cx + dir * i * 10, groundY - 3, 0xb08a5a, 3);
+      const remove = () => {
+        zone.setData('armed', false);
+        zone.destroy();
+        dust.destroy();
+      };
+      zone.setData('remove', remove);
+      this.scene.time.delayedCall(ms, () => zone.active && remove());
+    });
+  }
+
+  /** Ráfaga de viento: empuja a la mascota en `dir` durante `ms` (no daña). */
+  wind(dir, force, ms) {
+    this.windUntil = this.scene.time.now + ms;
+    this.windForce = dir * force;
+  }
+
+  #applyWind(dt) {
+    if (!this.pet?.body || !(this.scene.time.now < (this.windUntil ?? 0))) return;
+    const v = this.pet.body.velocity;
+    v.x = Math.max(-260, Math.min(260, v.x + this.windForce * dt));
+  }
+
+  /** Invoca un enemigo (jefe). Devuelve la entidad; muere con su invocador. */
+  summon(spec) {
+    const enemy = this.#spawnEnemy(spec);
+    enemy.summoned = true;
+    return enemy;
+  }
+
+  /** Invocaciones vivas. */
+  get summons() {
+    return this.enemies.filter((e) => e.summoned && e.alive);
+  }
+
+  /** Retira las invocaciones (al vencer al jefe). */
+  dismissSummons() {
+    this.summons.forEach((e) => e.defeat());
   }
 
   /** Estrellitas de "aturdido" (ventana para pisarlo). */

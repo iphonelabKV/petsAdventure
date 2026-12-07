@@ -281,20 +281,39 @@ function leap(enemy, params) {
   });
 }
 
-/** Picada hacia donde estaba el jugador y regreso a su altura (cuervo). */
+/**
+ * Picada hacia donde estaba el jugador y regreso a su altura (cuervo).
+ * `chain: n` (cuervo veterano): n picadas seguidas; entre una y otra se
+ * detiene y vuelve a avisar (nunca sin aviso).
+ */
 function swoop(enemy, params) {
   let goal = null;
   let returning = false;
   let elapsed = 0;
+  let chainLeft = 0;
+  let pause = 0;
   return makeAttack(enemy, params, {
     canStart: ({ target }) => target.y - enemy.y > 20 && Math.abs(target.x - enemy.x) <= params.range,
     begin: ({ target }) => {
       goal = { x: target.x, y: target.y - 4 };
       returning = false;
       elapsed = 0;
+      chainLeft = (params.chain ?? 1) - 1;
+      pause = 0;
     },
-    act: ({ dt }) => {
+    act: ({ dt, target }) => {
       elapsed += dt;
+      if (pause > 0) {
+        pause -= dt * 1000;
+        enemy.setVelocity(0, 0);
+        if (pause <= 0) {
+          goal = target ? { x: target.x, y: target.y - 4 } : goal;
+          returning = false;
+          elapsed = 0;
+          enemy.setPose('attack');
+        }
+        return false;
+      }
       if (!returning) {
         const dx = goal.x - enemy.x;
         const dy = goal.y - enemy.y;
@@ -302,7 +321,18 @@ function swoop(enemy, params) {
         const speed = params.speed;
         enemy.setFacing(sign(dx));
         enemy.setVelocity((dx / (d || 1)) * speed, (dy / (d || 1)) * speed);
-        if (d < 6 || elapsed > 1.1) returning = true;
+        if (d < 6 || elapsed > 1.1) {
+          if (chainLeft > 0) {
+            // Remonta un poco y avisa la segunda picada.
+            chainLeft -= 1;
+            pause = Math.max(300, params.telegraphMs * 0.8);
+            enemy.setPose('telegraph');
+            enemy.telegraph(pause, 'flash');
+            enemy.setVelocity(0, -60);
+          } else {
+            returning = true;
+          }
+        }
         return false;
       }
       const dy = enemy.home.y - enemy.y;
@@ -385,4 +415,64 @@ function throwClod(enemy, params) {
   });
 }
 
-export const ATTACKS = Object.freeze({ hop, leap, swoop, drop, dart, throw: throwClod });
+/** Estocada corta hacia adelante (muñeco de paja): aviso, avance y pausa. */
+function swipe(enemy, params) {
+  let left = 0;
+  return makeAttack(enemy, params, {
+    canStart: ({ target }) => enemy.onGround && near(enemy, target, params.range, 18),
+    begin: ({ target }) => {
+      enemy.setFacing(sign(target.x - enemy.x));
+      left = params.durationMs;
+    },
+    act: ({ dt }) => {
+      left -= dt * 1000;
+      enemy.setVelocity(enemy.facing * params.speed, enemy.velocity.y);
+      if (left > 0 && !enemy.blockedAhead) return false;
+      enemy.setVelocity(0, enemy.velocity.y);
+      return true;
+    },
+  });
+}
+
+/**
+ * Rueda girando hacia el jugador (engranaje viviente) hasta chocar o agotar
+ * `durationMs`; al terminar queda aturdido (recover largo, se lo puede pisar).
+ */
+function roll(enemy, params) {
+  let left = 0;
+  return makeAttack(enemy, params, {
+    telegraphKind: 'shake',
+    canStart: ({ target }) => enemy.onGround && near(enemy, target, params.range, 24),
+    begin: ({ target }) => {
+      enemy.setFacing(sign(target.x - enemy.x));
+      left = params.durationMs;
+    },
+    act: ({ dt }) => {
+      left -= dt * 1000;
+      const outside = enemy.facing > 0 ? enemy.x >= enemy.range.maxX : enemy.x <= enemy.range.minX;
+      enemy.setVelocity(enemy.facing * params.speed, enemy.velocity.y);
+      if (left > 0 && !enemy.blockedAhead && !outside) return false;
+      enemy.setVelocity(0, enemy.velocity.y);
+      enemy.dazed?.(params.recoverMs ?? 1000);
+      return true;
+    },
+  });
+}
+
+/** Proyectil lento apuntado al jugador (espíritu del molino). */
+function shoot(enemy, params) {
+  return makeAttack(enemy, params, {
+    canStart: ({ target }) => Math.hypot(target.x - enemy.x, target.y - enemy.y) <= params.range,
+    begin: ({ target }) => {
+      const dx = target.x - enemy.x;
+      const dy = target.y - 6 - enemy.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const speed = params.speed * params.projectileSpeed;
+      enemy.setFacing(sign(dx));
+      enemy.spawnProjectile(params.projectile, (dx / d) * speed, (dy / d) * speed);
+    },
+    act: () => true,
+  });
+}
+
+export const ATTACKS = Object.freeze({ hop, leap, swoop, drop, dart, throw: throwClod, swipe, roll, shoot });

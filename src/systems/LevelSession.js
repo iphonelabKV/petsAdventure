@@ -1,4 +1,4 @@
-import { EVENTS } from '../core/constants.js';
+import { EVENTS, TILE_SIZE } from '../core/constants.js';
 import { getMissions } from '../data/missions/index.js';
 import { findEntryByLevelData, getWorld } from '../data/progression/worlds.js';
 import { resolveDifficulty } from '../data/progression/difficulty.js';
@@ -33,9 +33,9 @@ const DOOR_PASS_PX = 6;
 export default class LevelSession {
   /**
    * @param scene
-   * @param opts { level (LevelBuilder), levelData, runState (snapshot), health, onPlayerHit(source) }
+   * @param opts { level (LevelBuilder), levelData, runState (snapshot), health, onPlayerHit(source), onArenaIntro(done) }
    */
-  constructor(scene, { level, levelData, runState, health, onPlayerHit }) {
+  constructor(scene, { level, levelData, runState, health, onPlayerHit, onArenaIntro }) {
     this.scene = scene;
     this.levelData = levelData;
     this.entry = findEntryByLevelData(levelData.id);
@@ -66,9 +66,13 @@ export default class LevelSession {
     this.mechanisms = new MechanismSystem(scene, {
       level, levelData, runState: this.run,
       callbacks: {
-        onActivated: ({ id, mission }) => {
-          if (mission) this.missions.record({ type: 'activate', target: 'mechanism', id });
+        onActivated: ({ id, kind, mission }) => {
+          if (mission) this.missions.record({ type: 'activate', target: kind === 'core' ? 'core' : 'mechanism', id });
+          this.#syncMissions();
         },
+        onCoreBlocked: ({ have, need }) => EventBus.emit(EVENTS.ABILITY_FEEDBACK, {
+          message: `El núcleo necesita ${need} engranajes (tenés ${have})`,
+        }),
         onDoorBlocked: () => EventBus.emit(EVENTS.DOOR_BLOCKED, {
           missing: this.missions.missingMain().map((o) => this.#describe(o)),
         }),
@@ -85,8 +89,18 @@ export default class LevelSession {
     });
     this.arena = new ArenaSystem(scene, {
       level, levelData, boss: this.enemies.boss,
-      callbacks: { onStart: (boss) => EventBus.emit(EVENTS.BOSS_STARTED, this.#bossView(boss)) },
+      callbacks: {
+        onStart: (boss) => EventBus.emit(EVENTS.BOSS_STARTED, this.#bossView(boss)),
+        intro: onArenaIntro,
+      },
     });
+
+    // Jefe ya vencido en este intento: su botín sigue a la vista.
+    if (levelData.boss && this.run.defeated.has(levelData.boss.id)) this.collectibles.revealBossLoot();
+    this.secrets = (levelData.secrets ?? []).map((s) => ({
+      ...s, found: this.run.activated.has(`secret:${s.id}`),
+      rect: { left: s.x * TILE_SIZE, right: (s.x + s.w) * TILE_SIZE, top: s.y * TILE_SIZE, bottom: (s.y + s.h) * TILE_SIZE },
+    }));
 
     // Reinicio desde checkpoint con las principales ya cumplidas: puerta abierta.
     if (this.missions.gateObjectives().length && this.missions.mainComplete) this.mechanisms.openDoors({ instant: true });
@@ -112,6 +126,7 @@ export default class LevelSession {
     this.mechanisms.update(delta, input);
     this.enemies.update(delta);
     this.arena.update(this.pet);
+    this.#checkSecrets();
     if (this.door && this.pet && this.pet.x > this.door.x + this.door.width + DOOR_PASS_PX) {
       this.missions.record({ type: 'reach', target: 'door', id: this.door.getData('doorId') });
     }
@@ -120,7 +135,24 @@ export default class LevelSession {
   /** La mascota recibió daño (enemigo, peligro o caída). */
   onDamaged() {
     this.hits += 1;
-    this.missions.record({ type: 'damage', target: 'pet', id: `hit-${this.run.elapsedMs | 0}-${this.hits}` });
+    const id = `hit-${this.run.elapsedMs | 0}-${this.hits}`;
+    this.missions.record({ type: 'damage', target: 'pet', id });
+    // "Jefe sin daño": sólo cuentan los golpes durante el combate.
+    if (this.arena.fighting) this.missions.record({ type: 'bossDamage', target: 'pet', id });
+  }
+
+  /** Salas secretas: entrar cuenta una vez (misión 'reach' con target 'secret'). */
+  #checkSecrets() {
+    const b = this.pet?.body;
+    if (!b) return;
+    this.secrets.forEach((s) => {
+      if (s.found || b.right < s.rect.left || b.left > s.rect.right || b.bottom < s.rect.top || b.top > s.rect.bottom) return;
+      s.found = true;
+      this.run.activated.add(`secret:${s.id}`);
+      this.missions.record({ type: 'reach', target: 'secret', id: s.id });
+      EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: s.text ?? '¡Sala secreta!' });
+      this.#syncMissions();
+    });
   }
 
   /** ¿Se puede terminar el nivel? (bandera detrás de la puerta). */
@@ -198,7 +230,8 @@ export default class LevelSession {
     if (enemy.isBoss) {
       this.missions.record({ type: 'defeat', target: `boss:${enemy.type.id}`, id: enemy.enemyId });
       this.arena.clear();
-      EventBus.emit(EVENTS.BOSS_DEFEATED, { name: enemy.type.name });
+      this.collectibles.revealBossLoot();
+      EventBus.emit(EVENTS.BOSS_DEFEATED, { name: enemy.type.name, text: enemy.type.defeatText });
     } else {
       this.missions.record({ type: 'defeat', target: 'enemy', id: enemy.enemyId });
     }
@@ -210,7 +243,13 @@ export default class LevelSession {
   }
 
   #bossView(boss) {
-    return { name: boss.type?.name ?? boss.config.name, hp: boss.hp, maxHp: boss.maxHp, phase: boss.phase?.id ?? 1 };
+    const phases = boss.type?.phases ?? [];
+    const phase = boss.phase?.id ?? 1;
+    return {
+      name: boss.type?.name ?? boss.config.name, hp: boss.hp, maxHp: boss.maxHp, phase,
+      marks: phases.slice(1).map((p) => p.fromHpRatio),
+      phaseTitle: boss.type?.phaseTitles?.[phase] ?? null,
+    };
   }
 
   #describe(objective) {

@@ -35,6 +35,7 @@ export const SCENES = Object.freeze({
   WORLD_MAP: 'WorldMapScene',
   VICTORY: 'VictoryScene',
   GALLERY: 'ArtGalleryScene',
+  CUTSCENE: 'CutsceneScene',
 });
 
 /** Eventos del EventBus (comunicación desacoplada entre escenas). */
@@ -57,6 +58,8 @@ export const EVENTS = Object.freeze({
   BOSS_STARTED: 'boss:started',
   BOSS_CHANGED: 'boss:changed',
   BOSS_DEFEATED: 'boss:defeated',
+  CUTSCENE_FINISHED: 'story:cutscene-finished',
+  WEAPON_USED: 'combat:weapon-used',
 });
 
 export const PHYSICS = Object.freeze({

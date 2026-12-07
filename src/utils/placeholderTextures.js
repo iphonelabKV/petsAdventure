@@ -248,7 +248,7 @@ function generateAbilityObstacleTextures(scene) {
   const s = TILE_SIZE;
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  // Pared agrietada (Lilo la rompe).
+  // Pared agrietada (Alma la rompe).
   g.fillStyle(0x9a8f86).fillRect(0, 0, s, s);
   g.fillStyle(0xb3a99f).fillRect(0, 0, s, 2).fillRect(0, 8, s, 1);
   g.fillStyle(0x6e645c).fillRect(0, 7, s, 1).fillRect(7, 0, 1, 7).fillRect(3, 8, 1, 8);

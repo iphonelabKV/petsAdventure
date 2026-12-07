@@ -22,6 +22,12 @@ const DOOR_HINT_COOLDOWN_MS = 2500;
  *  - Placa de presión: pisarla abre rejas por `openMs`. Al cruzar `latchX`
  *    (tile) la reja queda trabada abierta (para poder volver).
  *      plates: [{ id, x, y, gates: [gateId], openMs, latchX, mission: true }]
+ *  - Ventilador: corriente de aire hacia arriba sobre su base (la mascota
+ *    sube flotando). Se enciende con una palanca (`fans` en la palanca).
+ *      fans: [{ id, x, y, w, h, force, maxRise, startsActive }]
+ *  - Núcleo (E): necesita `needs.count` coleccionables de `needs.kind`
+ *    (engranajes); al activarlo abre sus rejas para siempre.
+ *      cores: [{ id, x, y, needs: { kind, count }, gates: [gateId], mission: true }]
  *  - Puerta final (doors en LevelBuilder): se abre al completar las
  *    misiones principales; tocarla cerrada avisa qué falta.
  *
@@ -30,6 +36,7 @@ const DOOR_HINT_COOLDOWN_MS = 2500;
  */
 export default class MechanismSystem {
   constructor(scene, { level, levelData, runState, callbacks = {} }) {
+    this.levelData = levelData;
     this.scene = scene;
     this.level = level;
     this.run = runState;
@@ -38,7 +45,10 @@ export default class MechanismSystem {
     this.movers = new Map();
     this.moverGroup = scene.physics.add.group({ allowGravity: false, immovable: true });
     (levelData.movers ?? []).forEach((m) => this.#addMover(m));
+    this.fans = new Map();
+    (levelData.fans ?? []).forEach((f) => this.#addFan(f));
     this.levers = (levelData.levers ?? []).map((l) => this.#addLever(l));
+    this.cores = (levelData.cores ?? []).map((c) => this.#addCore(c));
     this.plates = (levelData.plates ?? []).map((p) => this.#addPlate(p));
     this.doorHintAt = -Infinity;
     this.doorsOpen = false;
@@ -89,6 +99,53 @@ export default class MechanismSystem {
     return lever;
   }
 
+  #addFan(f) {
+    const base = { x: (f.x + f.w / 2) * TILE_SIZE, y: (f.y + 1) * TILE_SIZE };
+    const art = objectArt(this.scene, this.theme, 'fan');
+    const sprite = art && hasArt(this.scene, art.atlas, art.frame)
+      ? addArtImage(this.scene, base.x, base.y + 1, art)
+      : this.scene.add.rectangle(base.x, base.y, f.w * TILE_SIZE, 6, 0x8a7a5a).setOrigin(0.5, 1);
+    sprite.setDepth(DEPTH.DECOR);
+    // Zona de la corriente: desde la base hacia arriba `h` tiles.
+    const zone = {
+      left: f.x * TILE_SIZE, right: (f.x + f.w) * TILE_SIZE,
+      top: (f.y + 1 - f.h) * TILE_SIZE, bottom: base.y,
+    };
+    const fan = { def: f, sprite, zone, ...base, active: Boolean(f.startsActive) || this.run.activated.has(f.id), puffAt: 0 };
+    this.fans.set(f.id, fan);
+    this.#fanLook(fan);
+  }
+
+  #fanLook(fan) {
+    if (fan.spin) fan.spin.remove();
+    fan.spin = null;
+    fan.sprite.setAlpha(fan.active ? 1 : 0.75);
+    if (fan.active && fan.sprite.setFlipX) {
+      fan.spin = this.scene.time.addEvent({ delay: 90, loop: true, callback: () => fan.sprite.setFlipX(!fan.sprite.flipX) });
+    }
+  }
+
+  #addCore(c) {
+    const center = { x: c.x * TILE_SIZE + TILE_SIZE / 2, y: (c.y + 1) * TILE_SIZE - 12 };
+    const art = objectArt(this.scene, this.theme, 'core');
+    const sprite = art && hasArt(this.scene, art.atlas, art.frame)
+      ? addArtImage(this.scene, center.x, center.y, art)
+      : this.scene.add.circle(center.x, center.y, 10, 0xb8c0c8).setStrokeStyle(2, 0x3b2414);
+    sprite.setDepth(DEPTH.DECOR);
+    const prompt = this.scene.add.text(center.x, center.y - 18, 'E', { ...TEXT_STYLES.hud, backgroundColor: '#2b1a10cc', padding: { x: 3, y: 1 } })
+      .setOrigin(0.5, 1).setDepth(DEPTH.UI - 1).setVisible(false);
+    const label = this.scene.add.text(center.x, center.y + 14, '', { ...TEXT_STYLES.small, fontSize: '8px' })
+      .setOrigin(0.5, 0).setDepth(DEPTH.DECOR + 1);
+    const core = { def: c, sprite, prompt, label, ...center, on: false, hintAt: -Infinity };
+    if (this.run.activated.has(c.id)) this.#setCore(core, { silent: true });
+    return core;
+  }
+
+  /** Coleccionables de un tipo ya juntados en el intento. */
+  #countCollected(kind) {
+    return (this.levelData.collectibles ?? []).filter((i) => i.kind === kind && this.run.collected.has(i.id)).length;
+  }
+
   #addPlate(p) {
     const feet = { x: p.x * TILE_SIZE + TILE_SIZE / 2, y: (p.y + 1) * TILE_SIZE };
     const art = objectArt(this.scene, this.theme, 'plate');
@@ -110,6 +167,8 @@ export default class MechanismSystem {
     this.movers.forEach((m) => this.#updateMover(m, dt));
     if (!this.pet) return;
     this.levers.forEach((l) => this.#updateLever(l, input));
+    this.fans.forEach((f) => this.#updateFan(f, dt));
+    this.cores.forEach((c) => this.#updateCore(c, input));
     this.plates.forEach((p) => this.#updatePlate(p));
     this.#checkDoorContact();
   }
@@ -127,6 +186,13 @@ export default class MechanismSystem {
     }
     const dx = m.heading.x - m.sprite.x;
     const dy = m.heading.y - m.sprite.y;
+    // Nunca aplastar a la mascota: si baja y la tiene debajo, vuelve a subir.
+    if (dy > 0 && this.#petBelow(m.sprite)) {
+      m.heading = m.heading === m.to ? m.from : m.to;
+      m.pause = 400;
+      body.setVelocity(0, 0);
+      return;
+    }
     const d = Math.hypot(dx, dy);
     const speed = m.def.speed ?? 50;
     if (d <= speed * dt) {
@@ -136,6 +202,16 @@ export default class MechanismSystem {
       return;
     }
     body.setVelocity((dx / d) * speed, (dy / d) * speed);
+  }
+
+  /** ¿La mascota está justo debajo de la plataforma (a punto de quedar aplastada)? */
+  #petBelow(sprite) {
+    const p = this.pet?.body;
+    if (!p) return false;
+    const left = sprite.x;
+    const right = sprite.x + sprite.width;
+    const bottom = sprite.y + sprite.height;
+    return p.right > left + 1 && p.left < right - 1 && p.top >= bottom - 3 && p.top <= bottom + 6;
   }
 
   #updateLever(lever, input) {
@@ -152,12 +228,70 @@ export default class MechanismSystem {
       const mover = this.movers.get(id);
       if (mover) mover.active = on;
     });
+    (lever.def.fans ?? []).forEach((id) => {
+      const fan = this.fans.get(id);
+      if (fan) {
+        fan.active = on;
+        this.#fanLook(fan);
+      }
+    });
     if (silent) return;
     this.run.activated.add(lever.def.id);
     (lever.def.movers ?? []).forEach((id) => this.run.activated.add(id));
+    (lever.def.fans ?? []).forEach((id) => this.run.activated.add(id));
     burst(this.scene, lever.x, lever.y - 10, 0xffd84a, 12);
     this.scene.cameras.main.shake(80, 0.002);
     this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false });
+  }
+
+  /** Corriente de aire: empuja hacia arriba hasta `maxRise` px/s. */
+  #updateFan(fan, dt) {
+    if (!fan.active) return;
+    const now = this.scene.time.now;
+    if (now > fan.puffAt) {
+      fan.puffAt = now + 140;
+      const x = fan.zone.left + Math.random() * (fan.zone.right - fan.zone.left);
+      const puff = this.scene.add.rectangle(x, fan.zone.bottom - 6, 1, 5, 0xeaf6ff, 0.7).setDepth(DEPTH.DECOR + 1);
+      this.scene.tweens.add({ targets: puff, y: fan.zone.top + 8, alpha: 0, duration: 900, onComplete: () => puff.destroy() });
+    }
+    const b = this.pet.body;
+    const inside = b.right > fan.zone.left && b.left < fan.zone.right && b.bottom > fan.zone.top && b.top < fan.zone.bottom;
+    if (!inside) return;
+    const force = fan.def.force ?? 1900;
+    const maxRise = fan.def.maxRise ?? 230;
+    b.velocity.y = Math.max(-maxRise, b.velocity.y - force * dt);
+  }
+
+  #updateCore(core, input) {
+    if (core.on) return;
+    const near = Math.abs(this.pet.x - core.x) <= LEVER_REACH + 4 && Math.abs(this.pet.y - (core.y + 12)) <= 24;
+    const need = core.def.needs ?? { kind: 'gear', count: 4 };
+    const have = this.#countCollected(need.kind);
+    core.label.setText(`${Math.min(have, need.count)}/${need.count}`);
+    core.prompt.setVisible(near);
+    if (!near || !input.interactPressed) return;
+    if (have >= need.count) {
+      this.#setCore(core);
+    } else {
+      this.scene.cameras.main.shake(60, 0.002);
+      this.callbacks.onCoreBlocked?.({ have, need: need.count, kind: need.kind });
+    }
+  }
+
+  #setCore(core, { silent = false } = {}) {
+    core.on = true;
+    core.prompt.setVisible(false);
+    core.label.setText('');
+    this.scene.tweens.add({ targets: core.sprite, angle: 360, duration: 1600, repeat: -1 });
+    (core.def.gates ?? []).forEach((id) => {
+      const gate = this.level.gates.get(id);
+      if (gate) setGateOpen(this.scene, gate, true, { instant: silent });
+    });
+    if (silent) return;
+    this.run.activated.add(core.def.id);
+    burst(this.scene, core.x, core.y, 0xb8f0ff, 22);
+    this.scene.cameras.main.flash(160, 200, 240, 255);
+    this.callbacks.onActivated?.({ id: core.def.id, kind: 'core', mission: core.def.mission !== false });
   }
 
   #updatePlate(plate) {

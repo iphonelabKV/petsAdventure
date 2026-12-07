@@ -1,4 +1,4 @@
-import { ATLASES } from '../data/art/artAssets.js';
+import { ATLASES, ENEMY_PACKS } from '../data/art/artAssets.js';
 import { ENEMY_TYPES } from '../data/enemies/enemyTypes.js';
 import { CHARACTER_ORDER } from '../data/characters.js';
 import { PET_ART, petAnimKey } from '../data/art/petArt.js';
@@ -18,6 +18,7 @@ import { PET_ART, petAnimKey } from '../data/art/petArt.js';
 export function registerAllAnimations(scene) {
   registerPetAnimations(scene);
   ensureEnemyAnimations(scene);
+  ensureScarecrowAnimations(scene);
 }
 
 /** Animaciones `pet-<id>-<estado>`. Se omiten cuadros ausentes (con aviso). */
@@ -44,12 +45,38 @@ export function registerPetAnimations(scene) {
 
 /** Fuente de arte: atlas del paquete 02, si no el del paquete 1, si no figura dibujada. */
 export function enemyArtSource(scene, type) {
-  if (scene.textures.exists(ATLASES.L2_ENEMIES.key)) return 'l2';
+  const pack = ENEMY_PACKS[type.pack ?? 'l2'];
+  if (pack && scene.textures.exists(pack.atlas.key)) return 'pack';
+  // Especies nuevas sin atlas propio: figura de respaldo (el paquete 1 no las tiene).
+  if (type.pack && type.pack !== 'l2') return 'fallback';
   if (scene.textures.exists(ATLASES.ENEMIES.key)) return 'legacy';
   return 'fallback';
 }
 
 export const enemyAnimKey = (typeId, state) => `enemy-${typeId}-${state}`;
+
+/** Animaciones del Espantapájaros (atlas `art-boss` del paquete 1: 6 cuadros por estado). */
+export const SCARECROW_STATES = Object.freeze({
+  idle: { fps: 6, repeat: -1 },
+  walk: { fps: 9, repeat: -1 },
+  windup: { fps: 10, repeat: 0 },
+  attack: { fps: 14, repeat: 0 },
+  hurt: { fps: 12, repeat: 0 },
+  defeat: { fps: 8, repeat: 0 },
+});
+
+export function ensureScarecrowAnimations(scene) {
+  const key = ATLASES.BOSS.key;
+  if (!scene.textures.exists(key)) return false;
+  const texture = scene.textures.get(key);
+  Object.entries(SCARECROW_STATES).forEach(([state, { fps, repeat }]) => {
+    const animKey = enemyAnimKey('scarecrow', state);
+    if (scene.anims.exists(animKey)) return;
+    const frames = [0, 1, 2, 3, 4, 5].map((i) => `scarecrow_${state}_${i}`).filter((f) => texture.has(f));
+    if (frames.length) scene.anims.create({ key: animKey, frames: frames.map((frame) => ({ key, frame })), frameRate: fps, repeat });
+  });
+  return true;
+}
 
 /**
  * Animaciones `enemy-<especie>-<estado>` (se crean una vez por juego).
@@ -59,8 +86,8 @@ export const enemyAnimKey = (typeId, state) => `enemy-${typeId}-${state}`;
 export function ensureEnemyAnimations(scene) {
   Object.values(ENEMY_TYPES).forEach((type) => {
     const source = enemyArtSource(scene, type);
-    if (source === 'l2') {
-      const key = ATLASES.L2_ENEMIES.key;
+    if (source === 'pack') {
+      const key = ENEMY_PACKS[type.pack ?? 'l2'].atlas.key;
       const texture = scene.textures.get(key);
       Object.entries(type.anims).forEach(([state, anim]) => {
         const animKey = enemyAnimKey(type.id, state);

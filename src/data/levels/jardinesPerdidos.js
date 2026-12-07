@@ -6,7 +6,7 @@
  * Para objetos e ítems, `y` es la fila donde apoyan los pies.
  * Enemigos voladores: `y` es la fila de su centro.
  *
- * Saltos reales (gravedad 1100): Lilo ≈ 4,3 tiles de alto · Alma ≈ 4,6 · resto ≈ 5 ·
+ * Saltos reales (gravedad 1100): Alma ≈ 4,3 tiles de alto · Lilo ≈ 4,6 · resto ≈ 5 ·
  * Jumper Wire Estanito ≈ 6,5 (+ doble salto). Alcance horizontal ≥ 7 tiles.
  * Hitbox: salchichas 15 px de alto (entran en túneles de 1 tile), resto 19–20 px.
  * El CAMINO PRINCIPAL sube de a 3 tiles como máximo y salta huecos de ≤ 4:
@@ -20,7 +20,7 @@
  *  3  100–146 Ruinas: MECANISMO 1 (palanca E → ascensor) a la cima: LLAVE 2.
  *             TÚNEL opcional de salchichas bajo las ruinas → huella dorada 2.
  *             Escalera de regreso al este, cornisa con la jaula (RESCATE).
- *             Pared agrietada (Lilo) → huella dorada 3. Checkpoint.
+ *             Pared agrietada (Alma) → huella dorada 3. Checkpoint.
  *  4  147–200 Jardín de fuentes: topo (aviso en el suelo) y abejas (carga).
  *             MECANISMO 2: placa → reja temporal (se traba al cruzarla).
  *             LLAVE 3 en terrazas altas. Columna de Poli → cofre. Checkpoints.
@@ -105,7 +105,7 @@ export const JARDINES_PERDIDOS = Object.freeze({
     { x: 91, y: 19, w: 3 },
   ],
 
-  // Lilo (Embestida) rompe.
+  // Alma (Embestida) rompe.
   breakables: [
     { x: 138, y: 33, w: 1, h: 3 },
   ],

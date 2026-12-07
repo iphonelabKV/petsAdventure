@@ -31,6 +31,11 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Intermedia', stars: 2,
     enemyHp: 1.15, enemyDamage: 1, enemySpeed: 1.08, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,
   },
+  /** Mundo 1 · Nivel 3 — paquete 03: dificultad 3/5, más exigente que los jardines. */
+  mill: {
+    label: 'Desafiante', stars: 3,
+    enemyHp: 1.3, enemyDamage: 1, enemySpeed: 1.12, aggroRange: 1.1, telegraphMs: 0.92, attackCooldown: 0.92, projectileSpeed: 1.08, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

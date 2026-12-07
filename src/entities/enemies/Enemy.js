@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { DEPTH } from '../../core/constants.js';
-import { ATLASES, ART_SCALE, level2Pivot } from '../../data/art/artAssets.js';
+import { ATLASES, ART_SCALE, level2Pivot, ENEMY_PACKS, enemyPivot } from '../../data/art/artAssets.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemyTypes.js';
 import { MOVEMENTS, ATTACKS } from '../../ai/behaviors.js';
 import { enemyArtSource as artSource, enemyAnimKey, ensureEnemyAnimations } from '../../core/AnimationRegistry.js';
@@ -53,7 +53,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     const source = config.artSource ?? artSource(scene, config);
     let texture = fallbackTexture(scene, config.art);
     let frame;
-    if (source === 'l2') { texture = ATLASES.L2_ENEMIES.key; frame = `${config.art}_${ENEMY_TYPES[config.art]?.anims.idle.frames[0] ?? 'idle_0'}`; }
+    if (source === 'pack') { texture = ENEMY_PACKS[config.pack].atlas.key; frame = `${config.art}_${ENEMY_TYPES[config.art]?.anims.idle.frames[0] ?? 'idle_0'}`; }
     if (source === 'legacy') { texture = ATLASES.ENEMIES.key; frame = `${config.legacyArt}_idle_0`; }
     if (source === 'boss') { texture = config.texture; frame = config.frame; }
     super(scene, x, y, texture, frame);
@@ -78,13 +78,13 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     this.setDepth(DEPTH.PLAYER - 1);
     // Paquete 02: celdas ya a tamaño de pantalla → 1:1 (ART_SCALE) con pivote de pies.
     // Paquete 1 / respaldo: se ajusta al alto pedido.
-    const scale = source === 'l2' || source === 'boss'
+    const scale = source === 'pack' || source === 'boss'
       ? ART_SCALE * config.scale
       : (config.displayHeight * config.scale) / this.frame.height;
     this.baseScale = scale;
     this.setScale(scale);
-    if (source === 'l2' || source === 'boss') {
-      const pivot = source === 'boss' ? level2Pivot(scene, 'boss') : level2Pivot(scene, 'enemies', config.art);
+    if (source === 'pack' || source === 'boss') {
+      const pivot = config.pivot ?? (source === 'boss' ? level2Pivot(scene, 'boss') : enemyPivot(scene, config.pack, config.art));
       this.footOffset = (1 - pivot.y) * this.frame.height;
       this.setOrigin(pivot.x, pivot.y);
     } else {
@@ -168,7 +168,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
    */
   setBuried(buried) {
     this.buried = buried;
-    const hasHiddenFrame = this.source === 'l2' && this.scene.anims.exists(enemyAnimKey(this.config.art, 'hidden'));
+    const hasHiddenFrame = this.source === 'pack' && this.scene.anims.exists(enemyAnimKey(this.config.art, 'hidden'));
     if (hasHiddenFrame) {
       this.setVisible(true);
       if (buried) this.setPose('hidden');
@@ -216,6 +216,11 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     }
   }
 
+  /** Estrellitas de aturdido durante `ms` (ventana para pisarlo). */
+  dazed(ms) {
+    this.manager?.dazed(this, ms);
+  }
+
   spawnProjectile(kind, vx, vy) {
     this.manager?.spawnProjectile(kind, this.x, this.y - (this.config.gravity ? 10 : 0), vx, vy);
   }
@@ -227,7 +232,10 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
   }
 
   get stompable() {
-    return this.alive && !this.buried && this.config.stompable;
+    if (!this.alive || this.buried || !this.config.stompable) return false;
+    // `stompable: 'recover'` (engranaje): sólo se lo pisa aturdido tras atacar.
+    if (this.config.stompable === 'recover') return this.currentAttack?.phase === 'recover';
+    return true;
   }
 
   /** Puede recibir daño de embestidas/impulsos. */
@@ -235,11 +243,30 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     return this.alive && !this.buried && this.scene.time.now >= this.graceUntil;
   }
 
-  /** Recibe un golpe. Devuelve true si el golpe contó. */
-  hit(damage = 1) {
+  /**
+   * Blindaje frontal (`config.armor === 'front'`): rechaza golpes que vienen
+   * del lado al que mira, salvo después de atacar (recuperación). Los
+   * pisotones (sin `fromX`) siempre entran por arriba.
+   */
+  blocks(fromX) {
+    if (this.config.armor !== 'front' || fromX === undefined) return false;
+    if (this.currentAttack?.phase === 'recover') return false;
+    return Math.sign(fromX - this.x) === this.facing;
+  }
+
+  /**
+   * Recibe un golpe. Devuelve true si el golpe contó.
+   * @param opts { grace (ms de invulnerabilidad), fromX (origen del golpe), source }
+   */
+  hit(damage = 1, { grace = HIT_GRACE_MS, fromX } = {}) {
     if (!this.vulnerable) return false;
+    if (this.blocks(fromX)) {
+      this.graceUntil = this.scene.time.now + 150;
+      this.scene.tweens.add({ targets: this, x: this.x - this.facing * 2, duration: 60, yoyo: true });
+      return false;
+    }
     this.hp -= damage;
-    this.graceUntil = this.scene.time.now + HIT_GRACE_MS;
+    this.graceUntil = this.scene.time.now + grace;
     if (this.hp <= 0) {
       this.defeat();
       return true;

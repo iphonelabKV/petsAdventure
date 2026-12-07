@@ -4,7 +4,7 @@ import { DEPTH } from '../core/constants.js';
 const AFTERIMAGE_EVERY_MS = 40;
 
 /**
- * Base para habilidades de "ráfaga" horizontal (Impulso de Alma, Embestida de Lilo):
+ * Base para habilidades de "ráfaga" horizontal (Impulso de Lilo, Embestida de Alma):
  * durante `params.durationMs` la mascota avanza a `params.speed` sin gravedad.
  * Toma el control de MovementComponent mediante `movement.override`.
  */

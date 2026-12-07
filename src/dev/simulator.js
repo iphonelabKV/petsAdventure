@@ -14,7 +14,7 @@
  *   await SIM.shot('nombre')       // captura Full HD → <tmp>/salchilandia-snapshots/
  */
 const KEY_CODES = {
-  ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, ArrowDown: 40, Space: 32, KeyQ: 81, KeyR: 82, KeyE: 69, KeyM: 77, Escape: 27, Enter: 13, Tab: 9,
+  ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, ArrowDown: 40, Space: 32, KeyQ: 81, KeyJ: 74, KeyK: 75, KeyH: 72, KeyR: 82, KeyE: 69, KeyM: 77, Escape: 27, Enter: 13, Tab: 9,
   Digit1: 49, Digit2: 50, Digit3: 51, Digit4: 52, Digit5: 53, Digit6: 54, Digit7: 55,
 };
 const FRAME_MS = 1000 / 60;

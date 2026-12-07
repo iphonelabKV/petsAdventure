@@ -1,0 +1,60 @@
+[
+  {
+    "id": "after_1_2",
+    "image": "cutscenes/01_gardens_to_mill.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "Los jardines vuelven a respirar. Pero al caer el sol, una sombra se eleva sobre el antiguo molino."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "El rastro de magia viene de allí. Algo está deteniendo sus engranajes."
+      },
+      {
+        "speaker": "Alma",
+        "text": "Entonces abriremos el camino. ¡Vamos!"
+      }
+    ]
+  },
+  {
+    "id": "before_boss",
+    "image": "cutscenes/02_mill_entrance.png",
+    "pages": [
+      {
+        "speaker": "Paloma",
+        "text": "Los mecanismos están listos. Solo queda liberar el corazón del molino."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Siento el poder de la Gran Huella. No dejaré que la oscuridad se lo lleve."
+      },
+      {
+        "speaker": "Espantapájaros",
+        "text": "¡Nadie volverá a poner en marcha mi molino!"
+      }
+    ]
+  },
+  {
+    "id": "after_1_3",
+    "image": "cutscenes/03_victory.png",
+    "pages": [
+      {
+        "speaker": "Manchis",
+        "text": "La Esmeralda de la Vida está a salvo. El molino vuelve a girar."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "La luz del fragmento revela un camino hacia un bosque donde los árboles susurran nombres olvidados."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Un fragmento recuperado. Cuatro más nos esperan."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Próximo capítulo: Bosque de los Susurros."
+      }
+    ]
+  }
+]

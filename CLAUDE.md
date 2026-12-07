@@ -565,16 +565,31 @@ Cuando leas este archivo, hacé lo siguiente:
 - **Mundo 1 · Nivel 2 — Los jardines perdidos: integrado** (ver `docs/ACTUALIZACION_02_JARDINES.md`):
   misiones, minijefe Flor Devoradora, mapa del reino, resultados, guardado v2.
 - **Arquitectura consolidada** (ver `docs/ARCHITECTURE.md`).
-- Próximo paso: Fase 4 (equipo y compañeros) o nivel 1-3, sólo tras validación del usuario.
+- **Mundo 1 · Nivel 3 — El molino abandonado: integrado** (ver `docs/ACTUALIZACION_03_MOLINO.md`):
+  escenas narrativas, armas, cambio de roles Alma/Lilo, 6 enemigos, jefe Espantapájaros,
+  Esmeralda de la Vida. **Mundo 1 completo.**
+- Diseño de juego vigente: `docs/GDD.md`.
+- Próximo paso: Mundo 2 o Fase 4 (equipo y compañeros), sólo tras validación del usuario.
+  **No desarrollar el Mundo 2 sin autorización.**
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
 - El cambio conserva posición, velocidad y estado de salto; se bloquea si la mascota nueva no
   entra en el espacio disponible; cooldown de 350 ms.
-- Teclas de cambio: 1–7 y TAB. Q: habilidad. Reservada: E (interactuar).
-- Habilidades: Alma Impulso · Zulu Rastreo · Lilo Embestida · Paloma Llamado ·
+- Teclas de cambio: 1–7 y TAB. Q: habilidad. E: usar. J: atacar con el arma. K: reservada
+  (ataque secundario). H en el mapa: historia.
+- **Roles intercambiados (actualización 03):** Alma = fuerza (Embestida + martillo); Lilo =
+  exploradora ágil (Impulso + dagas). Sin cambiar ids, arte ni partidas.
+- Habilidades: Alma Embestida · Zulu Rastreo · Lilo Impulso · Paloma Llamado ·
   Jumper Wire Estanito Doble salto (pasiva) · Manchis Ronroneo (2 usos) · Poli Trepar (pasiva).
   Cooldowns y usos son por mascota y no se reinician al cambiar.
+- Armas (`data/weapons.js`): Alma martillo · Zulu ballesta · Lilo dagas · Paloma escudo ·
+  Jumper espada · Manchis orbes · Poli garras. Cada golpe daña una vez por objetivo.
+- **Jumper Wire Estanito es el más fuerte** (espada ≈ +25 % DPS sobre la siguiente, mejor salto).
+  Evolución eléctrica prevista en datos (`implemented: false`).
+- Ninguna ruta principal exige una mascota ni un arma concreta.
+- Compañero IA secundario desde el Mundo 3: preparado en `data/companionAi.js`, no implementado.
+- Guardado v3 (`cutscenesSeen`, `worldsCompleted`). Un mundo se completa con sus 3 niveles.
 - Los túneles de 1 tile son sólo para salchichas (Alma, Zulu, Lilo).
 - `docs/CLAUDE_anterior.md` es histórico y no vigente.
 - La lógica de reglas (vida, equipo, datos) es JavaScript puro y tiene pruebas en `tests/` (`npm test`).

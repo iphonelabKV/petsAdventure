@@ -39,18 +39,21 @@ const DEFAULT_STATS = Object.freeze({
 export const CHARACTERS = Object.freeze({
   alma: {
     id: 'alma',
-    abilityId: 'dash',
+    // Actualización 03: Alma pasó a ser la fuerte (antes era la ágil).
+    abilityId: 'charge',
+    weaponId: 'hammer',
     name: 'Alma',
     species: 'perro',
     description: 'Salchicha marrón clara',
-    role: 'Exploradora ágil',
-    stats: { ...DEFAULT_STATS, maxSpeed: 215, acceleration: 1650, jumpVelocity: 405 },
+    role: 'Fuerza / rompe obstáculos',
+    stats: { ...DEFAULT_STATS, maxSpeed: 165, acceleration: 1100, deceleration: 2200, jumpVelocity: 390 },
     placeholder: { silhouette: SILHOUETTES.DACHSHUND, main: 0xd9a066, secondary: 0xb07a45, detail: 0x3b2416 },
     sprite: null,
   },
   zulu: {
     id: 'zulu',
     abilityId: 'scent',
+    weaponId: 'crossbow',
     name: 'Zulu',
     species: 'perro',
     description: 'Salchicha gris',
@@ -61,18 +64,21 @@ export const CHARACTERS = Object.freeze({
   },
   lilo: {
     id: 'lilo',
-    abilityId: 'charge',
+    // Actualización 03: Lilo pasó a ser la ágil (antes era la fuerte).
+    abilityId: 'dash',
+    weaponId: 'daggers',
     name: 'Lilo',
     species: 'perro',
     description: 'Salchicha marrón oscura',
-    role: 'Protectora / fuerte',
-    stats: { ...DEFAULT_STATS, maxSpeed: 165, acceleration: 1100, deceleration: 2200, jumpVelocity: 390 },
+    role: 'Exploradora ágil',
+    stats: { ...DEFAULT_STATS, maxSpeed: 215, acceleration: 1650, jumpVelocity: 405 },
     placeholder: { silhouette: SILHOUETTES.DACHSHUND, main: 0x6b4226, secondary: 0x4a2c18, detail: 0x1a0f08 },
     sprite: null,
   },
   paloma: {
     id: 'paloma',
     abilityId: 'command',
+    weaponId: 'shield',
     name: 'Paloma',
     species: 'perro',
     description: 'Border collie negra y blanca',
@@ -84,18 +90,23 @@ export const CHARACTERS = Object.freeze({
   jumperWireEstanito: {
     // Un único personaje: el gato gris. No dividir en dos.
     id: 'jumperWireEstanito',
+    // El más poderoso del equipo: doble salto + espada ancestral (mayor daño).
     abilityId: 'doubleJump',
+    weaponId: 'sword',
     name: 'Jumper Wire Estanito',
     species: 'gato',
     description: 'Gato gris',
-    role: 'Acróbata / movilidad',
-    stats: { ...DEFAULT_STATS, maxSpeed: 185, airControl: 0.9, jumpVelocity: 480 },
+    role: 'Campeón acróbata',
+    stats: { ...DEFAULT_STATS, maxSpeed: 205, acceleration: 1700, airControl: 0.92, jumpVelocity: 480 },
+    // Preparado, no implementado: evolución eléctrica en un mundo posterior.
+    evolution: { id: 'jumperElectric', element: 'electric', unlockWorld: 'world2', implemented: false },
     placeholder: { silhouette: SILHOUETTES.CAT, main: 0x9aa0a8, secondary: 0x767c85, detail: 0x2a6b3a },
     sprite: null,
   },
   manchis: {
     id: 'manchis',
     abilityId: 'purr',
+    weaponId: 'orbs',
     name: 'Manchis',
     species: 'gato',
     description: 'Felina de soporte / guardiana',
@@ -108,6 +119,7 @@ export const CHARACTERS = Object.freeze({
   poli: {
     id: 'poli',
     abilityId: 'climb',
+    weaponId: 'claws',
     name: 'Poli',
     species: 'gato',
     description: 'Gata de personalidad agria',

@@ -15,13 +15,13 @@ export const TRAINING_DECOR = Object.freeze([
   { prop: 'flowers_pink', x: 16.5, y: 29 },
   { prop: 'fence_a', x: 23, y: 29 },
   { prop: 'bush_white', x: 24.6, y: 29 },
-  // Tras el pozo de Alma
+  // Tras el pozo del Impulso
   { prop: 'flowers_yellow', x: 39, y: 29 },
   { prop: 'crate', x: 43, y: 29 },
   { prop: 'lantern_pillar', x: 55.5, y: 29 },
   { prop: 'bush_green', x: 62, y: 29 },
   { prop: 'fence_b', x: 64.3, y: 29 },
-  // Taller de Lilo y plaza de Paloma
+  // Taller de Alma y plaza de Paloma
   { prop: 'apple_crate', x: 92, y: 29 },
   { prop: 'barrel_flowers', x: 95, y: 29 },
   { prop: 'hay', x: 104.5, y: 29 },

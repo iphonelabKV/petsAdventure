@@ -35,6 +35,9 @@ export default class VictoryScene extends Phaser.Scene {
     panel(this, 164, 168, 288, 172, 'parchment');
     this.add.text(30, 90, 'Misiones', TEXT_STYLES.parchmentTitle);
     let y = 110;
+    // Muchas misiones (1-3 tiene 11): letra y separación más compactas para que entren en el panel.
+    const compact = result.missions.length > 8;
+    const lineGap = compact ? 0 : 3;
     ['main', 'secondary'].forEach((kind) => {
       result.missions.filter((m) => m.kind === kind).forEach((m) => {
         const mark = m.complete ? '✔' : m.failed ? '✘' : '·';
@@ -42,11 +45,11 @@ export default class VictoryScene extends Phaser.Scene {
         const count = m.count > 1 ? ` (${m.current}/${m.count})` : '';
         const isNew = report.newSecondary.includes(m.id) ? '  ¡nueva!' : '';
         const t = this.add.text(32, y, `${mark} ${m.text}${count}${isNew}`, {
-          ...TEXT_STYLES.parchment, color, wordWrap: { width: 262 },
+          ...TEXT_STYLES.parchment, color, wordWrap: { width: 262 }, ...(compact ? { fontSize: '9px' } : {}),
         });
-        y += t.height + 3;
+        y += t.height + lineGap;
       });
-      y += 4;
+      y += compact ? 2 : 4;
     });
 
     // Derecha: botín y experiencia.

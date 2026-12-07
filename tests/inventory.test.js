@@ -61,9 +61,9 @@ describe('RewardSystem', () => {
   });
 });
 
-describe('Guardado v2', () => {
-  it('la versión actual es 2 e incluye inventario', () => {
-    expect(SAVE_VERSION).toBe(2);
+describe('Guardado v2+', () => {
+  it('la versión actual incluye inventario', () => {
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(2);
     expect(fresh().data.inventory).toEqual({});
   });
 
@@ -71,7 +71,7 @@ describe('Guardado v2', () => {
     const v1 = { version: 1, coins: 40, pets: { alma: { xp: 120 } }, levels: { 'world1-level1': { completed: true } }, selectedCharacterId: 'zulu' };
     const storage = createMemoryStorage({ [SAVE_KEY]: JSON.stringify(v1) });
     const save = new SaveSystem(storage);
-    expect(save.data.version).toBe(2);
+    expect(save.data.version).toBe(SAVE_VERSION);
     expect(save.data.coins).toBe(40);
     expect(save.data.pets.alma.xp).toBe(120);
     expect(save.data.levels['world1-level1'].completed).toBe(true);
@@ -82,5 +82,23 @@ describe('Guardado v2', () => {
   it('limpia cantidades inválidas del inventario', () => {
     const out = migrate({ version: 2, inventory: { treat: 2, storyPage: -1, greatPawShard: 'x' } });
     expect(out.inventory).toEqual({ treat: 2 });
+  });
+});
+
+describe('Guardado v3', () => {
+  it('migra una partida v2 agregando escenas vistas y mundos completos', () => {
+    const v2 = { version: 2, coins: 7, inventory: { treat: 1 }, levels: { 'world1-level2': { completed: true } } };
+    const out = migrate(v2);
+    expect(out.version).toBe(3);
+    expect(out.cutscenesSeen).toEqual([]);
+    expect(out.worldsCompleted).toEqual([]);
+    expect(out.inventory).toEqual({ treat: 1 });
+    expect(out.levels['world1-level2'].completed).toBe(true);
+  });
+
+  it('limpia ids inválidos o repetidos', () => {
+    const out = migrate({ version: 3, cutscenesSeen: ['a', 'a', 3, null], worldsCompleted: 'x' });
+    expect(out.cutscenesSeen).toEqual(['a']);
+    expect(out.worldsCompleted).toEqual([]);
   });
 });

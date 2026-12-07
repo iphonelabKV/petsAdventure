@@ -9,6 +9,7 @@ import HealthSystem from '../systems/HealthSystem.js';
 import TeamSystem from '../systems/TeamSystem.js';
 import CheckpointSystem from '../systems/CheckpointSystem.js';
 import AbilityController from '../systems/AbilityController.js';
+import WeaponController from '../systems/WeaponController.js';
 import LevelSession from '../systems/LevelSession.js';
 import ProgressionSystem from '../systems/ProgressionSystem.js';
 import { getSave } from '../systems/SaveSystem.js';
@@ -68,7 +69,7 @@ export default class GameScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor(this.levelData.backgroundColor);
     const level = new LevelBuilder(this).build(this.levelData, LEVEL_DECOR[this.levelData.id]);
     this.level = level;
-    this.background = new ParallaxBackground(this, level, this.levelData.artTheme);
+    this.background = new ParallaxBackground(this, level, this.levelData.artTheme, this.levelData.backdrops);
     this.physics.world.setBounds(0, 0, level.worldWidth, level.worldHeight);
     // Sin colisión inferior: se puede caer a los pozos.
     this.physics.world.setBoundsCollision(true, true, true, false);
@@ -94,8 +95,10 @@ export default class GameScene extends Phaser.Scene {
     this.session = new LevelSession(this, {
       level, levelData: this.levelData, runState: this.runSnapshot, health: this.health,
       onPlayerHit: (source) => this.#onEnemyHit(source),
+      onArenaIntro: (done) => this.#playStoryBeat(this.session?.entry?.cutscenes?.beforeBoss, done),
     });
     this.session.bindPet(this.pet);
+    this.weapons = new WeaponController({ scene: this, pet: this.pet, level, enemies: this.session.enemies });
 
     this.#setupCollisions();
     this.#setupCamera();
@@ -109,7 +112,10 @@ export default class GameScene extends Phaser.Scene {
   update(time, delta) {
     const input = this.inputSystem.update();
     this.#handleSwitchInput(input);
-    if (!this.isLevelComplete) this.abilities.update(delta, input);
+    if (!this.isLevelComplete) {
+      this.abilities.update(delta, input);
+      this.weapons.update(input);
+    }
     this.pet.update(time, delta, input);
     if (!this.isLevelComplete && !this.isRestarting) this.session.update(delta, input);
     this.#updateCameraLookahead(delta);
@@ -128,6 +134,11 @@ export default class GameScene extends Phaser.Scene {
       health: { current: this.health.current, max: this.health.max },
       session: this.session.view(),
     };
+  }
+
+  /** Estado del arma de la mascota activa (HUD, sólo lectura). */
+  getWeaponStatus() {
+    return this.weapons?.status() ?? null;
   }
 
   /** Estado de la habilidad activa (el HUD lo lee cada frame; sólo lectura). */
@@ -162,8 +173,36 @@ export default class GameScene extends Phaser.Scene {
     const damage = Math.max(1, source?.config?.damage ?? 1);
     if (!this.pet.takeDamage(damage)) return;
     this.abilities.interrupt();
+    this.weapons.interrupt();
     const dir = source && Number.isFinite(source.x) ? Math.sign(this.pet.x - source.x) || -this.pet.movement.facing : -this.pet.movement.facing;
     this.pet.body.setVelocity(dir * KNOCKBACK.x, -KNOCKBACK.y);
+  }
+
+  // ─── Historia ─────────────────────────────────────────────────────────
+
+  /**
+   * Escena narrativa a mitad de nivel (p. ej. antes del jefe), sólo la primera
+   * vez: pausa el juego y el HUD, la muestra encima y continúa al cerrarla.
+   */
+  #playStoryBeat(id, done) {
+    if (!id || this.progression.hasSeenCutscene(id)) {
+      done();
+      return;
+    }
+    this.pet.body.setVelocity(0, 0);
+    const onFinished = ({ id: finished }) => {
+      if (finished !== id) return;
+      EventBus.off(EVENTS.CUTSCENE_FINISHED, onFinished);
+      this.inputSystem.keyboard.resetKeys();
+      this.scene.resume();
+      this.scene.resume(SCENES.HUD);
+      done();
+    };
+    EventBus.on(EVENTS.CUTSCENE_FINISHED, onFinished);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => EventBus.off(EVENTS.CUTSCENE_FINISHED, onFinished));
+    this.scene.pause();
+    this.scene.pause(SCENES.HUD);
+    this.scene.launch(SCENES.CUTSCENE, { id, resume: true });
   }
 
   // ─── Cambio de mascota ────────────────────────────────────────────────
@@ -209,6 +248,7 @@ export default class GameScene extends Phaser.Scene {
     const character = getCharacter(activeId);
     // Primero se desconecta la habilidad saliente (usa los stats de la mascota anterior).
     this.abilities.detachCurrent();
+    this.weapons.interrupt();
     this.pet.setCharacter(character);
     this.abilities.setCharacter(character);
     this.#playSwitchEffect();
@@ -350,6 +390,7 @@ export default class GameScene extends Phaser.Scene {
   #cleanup() {
     this.session?.destroy();
     this.abilities?.destroy();
+    this.weapons?.destroy();
     this.health?.removeAllListeners();
     this.team?.removeAllListeners();
     this.scene.stop(SCENES.HUD);

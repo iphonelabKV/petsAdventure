@@ -73,6 +73,33 @@ export default class ProgressionSystem {
     return Object.values(this.data.levels).reduce((n, r) => n + (r.collected?.[kind]?.length ?? 0), 0);
   }
 
+  // ─── Historia ─────────────────────────────────────────────────────────
+
+  hasSeenCutscene(id) {
+    return this.data.cutscenesSeen.includes(id);
+  }
+
+  /** Marca una escena como vista (omitirla también cuenta). Idempotente. */
+  markCutsceneSeen(id) {
+    if (this.hasSeenCutscene(id)) return false;
+    this.data.cutscenesSeen.push(id);
+    this.store.save();
+    return true;
+  }
+
+  /**
+   * Escena "al terminar" de un nivel completado que todavía no se vio
+   * (p. ej. partidas anteriores a la escena). La primera en orden de juego.
+   */
+  pendingCutscene() {
+    const level = LEVEL_SEQUENCE.find((l) => l.cutscenes?.after && this.isCompleted(l.id) && !this.hasSeenCutscene(l.cutscenes.after));
+    return level?.cutscenes.after ?? null;
+  }
+
+  isWorldCompleted(worldId) {
+    return this.data.worldsCompleted.includes(worldId);
+  }
+
   // ─── Partida en curso (checkpoints) ───────────────────────────────────
 
   saveRun(run) {
@@ -160,7 +187,14 @@ export default class ProgressionSystem {
     const coins = paid.coins;
     if (this.data.run?.levelId === result.levelId) this.data.run = null;
     const newlyUnlocked = LEVEL_SEQUENCE.filter((l) => this.isUnlocked(l.id) && !unlockedBefore.has(l.id)).map((l) => l.id);
+    // Mundo completo: se registra una sola vez (el siguiente se desbloquea por requisitos).
+    const world = WORLDS.find((w) => w.id === entry.worldId);
+    let worldCompleted = null;
+    if (world && world.levels.every((l) => this.isCompleted(l.id)) && !this.isWorldCompleted(world.id)) {
+      this.data.worldsCompleted.push(world.id);
+      worldCompleted = world.id;
+    }
     const saved = this.store.save();
-    return { firstClear, coins, pickedCoins, items: paid.items, newSecondary, xpByPet, newlyUnlocked, saved };
+    return { firstClear, coins, pickedCoins, items: paid.items, newSecondary, xpByPet, newlyUnlocked, worldCompleted, saved };
   }
 }

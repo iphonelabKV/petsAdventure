@@ -1,0 +1,446 @@
+{
+  "generatedBy": "scripts/art/prepare-level3.mjs",
+  "zoom": 3,
+  "tilePx": 48,
+  "sources": {
+    "PATARIA_LEVEL_03/originals/enemies.png": "aea99a0080eeef0737bf7085d1cf780e9db3f6a306ef0e25ceebfdf5392445f4",
+    "PATARIA_LEVEL_03/sections/weapons_strip.png": "97d5b8bd58601b19c331467ba671204f59cd55cc53e54e169f5bd16ac13b1358",
+    "PATARIA_LEVEL_03/sections/effects_strip.png": "d0f710c4e8c7512cf4f1340208d3c52cd227ee73ee03a05786a6e96f2e3a7256",
+    "PATARIA_LEVEL_03/sections/mechanisms_strip.png": "fb2d727b8d5b04609a07509adb24f9a3834e9de2837ca01c8dda32d749ebbc52",
+    "public/assets/world1/level2/objects.png": "c45b3dd359e81e5167c9e944b2bd02be97fa1de9ed85b8e35c7a6817f0c813b7",
+    "PATARIA_LEVEL_03/sections/terrain_strip.png": "8ae507a7f95784f2dd7bd65cc8837506b91aa529b566a785e78db5728cb13b1d",
+    "PATARIA_LEVEL_03/cutscenes/01_gardens_to_mill.png": "68c9ef861c41d94b20cc4a58f8577b5d7e6a131cf3e7b2b0dc628e7fa495ed34",
+    "PATARIA_LEVEL_03/cutscenes/02_mill_entrance.png": "c4fb7dc586593e6b217a7e820c36508ae4eb7b5ff0d54f0be6fe2ac7e59f048f",
+    "PATARIA_LEVEL_03/cutscenes/03_victory.png": "290eecb1b9cce4435fc4b4f6d15ddd93c0e70ad8321911c57104cfc161e5c7a9",
+    "PATARIA_LEVEL_03/concepts/fields.png": "c9182004a2dc748941da87b3895b00c3f3e8e0196f2170a22a510836654836a6",
+    "PATARIA_LEVEL_03/concepts/mill_interior.png": "d9404f14adc25279ee1567e42e54491805b8edf5b2c0cd0595ffebea60a7c48c",
+    "PATARIA_LEVEL_03/concepts/catacombs_tower.png": "40fb304b6c147d0e8a3bffd7a9dff897a13638c1cef5dc21a54378e12676837d"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world1/level3/enemies.png",
+      "json": "assets/world1/level3/enemies.json",
+      "size": {
+        "w": 2002,
+        "h": 127
+      },
+      "frames": 48
+    },
+    "objects": {
+      "image": "assets/world1/level3/objects.png",
+      "json": "assets/world1/level3/objects.json",
+      "size": {
+        "w": 1301,
+        "h": 100
+      },
+      "frames": 26
+    }
+  },
+  "images": {
+    "terrain_purple_brick": {
+      "path": "assets/world1/level3/terrain_purple_brick.png",
+      "size": [
+        146,
+        48
+      ]
+    },
+    "terrain_gear_plate": {
+      "path": "assets/world1/level3/terrain_gear_plate.png",
+      "size": [
+        136,
+        48
+      ]
+    },
+    "cutscene_01_gardens_to_mill": {
+      "path": "assets/world1/level3/cutscene_01_gardens_to_mill.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_02_mill_entrance": {
+      "path": "assets/world1/level3/cutscene_02_mill_entrance.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_03_victory": {
+      "path": "assets/world1/level3/cutscene_03_victory.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "bg_mill_fields": {
+      "path": "assets/world1/level3/bg_mill_fields.webp",
+      "size": [
+        2675,
+        752
+      ],
+      "upscale": 1.6
+    },
+    "bg_mill_interior": {
+      "path": "assets/world1/level3/bg_mill_interior.webp",
+      "size": [
+        2006,
+        360
+      ],
+      "upscale": 1.2
+    },
+    "bg_catacombs": {
+      "path": "assets/world1/level3/bg_catacombs.webp",
+      "size": [
+        1216,
+        480
+      ],
+      "upscale": 1.6
+    }
+  },
+  "enemies": {
+    "armoredSlime": {
+      "cell": {
+        "w": 69,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5072,
+        "y": 0.9615
+      },
+      "scale": 0.3817,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "telegraph",
+        "jump",
+        "land",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "veteranCrow": {
+      "cell": {
+        "w": 65,
+        "h": 55
+      },
+      "pivot": {
+        "x": 0.5077,
+        "y": 0.9636
+      },
+      "scale": 0.3401,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "walk",
+        "fly",
+        "dive",
+        "recover",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "armoredMole": {
+      "cell": {
+        "w": 62,
+        "h": 56
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9643
+      },
+      "scale": 0.3546,
+      "frames": [
+        "peek",
+        "idle",
+        "telegraph",
+        "hidden",
+        "emerge",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "strawPuppet": {
+      "cell": {
+        "w": 70,
+        "h": 65
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9692
+      },
+      "scale": 0.4,
+      "frames": [
+        "idle",
+        "walk_0",
+        "walk_1",
+        "attack",
+        "attack_1",
+        "telegraph",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "livingGear": {
+      "cell": {
+        "w": 66,
+        "h": 56
+      },
+      "pivot": {
+        "x": 0.5152,
+        "y": 0.9643
+      },
+      "scale": 0.3537,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "spin_0",
+        "spin_1",
+        "recover",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "millSpirit": {
+      "cell": {
+        "w": 78,
+        "h": 59
+      },
+      "pivot": {
+        "x": 0.5769,
+        "y": 0.9661
+      },
+      "scale": 0.3902,
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "telegraph",
+        "attack",
+        "idle_3",
+        "hurt",
+        "defeat"
+      ]
+    }
+  },
+  "objects": {
+    "weapon_hammer": {
+      "group": "weapons",
+      "size": [
+        50,
+        48
+      ]
+    },
+    "weapon_daggers": {
+      "group": "weapons",
+      "size": [
+        52,
+        48
+      ]
+    },
+    "weapon_crossbow": {
+      "group": "weapons",
+      "size": [
+        52,
+        48
+      ]
+    },
+    "weapon_shield": {
+      "group": "weapons",
+      "size": [
+        46,
+        48
+      ]
+    },
+    "weapon_sword": {
+      "group": "weapons",
+      "size": [
+        41,
+        48
+      ]
+    },
+    "weapon_orbs": {
+      "group": "weapons",
+      "size": [
+        50,
+        48
+      ]
+    },
+    "weapon_claws": {
+      "group": "weapons",
+      "size": [
+        53,
+        48
+      ]
+    },
+    "fx_slash": {
+      "group": "effects",
+      "size": [
+        64,
+        48
+      ]
+    },
+    "fx_burst": {
+      "group": "effects",
+      "size": [
+        56,
+        48
+      ]
+    },
+    "fx_magic": {
+      "group": "effects",
+      "size": [
+        69,
+        48
+      ]
+    },
+    "fx_spark": {
+      "group": "effects",
+      "size": [
+        77,
+        48
+      ]
+    },
+    "fx_wind": {
+      "group": "effects",
+      "size": [
+        65,
+        42
+      ]
+    },
+    "fx_leaf_0": {
+      "group": "effects",
+      "size": [
+        20,
+        18
+      ]
+    },
+    "fx_leaf_1": {
+      "group": "effects",
+      "size": [
+        16,
+        18
+      ]
+    },
+    "fx_leaf_2": {
+      "group": "effects",
+      "size": [
+        17,
+        18
+      ]
+    },
+    "fx_leaf_3": {
+      "group": "effects",
+      "size": [
+        15,
+        18
+      ]
+    },
+    "fx_dust": {
+      "group": "effects",
+      "size": [
+        63,
+        42
+      ]
+    },
+    "lever": {
+      "group": "mechanisms",
+      "size": [
+        38,
+        42
+      ]
+    },
+    "gear_bronze": {
+      "group": "mechanisms",
+      "size": [
+        40,
+        40
+      ]
+    },
+    "chest": {
+      "group": "mechanisms",
+      "size": [
+        52,
+        40
+      ]
+    },
+    "key": {
+      "group": "mechanisms",
+      "size": [
+        25,
+        36
+      ]
+    },
+    "gear_silver": {
+      "group": "mechanisms",
+      "size": [
+        41,
+        40
+      ]
+    },
+    "door": {
+      "group": "mechanisms",
+      "size": [
+        108,
+        96
+      ]
+    },
+    "fan": {
+      "group": "mechanisms",
+      "size": [
+        42,
+        72
+      ]
+    },
+    "hanging_platform": {
+      "group": "mechanisms",
+      "size": [
+        71,
+        72
+      ]
+    },
+    "emerald": {
+      "group": "collectibles",
+      "size": [
+        24,
+        36
+      ],
+      "derivedFrom": "level2/objects.png#gem (hue +225°)"
+    }
+  },
+  "upscaled": [
+    {
+      "name": "chest",
+      "factor": 1.053
+    },
+    {
+      "name": "door",
+      "factor": 1.215
+    },
+    {
+      "name": "terrain_purple_brick",
+      "factor": 1.143
+    },
+    {
+      "name": "terrain_gear_plate",
+      "factor": 1.5
+    },
+    {
+      "name": "bg_mill_fields",
+      "factor": 1.6
+    },
+    {
+      "name": "bg_mill_interior",
+      "factor": 1.2
+    },
+    {
+      "name": "bg_catacombs",
+      "factor": 1.6
+    }
+  ],
+  "notes": [
+    "Ilustraciones 1672×941: en 1920×1080 se muestran a ×1,15 (cubren la pantalla; leve suavizado)."
+  ]
+}

@@ -27,7 +27,7 @@ export default class ProjectileFactory {
 
   spawn(kind, x, y, vx, vy) {
     const def = PROJECTILES[kind] ?? PROJECTILES.clod;
-    const atlas = ATLASES.L2_OBJECTS.key;
+    const atlas = def.atlas ?? ATLASES.L2_OBJECTS.key;
     const useArt = Boolean(def.art && this.scene.textures.get(atlas)?.has(def.art));
     const p = this.group.get(x, y);
     if (!p) return null; // pool lleno: se pierde este disparo (no debería pasar)
@@ -46,7 +46,7 @@ export default class ProjectileFactory {
       p.setScale(1);
       p.body.setCircle(def.size / 2);
     }
-    p.setData({ spin: useArt, burst: useArt ? 'seed_burst' : null, expires: this.scene.time.now + def.lifeMs });
+    p.setData({ spin: useArt, burst: useArt && !def.atlas ? 'seed_burst' : null, expires: this.scene.time.now + def.lifeMs });
     p.setVelocity(vx, vy);
     if (!def.gravity && !useArt) this.scene.tweens.add({ targets: p, angle: 360, duration: 900, repeat: -1 });
     return p;

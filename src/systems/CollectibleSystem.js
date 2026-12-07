@@ -12,6 +12,9 @@ import { burst } from '../factories/EffectFactory.js';
  * Al tocarlos avisa por `onCollected({ id, kind })`. Los ya tomados en el
  * intento (LevelRunState) no reaparecen tras un reinicio; los cofres abiertos
  * quedan abiertos. Un corazón con la vida llena se deja en su lugar.
+ *
+ * `appearsOn: 'boss'`: el objeto (p. ej. la Esmeralda) está oculto hasta que
+ * se vence al jefe (`revealBossLoot()`, lo llama LevelSession).
  */
 export default class CollectibleSystem {
   constructor(scene, { levelData, runState, health, callbacks = {} }) {
@@ -73,6 +76,12 @@ export default class CollectibleSystem {
       zone.setData('item', item);
       item.zone = zone;
     }
+    if (def.appearsOn && !taken) {
+      item.hidden = true;
+      sprite.setVisible(false);
+      sprite.getData?.('glow')?.setVisible(false);
+      item.zone.body.enable = false;
+    }
     return item;
   }
 
@@ -128,8 +137,20 @@ export default class CollectibleSystem {
     sprite.setData('glow', glow);
   }
 
+  /** Muestra los objetos que aparecen al vencer al jefe. */
+  revealBossLoot() {
+    this.items.filter((i) => i.hidden && i.def.appearsOn === 'boss').forEach((item) => {
+      item.hidden = false;
+      item.sprite.setVisible(true).setAlpha(0);
+      item.sprite.getData?.('glow')?.setVisible(true);
+      this.scene.tweens.add({ targets: item.sprite, alpha: 1, duration: 600 });
+      burst(this.scene, item.sprite.x, item.sprite.y, item.art.color ?? 0xffffff, 20);
+      item.zone.body.enable = true;
+    });
+  }
+
   #touch(item) {
-    if (!item || item.taken) return;
+    if (!item || item.taken || item.hidden) return;
     const { kind, id } = item.def;
     if (kind === 'heart') {
       if (this.health.current >= this.health.max) return;

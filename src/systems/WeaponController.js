@@ -1,0 +1,315 @@
+import Phaser from 'phaser';
+import { DEPTH, EVENTS } from '../core/constants.js';
+import EventBus from '../core/EventBus.js';
+import { WEAPONS, WEAPON_HIT_GRACE_MS, getWeapon } from '../data/weapons.js';
+import { ATLASES } from '../data/art/artAssets.js';
+import WeaponSystem from './WeaponSystem.js';
+import { SOLID_KIND } from './LevelBuilder.js';
+import { breakBlock } from './LevelMechanics.js';
+import { burst } from '../factories/EffectFactory.js';
+
+/** Alto en pantalla del arma que se dibuja junto a la mascota (px lógicos). */
+const WEAPON_HEIGHT = 13;
+/** Alto del efecto de corte/impacto. */
+const FX_HEIGHT = 18;
+
+/**
+ * Ataques con arma de la mascota activa (tecla J). Conecta WeaponSystem
+ * (reglas puras) con la escena:
+ *  - melee: hitbox (rectángulo) delante de la mascota durante la fase activa;
+ *    daña enemigos vulnerables una vez por golpe y, con el martillo, rompe
+ *    paredes agrietadas.
+ *  - projectile / boomerang: proyectiles del jugador en un grupo con pool
+ *    (Phaser `group.get`), con tiempo de vida (TTL); chocan con sólidos.
+ *  - Arte: icono del arma (atlas del nivel 3) que se balancea, y efecto
+ *    (fx_slash / fx_burst / fx_magic). Sin arte: formas dibujadas.
+ *
+ * No conoce teclas: recibe `input.attackPressed` de InputSystem.
+ */
+export default class WeaponController {
+  constructor({ scene, pet, level, enemies }) {
+    this.scene = scene;
+    this.pet = pet;
+    this.level = level;
+    this.enemies = enemies;
+    this.system = new WeaponSystem(WEAPONS);
+    this.swing = null;
+    this.hasArt = scene.textures.exists(ATLASES.L3_OBJECTS.key);
+    this.#ensureTextures();
+
+    this.shots = scene.physics.add.group({ allowGravity: false, maxSize: 24 });
+    scene.physics.add.collider(this.shots, level.solids, (shot) => this.#onShotWall(shot), (shot, block) => shot.active && block.body.enable);
+    if (enemies) {
+      scene.physics.add.overlap(this.shots, enemies.group, (shot, enemy) => this.#onShotHit(shot, enemy));
+    }
+
+    this.icon = scene.add.image(0, 0, this.hasArt ? ATLASES.L3_OBJECTS.key : 'weapon-fallback')
+      .setDepth(DEPTH.PLAYER + 1).setVisible(false);
+  }
+
+  get weapon() {
+    return getWeapon(this.pet.character.weaponId);
+  }
+
+  update(input, now = this.scene.time.now) {
+    const character = this.pet.character;
+    if (input.attackPressed && character.weaponId) this.#start(now);
+    if (this.swing) this.#updateSwing(now);
+    this.#updateShots(now);
+  }
+
+  /** Estado del arma para el HUD. */
+  status(now = this.scene.time.now) {
+    const id = this.pet.character.weaponId;
+    if (!id) return null;
+    return { weapon: getWeapon(id), ...this.system.status(this.pet.character.id, id, now) };
+  }
+
+  /** Cambio de mascota o daño: se corta el golpe en curso. */
+  interrupt() {
+    this.system.cancel();
+    this.swing = null;
+    this.icon.setVisible(false);
+  }
+
+  destroy() {
+    this.interrupt();
+    this.system.removeAllListeners();
+  }
+
+  // ─── Golpe ────────────────────────────────────────────────────────────
+
+  #start(now) {
+    const weapon = this.weapon;
+    const swing = this.system.attack(this.pet.character.id, weapon.id, now);
+    if (!swing) return;
+    this.swing = swing;
+    this.facing = this.pet.movement.facing;
+    this.pet.animator.playPose('ability', weapon.windupMs + Math.max(weapon.activeMs, 80));
+    EventBus.emit(EVENTS.WEAPON_USED, { characterId: this.pet.character.id, weaponId: weapon.id });
+    this.#showIcon(weapon);
+  }
+
+  #updateSwing(now) {
+    const swing = this.swing;
+    const weapon = swing.weapon;
+    const phase = swing.phase(now);
+    this.#placeIcon(weapon, phase, now);
+    if (phase === 'active') {
+      if (weapon.kind === 'melee') {
+        if (!swing.fxShown) {
+          swing.fxShown = true;
+          this.#slashFx(weapon);
+        }
+        this.#meleeHits(swing);
+      } else if (!swing.released) {
+        swing.released = true;
+        this.#fire(weapon);
+      }
+    }
+    if (phase === 'done') {
+      this.swing = null;
+      this.icon.setVisible(false);
+    }
+  }
+
+  /** Rectángulo de la hitbox en coordenadas de mundo. */
+  hitboxRect(weapon = this.weapon, facing = this.facing ?? this.pet.movement.facing) {
+    const { width, height, offsetX, offsetY } = weapon.hitbox;
+    const cx = this.pet.x + facing * offsetX;
+    const cy = this.pet.y + offsetY;
+    return new Phaser.Geom.Rectangle(cx - width / 2, cy - height / 2, width, height);
+  }
+
+  #meleeHits(swing) {
+    const weapon = swing.weapon;
+    const rect = this.hitboxRect(weapon);
+    (this.enemies?.enemies ?? []).forEach((enemy) => {
+      if (!enemy.alive || !enemy.body?.enable) return;
+      const b = enemy.body;
+      if (!Phaser.Geom.Intersects.RectangleToRectangle(rect, new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height))) return;
+      if (!swing.tryHit(enemy.enemyId ?? enemy)) return;
+      this.#damage(enemy, weapon, this.pet.x);
+    });
+    if (weapon.breaksWalls) {
+      this.level.solids.getChildren().forEach((block) => {
+        if (!block.body?.enable || block.getData('kind') !== SOLID_KIND.BREAKABLE) return;
+        if (!Phaser.Geom.Intersects.RectangleToRectangle(rect, block.getBounds())) return;
+        if (swing.tryHit(block)) breakBlock(this.scene, block);
+      });
+    }
+  }
+
+  /** Aplica el daño; un enemigo blindado puede rechazarlo (devuelve false). */
+  #damage(enemy, weapon, fromX) {
+    const landed = enemy.hit(weapon.damage, { grace: WEAPON_HIT_GRACE_MS, fromX, source: 'weapon' });
+    if (landed) {
+      burst(this.scene, enemy.x, enemy.y - 8, weapon.color, 6);
+      if (enemy.alive && !enemy.isBoss && enemy.body?.enable && weapon.knockback) {
+        const dir = Math.sign(enemy.x - fromX) || this.facing || 1;
+        enemy.body.setVelocityX(dir * weapon.knockback);
+      }
+    } else {
+      // Rebote metálico: sin daño (blindaje, defensa o fuera de ventana).
+      burst(this.scene, enemy.x, enemy.y - 8, 0xb8b8c8, 3);
+    }
+    return landed;
+  }
+
+  // ─── Proyectiles ──────────────────────────────────────────────────────
+
+  #fire(weapon) {
+    const def = weapon.projectile;
+    const dir = this.facing || 1;
+    const x = this.pet.x + dir * 8;
+    const y = this.pet.y - 9;
+    const shot = this.shots.get(x, y);
+    if (!shot) return null;
+    this.scene.tweens.killTweensOf(shot);
+    shot.enableBody(true, x, y, true, true);
+    const useArt = this.hasArt && weapon.kind === 'boomerang';
+    if (useArt) {
+      shot.setTexture(ATLASES.L3_OBJECTS.key, weapon.art);
+      shot.setScale(def.size / shot.frame.height * 1.4);
+    } else {
+      shot.setTexture(`weapon-shot-${def.id}`).setScale(1);
+    }
+    shot.setDepth(DEPTH.PLAYER + 1).setAlpha(1).setFlipX(dir < 0).setAngle(0);
+    shot.body.setAllowGravity(false);
+    shot.body.setSize(def.size / shot.scaleX, def.size / shot.scaleY, true);
+    shot.setVelocity(dir * def.speed, 0);
+    shot.setData({
+      weapon, spawnedAt: this.scene.time.now, expires: this.scene.time.now + def.lifeMs,
+      baseY: y, dir, returning: false, hits: new Set(),
+    });
+    if (weapon.kind === 'boomerang') this.scene.tweens.add({ targets: shot, angle: dir * 360, duration: 320, repeat: -1 });
+    return shot;
+  }
+
+  #updateShots(now) {
+    this.shots.getChildren().forEach((shot) => {
+      if (!shot.active) return;
+      const { weapon, expires, spawnedAt, baseY, dir } = shot.data.values;
+      const def = weapon.projectile;
+      if (now > expires) {
+        this.#popShot(shot);
+        return;
+      }
+      if (def.wave) shot.y = baseY + Math.sin((now - spawnedAt) / 90) * def.wave * 0.3;
+      if (weapon.kind === 'boomerang' && now - spawnedAt > def.returnAfterMs) {
+        // Vuelve hacia la mascota; al alcanzarla se recoge.
+        shot.setData('returning', true);
+        const angle = Phaser.Math.Angle.Between(shot.x, shot.y, this.pet.x, this.pet.y - 9);
+        shot.setVelocity(Math.cos(angle) * def.speed, Math.sin(angle) * def.speed);
+        if (Phaser.Math.Distance.Between(shot.x, shot.y, this.pet.x, this.pet.y - 9) < 10) this.#popShot(shot, false);
+      } else if (!def.wave) {
+        shot.setVelocityY(0);
+        shot.setVelocityX(dir * def.speed);
+      }
+    });
+  }
+
+  #onShotHit(shot, enemy) {
+    if (!shot.active || !enemy.alive) return;
+    const { weapon, hits } = shot.data.values;
+    const key = enemy.enemyId ?? enemy;
+    if (hits.has(key)) return;
+    hits.add(key);
+    this.#damage(enemy, weapon, shot.x - Math.sign(shot.body.velocity.x || 1) * 10);
+    if (!weapon.projectile.pierce) this.#popShot(shot);
+  }
+
+  #onShotWall(shot) {
+    const { weapon } = shot.data.values;
+    // El escudo rebota y vuelve en vez de romperse.
+    if (weapon.kind === 'boomerang') {
+      shot.setData('spawnedAt', this.scene.time.now - weapon.projectile.returnAfterMs);
+      return;
+    }
+    this.#popShot(shot);
+  }
+
+  #popShot(shot, withFx = true) {
+    if (!shot.active) return;
+    if (withFx) burst(this.scene, shot.x, shot.y, shot.data.values.weapon.color, 4);
+    this.scene.tweens.killTweensOf(shot);
+    shot.disableBody(true, true);
+  }
+
+  /** Proyectiles del jugador activos (depuración / pruebas en navegador). */
+  get activeShots() {
+    return this.shots.getChildren().filter((s) => s.active);
+  }
+
+  // ─── Visual ───────────────────────────────────────────────────────────
+
+  #showIcon(weapon) {
+    if (this.hasArt && this.scene.textures.get(ATLASES.L3_OBJECTS.key).has(weapon.art)) {
+      this.icon.setTexture(ATLASES.L3_OBJECTS.key, weapon.art);
+      this.icon.setScale(WEAPON_HEIGHT / this.icon.frame.height);
+    } else {
+      this.icon.setTexture('weapon-fallback').setScale(1).setTint(weapon.color);
+    }
+    this.icon.setVisible(true).setAlpha(1).setFlipX(this.facing < 0);
+  }
+
+  /** Balanceo: atrás en la preparación, barrido en la fase activa, quieto al recuperar. */
+  #placeIcon(weapon, phase, now) {
+    const dir = this.facing || 1;
+    const swing = this.swing;
+    let angle = 0;
+    if (weapon.kind === 'melee') {
+      const t = phase === 'windup'
+        ? (now - swing.startedAt) / Math.max(1, weapon.windupMs)
+        : phase === 'active' ? (now - swing.activeFrom) / Math.max(1, weapon.activeMs) : 1;
+      angle = phase === 'windup' ? -60 * t : -60 + 150 * Math.min(1, phase === 'active' ? t : 1);
+    } else {
+      angle = phase === 'windup' ? -10 : 0;
+    }
+    this.icon.setPosition(this.pet.x + dir * 9, this.pet.y - 9);
+    this.icon.setAngle(dir * angle);
+    this.icon.setAlpha(phase === 'recover' ? 0.6 : 1);
+  }
+
+  #slashFx(weapon) {
+    const rect = this.hitboxRect(weapon);
+    const dir = this.facing || 1;
+    let fx;
+    if (this.hasArt && this.scene.textures.get(ATLASES.L3_OBJECTS.key).has(weapon.fx)) {
+      fx = this.scene.add.image(rect.centerX, rect.centerY, ATLASES.L3_OBJECTS.key, weapon.fx);
+      fx.setScale((FX_HEIGHT / fx.frame.height) * (weapon.hitbox.height / 20));
+    } else {
+      fx = this.scene.add.image(rect.centerX, rect.centerY, 'weapon-slash-fallback').setTint(weapon.color);
+    }
+    fx.setDepth(DEPTH.PLAYER + 2).setFlipX(dir < 0).setAlpha(0.95);
+    this.scene.tweens.add({
+      targets: fx, alpha: 0, scale: fx.scale * 1.15, duration: Math.max(140, weapon.activeMs + 60),
+      onComplete: () => fx.destroy(),
+    });
+  }
+
+  /** Texturas de respaldo (sin atlas) y de proyectiles. */
+  #ensureTextures() {
+    const make = (key, w, h, draw) => {
+      if (this.scene.textures.exists(key)) return;
+      const g = this.scene.make.graphics({ x: 0, y: 0 }, false);
+      draw(g);
+      g.generateTexture(key, w, h);
+      g.destroy();
+      this.scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    };
+    make('weapon-fallback', 4, 14, (g) => g.fillStyle(0xffffff).fillRect(1, 0, 2, 14).fillRect(0, 10, 4, 2));
+    make('weapon-slash-fallback', 20, 20, (g) => g.lineStyle(2, 0xffffff).beginPath().arc(4, 10, 12, -1.2, 1.2).strokePath());
+    Object.values(WEAPONS).forEach((w) => {
+      const def = w.projectile;
+      if (!def) return;
+      const key = `weapon-shot-${def.id}`;
+      if (def.length) {
+        make(key, def.length, 3, (g) => g.fillStyle(0x3a2a18).fillRect(0, 0, def.length, 3).fillStyle(def.color).fillRect(0, 1, def.length - 2, 1).fillStyle(0xffffff).fillRect(def.length - 3, 0, 3, 3));
+      } else {
+        const s = def.size;
+        make(key, s, s, (g) => g.fillStyle(0x1a1020).fillCircle(s / 2, s / 2, s / 2).fillStyle(def.color).fillCircle(s / 2, s / 2, s / 2 - 1).fillStyle(0xffffff, 0.7).fillCircle(s / 2 - 1, s / 2 - 1, 1));
+      }
+    });
+  }
+}

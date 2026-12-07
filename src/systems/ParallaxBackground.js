@@ -30,13 +30,29 @@ const FALLBACK_LAYERS = [
  * Sin arte: tres capas procedurales repetidas (comportamiento anterior).
  */
 export default class ParallaxBackground {
-  constructor(scene, { worldWidth, worldHeight } = {}, themeId = null) {
+  constructor(scene, { worldWidth, worldHeight } = {}, themeId = null, backdrops = []) {
     this.camera = scene.cameras.main;
     this.layers = [];
     if (hasArt(scene, IMAGES.BG_LEVEL.key)) this.#createPainted(scene, worldWidth, worldHeight);
     else this.#createFallback(scene);
     const mid = LEVEL_THEMES[themeId]?.background?.mid;
     if (mid && hasArt(scene, mid)) this.#createBand(scene, mid, worldWidth);
+    backdrops.forEach((b) => this.#createBackdrop(scene, LEVEL_THEMES[themeId]?.backdrops?.[b.key], b));
+  }
+
+  /**
+   * Fondo de zona (interior del molino, catacumbas): ilustración fija que
+   * cubre la pantalla y aparece con un fundido mientras la cámara está entre
+   * `from` y `to` (tiles). Datos: levelData.backdrops: [{ key, from, to }].
+   */
+  #createBackdrop(scene, key, { from, to, fade = 6, tint = null }) {
+    if (!key || !hasArt(scene, key)) return;
+    const offset = scrollFactorOffset(0, 0);
+    const image = scene.add.image(offset.x + GAME_WIDTH / 2, offset.y + GAME_HEIGHT / 2, key)
+      .setScrollFactor(0).setDepth(DEPTH.BACKGROUND + 3).setAlpha(0);
+    image.setScale(Math.max(GAME_WIDTH / image.width, GAME_HEIGHT / image.height));
+    if (tint) image.setTint(tint);
+    this.layers.push({ sprite: image, static: true, zone: { from: from * 16, to: to * 16, fade: fade * 16 } });
   }
 
   /**
@@ -84,8 +100,13 @@ export default class ParallaxBackground {
 
   update() {
     const { scrollX } = this.camera;
-    this.layers.forEach(({ sprite, factor, static: isStatic }) => {
+    const midX = this.camera.midPoint.x;
+    this.layers.forEach(({ sprite, factor, static: isStatic, zone }) => {
       if (!isStatic) sprite.tilePositionX = scrollX * factor;
+      if (zone) {
+        const inside = Math.min(midX - (zone.from - zone.fade), (zone.to + zone.fade) - midX) / zone.fade;
+        sprite.setAlpha(Math.max(0, Math.min(1, inside)));
+      }
     });
   }
 }

@@ -11,9 +11,9 @@ describe('habilidades (datos)', () => {
   });
 
   it('las asignaciones respetan CLAUDE.md §4', () => {
-    expect(CHARACTERS.alma.abilityId).toBe('dash');
+    expect(CHARACTERS.alma.abilityId).toBe('charge');
     expect(CHARACTERS.zulu.abilityId).toBe('scent');
-    expect(CHARACTERS.lilo.abilityId).toBe('charge');
+    expect(CHARACTERS.lilo.abilityId).toBe('dash');
     expect(CHARACTERS.paloma.abilityId).toBe('command');
     expect(CHARACTERS.jumperWireEstanito.abilityId).toBe('doubleJump');
     expect(CHARACTERS.manchis.abilityId).toBe('purr');
@@ -41,7 +41,7 @@ describe('campo de entrenamiento', () => {
 
   it('tiene un obstáculo por habilidad', () => {
     expect(L.hiddenPlatforms.length).toBeGreaterThan(0);  // Zulu
-    expect(L.breakables.length).toBeGreaterThan(0);       // Lilo
+    expect(L.breakables.length).toBeGreaterThan(0);       // Alma
     expect(L.gates.length).toBeGreaterThan(0);            // Paloma
     expect(L.receptors.length).toBeGreaterThan(0);        // Paloma
     expect(L.climbables.length).toBeGreaterThan(0);       // Poli

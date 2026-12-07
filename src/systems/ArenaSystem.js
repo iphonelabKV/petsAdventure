@@ -8,6 +8,9 @@ import { setGateOpen } from './LevelBuilder.js';
  * a estar abierta: nunca queda encerrado sin salida.
  *
  * Datos: arena: { triggerX, gates: [gateId] }  (las rejas con startsOpen: true)
+ *
+ * `callbacks.intro(done)` (opcional): presentación antes del combate (escena
+ * narrativa). Las rejas se cierran al entrar; el jefe despierta con `done()`.
  */
 export default class ArenaSystem {
   constructor(scene, { level, levelData, boss, callbacks = {} }) {
@@ -22,8 +25,18 @@ export default class ArenaSystem {
   update(pet) {
     if (this.state !== 'waiting' || !pet) return;
     if (pet.x < this.def.triggerX * TILE_SIZE) return;
-    this.state = 'fighting';
     this.gates.forEach((gate) => setGateOpen(this.scene, gate, false));
+    if (this.callbacks.intro) {
+      this.state = 'intro';
+      this.callbacks.intro(() => this.#start());
+    } else {
+      this.#start();
+    }
+  }
+
+  #start() {
+    if (this.state === 'fighting' || this.state === 'cleared') return;
+    this.state = 'fighting';
     this.scene.cameras.main.shake(200, 0.004);
     this.boss.activate();
     this.callbacks.onStart?.(this.boss);

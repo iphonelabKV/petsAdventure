@@ -50,11 +50,12 @@ describe('Especies', () => {
     expect(leap.params.telegraphMs).toBeLessThan(ENEMY_TYPES.slime.patterns.elite.attacks[0].params.telegraphMs);
   });
 
-  it('cada estado de animación apunta a poses existentes del atlas del nivel 2', async () => {
+  it('cada estado de animación apunta a poses existentes del atlas de su paquete', async () => {
     const { readFileSync } = await import('node:fs');
-    const atlas = JSON.parse(readFileSync('public/assets/world1/level2/enemies.json', 'utf8'));
-    const frames = new Set(Object.keys(atlas.frames));
+    const atlasFrames = (dir) => new Set(Object.keys(JSON.parse(readFileSync(`public/assets/world1/${dir}/enemies.json`, 'utf8')).frames));
+    const packs = { l2: atlasFrames('level2'), l3: atlasFrames('level3') };
     Object.values(ENEMY_TYPES).forEach((type) => {
+      const frames = packs[type.pack ?? 'l2'];
       Object.entries(type.anims).forEach(([state, anim]) => {
         anim.frames.forEach((f) => expect(frames.has(`${type.id}_${f}`), `${type.id}.${state} → ${f}`).toBe(true));
       });
@@ -93,5 +94,21 @@ describe('Especies', () => {
     expect(boss.phases[1].recoverMs).toBeGreaterThanOrEqual(1000);
     // Las raíces dejan huecos para esquivar.
     boss.phases.forEach((p) => expect(p.roots.gap).toBeGreaterThanOrEqual(40));
+  });
+
+  it('nivel 3: seis especies del molino con su comportamiento propio', () => {
+    const mill = resolveDifficulty('world1', 'mill');
+    const ids = ['armoredSlime', 'veteranCrow', 'armoredMole', 'strawPuppet', 'livingGear', 'millSpirit'];
+    ids.forEach((id) => expect(ENEMY_TYPES[id]?.pack, id).toBe('l3'));
+    const r = (type) => resolveEnemy({ type }, mill);
+    expect(r('armoredSlime').armor).toBe('front');
+    expect(r('veteranCrow').attacks[0].params.chain).toBe(2);
+    expect(r('armoredMole').movement.id).toBe('burrow');
+    expect(r('strawPuppet').attacks[0].id).toBe('swipe');
+    expect(r('livingGear').attacks[0].id).toBe('roll');
+    expect(r('livingGear').stompable).toBe('recover');
+    expect(r('millSpirit').attacks[0].params.projectile).toBe('wisp');
+    // Más duros que el jardín: la armadura de la babosa aguanta un golpe más.
+    expect(r('armoredSlime').hp).toBeGreaterThan(resolveEnemy({ type: 'slime' }, resolveDifficulty('world1', 'garden')).hp);
   });
 });

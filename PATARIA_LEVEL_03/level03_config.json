@@ -1,0 +1,115 @@
+{
+  "id": "1-3",
+  "name": "El molino abandonado",
+  "difficulty": 3,
+  "nextWorld": 2,
+  "zones": [
+    "Campos dorados",
+    "Interior del molino",
+    "Catacumbas mecánicas",
+    "Torre del viento",
+    "Corazón del molino"
+  ],
+  "missions": {
+    "main": [
+      {
+        "id": "gears",
+        "target": 4
+      },
+      {
+        "id": "mechanisms",
+        "target": 3
+      },
+      {
+        "id": "core",
+        "target": 1
+      },
+      {
+        "id": "boss",
+        "target": 1
+      },
+      {
+        "id": "emerald",
+        "target": 1
+      }
+    ],
+    "secondary": {
+      "coins": 75,
+      "goldenPaws": 3,
+      "rescues": 2,
+      "secretRoom": 1,
+      "bossNoDamage": 1
+    }
+  },
+  "enemyBalanceProposed": {
+    "armoredSlime": {
+      "hp": 45,
+      "damage": 8
+    },
+    "veteranCrow": {
+      "hp": 35,
+      "damage": 10
+    },
+    "armoredMole": {
+      "hp": 65,
+      "damage": 12
+    },
+    "strawPuppet": {
+      "hp": 50,
+      "damage": 12
+    },
+    "livingGear": {
+      "hp": 80,
+      "damage": 15
+    },
+    "millSpirit": {
+      "hp": 40,
+      "damage": 14
+    },
+    "scarecrow": {
+      "hp": 650,
+      "damage": 22
+    }
+  },
+  "bossPhaseThresholds": [
+    0.65,
+    0.3
+  ],
+  "reward": {
+    "xp": 500,
+    "coins": 250,
+    "fragment": "emerald_of_life"
+  },
+  "weapons": {
+    "alma": {
+      "type": "melee",
+      "name": "Martillo mágico"
+    },
+    "lilo": {
+      "type": "melee",
+      "name": "Dagas gemelas"
+    },
+    "zulu": {
+      "type": "ranged",
+      "name": "Ballesta"
+    },
+    "paloma": {
+      "type": "ranged",
+      "name": "Escudo mágico"
+    },
+    "jumper_wire_estanito": {
+      "type": "melee",
+      "name": "Espada ancestral",
+      "futureSecondary": "Electricidad"
+    },
+    "manchis": {
+      "type": "ranged",
+      "name": "Orbes mágicos"
+    },
+    "poli": {
+      "type": "melee",
+      "name": "Garras encantadas"
+    }
+  },
+  "companionAI": "deferred_to_world_3"
+}
