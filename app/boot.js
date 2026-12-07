@@ -28,6 +28,11 @@ window.addEventListener('focus', () => host.focus({ preventScroll: true }));
 // Sin menú contextual ni gestos del navegador sobre el juego.
 host.addEventListener('contextmenu', (e) => e.preventDefault());
 
+// Partidas: pedir almacenamiento persistente para que el sistema no borre la
+// partida al liberar espacio (navegador o WebView). Si no se concede, sigue
+// funcionando igual con localStorage.
+navigator.storage?.persist?.().catch(() => {});
+
 // Android (Capacitor): el botón "atrás" equivale a Esc (volver / mapa).
 // Sólo si la app nativa expone el plugin App; en la web no hace nada.
 window.Capacitor?.Plugins?.App?.addListener?.('backButton', () => tapKey(host, 'Escape'));
