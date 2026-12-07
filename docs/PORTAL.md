@@ -95,7 +95,10 @@ Copiar los `.md` a `portal/content/editorial/` con su nombre original. Aparecen 
 | Nueva sección | `portal/site.config.js` + `portal/pages/<id>.js` + entrada en `PAGE_MODULES` (`portal/main.js`). Después correr `npm run portal:pages`. |
 | Roadmap | `portal/content/roadmap.js` (estados: `available`, `inProgress`, `planned`) |
 | Novedades | `portal/content/changelog.js` (sin inventar fechas ni versiones) |
-| Galería | `portal/content/gallery.js` + `npm run portal:assets` |
+| Galería | `portal/content/gallery.js` (con `world`) + `npm run portal:assets`. Capturas reales en `docs/capturas/nivel_<mundo>-<nivel>/` (con `SIM.shot`) |
+| Estado del proyecto, mundos disponibles, niveles, enemigos, jefes | **No se escribe a mano:** sale de `src/data` vía `portal/data/gameData.js` (`projectStatus`, `worldList`, `bestiary`). El pie recibe el estado al compilar (`BUILD.stage`). `tests/portal.test.js` lo verifica |
+| Relato, mecánicas, portada y fragmento de un mundo | `WORLD_STORIES`, `WORLD_MECHANICS`, `WORLD_BANNERS` (sólo arte del juego), `WORLD_FRAGMENTS` en `portal/content/catalog.js` |
+| Imagen de un enemigo o jefe | sale de su atlas con `npm run portal:assets`; un jefe nuevo necesita su cuadro en `bossFrames` (el script falla si falta) |
 | Controles | `src/data/controls.js`. Cambia el juego y el manual a la vez; `tests/controls.test.js` verifica que coincidan |
 
 ## 6. Accesibilidad y diseño adaptable
@@ -110,4 +113,5 @@ Copiar los `.md` a `portal/content/editorial/` con su nombre original. Aparecen 
 - **Movimiento:** `prefers-reduced-motion` desactiva la animación de la portada y las transiciones.
 - **Móvil:**
   - el sitio se adapta a teléfonos y tablets;
-  - la página Jugar avisa que el juego necesita teclado: no hay controles táctiles y no se anuncia compatibilidad móvil.
+  - el juego tiene controles táctiles (`src/platform/`); la página Jugar lo explica y ofrece `/juego/` a pantalla completa;
+  - sin desborde horizontal de 320 a 1366 px (cabecera compacta bajo 480 px, sólo ícono bajo 340 px).

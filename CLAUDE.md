@@ -579,6 +579,11 @@ Cuando leas este archivo, hacé lo siguiente:
 - **Mundo 2 · Nivel 6 — El Árbol Ancestral: integrado** (ver `docs/ACTUALIZACION_07_ARBOL.md`):
   tema `ancientTree`, 6 enemigos, jefe Guardián de las Raíces (3 fases), 3 núcleos, Fragmento del
   Equilibrio. **Mundo 2 completo**; el Mundo 3 queda desbloqueado como "próximamente".
+- **Actualización 08 — Arquitectura, rendimiento, móvil y portal: integrada** (ver
+  `docs/ACTUALIZACION_08_ARQUITECTURA_MOVIL.md`): juego independiente (`/juego/`, `dist-app/`),
+  controles táctiles y pausa por motivos (`src/platform/`), carga diferida por nivel (arranque
+  25,1 → 11,2 MB), PNG sin pérdida, portal sincronizado con `src/data`, preparación Android
+  (`docs/ANDROID.md`, sin APK). Astro descartado: se mantienen Phaser + Vite.
 - Próximo paso: Nivel 7 (Mundo 3) o Fase 4, sólo tras validación del usuario.
   **No iniciar el nivel 7 ni el compañero autónomo sin autorización.**
 
@@ -623,8 +628,24 @@ Detalle y ejemplos en `docs/ARCHITECTURE.md`. Estas reglas valen para todo cambi
 
 ### Capas
 `core · scenes · entities · components · systems · abilities · ai · data · factories · ui · utils`
++ `platform` (dispositivo: táctil, pausa, pantalla completa, orientación)
 (+ `dev` sólo para desarrollo). Las dependencias van de escenas hacia sistemas, factories y
 entidades, nunca al revés. `data/` no importa Phaser.
+
+### Entradas y compilaciones
+- Una sola fuente del juego: `src/main.js` (`createGame`). El portal (`/jugar/`), `/juego/` y la
+  app (`npm run build:app` → `dist-app/`) la reutilizan; nunca copiar el juego.
+- Controles táctiles: sólo envían teclas virtuales (`platform/keys.js`). Una acción nueva del
+  teclado necesita su botón o su entrada de pausa en `platform/touchModel.js`; no duplicar la lógica.
+- Pausar siempre con `gamePause(game).add/remove('<motivo>')`, nunca `scene.pause` ad hoc desde
+  fuera del juego.
+
+### Carga de recursos
+- El arte de un nivel va en `public/assets/world<N>/level<M>/` y se declara en `artAssets.js`:
+  `data/art/assetGroups.js` lo asigna al nivel M sin registrarlo en otro lado. No cargar arte de
+  nivel desde `PreloadScene`.
+- Ilustraciones grandes de escenas: sólo en `CutsceneScene` (se liberan al cerrarse).
+- PNG nuevos: `npm run art:optimize` (sin pérdida). Nunca cuantizar color sin aprobación.
 
 ### Contenido por datos, no por código
 - **Un nivel = un archivo de datos** en `src/data/levels/` + su decoración en `levels/decor/`.
@@ -680,6 +701,29 @@ Un nivel no está terminado sin su audio. Detalle en `docs/ACTUALIZACION_06_AUDI
 - Objetivo Full HD (1920×1080, mundo lógico 640×360, zoom 3), escalado `FIT`.
 - Interfaz medieval con las piezas de `ui/medievalUi.js` (`panel`, `textButton`, …): no dibujar
   paneles o botones ad hoc.
+
+### Portal
+- El estado del proyecto, los mundos disponibles, niveles, enemigos y jefes **salen de `src/data`**
+  (`portal/data/gameData.js`); no escribir "Mundo N jugable" a mano. `tests/portal.test.js` lo vigila.
+- Imágenes del portal: sólo arte del juego o capturas reales (`npm run portal:assets`), nunca
+  fotos de las mascotas ni imágenes genéricas.
+
+### Protocolo de nivel nuevo (todo nivel debe cumplirlo)
+1. Diseño y ambientación: datos en `src/data/levels/` + decoración + tema de arte.
+2. Mecánicas, enemigos y obstáculos por datos (comportamientos nuevos una sola vez en su sistema).
+3. Animaciones en `AnimationRegistry` (por datos) y placeholders de respaldo.
+4. Música, ambiente y efectos (`LEVEL_AUDIO`, `AUDIO_CUES`); prueba de audio en verde.
+5. Teclado **y táctil**: probar en el navegador con teclado y con los controles táctiles (palanca,
+   salto, habilidad, ataque, usar) que la ruta principal se completa.
+6. Recursos optimizados: arte en `world<N>/level<M>/`, `npm run art:optimize`, prueba
+   `tests/assets.test.js` en verde (el nivel trae todo su arte y audio).
+7. Pruebas automáticas del nivel (`tests/level<N>.test.js`) y datos de progresión actualizados.
+8. Portal: capturas reales en `docs/capturas/nivel_<mundo>-<nivel>/` + `GALLERY` (con `world`),
+   `npm run portal:assets` (imágenes de enemigos y jefes; agregar el cuadro del jefe en
+   `bossFrames`), relato y mecánicas del mundo en `catalog.js` si es mundo nuevo.
+9. Novedades (`changelog.js`) y roadmap (`roadmap.js`) actualizados, sin presentar como hecho lo
+   que no está.
+10. `npm test`, `npm run build`, `npm run build:app` en verde; documento de la entrega en `docs/`.
 
 ### Proceso
 - Cambios incrementales. No reconstruir desde cero ni romper el nivel 1 ni lo que ya funciona.

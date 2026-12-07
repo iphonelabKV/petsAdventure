@@ -27,8 +27,21 @@ src/
   factories/   creación de entidades y efectos (Factory + Object Pool)
   ui/          piezas de interfaz medieval reutilizables
   utils/       utilidades genéricas (ObjectPool, texturas placeholder)
+  platform/    integración con el dispositivo: pausa por motivos, controles
+               táctiles, teclas virtuales, pantalla completa, orientación
   dev/         herramientas sólo de desarrollo (simulador)
 ```
+
+Entradas (una sola fuente del juego, `src/main.js` → `createGame()`):
+
+| Entrada | Compilación | Uso |
+|---|---|---|
+| `portal/pages/play.js` | `npm run build` → `dist/` | Página Jugar del portal (`/jugar/`), Phaser en chunk propio. |
+| `app/boot.js` (+ `site/juego/index.html`) | `npm run build` → `dist/juego/` | El juego sin portal, a pantalla completa (`/juego/`). |
+| `app/boot.js` (`app/index.html`) | `npm run build:app` → `dist-app/` | Juego independiente con rutas relativas: base de la app Android (docs/ANDROID.md). |
+
+`app/index.html` y `site/juego/index.html` los genera `scripts/portal/generate-pages.mjs`
+(`renderGamePage`). `check-dist` valida ambas salidas.
 
 Dependencias permitidas (de arriba hacia abajo; nunca al revés):
 
@@ -62,12 +75,14 @@ Flujo: `Boot → Preload → Menu → CharacterSelect → WorldMap → Game (+ H
 | Escena | Qué hace |
 |---|---|
 | `BootScene` | Arranque mínimo. |
-| `PreloadScene` | Carga todos los atlas, imágenes y JSON declarados en `data/art/artAssets.js`. Genera los placeholders, aplica los filtros y registra las animaciones. |
+| `PreloadScene` | Carga sólo el **arranque** (`bootAssets()`: interfaz, efectos, Mundo 1, música de menús y escenas). Genera los placeholders, aplica los filtros, registra las animaciones y lanza `AssetLoaderScene`. |
+| `AssetLoaderScene` | Invisible y siempre activa: aloja el cargador único de `AssetStreamer` (cola de promesas). |
+| `LoadingScene` | `{ levelId \| all, next }`: muestra el progreso mientras `AssetStreamer` trae lo que falta y sigue a `next`. Si ya está todo, pasa de largo. |
 | `MenuScene`, `ArtGalleryScene` | Menú principal y galería de arte (tecla G). |
 | `CharacterSelectScene` | Elige la mascota. Muestra stats, habilidad y nivel de experiencia. |
 | `WorldMapScene` | Mapa del reino: 5 mundos × 3 niveles, con estados bloqueado, disponible, completado y próximamente. Permite continuar desde un checkpoint y repetir escenas vistas (panel *Historia*, tecla H). |
 | `CutsceneScene` | Escena narrativa por datos (`{ id, next?, resume? }`). Con `resume` se superpone a `GameScene` pausada (antes del jefe) y emite `CUTSCENE_FINISHED`. Marca la escena como vista. |
-| `GameScene` | **Escena de juego única y reutilizable.** Recibe `{ levelId, characterId, checkpointIndex, runState }` y arma cualquier nivel desde sus datos. |
+| `GameScene` | **Escena de juego única y reutilizable.** Recibe `{ levelId, characterId, checkpointIndex, runState }` y arma cualquier nivel desde sus datos. Si faltan recursos del nivel, se redirige a `LoadingScene` con los mismos datos. |
 | `HUDScene` | Vida, mascota activa, equipo, cooldown, arma (J) con recarga, misiones (compacto o expandido con M), barra de jefe y avisos. Sólo escucha eventos. |
 | `VictoryScene` | Resultado: misiones, botín, objetos, tiempo, XP por mascota y desbloqueos. |
 
@@ -169,6 +184,30 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 - `fitImage.js`: ajusta una imagen a una caja.
 
 ---
+
+### 1.10 `platform/` — dispositivo, táctil y ciclo de vida
+| Archivo | Responsabilidad |
+|---|---|
+| `pauseState.js` | Pausa **por motivos** (pura, con pruebas): el juego sigue pausado mientras quede algún motivo (`focus`, `hidden`, `touch-menu`, `portrait`). |
+| `pause.js` | `gamePause(game)`: aplica la pausa (duerme el bucle, pausa el audio, suelta teclas) sólo tras `READY`. `pauseWhenHidden` pausa al ocultar la pestaña o minimizar la app. |
+| `keys.js` | `sendKey`/`tapKey`: teclas **virtuales** sobre el objetivo de teclado del juego. Los controles táctiles y el simulador las usan: la lógica de personajes y menús no se duplica. |
+| `stick.js`, `touchModel.js` | Reglas puras de la palanca, el contexto (juego / menú) y los botones. |
+| `TouchControls.js` + `touchControls.css` | Interfaz DOM sobre el canvas. Aparece al tocar (`pointerType === 'touch'`) y se oculta con un teclado real. Multitouch con captura de puntero; tamaños según el marco (`cqmin`). |
+| `display.js` | Pantalla completa (con bloqueo horizontal si se puede), orientación, detección táctil. |
+
+`createGame(parent, { touch, fullscreenTarget, pauseOnHide })` los conecta; `destroyGame` los limpia.
+El portal pausa por `focus` con `gamePauseOf(game)`.
+
+### 1.11 Carga diferida de recursos
+- `data/art/assetGroups.js` (puro, con pruebas): el **paquete** de cada recurso sale de su ruta
+  (`assets/worldN/levelM/` → M; el resto → 0). `bootAssets()` = paquetes ≤ 3 (todo el Mundo 1) sin
+  ilustraciones de escenas; `levelAssets(id)` = paquetes ≤ nivel + su `LEVEL_AUDIO`.
+- `systems/AssetStreamer.js`: `missing`, `isReady`, `load` (en cola), `prefetch`, `release`. Al
+  terminar aplica filtros de textura y registra animaciones nuevas.
+- Ilustraciones de escenas: `CutsceneScene.preload` las pide y las libera al cerrarse.
+- Precarga: menú (nivel sugerido), mapa (nivel elegido, 500 ms) y victoria (siguiente nivel).
+- Un nivel nuevo **no** necesita registrarse en ningún cargador: basta con poner sus archivos en
+  `assets/world<N>/level<M>/` y declararlos en `artAssets.js`.
 
 ## 2. Patrones aplicados
 
@@ -282,8 +321,9 @@ misión: `ProgressionSystem` y `RewardSystem` lo entregan y `VictoryScene` lo mu
 - La integración con **Tiled** no está hecha: los niveles son JS. El formato de datos está pensado para que un exportador de Tiled lo genere.
 - **Fase 4** (compañeros que siguen a la mascota) no está implementada. `TeamSystem` ya maneja el equipo.
 - **Compañero IA (Mundo 3):** preparado en `data/companionAi.js` con los pasos de implementación; ningún sistema lo usa todavía.
-- **Tecla K** (ataque secundario) está leída por `InputSystem` (`secondaryPressed`) pero sin uso.
-- `HubScene` (Refugio) y `PauseScene` no existen todavía. `AudioSettingsScene` pausa el nivel mientras está abierta.
+- **Tecla K**: sólo el rayo de Jumper (`SECONDARY_WEAPONS`); el botón táctil aparece si está desbloqueado (`controls.secondaryReady` en el registro).
+- `HubScene` (Refugio) y `PauseScene` no existen todavía. `AudioSettingsScene` pausa el nivel mientras está abierta; en táctil, el panel de pausa es DOM (`TouchControls`).
+- App Android: preparada, sin proyecto nativo ni APK (docs/ANDROID.md).
 - Ataques de enemigos comunes: ver §1.6 (todavía no usan `StateMachine`).
 - `InventorySystem`: la primera misión que entrega un objeto es el cierre del 1-3 (Esmeralda de la Vida).
 - `GameScene` (~360 líneas) y `behaviors.js` (~390) son los archivos más grandes. Si crecen, el próximo paso es separar la conexión de input y cámara de `GameScene` en un sistema propio.

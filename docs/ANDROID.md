@@ -11,7 +11,7 @@
 |---|---|---|
 | Juego sin el portal | `app/` + `vite.app.config.js` | `npm run build:app` → `dist-app/` con rutas relativas (`base: './'`): funciona desde `https://localhost` (Capacitor), `file://` o una subcarpeta. |
 | Una sola fuente | `src/main.js` | El portal (`/jugar/`), la página `/juego/` y la app usan el mismo `createGame()`. No hay copias del juego. |
-| Sin conexión | `dist-app/` | Todo el arte, la música y el código van dentro de la app (184 archivos, ~25 MiB). No se pide nada a internet. |
+| Sin conexión | `dist-app/` | Todo el arte, la música y el código van dentro de la app (184 archivos, ~24 MiB). No se pide nada a internet. |
 | Partidas persistentes | `SaveSystem` (localStorage `salchilandia.save`) | El WebView de Android guarda localStorage en los datos de la app; sobrevive a cierres y actualizaciones. `app/boot.js` pide `navigator.storage.persist()`. Exportar/Importar partida sigue disponible desde el portal. |
 | Preferencias de sonido | `AudioManager` (localStorage) | Volúmenes y silencio se guardan igual que en la web. |
 | Pausa al minimizar | `src/platform/pause.js` (`pauseWhenHidden`) | `visibilitychange` (que el WebView dispara al pasar a segundo plano) duerme el bucle de Phaser y pausa el audio; al volver se reanuda. La pausa es por motivos: no se reanuda si otro motivo (menú táctil, vertical) sigue activo. |
