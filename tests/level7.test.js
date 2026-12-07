@@ -11,7 +11,7 @@ import { ATLASES, IMAGES, LEVEL_THEMES, FX_ANIMATIONS } from '../src/data/art/ar
 import { ITEMS } from '../src/data/items/index.js';
 import { LEVEL_AUDIO, CUTSCENE_MUSIC, AUDIO_CUES } from '../src/data/audio/index.js';
 import { WEAPONS, SECONDARY_WEAPONS, weaponDps, secondaryWeaponOf } from '../src/data/weapons.js';
-import { tideConfig, tideState, surfaceY, immersion } from '../src/systems/TideModel.js';
+import { tideConfig, tideState, surfaceY, immersion, tideExposure } from '../src/systems/TideModel.js';
 import { TRACKER, selectAnchor, hookShouldEnd, applyMark, markFactor, isMarked } from '../src/abilities/tracker.js';
 import { COMPANION_AI, resolveCompanion, nextCompanionChoice } from '../src/data/companionAi.js';
 import { decide, shouldJump, companionAttack } from '../src/ai/companionBrain.js';
@@ -197,14 +197,32 @@ describe('Nivel 7 — mareas', () => {
     });
   });
 
-  it('inmersión: seco, mojado y sumergido; la arena sólo moja', () => {
+  it('daño de la marea: alta + contacto 1,2 s (en cada ciclo); saltar no reinicia; bajamar sólo si sumergida', () => {
+    const run = (where, level, ms, step = 100) => {
+      let st = { ms: 0, hit: false };
+      let hits = 0;
+      for (let t = 0; t < ms; t += step) { st = tideExposure(st.ms, typeof where === 'function' ? where(t) : where, level, step, cfg); if (st.hit) hits++; }
+      return hits;
+    };
+    expect(run('wading', 0, 5000)).toBe(0); // bajamar: sólo frena
+    expect(run('wading', 1, 1300)).toBe(1); // pleamar: duele
+    expect(run('wading', 1, 3700)).toBe(3); // y vuelve a doler cada vez
+    expect(run((t) => (t % 400 < 300 ? 'wading' : 'dry'), 1, 3000)).toBeGreaterThan(0); // saltando igual duele
+    expect(run('submerged', 0, 2600)).toBe(1);
+    expect(run('dry', 1, 5000)).toBe(0);
+  });
+
+  it('la arena de Krakor no tiene marea', () => {
+    const [minX, maxX] = level.boss.arena;
+    expect(level.tide.basins.some((b) => b.x + b.w > minX && b.x < maxX)).toBe(false);
+  });
+
+  it('inmersión: seco, mojado y sumergido', () => {
     const cave = level.tide.basins.find((b) => b.id === 'cave');
     const box = (y) => ({ left: 166 * T, right: 166 * T + 12, top: y - 12, bottom: y });
     expect(immersion(box(39 * T), [cave], 0, cfg)).toBe('wading');
     expect(immersion(box(39 * T), [cave], 1, cfg)).toBe('submerged');
     expect(immersion(box(36 * T), [cave], 1, cfg)).toBe('dry');
-    const arena = level.tide.basins.find((b) => b.id === 'arena');
-    expect(immersion({ left: 300 * T, right: 300 * T + 12, top: 36 * T - 12, bottom: 36 * T }, [arena], 1, cfg)).toBe('wading');
   });
 });
 
@@ -280,8 +298,10 @@ describe('Nivel 7 — compañero autónomo V1', () => {
     expect(COMPANION_AI).toMatchObject({
       optional: true, maxCompanions: pkg.maxActive, suggestedCompanion: pkg.suggestedCompanion,
       followDistanceTiles: pkg.followDistanceTiles, catchupDistanceTiles: pkg.catchupDistanceTiles,
-      damageMultiplier: pkg.damageMultiplier, attackCooldownMultiplier: pkg.attackCooldownMultiplier,
     });
+    // Ajustado tras probarlo: algo más de daño que el paquete, siempre por debajo de Jumper.
+    expect(COMPANION_AI.damageMultiplier).toBeGreaterThanOrEqual(pkg.damageMultiplier);
+    expect(COMPANION_AI.attackCooldownMultiplier).toBeLessThanOrEqual(pkg.attackCooldownMultiplier);
     expect([...COMPANION_AI.states]).toEqual(pkg.states);
     expect(COMPANION_AI.rules).toMatchObject({ canCollectMissionItems: false, canTriggerMechanisms: false, canBlockPlayer: false, sharesHealth: false });
   });
@@ -316,15 +336,36 @@ describe('Nivel 7 — compañero autónomo V1', () => {
     expect(decide({ dx: 2 * T, dy: 0, recovering: true }).state).toBe('recover');
   });
 
-  it('salta obstáculos simples y huecos; ataque al 40 % con enfriamiento ×1,6', () => {
+  it('combate: esquiva avisos, guarda distancia, no golpea escudos y no se pega al enemigo', () => {
+    // gap = borde a borde; dx sólo da la dirección.
+    const at = (enemy) => decide({ dx: 2 * T, dy: 0, enemy: { dy: 0, dx: enemy.gap + T, ...enemy } });
+    expect(at({ gap: 0.8 * T })).toMatchObject({ attack: true, dir: 0 }); // en su alcance
+    expect(at({ gap: T, threat: true })).toMatchObject({ attack: false, dir: -1, jump: true }); // aviso encima: salta atrás
+    expect(at({ gap: 3 * T, threat: true })).toMatchObject({ attack: false, dir: -1, jump: false }); // aviso: retrocede
+    expect(at({ gap: T, dx: -2 * T, threat: true })).toMatchObject({ dir: 1 });
+    expect(at({ gap: 0.6 * T, cooling: true })).toMatchObject({ attack: false, dir: -1 }); // enfriando: se aparta
+    expect(at({ gap: T, shielded: true })).toMatchObject({ attack: false, dir: 0 }); // escudo: espera en su alcance
+    expect(at({ gap: 3 * T, shielded: true })).toMatchObject({ attack: false, dir: 1 }); // y se acerca hasta él
+    expect(at({ gap: 0.2 * T })).toMatchObject({ dir: -1 }); // pegado: toma distancia
+    expect(at({ gap: 3 * T })).toMatchObject({ attack: false, dir: 1 }); // lejos: se acerca
+  });
+
+  it('fuera de combate vuelve tarde (checkpoint o 30 s), con invulnerabilidad y empujón', () => {
+    expect(COMPANION_AI.recoverMs).toBeGreaterThanOrEqual(30000);
+    expect(COMPANION_AI.hurtInvulnerableMs).toBeGreaterThanOrEqual(1500);
+    expect(COMPANION_AI.minGapTiles).toBeLessThan(COMPANION_AI.attackRangeTiles);
+  });
+
+  it('salta obstáculos simples y huecos; ataque reducido, por debajo de Jumper', () => {
     expect(shouldJump({ onGround: true, dir: 1, blockedAhead: true, dx: 50, dy: 0 })).toBe(true);
     expect(shouldJump({ onGround: true, dir: 1, gapAhead: true, dx: 50, dy: 0 })).toBe(true);
     expect(shouldJump({ onGround: true, dir: 1, dx: 30, dy: -3 * T })).toBe(true);
     expect(shouldJump({ onGround: false, dir: 1, blockedAhead: true, dx: 50, dy: 0 })).toBe(false);
     expect(shouldJump({ onGround: true, dir: 0, blockedAhead: true, dx: 0, dy: 0 })).toBe(false);
     const a = companionAttack(WEAPONS.crossbow);
-    expect(a.damage).toBeCloseTo(WEAPONS.crossbow.damage * 0.4);
-    expect(a.cooldownMs).toBeCloseTo(WEAPONS.crossbow.cooldownMs * 1.6);
+    expect(a.damage).toBeCloseTo(WEAPONS.crossbow.damage * COMPANION_AI.damageMultiplier);
+    expect(a.cooldownMs).toBeCloseTo(WEAPONS.crossbow.cooldownMs * COMPANION_AI.attackCooldownMultiplier);
+    expect(a.damage).toBeLessThan(WEAPONS.crossbow.damage);
     expect(weaponDps({ damage: a.damage, cooldownMs: a.cooldownMs })).toBeLessThan(weaponDps(WEAPONS.sword));
   });
 });
@@ -349,16 +390,13 @@ describe('Nivel 7 — Krakor, arte y dificultad', () => {
     expect(BOSS_TYPES.rootGuardian.phases.map((p) => p.fromHpRatio)).toEqual([1, 0.65, 0.3]);
   });
 
-  it('Krakor recorre todo el arena; hay zonas secas a los costados de la marea acotada', () => {
+  it('Krakor recorre todo el arena sin obstáculos', () => {
     const tall = Math.ceil(BOSS_TYPES.krakor.body.height / T);
     const [minX, maxX] = level.boss.arena;
     const floor = level.boss.y + 1;
     for (let x = minX + 1; x < maxX; x++) {
       for (let y = floor - tall; y < floor; y++) expect(solid.has(`${x},${y}`), `obstáculo en (${x},${y})`).toBe(false);
     }
-    const pool = level.tide.basins.find((b) => b.id === 'arena');
-    expect(pool.x - minX).toBeGreaterThanOrEqual(4);
-    expect(maxX - (pool.x + pool.w)).toBeGreaterThanOrEqual(4);
   });
 
   it('arte del paquete 07: tema, enemigos, Krakor, efectos, íconos y escenas', () => {

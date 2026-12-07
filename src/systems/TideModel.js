@@ -16,6 +16,10 @@ export const TIDE_DEFAULTS = Object.freeze({
   waterSpeedFactor: 0.7,
   /** Tiempo totalmente bajo el agua antes de perder 1 corazón y volver a tierra. */
   submergedMs: 2500,
+  /** Marea alta: desde este nivel (0..1) el agua que toca a la mascota hace daño… */
+  dangerLevel: 0.5,
+  /** …tras este tiempo de contacto acumulado (salir del agua lo descuenta de a poco). */
+  exposureMs: 1200,
 });
 
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -67,4 +71,17 @@ export function immersion(box, basins, level, cfg = tideConfig(), tile = 16) {
     return box.top >= y ? 'submerged' : 'wading';
   }
   return 'dry';
+}
+
+/**
+ * Exposición acumulada al agua peligrosa. Con marea alta, tocar el agua
+ * (mojado o sumergido) suma; sumergido suma siempre. Fuera del agua se
+ * descuenta a la misma velocidad, así un salto no reinicia la cuenta.
+ * @returns { ms, hit } — `hit` = perder 1 corazón (y `ms` vuelve a 0).
+ */
+export function tideExposure(ms, where, level, delta, cfg = tideConfig()) {
+  const high = level >= cfg.dangerLevel && where !== 'dry';
+  const limit = high ? cfg.exposureMs : cfg.submergedMs;
+  const next = high || where === 'submerged' ? ms + delta : Math.max(0, ms - delta);
+  return next >= limit ? { ms: 0, hit: true } : { ms: next, hit: false };
 }

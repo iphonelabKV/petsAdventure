@@ -9,8 +9,9 @@
  *    reaparece cerca de un punto seguro (con fundido, nunca en cada cuadro).
  *  - Sin colisión con la mascota del jugador; no junta objetos de misión, no
  *    activa mecanismos y no bloquea el paso.
- *  - Ataque básico automático: 40 % del daño del arma, enfriamiento ×1,6.
- *  - Su derrota nunca bloquea: se recupera solo (o en un checkpoint) y jamás
+ *  - Ataque básico automático: 60 % del daño del arma, enfriamiento ×1,3.
+ *  - Su derrota nunca bloquea: queda fuera de combate hasta el próximo
+ *    checkpoint (o 30 s), y jamás
  *    consume los corazones del equipo.
  *  - Se apaga con un botón (tecla C en el nivel o "Compañero" en la pausa
  *    táctil; A en el mapa elige cuál). El juego funciona igual en solitario.
@@ -29,15 +30,32 @@ export const COMPANION_AI = Object.freeze({
   regroupDistanceTiles: 20,
   stuckMs: 2500,
   regroupCooldownMs: 2000,
-  damageMultiplier: 0.4,
-  attackCooldownMultiplier: 1.6,
-  /** Alcance del ataque básico (tiles) y del interés por un enemigo cercano. */
-  attackRangeTiles: 1.6,
+  /**
+   * Paquete 07: 0,4 y ×1,6. Subido tras probarlo (el compañero casi no hacía
+   * daño); sigue muy por debajo de Jumper.
+   */
+  damageMultiplier: 0.6,
+  attackCooldownMultiplier: 1.3,
+  /**
+   * Distancias de combate en tiles, de BORDE a BORDE entre los cuerpos (el
+   * contacto con un enemigo lastima): alcance del golpe, interés por un
+   * enemigo, hueco mínimo y distancia para esperar escudo o enfriamiento.
+   */
+  attackRangeTiles: 1.1,
   engageRangeTiles: 4,
+  minGapTiles: 0.45,
+  keepAwayTiles: 0.9,
+  /** Ante un ataque avisado a menos de esto, retrocede (las embestidas llegan a ~4 tiles)… */
+  evadeRangeTiles: 4,
+  /** …y si está a menos de esto, salta hacia atrás. */
+  dodgeJumpTiles: 1.5,
   /** Vida propia del compañero (no es la del equipo) y recuperación. */
   hp: 3,
-  recoverMs: 6000,
-  hurtInvulnerableMs: 1000,
+  /** Fuera de combate: vuelve en el próximo checkpoint o tras este tiempo. */
+  recoverMs: 30000,
+  hurtInvulnerableMs: 1500,
+  /** Empujón al recibir daño (px/s). */
+  hurtKnockback: 160,
   states: Object.freeze(['follow', 'catchup', 'attack', 'recover']),
   rules: Object.freeze({
     canCollectMissionItems: false, canTriggerMechanisms: false, canBlockPlayer: false,

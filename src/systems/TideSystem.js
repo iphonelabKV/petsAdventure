@@ -1,7 +1,7 @@
 import { DEPTH, EVENTS, TILE_SIZE } from '../core/constants.js';
 import EventBus from '../core/EventBus.js';
 import { audioCue } from '../core/audioCue.js';
-import { tideConfig, tideState, surfaceY, immersion } from './TideModel.js';
+import { tideConfig, tideState, surfaceY, immersion, tideExposure } from './TideModel.js';
 
 /** Cada cuánto se recuerda el último suelo seco (px de mundo, ms). */
 const SAFE_SAMPLE_MS = 200;
@@ -16,8 +16,9 @@ const NOTICE_TILES = 22;
  *   dibuja (rectángulo translúcido + línea de espuma) y se aplica a la mascota.
  * - Sin motor de nado: dentro del agua se camina más lento por el fondo; las
  *   rutas principales pasan por encima (plataformas y muelles).
- * - Nunca hay muerte instantánea: tras `submergedMs` bajo el agua se pierde 1
- *   corazón y se vuelve al último suelo seco. El aviso llega ≥ 1,5 s antes.
+ * - Nunca hay muerte instantánea: con marea alta, 1,2 s de contacto con el agua
+ *   (o 2,5 s sumergida en bajamar) cuestan 1 corazón y se vuelve al último
+ *   suelo seco (`tideExposure`). El aviso llega ≥ 1,5 s antes.
  * - `reset()` reinicia el ciclo (reaparición en checkpoint).
  * El agua va detrás del HUD (otra escena) y no toca cámara ni controles.
  */
@@ -76,9 +77,9 @@ export default class TideSystem {
       this.safe = { x: pet.x, y: pet.y };
       this.safeTimer = SAFE_SAMPLE_MS;
     }
-    this.underMs = where === 'submerged' ? this.underMs + delta : 0;
-    if (this.underMs >= this.cfg.submergedMs) {
-      this.underMs = 0;
+    const exposure = tideExposure(this.underMs, where, this.state.level, delta, this.cfg);
+    this.underMs = exposure.ms;
+    if (exposure.hit) {
       pet.invulnerableUntil = 0;
       pet.takeDamage(1);
       if (this.safe && pet.health?.isDepleted !== true) pet.respawnAt(this.safe.x, this.safe.y);

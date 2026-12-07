@@ -9,8 +9,9 @@
  * 2 tiles en 3 s, con aviso de 1,5 s (espuma titilante, sonido y mensaje). Las
  * cubetas tienen 3 tiles de fondo: en pleamar el agua queda bajo el nivel del
  * suelo, así que el CAMINO PRINCIPAL (muelles y plataformas) siempre está seco.
- * Caer al agua sólo frena; tras 2,5 s sumergido se pierde 1 corazón y se vuelve
- * al último suelo seco (nunca muerte instantánea).
+ * En bajamar el agua sólo frena. Con la marea alta (≥ media subida) el agua
+ * que toca a la mascota 1,2 s le quita 1 corazón y la devuelve al último suelo
+ * seco; saltar no reinicia la cuenta (nunca muerte instantánea).
  *
  * El camino principal sube de a 3 tiles como máximo y salta huecos de ≤ 4: lo
  * recorre cualquier mascota, sin gancho, sin poleas y sin romper nada.
@@ -63,8 +64,7 @@ export const NAUFRAGIO_ALMAS = Object.freeze({
       { id: 'docks', x: 75, w: 20, bottomY: 39 },
       { id: 'cave', x: 160, w: 24, bottomY: 39 },
       { id: 'temple', x: 254, w: 8, bottomY: 39 },
-      // Arena: marea acotada sobre el piso (sólo moja y frena; nunca cubre).
-      { id: 'arena', x: 298, w: 10, bottomY: 36, lowDepthTiles: 0, rangeTiles: 0.6 },
+      // La arena de Krakor NO tiene marea: agua sobre el piso sin cubeta parecía un error.
     ],
   },
 

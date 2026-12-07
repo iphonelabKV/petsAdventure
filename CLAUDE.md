@@ -619,13 +619,15 @@ Cuando leas este archivo, hacé lo siguiente:
   el rayo de Jumper (`energizes`). Efectos animados: `FX_ANIMATIONS` (`fx-<id>`).
 - Ninguna ruta principal exige una mascota ni un arma concreta.
 - Compañero autónomo (Mundo 3+): opcional, V1 en `CompanionSystem` (seguir, atacar, recuperarse;
-  vida propia de 3, no toca la vida compartida). Elegido en `save.settings.companionId` (por defecto
+  vida propia de 3, no toca la vida compartida; pelea a distancia de borde a borde, esquiva avisos;
+  sin vida vuelve en el próximo checkpoint o a los 30 s). Elegido en `save.settings.companionId` (por defecto
   Zulu; C en el nivel lo cambia o apaga, A en el mapa). Si el jugador cambia a esa mascota, los
   roles se intercambian. Curar/defender/habilidades: pendientes.
 - Zulu (desde completar `world2-level3`): K = gancho si hay ancla al frente (≤ 6 tiles, cooldown
   1,5 s), si no flecha rastreadora (tira de poleas, marca: +15 % de daño 4 s). Jumper sigue siendo
   el más fuerte.
-- Mareas (`level.tides`): el agua frena (×0,7); 2,5 s sumergida → −1 corazón y vuelta a lo seco.
+- Mareas (`level.tide`): el agua frena (×0,7); marea alta + 1,2 s de contacto (o 2,5 s sumergida en
+  bajamar) → −1 corazón y vuelta a lo seco. Las arenas de jefe no tienen marea.
 - Guardado v3 (`cutscenesSeen`, `worldsCompleted`). Un mundo se completa con sus 3 niveles.
 - Los túneles de 1 tile son sólo para salchichas (Alma, Zulu, Lilo).
 - `docs/CLAUDE_anterior.md` es histórico y no vigente.

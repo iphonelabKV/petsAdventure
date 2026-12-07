@@ -27,19 +27,27 @@
 ## Reglas de juego
 
 - **Mareas:** ciclo de 14 s (baja → subida con aviso de 1,5 s → alta → bajada). En el agua la
-  mascota va al 70 % de velocidad; sumergida 2,5 s pierde 1 corazón y vuelve al último punto seco.
+  mascota va al 70 % de velocidad. Con la marea alta (≥ media subida), 1,2 s de contacto con el agua
+  quitan 1 corazón y la devuelven al último punto seco, en cada ciclo; saltar no reinicia la cuenta
+  (`tideExposure`). En bajamar sólo duele quedar sumergida 2,5 s. La arena de Krakor no tiene marea.
 - **Zulu (K, desde completar el nivel 6):** si hay un ancla al frente a ≤ 6 tiles con línea libre,
   se engancha (máx. 1,2 s, cooldown 1,5 s; se cancela con daño, cambio de mascota o pausa). Si no,
   dispara la flecha: 1 de daño, activa poleas y el Prisma, marca al enemigo.
-- **Compañero:** sigue, alcanza, ataca a 1,6 tiles y se retira 6 s al quedarse sin vida (3 propia,
-  la del equipo no cambia). Reaparece junto a la mascota si queda a > 20 tiles o trabado 2,5 s.
+- **Compañero:** sigue, alcanza y pelea midiendo la distancia de borde a borde: golpea a ≤ 1,1 tiles,
+  nunca se queda pegado (el contacto lastima), retrocede o salta atrás ante ataques avisados y espera
+  al borde de su alcance mientras el enemigo se cubre con el escudo. Daño: 60 % del arma, enfriamiento
+  ×1,3 (el paquete pedía 40 % y ×1,6: casi no hacía daño). Vida propia de 3, 1,5 s de invulnerabilidad
+  y empujón al recibir un golpe. Sin vida queda fuera de combate hasta el próximo checkpoint (o 30 s).
+  Reaparece junto a la mascota si queda a > 20 tiles o trabado 2,5 s.
 - La ruta principal no exige mascota ni arma: el Prisma se puede activar también con E; el gancho
   y las poleas llevan a secretos y atajos.
 - Jumper Wire Estanito sigue siendo el más fuerte (no se tocaron sus valores).
 
 ## Verificación
 
-- `npm test`: 26 archivos, 276 pruebas en verde (`tests/level7.test.js`: 28).
+- `npm test`: 26 archivos, 280 pruebas en verde (`tests/level7.test.js`: 32).
+- Ajuste tras la prueba del usuario: la marea daña en cada subida (verificado 5 ciclos seguidos);
+  el compañero vence solo a un cangrejo de coral (8,5 s) y a una tortuga sin recibir golpes.
 - `npm run build` y `npm run build:app` en verde; `check:dist` sin archivos privados.
 - Navegador (`window.SIM`): niveles 1–7 cargan; sellos, prisma, ganchos, mareas (aviso, daño,
   reinicio), Krakor en ambas fases, victoria con Prisma Marino, compañero (seguir, atacar,

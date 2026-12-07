@@ -11,6 +11,8 @@ import Pet from '../entities/Pet.js';
 import HealthSystem from './HealthSystem.js';
 
 const ICONS = { follow: 'companion_follow', catchup: 'companion_follow', attack: 'companion_attack', recover: 'companion_recover' };
+/** Estados de jefe en los que el compañero se aparta (aviso y ataque). */
+const BOSS_THREAT = new Set(['windup', 'attack', 'combo']);
 const NO_INPUT = Object.freeze({ left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false });
 
 /**
@@ -21,7 +23,8 @@ const NO_INPUT = Object.freeze({ left: false, right: false, up: false, down: fal
  * - Sin colisión con la mascota del jugador; choca con el nivel.
  * - No toca coleccionables ni mecanismos (esos sistemas sólo miran al jugador).
  * - Recibe daño de enemigos, proyectiles y peligros en su vida propia; a 0 se
- *   retira (estado recover) y vuelve tras `recoverMs` o en un checkpoint.
+ *   retira (estado recover) y vuelve en el próximo checkpoint (o tras `recoverMs`).
+ * - Combate: guarda distancia, esquiva ataques avisados, no golpea escudos.
  * - El XP de lo que derrota lo cuenta LevelSession una sola vez, como siempre.
  */
 export default class CompanionSystem {
@@ -42,8 +45,8 @@ export default class CompanionSystem {
     this.stuckMs = 0;
     this.colliders = [
       scene.physics.add.collider(this.pet, level.solids, null, (pet, block) => block.body.enable),
-      scene.physics.add.overlap(this.pet, enemies.group, (pet, enemy) => enemy.harmful && this.#hurt()),
-      scene.physics.add.overlap(this.pet, enemies.projectiles, (pet, p) => { if (p.active) { enemies.shots.pop(p); this.#hurt(); } }),
+      scene.physics.add.overlap(this.pet, enemies.group, (pet, enemy) => enemy.harmful && this.#hurt(enemy.x)),
+      scene.physics.add.overlap(this.pet, enemies.projectiles, (pet, p) => { if (p.active) { enemies.shots.pop(p); this.#hurt(p.x); } }),
       scene.physics.add.overlap(this.pet, level.hazards, () => this.#hurt()),
       scene.physics.add.overlap(this.pet, enemies.hazards, (pet, zone) => zone.getData('armed') && this.#hurt()),
     ];
@@ -82,7 +85,13 @@ export default class CompanionSystem {
     const s = {
       dx: player.x - pet.x, dy: player.y - pet.y, recovering: false, fallen,
       stuck: this.stuckMs >= this.cfg.stuckMs,
-      enemy: enemy ? { dx: enemy.x - pet.x, dy: enemy.y - pet.y } : null,
+      enemy: enemy ? {
+        dx: enemy.x - pet.x, dy: enemy.y - pet.y,
+        gap: Math.abs(enemy.body.center.x - pet.body.center.x) - enemy.body.halfWidth - pet.body.halfWidth,
+        threat: ['telegraph', 'act'].includes(enemy.currentAttack?.phase) || BOSS_THREAT.has(enemy.aiState),
+        shielded: enemy.blocks?.(pet.x) === true,
+        cooling: now < this.nextAttackAt,
+      } : null,
     };
     const d = decide(s, this.cfg);
     this.state = d.state;
@@ -95,7 +104,7 @@ export default class CompanionSystem {
     }
     pet.movement.speedFactor = d.state === 'catchup' ? 1.3 : 1;
     const onGround = pet.movement.onGround;
-    const jump = shouldJump({
+    const jump = (d.jump && onGround) || shouldJump({
       onGround, dir: d.dir, dx: s.dx, dy: s.dy,
       blockedAhead: d.dir > 0 ? pet.body.blocked.right : d.dir < 0 && pet.body.blocked.left,
       gapAhead: d.dir !== 0 && onGround && !this.#groundAt(pet.x + d.dir * (pet.body.width / 2 + 6), pet.body.bottom + 4)
@@ -142,11 +151,13 @@ export default class CompanionSystem {
     }
   }
 
-  #hurt() {
+  #hurt(fromX) {
     const pet = this.pet;
     if (this.state === 'recover' || pet.isInvulnerable) return;
     this.health.damage(1);
     pet.invulnerableUntil = this.scene.time.now + this.cfg.hurtInvulnerableMs;
+    const away = fromX === undefined ? -pet.movement.facing : Math.sign(pet.x - fromX) || -pet.movement.facing;
+    pet.body.setVelocity(away * this.cfg.hurtKnockback, -this.cfg.hurtKnockback * 0.9);
     pet.animator.playPose('hurt');
     this.scene.tweens.add({ targets: pet, alpha: 0.35, duration: 90, yoyo: true, repeat: 3, onComplete: () => pet.active && pet.setAlpha(1) });
     if (this.health.isDepleted) this.#retire();
@@ -160,7 +171,7 @@ export default class CompanionSystem {
     this.pet.setAlpha(0);
     this.pet.body.enable = false;
     audioCue('companionRecover');
-    EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: `${this.pet.character.name} se retira a descansar y vuelve enseguida` });
+    EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: `${this.pet.character.name} queda fuera de combate: vuelve en el próximo checkpoint` });
   }
 
   #revive() {
