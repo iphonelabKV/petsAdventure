@@ -23,7 +23,8 @@
     "art:level3": "node scripts/art/prepare-level3.mjs",
     "cf:dev": "wrangler dev",
     "cf:check": "wrangler deploy --dry-run",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "art:optimize": "node scripts/art/optimize-png.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

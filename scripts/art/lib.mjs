@@ -234,7 +234,7 @@ export function desaturate(img, amount = 0.85, darken = 0.75) {
 
 export async function savePNG(img, file) {
   await sharp(Buffer.from(img.data), { raw: { width: img.width, height: img.height, channels: 4 } })
-    .png({ compressionLevel: 9, palette: false })
+    .png({ compressionLevel: 9, adaptiveFiltering: true, palette: false })
     .toFile(file);
 }
 
