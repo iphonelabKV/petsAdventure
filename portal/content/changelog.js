@@ -9,6 +9,22 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'audio',
+    title: 'Sonido del reino',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Música para el menú, el mapa, cada mundo, los jefes y las escenas narrativas',
+      'Ambientes por escenario: aldea, bosque y molino',
+      'Efectos de saltos, pasos, habilidades, armas, enemigos, mecanismos y coleccionables',
+      'Ajustes de sonido (tecla O): volumen general, música, ambiente, efectos, interfaz y silencio, guardados en el navegador',
+      'El botón Sonido de la página Jugar silencia o activa el juego',
+    ],
+    improved: [],
+    fixed: [],
+  },
+  {
     id: 'world2-level2',
     title: 'Mundo 2 · Nivel 5 — Sendero Encantado II',
     version: '0.1.0 · sin publicar',

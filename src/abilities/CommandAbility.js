@@ -38,11 +38,11 @@ export default class CommandAbility extends Ability {
         onComplete: () => ring.destroy(),
       });
       nearby.forEach((r) => activateReceptor(scene, r, gates));
-      return { ok: true };
+      return { ok: true, cue: 'ability:call' };
     }
     if (!shield) return { ok: false, message: 'No hay receptores cerca' };
     this.#startShield(shield);
-    return { ok: true, cooldownMs: shield.cooldownMs };
+    return { ok: true, cooldownMs: shield.cooldownMs, cue: 'ability:shield' };
   }
 
   update(delta, input) {

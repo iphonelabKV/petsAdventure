@@ -11,6 +11,8 @@ import { getSave } from '../systems/SaveSystem.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, panel, textButton } from '../ui/medievalUi.js';
+import AudioManager from '../systems/AudioManager.js';
+import { openAudioSettings } from './AudioSettingsScene.js';
 
 const NODE = { y: 132, gap: 150, radius: 22 };
 const STATUS_TEXT = {
@@ -41,6 +43,7 @@ export default class WorldMapScene extends Phaser.Scene {
     }
     setupScreenCamera(this);
     this.cameras.main.setBackgroundColor('#2a2550').fadeIn(200, 0, 0, 0);
+    AudioManager.of(this.game).enterScene(SCENES.WORLD_MAP);
     this.isLeaving = false;
     this.storyPanel = null;
     if (hasArt(this, IMAGES.BG_MENU.key)) {
@@ -87,6 +90,7 @@ export default class WorldMapScene extends Phaser.Scene {
     this.continueButton = textButton(this, GAME_WIDTH / 2 + 84, 318, 'Continuar', { kind: 'ok', width: 104, onClick: () => this.#continue() });
     textButton(this, GAME_WIDTH / 2 - 196, 318, 'Volver', { kind: 'back', width: 104, onClick: () => this.#back() });
     this.storyButton = textButton(this, GAME_WIDTH / 2 - 84, 318, 'Historia', { kind: 'ok', width: 104, onClick: () => this.#toggleStory() });
+    textButton(this, GAME_WIDTH - 40, 18, '♪ Sonido', { kind: 'ok', width: 68, height: 20, onClick: () => openAudioSettings(this) });
   }
 
   #bindKeys() {
@@ -101,6 +105,7 @@ export default class WorldMapScene extends Phaser.Scene {
     kb.on('keydown-SPACE', map(() => this.#play()));
     kb.on('keydown-C', map(() => this.#continue()));
     kb.on('keydown-H', () => this.#toggleStory());
+    kb.on('keydown-O', () => openAudioSettings(this));
     kb.on('keydown-ESC', () => (this.storyPanel ? this.#toggleStory() : this.#back()));
   }
 

@@ -8,6 +8,7 @@ import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, panel, textButton, petPortrait } from '../ui/medievalUi.js';
 import { formatTime } from './WorldMapScene.js';
+import AudioManager from '../systems/AudioManager.js';
 
 /**
  * Resultados de un nivel: misiones (✔ cumplida · ✘ fallida · · pendiente),
@@ -86,6 +87,10 @@ export default class VictoryScene extends Phaser.Scene {
       this.add.text(cx, 266, unlocked.join(' · '), { ...TEXT_STYLES.body, color: '#ffe6a8', align: 'center' }).setOrigin(0.5);
     }
 
+    // El jingle de victoria ya sonó al llegar a la meta; acá vuelve la música del refugio.
+    const audio = AudioManager.of(this.game);
+    audio.enterScene(SCENES.WORLD_MAP);
+    if (report.newlyUnlocked.length) this.time.delayedCall(500, () => audio.playSfx('unlock'));
     const goOn = () => {
       if (this.leaving) return;
       this.leaving = true;

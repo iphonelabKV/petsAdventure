@@ -573,8 +573,11 @@ Cuando leas este archivo, hacé lo siguiente:
 - Diseño de juego vigente: `docs/GDD.md`.
 - **Mundo 2 · Nivel 5 — Sendero Encantado II: integrado** (ver `docs/ACTUALIZACION_05_SENDERO_LUNAR.md`):
   escudo/planeo de Paloma, santuarios de viento, cristales conductores, minijefe Liria.
+- **Sistema de audio: integrado** (ver `docs/ACTUALIZACION_06_AUDIO.md`): `AudioManager` único,
+  música por mundo y jefe, ambientes, efectos por evento, cinemáticas, ajustes (tecla O) y silencio
+  guardados, botón del portal. Los niveles 1–5 tienen sonido.
 - Próximo paso: Nivel 6 (El Árbol Ancestral, jefe del Mundo 2) o Fase 4, sólo tras validación del usuario.
-  **No iniciar el nivel 6 sin autorización.** Sonido: después de los niveles 4–6.
+  **No iniciar el nivel 6 sin autorización.**
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
@@ -582,6 +585,7 @@ Cuando leas este archivo, hacé lo siguiente:
   entra en el espacio disponible; cooldown de 350 ms.
 - Teclas de cambio: 1–7 y TAB. Q: habilidad. E: usar. J: atacar con el arma. K: ataque
   secundario (hoy sólo el rayo eléctrico de Jumper, desbloqueado al completar el nivel 4). H en el mapa: historia.
+  O: ajustes de sonido (nivel, mapa y menú).
 - **Roles intercambiados (actualización 03):** Alma = fuerza (Embestida + martillo); Lilo =
   exploradora ágil (Impulso + dagas). Sin cambiar ids, arte ni partidas.
 - Habilidades: Alma Embestida · Zulu Rastreo · Lilo Impulso · Paloma Llamado/Escudo de viento
@@ -648,6 +652,18 @@ entre niveles o entidades.
 | State Machine (`ai/StateMachine.js`) | IA de jefes y enemigos complejos |
 | Object Pool (`utils/ObjectPool.js`, `ProjectileFactory`) | proyectiles, partículas y efectos repetidos |
 | Composición | antes que herencia profunda: `Enemy` → `XBoss` es el único nivel permitido |
+
+### Sonido (obligatorio en todo nivel nuevo)
+Un nivel no está terminado sin su audio. Detalle en `docs/ACTUALIZACION_06_AUDIO.md`.
+- Declarar su entrada en `LEVEL_AUDIO` (`src/data/audio/index.js`): `music`, `ambience`, `steps` y
+  `boss` si tiene jefe o minijefe. Sus cinemáticas nuevas, en `CUTSCENE_MUSIC` si no son de entrada.
+- Todo sonido pasa por el `AudioManager` (uno por juego). Los sistemas piden efectos con
+  `audioCue('<cue>')` (`core/audioCue.js`); nunca `scene.sound.play` directo, nunca por cuadro.
+- Mecánica, enemigo, obstáculo o interacción nueva → su cue en `AUDIO_CUES` (con `throttleMs`/`max`)
+  emitido donde el hecho ocurre. Archivos nuevos en `public/assets/audio/<categoría>/` y en el catálogo.
+- Voces de mascotas sólo según la especie verificada en `data/characters.js`.
+- Probar el audio del nivel (música, jefe, efectos, reinicio sin duplicados) y mantener
+  `tests/audio.test.js` en verde.
 
 ### Pruebas y guardado
 - La lógica de reglas se escribe como JavaScript puro con pruebas en `tests/`.

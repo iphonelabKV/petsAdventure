@@ -8,6 +8,8 @@ import { getSave } from '../systems/SaveSystem.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
 import { panel } from '../ui/medievalUi.js';
+import AudioManager from '../systems/AudioManager.js';
+import { CUTSCENE_MUSIC, AUDIO_FADE } from '../data/audio/index.js';
 
 /** Alto de las franjas de cine (px lógicos). */
 const BAR = 16;
@@ -51,6 +53,9 @@ export default class CutsceneScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#0b0812').fadeIn(450, 0, 0, 0);
     this.openedAt = this.time.now;
     this.dialogue = new DialogueRunner(this.cutscene.pages);
+    this.audio = AudioManager.of(this.game);
+    this.audio.stopAmbience();
+    this.audio.playMusic(CUTSCENE_MUSIC[this.cutscene.id] ?? CUTSCENE_MUSIC.default, { fadeMs: AUDIO_FADE.cutscene });
 
     this.#createIllustration();
     this.#createBars();
@@ -147,7 +152,10 @@ export default class CutsceneScene extends Phaser.Scene {
   #advance() {
     if (this.closing || this.time.now - this.openedAt < INPUT_GRACE_MS) return;
     const step = this.dialogue.advance();
-    if (step === 'next') this.#renderPage();
+    if (step === 'next') {
+      this.audio.playSfx('dialogue');
+      this.#renderPage();
+    }
     else if (step === 'end') this.#finish();
   }
 

@@ -36,6 +36,7 @@ export const SCENES = Object.freeze({
   VICTORY: 'VictoryScene',
   GALLERY: 'ArtGalleryScene',
   CUTSCENE: 'CutsceneScene',
+  AUDIO_SETTINGS: 'AudioSettingsScene',
 });
 
 /** Eventos del EventBus (comunicación desacoplada entre escenas). */
@@ -60,6 +61,8 @@ export const EVENTS = Object.freeze({
   BOSS_DEFEATED: 'boss:defeated',
   CUTSCENE_FINISHED: 'story:cutscene-finished',
   WEAPON_USED: 'combat:weapon-used',
+  /** Pedido de efecto de sonido: (cueId, { sound?, x? }) → AudioManager. */
+  AUDIO_CUE: 'audio:cue',
 });
 
 export const PHYSICS = Object.freeze({

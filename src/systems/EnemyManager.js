@@ -6,6 +6,7 @@ import { ATLASES, ART_SCALE } from '../data/art/artAssets.js';
 import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { burst } from '../factories/EffectFactory.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
+import { audioCue } from '../core/audioCue.js';
 
 /** Rebote al pisar un enemigo (px/s hacia arriba). */
 const STOMP_BOUNCE = 300;
@@ -93,6 +94,7 @@ export default class EnemyManager {
     if (side !== guard.facing) return false;
     if (now < guard.reflectUntil && !guard.reflected) {
       guard.reflected = true;
+      audioCue('shieldReflect');
       const v = projectile.body.velocity;
       projectile.setVelocity(-v.x || guard.facing * 160, -v.y);
       projectile.setData({ reflected: true, expires: now + 1500 }).setTint(0x9ffcff);
@@ -104,6 +106,7 @@ export default class EnemyManager {
       }
     } else {
       this.shots.pop(projectile);
+      audioCue('shieldBlock');
       burst(this.scene, projectile.x, projectile.y, 0xbff4ff, 6);
     }
     return true;

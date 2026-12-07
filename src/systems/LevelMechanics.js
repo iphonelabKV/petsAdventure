@@ -1,5 +1,6 @@
 import { burst } from '../factories/EffectFactory.js';
 import { HIDDEN_ALPHA, setReceptorLook, setGateOpen } from './LevelBuilder.js';
+import { audioCue } from '../core/audioCue.js';
 
 /**
  * Acciones sobre objetos del nivel que las habilidades disparan.
@@ -16,6 +17,7 @@ export function breakBlock(scene, block) {
   const { centerX, centerY } = block.getBounds();
   burst(scene, centerX, centerY, 0x9a8f86, 16);
   scene.cameras.main.shake(120, 0.006);
+  audioCue('breakWall');
   block.destroy();
 }
 

@@ -31,6 +31,7 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
     if (!game || !ready || paused || simActive()) return;
     paused = true;
     game.loop.sleep();
+    api?.gameAudio?.(game)?.pauseAll();
     // Soltar teclas: evita movimientos "pegados" al volver.
     game.scene.getScenes(true).forEach((s) => s.input?.keyboard?.resetKeys());
     onPause?.();
@@ -42,6 +43,7 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
     if (!paused) return;
     paused = false;
     if (!simActive()) game.loop.wake();
+    api?.gameAudio?.(game)?.resumeAll();
     onResume?.();
   }
 
@@ -100,5 +102,7 @@ export function createGameSession({ host, onProgress, onReady, onPause, onResume
     resume,
     refreshScale: () => game?.scale.refresh(),
     get game() { return game; },
+    /** AudioManager del juego cuando ya cargó (o null). */
+    get audio() { return ready && game ? api?.gameAudio?.(game) ?? null : null; },
   };
 }

@@ -4,6 +4,7 @@ import { ATLASES, ART_SCALE, level2Pivot, ENEMY_PACKS, enemyPivot } from '../../
 import { ENEMY_TYPES } from '../../data/enemies/enemyTypes.js';
 import { MOVEMENTS, ATTACKS } from '../../ai/behaviors.js';
 import { enemyArtSource as artSource, enemyAnimKey, ensureEnemyAnimations } from '../../core/AnimationRegistry.js';
+import { audioCue } from '../../core/audioCue.js';
 
 // Re-export por compatibilidad: las animaciones viven en core/AnimationRegistry.js.
 export { enemyAnimKey, ensureEnemyAnimations };
@@ -191,6 +192,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
    * kind: 'flash' (parpadeo + !), 'squash' (se aplasta), 'shake' (zumbido), 'land' (polvo al caer)
    */
   telegraph(ms, kind = 'flash') {
+    if (this.isBoss) audioCue('bossWarning');
     const { scene } = this;
     if (kind === 'land') {
       this.manager?.dust(this.x, this.body.bottom);
@@ -262,6 +264,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     if (!this.vulnerable) return false;
     if (this.blocks(fromX)) {
       this.graceUntil = this.scene.time.now + 150;
+      audioCue('shieldBlock');
       this.scene.tweens.add({ targets: this, x: this.x - this.facing * 2, duration: 60, yoyo: true });
       return false;
     }
@@ -271,6 +274,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
       this.defeat();
       return true;
     }
+    audioCue(this.isBoss ? 'bossHit' : 'enemyHit');
     this.setTintFill(0xffffff);
     this.scene.time.delayedCall(90, () => { if (this.active) { this.clearTint(); this.#applyLook(); } });
     this.currentAttack?.cancel?.();
@@ -283,6 +287,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
   defeat() {
     if (!this.alive) return;
     this.alive = false;
+    audioCue(this.isBoss ? 'bossDefeat' : 'enemyDefeat');
     this.body.enable = false;
     this.mound?.destroy();
     this.manager?.onEnemyDefeated(this);

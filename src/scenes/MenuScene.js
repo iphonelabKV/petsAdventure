@@ -4,7 +4,9 @@ import { CHARACTERS } from '../data/characters.js';
 import { IMAGES, ART_SCALE, hasArt } from '../data/art/artAssets.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
-import { uiImage, petLarge, uiButton } from '../ui/medievalUi.js';
+import { uiImage, petLarge, uiButton, textButton } from '../ui/medievalUi.js';
+import AudioManager from '../systems/AudioManager.js';
+import { openAudioSettings } from './AudioSettingsScene.js';
 
 /**
  * Menú principal: paisaje de Villa Patitas, título y las siete mascotas.
@@ -27,6 +29,7 @@ export default class MenuScene extends Phaser.Scene {
     this.add.text(cx, 104, 'Las mascotas de Pataria', TEXT_STYLES.subtitle).setOrigin(0.5);
 
     this.#drawRoster(cx, 262);
+    AudioManager.of(this.game).enterScene(SCENES.MENU);
 
     let started = false;
     const start = () => {
@@ -43,8 +46,11 @@ export default class MenuScene extends Phaser.Scene {
 
     this.input.keyboard.once('keydown-ENTER', start);
     this.input.keyboard.once('keydown-SPACE', start);
-    this.input.once('pointerdown', start); // como antes: clic en cualquier parte
+    // Sonido (O): fuera del "clic en cualquier parte" para no empezar el juego al tocarlo.
+    const sound = textButton(this, GAME_WIDTH - 40, 18, '♪ Sonido', { kind: 'ok', width: 68, height: 20, onClick: () => openAudioSettings(this) });
+    this.input.on('pointerdown', (pointer, over) => { if (!over.includes(sound)) start(); }); // clic en cualquier parte
     this.input.keyboard.once('keydown-G', () => this.scene.start(SCENES.GALLERY));
+    this.input.keyboard.on('keydown-O', () => openAudioSettings(this));
   }
 
   #drawBackground() {

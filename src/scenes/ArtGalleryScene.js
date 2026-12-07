@@ -4,6 +4,7 @@ import { ATLASES, ART_SCALE, hasArt } from '../data/art/artAssets.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage } from '../ui/medievalUi.js';
+import AudioManager from '../systems/AudioManager.js';
 
 const ENEMIES = [
   { id: 'crow', name: 'Cuervo' },
@@ -28,6 +29,7 @@ export default class ArtGalleryScene extends Phaser.Scene {
   create() {
     setupScreenCamera(this);
     this.cameras.main.setBackgroundColor('#3a3350');
+    AudioManager.of(this.game).enterScene(SCENES.GALLERY);
     this.page = 0;
     this.pages = [() => this.#pageEnemies(), () => this.#pageBoss(), () => this.#pageItems(), () => this.#pageProps()];
     this.layer = this.add.container(0, 0);

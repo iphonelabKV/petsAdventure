@@ -32,12 +32,23 @@ export function render(main) {
     fullscreenButton.disabled = true;
     fullscreenButton.title = 'Tu navegador no permite pantalla completa';
   }
-  const soundButton = h('button', { type: 'button', class: 'btn btn--ghost', disabled: true, title: 'El juego todavía no tiene sonido' }, '🔇 Sonido: próximamente');
+  const soundButton = h('button', { type: 'button', class: 'btn btn--ghost', disabled: true, title: 'Disponible cuando cargue el juego' }, '🔊 Sonido');
+  const showSound = (settings) => {
+    soundButton.textContent = settings.muted ? '🔇 Sonido: apagado' : '🔊 Sonido: activado';
+    soundButton.setAttribute('aria-pressed', String(settings.muted));
+  };
 
   const session = createGameSession({
     host,
     onProgress: (p) => { loaderFill.style.width = `${Math.round(p * 100)}%`; },
     onReady: () => {
+      const audio = session.audio;
+      if (audio) {
+        soundButton.disabled = false;
+        soundButton.title = 'Silenciar o activar el sonido (volúmenes: tecla O dentro del juego)';
+        showSound(audio.getSettings());
+        audio.events.on('change', showSound);
+      }
       overlay.hidden = true;
       status.textContent = 'Juego listo.';
       host.focus({ preventScroll: true });
@@ -73,6 +84,10 @@ export function render(main) {
     if (on) session.resume();
   };
   document.addEventListener('fullscreenchange', onFullscreen);
+  soundButton.addEventListener('click', () => {
+    session.audio?.toggleMute();
+    host.focus({ preventScroll: true });
+  });
 
   const showLoading = () => {
     overlayTitle.textContent = 'Cargando el reino…';

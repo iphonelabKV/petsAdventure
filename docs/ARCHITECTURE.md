@@ -53,6 +53,7 @@ scenes ─► systems ─► factories ─► entities ─► components / ai / 
 | `gameConfig.js` | Arma la configuración de Phaser. Las escenas se inyectan desde `main.js`. |
 | `Emitter.js` | Emisor de eventos mínimo y puro. Lo usan Team, Health y Ability (se prueban en Node). |
 | `EventBus.js` | Instancia global de `Emitter`: el **Event Bus** del juego. |
+| `audioCue.js` | `audioCue(id)`: pide un efecto de sonido por `EVENTS.AUDIO_CUE` sin conocer al `AudioManager`. |
 | `AnimationRegistry.js` | **Registro central de animaciones.** Crea `pet-<id>-<estado>` y `enemy-<especie>-<estado>` desde los datos, una sola vez, al terminar la carga. |
 
 ### 1.2 `scenes/`
@@ -111,6 +112,8 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `SaveSystem` | sí | Guardado versionado en LocalStorage con migraciones (v3). |
 | `ProgressionSystem` | sí | Desbloqueos, partida en curso, cierre de nivel (misiones, monedas, XP, objetos), escenas vistas y mundos completados. |
 | `InventorySystem` | sí | Inventario persistente (`save.inventory`) con tope por objeto. |
+| `AudioManager` | — | **Audio único por juego** (`AudioManager.of(game)`): música y ambiente con fundidos y sin duplicados, efectos por cue con limitador, volúmenes y silencio guardados (`audio/audioSettings.js`, puro). |
+| `AudioDirector` | — | Audio de un nivel: música/ambiente de `LEVEL_AUDIO`, música de jefe, efectos de eventos, aterrizaje y pasos. |
 | `RewardSystem` | sí | Formato único de recompensa `{ coins, xp, items }`: se combina con `mergeRewards` y se cobra con `applyReward`. |
 
 ### 1.5 `abilities/` — Strategy
@@ -155,6 +158,7 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `progression/difficulty.js` | Dificultad progresiva por mundo (`WORLD_SCALING`) y por nivel (`LEVEL_DIFFICULTY`). `resolveDifficulty()` la combina una sola vez. |
 | `progression/experience.js` | Curva de XP y XP por acción. |
 | `items/index.js` | Catálogo de objetos de inventario. |
+| `audio/index.js` + `audioManifest.json` | Catálogo de audio, cues de efectos, audio por nivel (`LEVEL_AUDIO`), por escena y por cinemática. |
 
 ### 1.9 `ui/`
 - `medievalUi.js`: interfaz medieval modular.
@@ -225,6 +229,7 @@ El checkpoint guarda `{ levelId, checkpointIndex, characterId, state: LevelRunSt
 5. Agregar las misiones en `data/missions/index.js`.
 6. Si el nivel tiene un tema de arte nuevo, cargar sus assets en `data/art/artAssets.js` y agregar el tema a `LEVEL_THEMES`.
 7. Agregar pruebas en `tests/levels.test.js`: alcanzabilidad de la ruta principal, monedas y llaves sin habilidades.
+8. **Sonido (obligatorio):** su entrada en `LEVEL_AUDIO` (`data/audio/index.js`) y cues para lo nuevo (ver CLAUDE.md §20).
 
 ### Un enemigo común nuevo
 Agregar una entrada en `ENEMY_TYPES` con `anims`, `patterns` por rango y movimiento/ataque de
@@ -278,7 +283,7 @@ misión: `ProgressionSystem` y `RewardSystem` lo entregan y `VictoryScene` lo mu
 - **Fase 4** (compañeros que siguen a la mascota) no está implementada. `TeamSystem` ya maneja el equipo.
 - **Compañero IA (Mundo 3):** preparado en `data/companionAi.js` con los pasos de implementación; ningún sistema lo usa todavía.
 - **Tecla K** (ataque secundario) está leída por `InputSystem` (`secondaryPressed`) pero sin uso.
-- `HubScene` (Refugio) y `PauseScene` no existen todavía.
+- `HubScene` (Refugio) y `PauseScene` no existen todavía. `AudioSettingsScene` pausa el nivel mientras está abierta.
 - Ataques de enemigos comunes: ver §1.6 (todavía no usan `StateMachine`).
 - `InventorySystem`: la primera misión que entrega un objeto es el cierre del 1-3 (Esmeralda de la Vida).
 - `GameScene` (~360 líneas) y `behaviors.js` (~390) son los archivos más grandes. Si crecen, el próximo paso es separar la conexión de input y cámara de `GameScene` en un sistema propio.

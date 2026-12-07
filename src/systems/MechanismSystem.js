@@ -4,6 +4,7 @@ import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { SOLID_KIND, setGateOpen } from './LevelBuilder.js';
 import { burst } from '../factories/EffectFactory.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
+import { audioCue } from '../core/audioCue.js';
 
 /** Distancia (px) a la que se puede usar una palanca con E. */
 const LEVER_REACH = 22;
@@ -255,6 +256,7 @@ export default class MechanismSystem {
     (lever.def.fans ?? []).forEach((id) => this.run.activated.add(id));
     burst(this.scene, lever.x, lever.y - 10, 0xffd84a, 12);
     this.scene.cameras.main.shake(80, 0.002);
+    audioCue(lever.def.art === 'windShrine' ? 'windShrine' : (lever.def.conductor ? 'conductor' : 'lever'));
     this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false, target: lever.def.missionTarget });
     this.#openLeverGroups({ silent: false });
   }
@@ -283,6 +285,7 @@ export default class MechanismSystem {
         if (!gate || gate.getData('open')) return;
         setGateOpen(this.scene, gate, true, { instant: silent });
         if (!silent) {
+          audioCue('gate');
           this.scene.cameras.main.flash(180, 140, 240, 255);
           burst(this.scene, gate.x + gate.width / 2, gate.y + gate.height / 2, 0x8ef0ff, 18);
         }
@@ -337,6 +340,7 @@ export default class MechanismSystem {
     this.run.activated.add(core.def.id);
     burst(this.scene, core.x, core.y, 0xb8f0ff, 22);
     this.scene.cameras.main.flash(160, 200, 240, 255);
+    audioCue('core');
     this.callbacks.onActivated?.({ id: core.def.id, kind: 'core', mission: core.def.mission !== false });
   }
 
@@ -377,6 +381,7 @@ export default class MechanismSystem {
     if (this.run.activated.has(plate.def.id)) return;
     this.run.activated.add(plate.def.id);
     burst(this.scene, plate.x, plate.y - 4, 0xff8a5a, 10);
+    audioCue('plate');
     this.callbacks.onActivated?.({ id: plate.def.id, kind: 'plate', mission: plate.def.mission !== false });
   }
 

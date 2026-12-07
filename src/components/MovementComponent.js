@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { PHYSICS } from '../core/constants.js';
+import { audioCue } from '../core/audioCue.js';
 
 /** Ventanas de tolerancia que hacen que el salto se sienta justo. */
 const COYOTE_TIME_MS = 90;     // saltar poco después de dejar el borde
@@ -76,8 +77,9 @@ export default class MovementComponent {
   }
 
   /** Salto inmediato con la velocidad dada (lo usan habilidades: salto desde pared). */
-  launch(velocityY) {
+  launch(velocityY, sound = 'jump') {
     this.sprite.body.setVelocityY(-velocityY);
+    audioCue(sound); // sólo si el salto se ejecutó
     this.canCutJump = true;
     this.coyoteTimer = 0;
     this.jumpBufferTimer = 0;
@@ -111,7 +113,7 @@ export default class MovementComponent {
         this.launch(this.stats.jumpVelocity);
       } else if (!onGround && this.airJumpsUsed < this.maxAirJumps) {
         this.airJumpsUsed += 1;
-        this.launch(this.stats.jumpVelocity * this.airJumpVelocityFactor);
+        this.launch(this.stats.jumpVelocity * this.airJumpVelocityFactor, 'airJump');
         this.onAirJump?.();
       }
     }

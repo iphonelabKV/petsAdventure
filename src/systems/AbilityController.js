@@ -66,7 +66,7 @@ export default class AbilityController {
     const result = this.current.activate();
     if (result.ok) {
       this.rules.commit(this.characterId, definition.id, now, result.cooldownMs ?? null);
-      EventBus.emit(EVENTS.ABILITY_USED, { characterId: this.characterId, abilityId: definition.id });
+      EventBus.emit(EVENTS.ABILITY_USED, { characterId: this.characterId, abilityId: definition.id, cue: result.cue ?? null });
     } else if (result.message) {
       EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: result.message });
     }

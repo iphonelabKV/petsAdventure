@@ -9,6 +9,8 @@ import EnemyManager from './EnemyManager.js';
 import ArenaSystem from './ArenaSystem.js';
 import LevelRunState from './LevelRunState.js';
 import EventBus from '../core/EventBus.js';
+import { audioCue } from '../core/audioCue.js';
+import { collectCue } from '../data/audio/index.js';
 
 /** Distancia horizontal (px) para considerar que se cruzó la puerta final. */
 const DOOR_PASS_PX = 6;
@@ -150,6 +152,7 @@ export default class LevelSession {
       s.found = true;
       this.run.activated.add(`secret:${s.id}`);
       this.missions.record({ type: 'reach', target: 'secret', id: s.id });
+      audioCue('secret');
       EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: s.text ?? '¡Sala secreta!' });
       this.#syncMissions();
     });
@@ -215,6 +218,8 @@ export default class LevelSession {
   // ─── Hechos ───────────────────────────────────────────────────────────
 
   #onCollected({ id, kind }) {
+    const sound = collectCue(kind);
+    if (sound) audioCue(sound);
     if (kind === 'rescue') this.missions.record({ type: 'rescue', target: 'animal', id });
     else if (kind !== 'heart') this.missions.record({ type: 'collect', target: kind, id });
     if (kind === 'key' || kind === 'goldenPaw' || kind === 'rescue') {

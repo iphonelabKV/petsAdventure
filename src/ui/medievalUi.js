@@ -2,6 +2,7 @@ import { ATLASES, ART_SCALE, hasArt } from '../data/art/artAssets.js';
 import { PET_ART } from '../data/art/petArt.js';
 import PetAnimator from '../components/PetAnimator.js';
 import { fitImage } from './fitImage.js';
+import { audioCue } from '../core/audioCue.js';
 
 /**
  * Piezas de la interfaz medieval (atlas `art-ui`). Cada helper tiene un
@@ -94,7 +95,7 @@ export function uiButton(scene, x, y, kind, { width = 48, onClick } = {}) {
   btn.on('pointerover', () => set('hover'));
   btn.on('pointerout', () => set('normal'));
   btn.on('pointerdown', () => set('down'));
-  btn.on('pointerup', () => { set('hover'); onClick?.(); });
+  btn.on('pointerup', () => { set('hover'); audioCue('click'); onClick?.(); });
   btn.setEnabled = (enabled) => {
     btn.setAlpha(enabled ? 1 : 0.45);
     if (enabled) btn.setInteractive(); else btn.disableInteractive();
@@ -132,7 +133,9 @@ export function panel(scene, x, y, w, h, kind = 'wood', { origin = [0.5, 0.5] } 
  * Estados normal / hover / pulsado / foco (teclado) y deshabilitado.
  * kind: play | ok | cancel | back. Devuelve un Container con `setFocused(bool)`.
  */
-export function textButton(scene, x, y, label, { kind = 'play', width = 96, height = 24, onClick, style } = {}) {
+export function textButton(scene, x, y, label, { kind = 'play', width = 96, height = 24, onClick: action, style } = {}) {
+  // Sonido de interfaz (data/audio): 'back' para volver/cerrar, 'click' para el resto.
+  const onClick = action && (() => { audioCue(kind === 'back' ? 'back' : 'click'); action(); });
   const c = scene.add.container(x, y);
   const frames = { normal: `btn9_${kind}`, hover: `btn9_${kind}_hover`, down: `btn9_${kind}_down` };
   let bg;

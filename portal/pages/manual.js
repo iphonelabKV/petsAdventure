@@ -79,7 +79,8 @@ export function render(main) {
         h('li', null, 'Para llevar tu partida a otro navegador o a la versión publicada, usá ', h('strong', null, 'Exportar / Importar partida'), ' en la página ', h('a', { href: '/jugar/' }, 'Jugar'), '.'))]],
     ['pantalla', 'Pantalla completa y configuración', [
       h('p', null, 'El botón ', h('em', null, 'Pantalla completa'), ' de la página Jugar agranda el juego; ', h('kbd', null, 'Esc'), ' sale de la pantalla completa (el navegador usa esa tecla primero).'),
-      h('p', null, 'Todavía no hay menú de configuración ni sonido. La única preferencia guardada es la vista de misiones (', h('kbd', null, 'M'), ').')]],
+      h('p', null, 'Sonido: la tecla ', h('kbd', null, 'O'), ' (o el botón ', h('em', null, '♪ Sonido'), ' del menú y del mapa) abre los ajustes de volumen general, música, ambiente, efectos e interfaz, y la opción de silenciar. El botón ', h('em', null, 'Sonido'), ' de la página Jugar silencia o activa todo. El navegador habilita el audio después del primer clic o tecla.'),
+      h('p', null, 'Se guardan en el navegador las preferencias de sonido y la vista de misiones (', h('kbd', null, 'M'), ').')]],
   ];
 
   const faq = [

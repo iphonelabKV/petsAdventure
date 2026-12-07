@@ -10,6 +10,8 @@ import WorldMapScene from './scenes/WorldMapScene.js';
 import VictoryScene from './scenes/VictoryScene.js';
 import ArtGalleryScene from './scenes/ArtGalleryScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
+import AudioSettingsScene from './scenes/AudioSettingsScene.js';
+import AudioManager from './systems/AudioManager.js';
 
 /**
  * Punto de entrada del JUEGO. No crea nada al importarse: el portal (página
@@ -22,7 +24,7 @@ import CutsceneScene from './scenes/CutsceneScene.js';
  */
 
 // El orden importa: la primera escena es la que arranca.
-const SCENES = [BootScene, PreloadScene, MenuScene, CharacterSelectScene, WorldMapScene, GameScene, HUDScene, VictoryScene, ArtGalleryScene, CutsceneScene];
+const SCENES = [BootScene, PreloadScene, MenuScene, CharacterSelectScene, WorldMapScene, GameScene, HUDScene, VictoryScene, ArtGalleryScene, CutsceneScene, AudioSettingsScene];
 
 /** Eventos de `game.events` que el portal escucha (carga del PreloadScene). */
 export const GAME_EVENTS = Object.freeze({ LOAD_PROGRESS: 'salchilandia:load-progress', READY: 'salchilandia:ready' });
@@ -60,3 +62,6 @@ export function destroyGame() {
 
 /** Instancia activa (o null). */
 export const currentGame = () => current;
+
+/** Audio del juego (volúmenes, silencio, pausa) para el portal; null sin juego. */
+export const gameAudio = (game = current) => (game ? AudioManager.of(game) : null);

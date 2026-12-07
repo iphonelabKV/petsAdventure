@@ -1,0 +1,470 @@
+{
+  "menu": {
+    "path": "assets/audio/music/menu.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 30.72
+  },
+  "refuge": {
+    "path": "assets/audio/music/refuge.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 35.2
+  },
+  "villa_patitas": {
+    "path": "assets/audio/music/villa_patitas.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 26.88
+  },
+  "bosque_susurros": {
+    "path": "assets/audio/music/bosque_susurros.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 33.28
+  },
+  "costa_mareas": {
+    "path": "assets/audio/music/costa_mareas.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 36.48
+  },
+  "montanas_cristal": {
+    "path": "assets/audio/music/montanas_cristal.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 39.68
+  },
+  "reino_sombras": {
+    "path": "assets/audio/music/reino_sombras.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 35.2
+  },
+  "boss_1": {
+    "path": "assets/audio/music/boss_1.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 21.44
+  },
+  "boss_2": {
+    "path": "assets/audio/music/boss_2.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 23.68
+  },
+  "boss_3": {
+    "path": "assets/audio/music/boss_3.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 19.2
+  },
+  "boss_4": {
+    "path": "assets/audio/music/boss_4.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 21.44
+  },
+  "boss_5": {
+    "path": "assets/audio/music/boss_5.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 23.68
+  },
+  "cinematic_intro": {
+    "path": "assets/audio/music/cinematic_intro.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 39.68
+  },
+  "cinematic_sad": {
+    "path": "assets/audio/music/cinematic_sad.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 35.2
+  },
+  "cinematic_hope": {
+    "path": "assets/audio/music/cinematic_hope.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 30.72
+  },
+  "ending": {
+    "path": "assets/audio/music/ending.ogg",
+    "category": "music",
+    "loop": true,
+    "seconds": 35.2
+  },
+  "village": {
+    "path": "assets/audio/ambience/village.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "forest": {
+    "path": "assets/audio/ambience/forest.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "waves": {
+    "path": "assets/audio/ambience/waves.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "wind": {
+    "path": "assets/audio/ambience/wind.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "cave": {
+    "path": "assets/audio/ambience/cave.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "rain": {
+    "path": "assets/audio/ambience/rain.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "mill": {
+    "path": "assets/audio/ambience/mill.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "crystal": {
+    "path": "assets/audio/effects/crystal.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.42
+  },
+  "shadows": {
+    "path": "assets/audio/ambience/shadows.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "river": {
+    "path": "assets/audio/ambience/river.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "storm": {
+    "path": "assets/audio/ambience/storm.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "night": {
+    "path": "assets/audio/ambience/night.ogg",
+    "category": "ambience",
+    "loop": true,
+    "seconds": 16.0
+  },
+  "jump": {
+    "path": "assets/audio/effects/jump.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.24
+  },
+  "double_jump": {
+    "path": "assets/audio/effects/double_jump.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.28
+  },
+  "land": {
+    "path": "assets/audio/effects/land.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.16
+  },
+  "step_grass": {
+    "path": "assets/audio/effects/step_grass.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.12
+  },
+  "step_wood": {
+    "path": "assets/audio/effects/step_wood.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.11
+  },
+  "step_stone": {
+    "path": "assets/audio/effects/step_stone.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.13
+  },
+  "step_sand": {
+    "path": "assets/audio/effects/step_sand.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.15
+  },
+  "step_ice": {
+    "path": "assets/audio/effects/step_ice.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.13
+  },
+  "step_water": {
+    "path": "assets/audio/effects/step_water.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.18
+  },
+  "damage": {
+    "path": "assets/audio/effects/damage.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.27
+  },
+  "death": {
+    "path": "assets/audio/effects/death.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.65
+  },
+  "attack": {
+    "path": "assets/audio/effects/attack.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.22
+  },
+  "enemy_hit": {
+    "path": "assets/audio/effects/enemy_hit.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.18
+  },
+  "enemy_defeat": {
+    "path": "assets/audio/effects/enemy_defeat.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.38
+  },
+  "boss_attack": {
+    "path": "assets/audio/effects/boss_attack.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.5
+  },
+  "boss_hit": {
+    "path": "assets/audio/effects/boss_hit.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.28
+  },
+  "boss_defeat": {
+    "path": "assets/audio/effects/boss_defeat.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.85
+  },
+  "paw_collect": {
+    "path": "assets/audio/effects/paw_collect.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.3
+  },
+  "checkpoint": {
+    "path": "assets/audio/effects/checkpoint.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.55
+  },
+  "switch_leader": {
+    "path": "assets/audio/effects/switch_leader.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.25
+  },
+  "tunnel": {
+    "path": "assets/audio/effects/tunnel.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.42
+  },
+  "door_open": {
+    "path": "assets/audio/effects/door_open.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.55
+  },
+  "lever": {
+    "path": "assets/audio/effects/lever.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.2
+  },
+  "platform": {
+    "path": "assets/audio/effects/platform.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.33
+  },
+  "puzzle_solved": {
+    "path": "assets/audio/effects/puzzle_solved.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.55
+  },
+  "water_splash": {
+    "path": "assets/audio/effects/water_splash.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.4
+  },
+  "ice_break": {
+    "path": "assets/audio/effects/ice_break.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.26
+  },
+  "wind_gust": {
+    "path": "assets/audio/effects/wind_gust.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.65
+  },
+  "mushroom_bounce": {
+    "path": "assets/audio/effects/mushroom_bounce.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.3
+  },
+  "warning": {
+    "path": "assets/audio/effects/warning.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.42
+  },
+  "meow": {
+    "path": "assets/audio/effects/meow.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.55
+  },
+  "bark": {
+    "path": "assets/audio/effects/bark.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.28
+  },
+  "chirp": {
+    "path": "assets/audio/effects/chirp.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.25
+  },
+  "pet_happy": {
+    "path": "assets/audio/effects/pet_happy.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.4
+  },
+  "pet_rescue": {
+    "path": "assets/audio/effects/pet_rescue.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.65
+  },
+  "teleport": {
+    "path": "assets/audio/effects/teleport.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.4
+  },
+  "key_collect": {
+    "path": "assets/audio/effects/key_collect.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.3
+  },
+  "fall": {
+    "path": "assets/audio/effects/fall.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.45
+  },
+  "heal": {
+    "path": "assets/audio/effects/heal.ogg",
+    "category": "effects",
+    "loop": false,
+    "seconds": 0.4
+  },
+  "button_click": {
+    "path": "assets/audio/ui/button_click.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.09
+  },
+  "button_back": {
+    "path": "assets/audio/ui/button_back.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.12
+  },
+  "menu_select": {
+    "path": "assets/audio/ui/menu_select.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.17
+  },
+  "pause": {
+    "path": "assets/audio/ui/pause.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.18
+  },
+  "resume": {
+    "path": "assets/audio/ui/resume.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.18
+  },
+  "victory": {
+    "path": "assets/audio/ui/victory.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.95
+  },
+  "game_over": {
+    "path": "assets/audio/ui/game_over.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.85
+  },
+  "level_start": {
+    "path": "assets/audio/ui/level_start.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.55
+  },
+  "unlock": {
+    "path": "assets/audio/ui/unlock.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.55
+  },
+  "dialogue": {
+    "path": "assets/audio/ui/dialogue.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.08
+  },
+  "notification": {
+    "path": "assets/audio/ui/notification.ogg",
+    "category": "ui",
+    "loop": false,
+    "seconds": 0.23
+  }
+}

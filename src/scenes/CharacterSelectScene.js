@@ -8,6 +8,8 @@ import { getSave } from '../systems/SaveSystem.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
 import { uiImage, petPortrait, petLarge, panel, textButton } from '../ui/medievalUi.js';
+import AudioManager from '../systems/AudioManager.js';
+import { audioCue } from '../core/audioCue.js';
 
 /**
  * Medidas en px lógicos (640×360 → 1920×1080 con zoom 3).
@@ -41,6 +43,7 @@ export default class CharacterSelectScene extends Phaser.Scene {
     setupScreenCamera(this);
     this.cameras.main.setBackgroundColor('#2a2550').fadeIn(200, 0, 0, 0);
     this.#drawBackground();
+    AudioManager.of(this.game).enterScene(SCENES.CHARACTER_SELECT);
     this.save = getSave();
     const savedId = this.registry.get('activeCharacterId') ?? this.save.data.selectedCharacterId;
     this.selectedIndex = Math.max(0, CHARACTER_ORDER.indexOf(savedId ?? DEFAULT_CHARACTER_ID));
@@ -152,6 +155,7 @@ export default class CharacterSelectScene extends Phaser.Scene {
   #bindInput() {
     const kb = this.input.keyboard;
     const horizontal = (dir) => {
+      audioCue('select');
       if (this.focus === 'cards') this.#move(dir);
       else this.#setFocus(dir < 0 ? 'back' : 'play');
     };

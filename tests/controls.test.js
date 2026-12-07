@@ -28,7 +28,7 @@ describe('controles', () => {
   });
 
   it('cada tecla escuchada por el mapa y los menús está documentada', () => {
-    ['WorldMapScene', 'MenuScene', 'CutsceneScene', 'VictoryScene', 'HUDScene'].forEach((scene) => {
+    ['WorldMapScene', 'MenuScene', 'CutsceneScene', 'VictoryScene', 'HUDScene', 'AudioSettingsScene'].forEach((scene) => {
       const documented = new Set(CONTROL_GUIDE.flatMap((g) => g.rows).filter((r) => r.scene === scene).flatMap((r) => r.keys));
       sceneKeys(scene).forEach((k) => expect(documented.has(k), `${scene}: ${k} sin documentar`).toBe(true));
     });

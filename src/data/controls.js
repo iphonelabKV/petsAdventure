@@ -54,6 +54,7 @@ export const CONTROL_GUIDE = Object.freeze([
       { action: 'Misiones: compacto / expandido', keys: ['M'], scene: 'HUDScene' },
       { action: 'Reiniciar desde el último checkpoint', keys: ['R'], scene: 'GameScene' },
       { action: 'Volver al mapa del reino', keys: ['ESC'], scene: 'GameScene' },
+      { action: 'Sonido: volumen y silencio (pausa el nivel)', keys: ['O'], scene: 'GameScene' },
     ],
   },
   {
@@ -66,6 +67,7 @@ export const CONTROL_GUIDE = Object.freeze([
       { action: 'Continuar desde el checkpoint', keys: ['C'], scene: 'WorldMapScene' },
       { action: 'Historia (repetir escenas vistas)', keys: ['H'], scene: 'WorldMapScene' },
       { action: 'Volver / cerrar panel', keys: ['ESC'], scene: 'WorldMapScene' },
+      { action: 'Sonido: volumen y silencio', keys: ['O'], scene: 'WorldMapScene' },
     ],
   },
   {
@@ -74,6 +76,7 @@ export const CONTROL_GUIDE = Object.freeze([
     rows: [
       { action: 'Empezar', keys: ['ENTER', 'SPACE'], scene: 'MenuScene' },
       { action: 'Galería de arte', keys: ['G'], scene: 'MenuScene' },
+      { action: 'Sonido: volumen y silencio', keys: ['O'], scene: 'MenuScene' },
       { action: 'Elegir mascota', keys: ['LEFT', 'RIGHT', 'A', 'D', 'ONE', 'SEVEN'], scene: 'CharacterSelectScene', range: true },
       { action: 'Confirmar', keys: ['ENTER', 'SPACE'], scene: 'CharacterSelectScene' },
       { action: 'Volver', keys: ['ESC'], scene: 'CharacterSelectScene' },
@@ -86,6 +89,16 @@ export const CONTROL_GUIDE = Object.freeze([
       { action: 'Seguir / pasar página', keys: ['ENTER', 'SPACE'], scene: 'CutsceneScene' },
       { action: 'Omitir la escena', keys: ['ESC'], scene: 'CutsceneScene' },
       { action: 'Continuar desde los resultados', keys: ['ENTER', 'SPACE', 'ESC'], scene: 'VictoryScene' },
+    ],
+  },
+  {
+    id: 'sound',
+    title: 'Ajustes de sonido',
+    rows: [
+      { action: 'Elegir canal (general, música, ambiente, efectos, interfaz)', keys: ['UP', 'DOWN'], scene: 'AudioSettingsScene' },
+      { action: 'Bajar / subir volumen', keys: ['LEFT', 'RIGHT'], scene: 'AudioSettingsScene' },
+      { action: 'Silenciar / activar sonido', keys: ['M'], scene: 'AudioSettingsScene' },
+      { action: 'Cerrar', keys: ['ESC', 'O'], scene: 'AudioSettingsScene' },
     ],
   },
 ]);

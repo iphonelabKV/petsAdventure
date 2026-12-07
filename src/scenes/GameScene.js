@@ -11,6 +11,8 @@ import CheckpointSystem from '../systems/CheckpointSystem.js';
 import AbilityController from '../systems/AbilityController.js';
 import WeaponController from '../systems/WeaponController.js';
 import LevelSession from '../systems/LevelSession.js';
+import AudioDirector from '../systems/AudioDirector.js';
+import { openAudioSettings } from './AudioSettingsScene.js';
 import ProgressionSystem from '../systems/ProgressionSystem.js';
 import { getSave } from '../systems/SaveSystem.js';
 import { getLevelEntry } from '../data/progression/worlds.js';
@@ -104,6 +106,11 @@ export default class GameScene extends Phaser.Scene {
       energize: (x, y) => this.session.mechanisms.energize(x, y),
     });
 
+    // Música, ambiente y efectos del nivel (data/audio LEVEL_AUDIO).
+    this.audioDirector = new AudioDirector(this, {
+      levelId: this.session.entry?.id ?? this.levelData.id, pet: () => this.pet, health: this.health.current,
+    });
+
     this.#setupCollisions();
     this.#setupCamera();
     this.#bindSystemEvents();
@@ -129,6 +136,7 @@ export default class GameScene extends Phaser.Scene {
     this.#updateCheckpoints();
     this.#checkFall();
     this.background.update();
+    this.audioDirector.update(delta);
   }
 
   /** Estado que el HUD consulta al iniciar (evita perder eventos de arranque). */
@@ -344,6 +352,12 @@ export default class GameScene extends Phaser.Scene {
       this.scene.start(this.session.entry ? SCENES.WORLD_MAP : SCENES.MENU);
     });
     this.input.keyboard.on('keydown-R', () => this.#restartLevel());
+    // Ajustes de sonido: pausa el nivel y el HUD hasta cerrarlos.
+    this.input.keyboard.on('keydown-O', () => {
+      if (this.isLevelComplete || this.isRestarting) return;
+      openAudioSettings(this, [SCENES.GAME, SCENES.HUD]);
+    });
+    this.events.on(Phaser.Scenes.Events.RESUME, () => this.inputSystem.keyboard.resetKeys());
   }
 
   /** Pozos: quitar 1 corazón y volver al último checkpoint. */

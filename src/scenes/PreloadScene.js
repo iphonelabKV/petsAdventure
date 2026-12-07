@@ -5,9 +5,11 @@ import { registerAllAnimations } from '../core/AnimationRegistry.js';
 import { ATLASES, IMAGES, JSON_FILES, petAtlas } from '../data/art/artAssets.js';
 import { generatePlaceholderTextures } from '../utils/placeholderTextures.js';
 import { setupScreenCamera } from '../ui/screenCamera.js';
+import { audioFiles } from '../data/audio/index.js';
+import AudioManager from '../systems/AudioManager.js';
 
 /**
- * Carga de assets con barra de progreso.
+ * Carga de assets con barra de progreso (arte y audio).
  *  - Arte de Villa Patitas (atlas y fondos generados por `npm run art`).
  *  - Placeholders procedurales: siempre se generan; son el fallback de
  *    cualquier recurso que no cargue y la base de las hitboxes.
@@ -30,6 +32,8 @@ export default class PreloadScene extends Phaser.Scene {
     Object.values(ATLASES).forEach(({ key, image, json }) => this.load.atlas(key, image, json));
     Object.values(IMAGES).forEach(({ key, path }) => this.load.image(key, path));
     Object.values(JSON_FILES).forEach(({ key, path }) => this.load.json(key, path));
+    // Audio (data/audio): si un archivo falla, ese sonido simplemente no suena.
+    if (!this.sound.noAudio) audioFiles().forEach(({ key, path }) => this.load.audio(key, path));
   }
 
   create() {
@@ -38,8 +42,9 @@ export default class PreloadScene extends Phaser.Scene {
     registerAllAnimations(this);
     if (this.failed.length) {
       // No es fatal: cada elemento vuelve a su placeholder.
-      console.warn('[Preload] Arte no cargado, se usa placeholder:', this.failed);
+      console.warn('[Preload] Recursos no cargados (placeholder o silencio):', this.failed);
     }
+    AudioManager.of(this.game); // uno por juego, compartido por todas las escenas
     this.game.events.emit('salchilandia:ready');
     this.scene.start(SCENES.MENU);
   }
