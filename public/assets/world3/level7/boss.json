@@ -1,0 +1,74 @@
+{
+ "frames": {
+  "krakor_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 322,
+    "h": 187
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 322,
+    "h": 187
+   },
+   "sourceSize": {
+    "w": 322,
+    "h": 187
+   }
+  },
+  "krakor_walk": {
+   "frame": {
+    "x": 326,
+    "y": 2,
+    "w": 322,
+    "h": 187
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 322,
+    "h": 187
+   },
+   "sourceSize": {
+    "w": 322,
+    "h": 187
+   }
+  },
+  "krakor_rage": {
+   "frame": {
+    "x": 650,
+    "y": 2,
+    "w": 322,
+    "h": 187
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 322,
+    "h": 187
+   },
+   "sourceSize": {
+    "w": 322,
+    "h": 187
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 974,
+   "h": 191
+  },
+  "scale": "1"
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "frames": {
+  "spectralSailor_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 84,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 62
+   }
+  },
+  "electricJelly_idle": {
+   "frame": {
+    "x": 88,
+    "y": 2,
+    "w": 47,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 48
+   }
+  },
+  "corruptTurtle_idle": {
+   "frame": {
+    "x": 137,
+    "y": 2,
+    "w": 81,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 81,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 81,
+    "h": 48
+   }
+  },
+  "coralCrab_idle": {
+   "frame": {
+    "x": 220,
+    "y": 2,
+    "w": 64,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 46
+   }
+  },
+  "shadowRay_idle": {
+   "frame": {
+    "x": 286,
+    "y": 2,
+    "w": 75,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 75,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 75,
+    "h": 42
+   }
+  },
+  "crystalPiranha_idle": {
+   "frame": {
+    "x": 363,
+    "y": 2,
+    "w": 58,
+    "h": 38
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 38
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 38
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "enemies.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 423,
+   "h": 66
+  },
+  "scale": "1"
+ }
+}

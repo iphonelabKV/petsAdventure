@@ -1,0 +1,52 @@
+[
+  {
+    "id": "intro07",
+    "background": "assets/backgrounds/costa.png",
+    "lines": [
+      {
+        "speaker": "Zulu",
+        "text": "El guardián tenía razón. Las mareas ya no siguen a la luna. Todos los rastros conducen a este naufragio."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Las corrientes son fuertes. Mantengámonos juntos."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Los dos fragmentos reaccionan. Zulu, guianos."
+      }
+    ]
+  },
+  {
+    "id": "preboss07",
+    "background": "assets/backgrounds/templo_reference.png",
+    "lines": [
+      {
+        "speaker": "Zulu",
+        "text": "Los tres sellos están activos. El Prisma Marino debería abrirnos el paso."
+      },
+      {
+        "speaker": "Krakor",
+        "text": "¡Nadie llevará la luz a las profundidades!"
+      }
+    ]
+  },
+  {
+    "id": "outro07",
+    "background": "assets/backgrounds/costa.png",
+    "lines": [
+      {
+        "speaker": "Krakor",
+        "text": "La corrupción viene de los arrecifes. El Prisma les permitirá atravesar sus barreras."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "Ya tenemos el camino. Pero el tercer fragmento todavía está lejos."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Nuestro destino: Arrecifes Profundos."
+      }
+    ]
+  }
+]

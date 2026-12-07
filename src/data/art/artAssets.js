@@ -18,6 +18,7 @@ const L3 = 'assets/world1/level3';
 const L4 = 'assets/world2/level4';
 const L5 = 'assets/world2/level5';
 const L6 = 'assets/world2/level6';
+const L7 = 'assets/world3/level7';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -45,6 +46,10 @@ export const ATLASES = Object.freeze({
   L6_ENEMIES: { key: 'art-l6-enemies', image: `${L6}/enemies.png`, json: `${L6}/enemies.json` },
   L6_BOSS: { key: 'art-l6-boss', image: `${L6}/boss.png`, json: `${L6}/boss.json` },
   L6_OBJECTS: { key: 'art-l6-objects', image: `${L6}/objects.png`, json: `${L6}/objects.json` },
+  // Paquete 07 — Mundo 3, nivel 7 (scripts/art/prepare-level7.mjs). Una pose por especie.
+  L7_ENEMIES: { key: 'art-l7-enemies', image: `${L7}/enemies.png`, json: `${L7}/enemies.json` },
+  L7_BOSS: { key: 'art-l7-boss', image: `${L7}/boss.png`, json: `${L7}/boss.json` },
+  L7_OBJECTS: { key: 'art-l7-objects', image: `${L7}/objects.png`, json: `${L7}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
@@ -54,6 +59,7 @@ export const JSON_FILES = Object.freeze({
   L4_MANIFEST: { key: 'art-l4-manifest', path: `${L4}/level4-manifest.json` },
   L5_MANIFEST: { key: 'art-l5-manifest', path: `${L5}/level5-manifest.json` },
   L6_MANIFEST: { key: 'art-l6-manifest', path: `${L6}/level6-manifest.json` },
+  L7_MANIFEST: { key: 'art-l7-manifest', path: `${L7}/level7-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -72,6 +78,7 @@ export const ENEMY_PACKS = Object.freeze({
   l3: { atlas: ATLASES.L3_ENEMIES, manifest: JSON_FILES.L3_MANIFEST },
   l4: { atlas: ATLASES.L4_ENEMIES, manifest: JSON_FILES.L4_MANIFEST },
   l6: { atlas: ATLASES.L6_ENEMIES, manifest: JSON_FILES.L6_MANIFEST },
+  l7: { atlas: ATLASES.L7_ENEMIES, manifest: JSON_FILES.L7_MANIFEST },
 });
 
 /** Pivote de pies de una especie según su paquete. */
@@ -137,6 +144,14 @@ export const IMAGES = Object.freeze({
   CUTSCENE_TREE_ROOTS: { key: 'art-cutscene-tree-roots', path: `${L6}/cutscene_10_roots.webp` },
   CUTSCENE_TREE_GUARDIAN: { key: 'art-cutscene-tree-guardian', path: `${L6}/cutscene_11_guardian.webp` },
   CUTSCENE_TREE_BALANCE: { key: 'art-cutscene-tree-balance', path: `${L6}/cutscene_12_balance.webp` },
+  // Paquete 07 (terreno: tiles del 04 recoloreados; ver prepare-level7.mjs)
+  BG_COAST: { key: 'art-l7-bg-coast', path: `${L7}/bg_coast.webp` },
+  TERRAIN_COAST_SAND: { key: 'art-l7-sand', path: `${L7}/coast_sand.png` },
+  TERRAIN_COAST_TOP: { key: 'art-l7-top', path: `${L7}/coast_top.png` },
+  TERRAIN_COAST_REEF: { key: 'art-l7-reef', path: `${L7}/coast_reef.png` },
+  CUTSCENE_COAST_INTRO: { key: 'art-cutscene-coast-intro', path: `${L7}/cutscene_13_coast.webp` },
+  CUTSCENE_COAST_KRAKOR: { key: 'art-cutscene-coast-krakor', path: `${L7}/cutscene_14_krakor.webp` },
+  CUTSCENE_COAST_REEF: { key: 'art-cutscene-coast-reef', path: `${L7}/cutscene_15_reef.webp` },
 });
 
 /**
@@ -306,6 +321,34 @@ THEMES.ancientTree = {
   background: { base: IMAGES.BG_ROOTS.key },
   backdrops: { heart: IMAGES.BG_HEART.key },
 };
+
+/**
+ * Nivel 3-1 (nivel 7) — El naufragio de las almas (paquete 07): costa al
+ * atardecer. Terreno del bosque recoloreado (arena, arrecife), muelles de
+ * madera (02), sellos, prisma, anclas y poleas del paquete 07. La gruta, el
+ * templo y el abismo reutilizan el fondo de la costa teñido (`backdrops`).
+ */
+const L7_OBJ = (frame, scale = 1, origin = [0.5, 1]) => ({ atlas: ATLASES.L7_OBJECTS.key, frame, scale, origin });
+THEMES.coast = {
+  ...THEMES.forest,
+  objects: {
+    ...THEMES.forest.objects,
+    seal: L7_OBJ('seal', 0.62),
+    prism: L7_OBJ('prism', 0.62),
+    anchor: L7_OBJ('anchor', 0.42, [0.5, 0.5]),
+    pulley: { atlas: ATLASES.L3_OBJECTS.key, frame: 'gear_bronze', scale: 1, origin: [0.5, 1] },
+  },
+  tiles: {
+    sand: IMAGES.TERRAIN_COAST_SAND.key,
+    reef: IMAGES.TERRAIN_COAST_REEF.key,
+    dock: IMAGES.TERRAIN_WOOD_BRIDGE.key,
+    ruin: IMAGES.TERRAIN_FOREST_RUIN.key,
+  },
+  tops: { sand: IMAGES.TERRAIN_COAST_TOP.key },
+  hazards: { water: IMAGES.TERRAIN_FOREST_WATER.key },
+  background: { base: IMAGES.BG_COAST.key },
+  backdrops: { cave: IMAGES.BG_COAST.key, temple: IMAGES.BG_COAST.key },
+};
 export const LEVEL_THEMES = Object.freeze(THEMES);
 
 /**
@@ -324,6 +367,17 @@ export const FX_ANIMATIONS = Object.freeze({
   rootWarning: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'root_warning_', frames: 6, fps: 10, repeat: -1 },
   rootStrike: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'root_strike_', frames: 6, fps: 12, repeat: 0 },
   corruptionOrb: { atlas: ATLASES.L6_OBJECTS.key, prefix: 'corruption_orb_', frames: 6, fps: 10, repeat: -1 },
+  // Paquete 07: tiras 6×128 a 12 fps (sugerido por el paquete).
+  wave: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'wave_', frames: 6, fps: 8, repeat: -1 },
+  splash: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'splash_', frames: 6, fps: 12, repeat: 0 },
+  bubbles: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'bubbles_', frames: 6, fps: 10, repeat: -1 },
+  coralWarning: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'coral_warning_', frames: 6, fps: 12, repeat: -1 },
+  current: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'current_', frames: 6, fps: 12, repeat: -1 },
+  hook: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'hook_', frames: 6, fps: 18, repeat: 0 },
+  mark: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'mark_', frames: 6, fps: 12, repeat: -1 },
+  prismPulse: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'prism_pulse_', frames: 6, fps: 10, repeat: -1 },
+  scan: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'scan_', frames: 6, fps: 12, repeat: 0 },
+  shieldReflect: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'shield_reflect_', frames: 6, fps: 12, repeat: 0 },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -353,6 +407,8 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   /** Paquete 06: semilla ancestral y Fragmento del Equilibrio (2.º fragmento de la Gran Huella). */
   ancientSeed: { atlas: ATLASES.L6_OBJECTS.key, frame: 'ancient_seed', height: 12, color: 0xffe066 },
   balanceFragment: { atlas: ATLASES.L6_OBJECTS.key, frame: 'balance_fragment', height: 18, color: 0xffb347 },
+  /** Paquete 07: tesoro del capitán (cofre dorado, coleccionable opcional). */
+  captainTreasure: { atlas: ATLASES.ITEMS.key, frame: 'chest_closed', height: 17, color: 0xffd84a },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

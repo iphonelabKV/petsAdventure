@@ -1,0 +1,69 @@
+{
+  "level": 7,
+  "world": 3,
+  "name": "El naufragio de las almas",
+  "difficultyCampaign": 46,
+  "nextLevel": 8,
+  "durationMinutes": [
+    20,
+    25
+  ],
+  "mainObjectives": [
+    {
+      "id": "marineSeal",
+      "target": 3
+    },
+    {
+      "id": "marinePrism",
+      "target": 1
+    },
+    {
+      "id": "krakor",
+      "target": 1
+    }
+  ],
+  "secondaryObjectives": [
+    {
+      "id": "expeditionChest",
+      "target": 3
+    },
+    {
+      "id": "rescue",
+      "target": 2
+    },
+    {
+      "id": "coins",
+      "target": 120
+    },
+    {
+      "id": "captainTreasure",
+      "target": 1
+    }
+  ],
+  "checkpoints": [
+    "docks",
+    "cave",
+    "bossEntry"
+  ],
+  "balanceRelativeToLevel6": {
+    "hp": 1.06,
+    "damage": 1.04,
+    "speed": 1.02
+  },
+  "boss": {
+    "id": "krakor",
+    "thresholds": [
+      0.5
+    ],
+    "telegraphMs": 850,
+    "vulnerableMs": 2400
+  },
+  "reward": "Prisma Marino (no es fragmento de Gran Huella)",
+  "tide": {
+    "periodMs": 14000,
+    "transitionMs": 3000,
+    "warningMs": 1500,
+    "rangeTiles": 2
+  },
+  "companionOptional": true
+}

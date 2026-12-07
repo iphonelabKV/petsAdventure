@@ -1,0 +1,344 @@
+{
+  "generatedBy": "scripts/art/prepare-level7.mjs",
+  "zoom": 3,
+  "sources": {
+    "PATARIA_LEVEL_07/assets/enemies/coral_crab_review.png": "9f6572bf10143a29e9ba1a4d056856ff13c7e50d76336f96545ef62e5abbac54",
+    "PATARIA_LEVEL_07/assets/enemies/electric_jelly_review.png": "52055980dd9993ee1e8ce559d2b67e388692feb40607fe82dec6dd2060856d1c",
+    "PATARIA_LEVEL_07/assets/enemies/shadow_ray_review.png": "300aaa979611d2086be889d0c7b663cfef0fc84aadf21f051c150f114aae5912",
+    "PATARIA_LEVEL_07/assets/enemies/crystal_fish_review.png": "3c0817f99a09aea19f084207e3b1d2f1e73d38f6bb9efea0d49073d68f99bdac",
+    "PATARIA_LEVEL_07/assets/enemies/corrupt_turtle_review.png": "16349dcb8176c5c85a80e9e82d486fc7e42cf746f8e03a72805cba57c4ffa53b",
+    "PATARIA_LEVEL_07/assets/enemies/spectral_sailor_review.png": "aaa70acf1770b13e89e3460860b775209fcbde501dbf94a182b69f5410694ce2",
+    "PATARIA_LEVEL_07/assets/boss/krakor_pose_1_review.png": "6212d6ac819c1a0659238dcf5b6e7ca5a1124e56eda07a7413fffb0c7482a456",
+    "PATARIA_LEVEL_07/assets/boss/krakor_pose_2_review.png": "20227572953de30e542d92981ae54bd76d3c1aaa8ca0cd711afde63845ae13fd",
+    "PATARIA_LEVEL_07/assets/boss/krakor_pose_3_review.png": "2262bd89fda1390f17dd664a4cd71fc4e585933fbed395ba2f487ae0c27446a3",
+    "PATARIA_LEVEL_07/assets/fx/wave.png": "e5cc943c734a6b586afd7c306fbebb0d413c55f61dff8fc6ec2e325b83b15579",
+    "PATARIA_LEVEL_07/assets/fx/splash.png": "890462968f8ab1a2209bbeea8507540a2014494645ea6e8e1a3e344006444d49",
+    "PATARIA_LEVEL_07/assets/fx/bubbles.png": "e93c78f20f708e82b2939eb765c76cd5cdc452d11f563dba1392706698c7d7a5",
+    "PATARIA_LEVEL_07/assets/fx/coral_warning.png": "34bba8dc1459dde80cd227503c6c4a2e49975ae81fd7910d93bd4251683c658d",
+    "PATARIA_LEVEL_07/assets/fx/current.png": "e5cc943c734a6b586afd7c306fbebb0d413c55f61dff8fc6ec2e325b83b15579",
+    "PATARIA_LEVEL_07/assets/fx/hook.png": "583dc6cb25e652cb029a5553926739d5f3c34262903985e38537d7f0155ea028",
+    "PATARIA_LEVEL_07/assets/fx/mark.png": "5511b2a20645403e9665f24418076a03df6cb4f01b52c6a917c0ec0bd69bcdfe",
+    "PATARIA_LEVEL_07/assets/fx/prism_pulse.png": "95b97ac995d7ddb26288159148adcde99b2354f17276117a9c33d2a072c30a70",
+    "PATARIA_LEVEL_07/assets/fx/scan.png": "95b97ac995d7ddb26288159148adcde99b2354f17276117a9c33d2a072c30a70",
+    "PATARIA_LEVEL_07/assets/fx/shield_reflect.png": "95b97ac995d7ddb26288159148adcde99b2354f17276117a9c33d2a072c30a70",
+    "PATARIA_LEVEL_07/assets/ui/seal.png": "19061cacb296562f253a0e561b3c56179487916c73f1b5958d0e1dffc3162f47",
+    "PATARIA_LEVEL_07/assets/ui/prism.png": "9c44459cfc38a2fbbb3a9e3ea05b331497e09b7c1de5b939424fcd67f3155b89",
+    "PATARIA_LEVEL_07/assets/ui/anchor.png": "87c44a9e9c41bf776c9b01eafe18cd4b2950bb32b8291319a41ce5c5db5aa02c",
+    "PATARIA_LEVEL_07/assets/ui/companion_follow.png": "c63994aad4e4a64f2769ed35ed2476fd11a4dcfbc1a1c3c90adcac33f70ec39c",
+    "PATARIA_LEVEL_07/assets/ui/companion_attack.png": "19099c057a212dff5326696c314612154d82bcbb5b0e35457743a4c48a3116bc",
+    "PATARIA_LEVEL_07/assets/ui/companion_recover.png": "fb7542427e7d67b83f5605eddd6945b58604ae8bff32201a31b3ba2dfa6283a6",
+    "public/assets/world2/level4/forest_soil.png": "f0224fac2b05d64e87b107d05ebf9ea02a20e6f3ae011232754268d2854c1b69",
+    "public/assets/world2/level4/forest_top.png": "55cb5a84a1a8860c6a734dd1448642b4abe00b1d50c052d1257c6969e433a803",
+    "public/assets/world2/level4/forest_ruin.png": "c149bd8e53a9825ee3a1f86a6372b79ea1bef3d77a85fb3a5d955d30bfddae8d",
+    "PATARIA_LEVEL_07/assets/backgrounds/costa.png": "a1afd2579f43619ea813dcc9f88a6c497d3e303c5a84313bc52920c8bc9372d2",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world3/level7/enemies.png",
+      "json": "assets/world3/level7/enemies.json",
+      "size": {
+        "w": 423,
+        "h": 66
+      },
+      "frames": 6
+    },
+    "boss": {
+      "image": "assets/world3/level7/boss.png",
+      "json": "assets/world3/level7/boss.json",
+      "size": {
+        "w": 974,
+        "h": 191
+      },
+      "frames": 3
+    },
+    "objects": {
+      "image": "assets/world3/level7/objects.png",
+      "json": "assets/world3/level7/objects.json",
+      "size": {
+        "w": 1952,
+        "h": 620
+      },
+      "frames": 66
+    }
+  },
+  "images": {
+    "coast_sand": {
+      "path": "assets/world3/level7/coast_sand.png",
+      "from": "public/assets/world2/level4/forest_soil.png"
+    },
+    "coast_top": {
+      "path": "assets/world3/level7/coast_top.png",
+      "from": "public/assets/world2/level4/forest_top.png"
+    },
+    "coast_reef": {
+      "path": "assets/world3/level7/coast_reef.png",
+      "from": "public/assets/world2/level4/forest_ruin.png"
+    },
+    "bg_coast": {
+      "path": "assets/world3/level7/bg_coast.webp",
+      "size": [
+        1932,
+        1087
+      ],
+      "upscale": 1.155
+    },
+    "cutscene_13_coast": {
+      "path": "assets/world3/level7/cutscene_13_coast.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_14_krakor": {
+      "path": "assets/world3/level7/cutscene_14_krakor.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_15_reef": {
+      "path": "assets/world3/level7/cutscene_15_reef.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "enemies": {
+    "coralCrab": {
+      "cell": {
+        "w": 64,
+        "h": 46
+      },
+      "pivot": {
+        "x": 0.4844,
+        "y": 0.9565
+      },
+      "scale": 0.6377,
+      "frames": [
+        "idle"
+      ]
+    },
+    "electricJelly": {
+      "cell": {
+        "w": 47,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.4894,
+        "y": 0.9583
+      },
+      "scale": 0.6053,
+      "frames": [
+        "idle"
+      ]
+    },
+    "shadowRay": {
+      "cell": {
+        "w": 75,
+        "h": 42
+      },
+      "pivot": {
+        "x": 0.48,
+        "y": 0.9524
+      },
+      "scale": 0.6557,
+      "frames": [
+        "idle"
+      ]
+    },
+    "crystalPiranha": {
+      "cell": {
+        "w": 58,
+        "h": 38
+      },
+      "pivot": {
+        "x": 0.5345,
+        "y": 0.9474
+      },
+      "scale": 0.6545,
+      "frames": [
+        "idle"
+      ]
+    },
+    "corruptTurtle": {
+      "cell": {
+        "w": 81,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5432,
+        "y": 0.9583
+      },
+      "scale": 0.7077,
+      "frames": [
+        "idle"
+      ]
+    },
+    "spectralSailor": {
+      "cell": {
+        "w": 84,
+        "h": 62
+      },
+      "pivot": {
+        "x": 0.5238,
+        "y": 0.9677
+      },
+      "scale": 0.8333,
+      "frames": [
+        "idle"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 322,
+      "h": 187
+    },
+    "pivot": {
+      "x": 0.5124,
+      "y": 0.9893
+    },
+    "scale": 1.1586,
+    "frames": [
+      "idle",
+      "walk",
+      "rage"
+    ]
+  },
+  "objects": {
+    "wave": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "splash": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "bubbles": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "coral_warning": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "current": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "hook": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "mark": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "prism_pulse": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "scan": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "shield_reflect": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "seal": {
+      "group": "icon",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "prism": {
+      "group": "icon",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "anchor": {
+      "group": "icon",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "companion_follow": {
+      "group": "icon",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "companion_attack": {
+      "group": "icon",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "companion_recover": {
+      "group": "icon",
+      "size": [
+        96,
+        96
+      ]
+    }
+  },
+  "notes": [
+    "Terreno: tiles del bosque (paquete 04) recoloreados. Pendiente: tiles nativos de costa, muelle y gruta.",
+    "Gruta, templo y abismo usan el mismo fondo teñido: las vistas del paquete son referencias de baja resolución."
+  ]
+}

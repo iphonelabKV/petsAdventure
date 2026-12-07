@@ -1,0 +1,19 @@
+{
+  "optional": true,
+  "maxActive": 1,
+  "defaultHero": "jumper",
+  "suggestedCompanion": "zulu",
+  "followDistanceTiles": 3,
+  "catchupDistanceTiles": 10,
+  "damageMultiplier": 0.4,
+  "attackCooldownMultiplier": 1.6,
+  "states": [
+    "follow",
+    "catchup",
+    "attack",
+    "recover"
+  ],
+  "canCollectMissionItems": false,
+  "canTriggerMechanisms": false,
+  "canBlockPlayer": false
+}

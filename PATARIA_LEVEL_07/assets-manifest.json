@@ -1,0 +1,259 @@
+[
+  {
+    "path": "assets/backgrounds/arena_reference.png",
+    "width": 300,
+    "height": 164,
+    "alpha": false,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/backgrounds/costa.png",
+    "width": 1672,
+    "height": 941,
+    "alpha": false,
+    "status": "source_ready_for_integration"
+  },
+  {
+    "path": "assets/backgrounds/gruta_reference.png",
+    "width": 203,
+    "height": 93,
+    "alpha": false,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/backgrounds/muelles_reference.png",
+    "width": 208,
+    "height": 85,
+    "alpha": false,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/backgrounds/playa_reference.png",
+    "width": 203,
+    "height": 85,
+    "alpha": false,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/backgrounds/templo_reference.png",
+    "width": 208,
+    "height": 93,
+    "alpha": false,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/boss/krakor_pose_1_review.png",
+    "width": 263,
+    "height": 179,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/boss/krakor_pose_2_review.png",
+    "width": 260,
+    "height": 179,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/boss/krakor_pose_3_review.png",
+    "width": 276,
+    "height": 179,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/enemies/coral_crab_review.png",
+    "width": 103,
+    "height": 71,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/enemies/corrupt_turtle_review.png",
+    "width": 113,
+    "height": 68,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/enemies/crystal_fish_review.png",
+    "width": 100,
+    "height": 64,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/enemies/electric_jelly_review.png",
+    "width": 89,
+    "height": 77,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/enemies/shadow_ray_review.png",
+    "width": 121,
+    "height": 70,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/enemies/spectral_sailor_review.png",
+    "width": 107,
+    "height": 74,
+    "alpha": true,
+    "status": "reference_review"
+  },
+  {
+    "path": "assets/fx/bubbles.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/coral_warning.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/current.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/hook.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/mark.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/prism_pulse.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/scan.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/shield_reflect.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/splash.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/fx/wave.png",
+    "width": 768,
+    "height": 128,
+    "alpha": true,
+    "status": "source_ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "fps": 12
+  },
+  {
+    "path": "assets/ui/anchor.png",
+    "width": 96,
+    "height": 96,
+    "alpha": true,
+    "status": "source_ready_for_integration"
+  },
+  {
+    "path": "assets/ui/companion_attack.png",
+    "width": 96,
+    "height": 96,
+    "alpha": true,
+    "status": "source_ready_for_integration"
+  },
+  {
+    "path": "assets/ui/companion_follow.png",
+    "width": 96,
+    "height": 96,
+    "alpha": true,
+    "status": "source_ready_for_integration"
+  },
+  {
+    "path": "assets/ui/companion_recover.png",
+    "width": 96,
+    "height": 96,
+    "alpha": true,
+    "status": "source_ready_for_integration"
+  },
+  {
+    "path": "assets/ui/prism.png",
+    "width": 96,
+    "height": 96,
+    "alpha": true,
+    "status": "source_ready_for_integration"
+  },
+  {
+    "path": "assets/ui/seal.png",
+    "width": 96,
+    "height": 96,
+    "alpha": true,
+    "status": "source_ready_for_integration"
+  }
+]
