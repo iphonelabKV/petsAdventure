@@ -4,8 +4,8 @@ import { audioCue } from '../core/audioCue.js';
 import { getCharacter } from '../data/characters.js';
 import { getWeapon, WEAPON_HIT_GRACE_MS } from '../data/weapons.js';
 import { ATLASES, hasArt, addArtImage } from '../data/art/artAssets.js';
-import { COMPANION_AI } from '../data/companionAi.js';
-import { decide, shouldJump, companionAttack } from '../ai/companionBrain.js';
+import { COMPANION_AI, modeConfig } from '../data/companionAi.js';
+import { decide, shouldJump, companionAttack, pickTarget, supportAction } from '../ai/companionBrain.js';
 import { burst } from '../factories/EffectFactory.js';
 import Pet from '../entities/Pet.js';
 import HealthSystem from './HealthSystem.js';
@@ -28,12 +28,15 @@ const NO_INPUT = Object.freeze({ left: false, right: false, up: false, down: fal
  * - El XP de lo que derrota lo cuenta LevelSession una sola vez, como siempre.
  */
 export default class CompanionSystem {
-  constructor(scene, { level, enemies, player, characterId, cfg = COMPANION_AI }) {
+  constructor(scene, { level, enemies, player, characterId, cfg = COMPANION_AI, mode, teamHealth = null }) {
     this.scene = scene;
     this.level = level;
     this.enemies = enemies;
     this.player = player;
-    this.cfg = cfg;
+    this.base = cfg;
+    this.cfg = modeConfig(mode, cfg);
+    this.teamHealth = teamHealth;
+    this.supportReadyAt = 0;
     this.health = new HealthSystem(cfg.hp);
     const x = player.x - player.movement.facing * cfg.followDistanceTiles * TILE_SIZE * 0.6;
     this.pet = new Pet(scene, x, player.y - 2, getCharacter(characterId), this.health);
@@ -58,6 +61,15 @@ export default class CompanionSystem {
     return this.pet.character.id;
   }
 
+  get mode() {
+    return this.cfg.mode;
+  }
+
+  /** V2: ofensivo · defensivo · seguir. */
+  setMode(mode) {
+    this.cfg = modeConfig(mode, this.base);
+  }
+
   /** Cambio de mascota del jugador a la del compañero: se intercambian los papeles. */
   swapTo(characterId) {
     if (!characterId || characterId === this.characterId) return;
@@ -79,7 +91,7 @@ export default class CompanionSystem {
       return;
     }
     const player = this.player;
-    const enemy = this.#nearestEnemy();
+    const enemy = this.#target(now);
     const moving = Math.abs(pet.body.velocity.x) > 5;
     const fallen = pet.y > this.level.worldHeight + TILE_SIZE;
     const s = {
@@ -114,6 +126,7 @@ export default class CompanionSystem {
     pet.update(time, delta, input);
     if (d.face && d.dir === 0) pet.movement.facing = d.face;
     if (d.attack && enemy) this.#attack(enemy, now);
+    this.#support(now, enemy);
     this.#placeIcon();
   }
 
@@ -128,15 +141,34 @@ export default class CompanionSystem {
 
   // ─── Combate ──────────────────────────────────────────────────────────
 
-  #nearestEnemy() {
-    let best = null;
-    let bestD = Infinity;
-    (this.enemies.enemies ?? []).forEach((e) => {
-      if (!e.alive || e.buried || !e.body?.enable) return;
-      const d = Math.abs(e.x - this.pet.x) + Math.abs(e.y - this.pet.y);
-      if (d < bestD) { best = e; bestD = d; }
-    });
-    return best;
+  /** V2: marcado por Zulu o amenaza al jugador primero; en defensivo, sólo cerca del jugador. */
+  #target(now) {
+    const list = (this.enemies.enemies ?? []).filter((e) => e.alive && !e.buried && e.body?.enable);
+    const picked = pickTarget(list.map((e) => ({
+      e, x: e.x, y: e.y,
+      marked: (e.markedUntil ?? 0) > now,
+      threat: ['telegraph', 'act'].includes(e.currentAttack?.phase) || BOSS_THREAT.has(e.aiState),
+    })), { petX: this.pet.x, petY: this.pet.y, playerX: this.player.x, playerY: this.player.y }, this.cfg);
+    return picked?.e ?? null;
+  }
+
+  /** V2: apoyo con enfriamiento (Manchis cura, Paloma cubre). Nunca activa misiones. */
+  #support(now, enemy) {
+    const player = this.player;
+    const near = enemy && Math.abs(enemy.x - player.x) < this.cfg.threatToPlayerTiles * TILE_SIZE
+      && (['telegraph', 'act'].includes(enemy.currentAttack?.phase) || BOSS_THREAT.has(enemy.aiState));
+    const team = this.teamHealth;
+    const def = supportAction(this.characterId, {
+      now, readyAt: this.supportReadyAt, teamHurt: Boolean(team && team.current < team.max), threatNearPlayer: Boolean(near),
+    }, this.cfg);
+    if (!def) return;
+    this.supportReadyAt = now + def.cooldownMs;
+    if (def.kind === 'heal') team.heal(def.amount);
+    if (def.kind === 'guard') player.invulnerableUntil = Math.max(player.invulnerableUntil ?? 0, now + def.ms);
+    this.pet.animator.playPose('ability', 300);
+    burst(this.scene, player.x, player.y - 10, def.kind === 'heal' ? 0xff8ab0 : 0x9ffcff, 8);
+    audioCue('companionRecover');
+    EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: def.message });
   }
 
   #attack(enemy, now) {

@@ -37,7 +37,7 @@ export function createDefaultSave(now = Date.now()) {
     /** Mundos completados (ids). El desbloqueo de niveles se deriva de `levels`. */
     worldsCompleted: [],
     // companionId: compañero autónomo elegido (Mundo 3+); null = modo solitario.
-    settings: { missionLogExpanded: false, companionId: 'zulu' },
+    settings: { missionLogExpanded: false, companionId: 'zulu', companionMode: 'offensive' },
   };
 }
 

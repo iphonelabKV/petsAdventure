@@ -1,0 +1,74 @@
+{
+ "frames": {
+  "abyssara_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 360,
+    "h": 188
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 188
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 188
+   }
+  },
+  "abyssara_walk": {
+   "frame": {
+    "x": 364,
+    "y": 2,
+    "w": 360,
+    "h": 188
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 188
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 188
+   }
+  },
+  "abyssara_rage": {
+   "frame": {
+    "x": 726,
+    "y": 2,
+    "w": 360,
+    "h": 188
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 188
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 188
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1088,
+   "h": 192
+  },
+  "scale": "1"
+ }
+}

@@ -1,0 +1,3 @@
+# PATARIA_LEVEL_08 — Arrecifes Profundos
+Nivel 8/15, Mundo 3, dificultad 51/100. Leer docs/IMPLEMENTACION.md y docs/QA.md.
+Arte: fondo panorámico original, dos pósteres conceptuales y recortes de referencia de cinco zonas, seis enemigos y Abyssara. Los recortes NO son spritesheets ni tienen transparencia validada. Reutilizar tiles y sprites del nivel 7 y preparar las criaturas nuevas a partir de referencias. Ocho spritesheets FX transparentes 768×128 (6 frames de 128×128), cuatro iconos transparentes. No hay nuevos retratos de mascotas, audio ni parallax separado. Usar sprites originales. JSON de diseño orientativo, adaptar a contratos existentes, no sustituir datos reales.

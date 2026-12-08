@@ -112,6 +112,14 @@ export const AUDIO_CUES = Object.freeze({
   companionAttack: { sound: 'attack', volume: 0.35, rate: 1.2, throttleMs: 250, max: 1 },
   companionRecover: { sound: 'teleport', volume: 0.35, throttleMs: 1000 },
   mission: { sound: 'notification', category: 'ui', volume: 0.7, throttleMs: 300 },
+  // Nivel 8 — arrecifes (sin audio nuevo: reutiliza el catálogo)
+  currentWarning: { sound: 'warning', volume: 0.3, rate: 1.2, throttleMs: 3000, max: 1 },
+  valve: { sound: 'lever', volume: 0.8, rate: 0.8, throttleMs: 300 },
+  archive: { sound: 'puzzle_solved', volume: 0.8, rate: 0.9, throttleMs: 500 },
+  combo: { sound: 'attack', volume: 0.5, rate: 1.35, throttleMs: 100, max: 1 },
+  counter: { sound: 'crystal', volume: 0.6, rate: 1.3, throttleMs: 300 },
+  dodge: { sound: 'wind_gust', volume: 0.45, rate: 1.8, throttleMs: 200 },
+  perfectDodge: { sound: 'crystal', volume: 0.7, rate: 1.6, throttleMs: 400 },
   // Interfaz
   click: { sound: 'button_click', category: 'ui', volume: 0.8, throttleMs: 60 },
   back: { sound: 'button_back', category: 'ui', volume: 0.8, throttleMs: 60 },
@@ -157,6 +165,8 @@ export const CUTSCENE_MUSIC = Object.freeze({
   after_2_3: 'cinematic_hope',
   before_krakor_3_1: 'cinematic_sad',
   after_3_1: 'cinematic_hope',
+  archive_3_2: 'cinematic_sad',
+  after_3_2: 'cinematic_hope',
 });
 
 /**
@@ -174,7 +184,7 @@ export const LEVEL_AUDIO = Object.freeze({
   'world2-level2': { music: 'bosque_susurros', ambience: 'forest', steps: 'grass', boss: 'boss_2' },
   'world2-level3': { music: 'bosque_susurros', ambience: 'forest', steps: 'wood', boss: 'boss_2' },
   'world3-level1': { music: 'costa_mareas', ambience: 'waves', steps: 'sand', boss: 'boss_3' },
-  'world3-level2': { music: 'costa_mareas', ambience: 'waves', steps: 'sand' },
+  'world3-level2': { music: 'costa_mareas', ambience: 'cave', steps: 'stone', boss: 'boss_3' },
   'world3-level3': { music: 'costa_mareas', ambience: 'waves', steps: 'wood', boss: 'boss_3' },
   'world4-level1': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice' },
   'world4-level2': { music: 'montanas_cristal', ambience: 'crystal', steps: 'ice' },

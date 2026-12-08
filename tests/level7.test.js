@@ -43,14 +43,14 @@ const inSecret = (c) => level.secrets.some((s) => c.x >= s.x && c.x < s.x + s.w 
 const cfg = tideConfig(level.tide);
 
 describe('Nivel 7 (Mundo 3 · 1) — El naufragio de las almas', () => {
-  it('registrado como world3-level1 tras el nivel 6, con escenas, audio y jefe; el nivel 8 no existe', () => {
+  it('registrado como world3-level1 tras el nivel 6, con escenas, audio y jefe; le sigue el nivel 8', () => {
     const entry = LEVEL_SEQUENCE.find((l) => l.id === 'world3-level1');
     expect(LEVELS[level.id]).toBe(level);
     expect(LEVEL_DECOR[level.id].length).toBeGreaterThan(8);
     expect(entry.levelDataId).toBe(level.id);
     expect(entry.difficulty).toBe('coast');
     expect(requirementsOf('world3-level1')).toEqual(['world2-level3']);
-    expect(LEVEL_SEQUENCE.find((l) => l.id === 'world3-level2').levelDataId).toBeNull();
+    expect(LEVEL_SEQUENCE.find((l) => l.id === 'world3-level2').levelDataId).toBe('arrecifes-profundos');
     ['intro_3_1', 'before_krakor_3_1', 'after_3_1'].forEach((id) => expect(CUTSCENES[id]?.imageKey, id).toBeTruthy());
     Object.values(entry.cutscenes).forEach((id) => expect(CUTSCENES[id], id).toBeTruthy());
     expect(LEVEL_AUDIO['world3-level1']).toEqual({ music: 'costa_mareas', ambience: 'waves', steps: 'sand', boss: 'boss_3' });

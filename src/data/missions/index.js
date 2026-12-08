@@ -141,6 +141,23 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 185, coins: 90, items: { marinePrism: 1 } },
   },
+  // Mundo 3 · Nivel 8 — Arrecifes Profundos (paquete 08). La llave cae al vencer a Abyssara.
+  'world3-level2': {
+    main: [
+      { id: 'valves', type: 'activate', target: 'valve', count: 3, text: 'Abrí las 3 válvulas de presión', short: 'Válvulas' },
+      { id: 'seals', type: 'collect', target: 'oceanSeal', count: 4, text: 'Recuperá los 4 sellos oceánicos', short: 'Sellos' },
+      { id: 'archive', type: 'activate', target: 'archive', count: 1, text: 'Leé el archivo sumergido', short: 'Archivo' },
+      { id: 'abyssara', type: 'defeat', target: 'boss:abyssara', count: 1, text: 'Liberá a Abyssara', short: 'Abyssara' },
+      { id: 'lighthouseKey', type: 'collect', target: 'lighthouseKey', count: 1, text: 'Tomá la Llave del Faro', short: 'Llave' },
+    ],
+    secondary: [
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 3, text: 'Encontrá las 3 huellas doradas', short: 'Huellas', reward: { xp: 70, coins: 30 } },
+      { id: 'rescues', type: 'rescue', target: 'animal', count: 2, text: 'Rescatá a los 2 animales atrapados', short: 'Rescates', reward: { xp: 60, coins: 30 } },
+      { id: 'secrets', type: 'reach', target: 'secret', count: 1, text: 'Descubrí la sala secreta del coral', short: 'Sala secreta', reward: { xp: 70, coins: 35 } },
+      { id: 'coins', type: 'collect', target: 'coin', count: 150, text: 'Juntá 150 monedas', short: 'Monedas', reward: { xp: 65, coins: 30 } },
+    ],
+    completionReward: { xp: 195, coins: 95, items: { lighthouseKey: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */

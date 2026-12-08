@@ -1,0 +1,134 @@
+{
+ "frames": {
+  "atlanteanSentinel_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 75,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 75,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 75,
+    "h": 64
+   }
+  },
+  "armoredSeahorse_idle": {
+   "frame": {
+    "x": 79,
+    "y": 2,
+    "w": 44,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 44,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 44,
+    "h": 52
+   }
+  },
+  "abyssalOctopus_idle": {
+   "frame": {
+    "x": 125,
+    "y": 2,
+    "w": 60,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 50
+   }
+  },
+  "ghostShark_idle": {
+   "frame": {
+    "x": 187,
+    "y": 2,
+    "w": 65,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 50
+   }
+  },
+  "electricEel_idle": {
+   "frame": {
+    "x": 254,
+    "y": 2,
+    "w": 56,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 44
+   }
+  },
+  "lanternFish_idle": {
+   "frame": {
+    "x": 312,
+    "y": 2,
+    "w": 55,
+    "h": 42
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 55,
+    "h": 42
+   },
+   "sourceSize": {
+    "w": 55,
+    "h": 42
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "enemies.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 369,
+   "h": 68
+  },
+  "scale": "1"
+ }
+}

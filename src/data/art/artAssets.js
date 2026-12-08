@@ -19,6 +19,7 @@ const L4 = 'assets/world2/level4';
 const L5 = 'assets/world2/level5';
 const L6 = 'assets/world2/level6';
 const L7 = 'assets/world3/level7';
+const L8 = 'assets/world3/level8';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -51,6 +52,10 @@ export const ATLASES = Object.freeze({
   L7_ENEMIES: { key: 'art-l7-enemies', image: `${L7}/enemies.png`, json: `${L7}/enemies.json` },
   L7_BOSS: { key: 'art-l7-boss', image: `${L7}/boss.png`, json: `${L7}/boss.json` },
   L7_OBJECTS: { key: 'art-l7-objects', image: `${L7}/objects.png`, json: `${L7}/objects.json` },
+  // Paquete 08 — Mundo 3, nivel 8 (scripts/art/prepare-level8.mjs). Una pose por especie.
+  L8_ENEMIES: { key: 'art-l8-enemies', image: `${L8}/enemies.png`, json: `${L8}/enemies.json` },
+  L8_BOSS: { key: 'art-l8-boss', image: `${L8}/boss.png`, json: `${L8}/boss.json` },
+  L8_OBJECTS: { key: 'art-l8-objects', image: `${L8}/objects.png`, json: `${L8}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
@@ -61,6 +66,7 @@ export const JSON_FILES = Object.freeze({
   L5_MANIFEST: { key: 'art-l5-manifest', path: `${L5}/level5-manifest.json` },
   L6_MANIFEST: { key: 'art-l6-manifest', path: `${L6}/level6-manifest.json` },
   L7_MANIFEST: { key: 'art-l7-manifest', path: `${L7}/level7-manifest.json` },
+  L8_MANIFEST: { key: 'art-l8-manifest', path: `${L8}/level8-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -80,6 +86,7 @@ export const ENEMY_PACKS = Object.freeze({
   l4: { atlas: ATLASES.L4_ENEMIES, manifest: JSON_FILES.L4_MANIFEST },
   l6: { atlas: ATLASES.L6_ENEMIES, manifest: JSON_FILES.L6_MANIFEST },
   l7: { atlas: ATLASES.L7_ENEMIES, manifest: JSON_FILES.L7_MANIFEST },
+  l8: { atlas: ATLASES.L8_ENEMIES, manifest: JSON_FILES.L8_MANIFEST },
 });
 
 /** Pivote de pies de una especie según su paquete. */
@@ -153,6 +160,11 @@ export const IMAGES = Object.freeze({
   CUTSCENE_COAST_INTRO: { key: 'art-cutscene-coast-intro', path: `${L7}/cutscene_13_coast.webp` },
   CUTSCENE_COAST_KRAKOR: { key: 'art-cutscene-coast-krakor', path: `${L7}/cutscene_14_krakor.webp` },
   CUTSCENE_COAST_REEF: { key: 'art-cutscene-coast-reef', path: `${L7}/cutscene_15_reef.webp` },
+  // Paquete 08 (terreno: el de la costa del 07)
+  BG_REEF: { key: 'art-l8-bg-reef', path: `${L8}/bg_reef.webp` },
+  CUTSCENE_REEF_CITY: { key: 'art-cutscene-reef-city', path: `${L8}/cutscene_16_city.webp` },
+  CUTSCENE_REEF_ARCHIVE: { key: 'art-cutscene-reef-archive', path: `${L8}/cutscene_17_archive.webp` },
+  CUTSCENE_REEF_LIGHTHOUSE: { key: 'art-cutscene-reef-lighthouse', path: `${L8}/cutscene_18_lighthouse.webp` },
 });
 
 /**
@@ -350,6 +362,23 @@ THEMES.coast = {
   background: { base: IMAGES.BG_COAST.key },
   backdrops: { cave: IMAGES.BG_COAST.key, temple: IMAGES.BG_COAST.key },
 };
+
+/**
+ * Nivel 3-2 (nivel 8) — Arrecifes Profundos (paquete 08): ciudad sumergida,
+ * coral, cámara de presión, abismo y palacio. Terreno de la costa (07), fondo
+ * submarino propio; válvulas y archivo con íconos del paquete 08.
+ */
+const L8_OBJ = (frame, scale = 1, origin = [0.5, 1]) => ({ atlas: ATLASES.L8_OBJECTS.key, frame, scale, origin });
+THEMES.reef = {
+  ...THEMES.coast,
+  objects: {
+    ...THEMES.coast.objects,
+    valve: L8_OBJ('valve', 0.5),
+    archive: L8_OBJ('seal', 0.62),
+  },
+  background: { base: IMAGES.BG_REEF.key },
+  backdrops: { abyss: IMAGES.BG_REEF.key, palace: IMAGES.BG_REEF.key },
+};
 export const LEVEL_THEMES = Object.freeze(THEMES);
 
 /**
@@ -379,6 +408,15 @@ export const FX_ANIMATIONS = Object.freeze({
   prismPulse: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'prism_pulse_', frames: 6, fps: 10, repeat: -1 },
   scan: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'scan_', frames: 6, fps: 12, repeat: 0 },
   shieldReflect: { atlas: ATLASES.L7_OBJECTS.key, prefix: 'shield_reflect_', frames: 6, fps: 12, repeat: 0 },
+  // Paquete 08
+  seaCurrent: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'current_', frames: 6, fps: 12, repeat: -1 },
+  seaBubbles: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'bubbles_', frames: 6, fps: 10, repeat: -1 },
+  dashTrail: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'dash_', frames: 6, fps: 20, repeat: 0 },
+  parry: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'parry_', frames: 6, fps: 16, repeat: 0 },
+  pressureWarning: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'pressure_warning_', frames: 6, fps: 10, repeat: -1 },
+  sealPulse: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'seal_pulse_', frames: 6, fps: 10, repeat: -1 },
+  comboSlash: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'slash_', frames: 6, fps: 20, repeat: 0 },
+  tailWarning: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'tail_warning_', frames: 6, fps: 12, repeat: -1 },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -410,6 +448,9 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   balanceFragment: { atlas: ATLASES.L6_OBJECTS.key, frame: 'balance_fragment', height: 18, color: 0xffb347 },
   /** Paquete 07: tesoro del capitán (cofre dorado, coleccionable opcional). */
   captainTreasure: { atlas: ATLASES.ITEMS.key, frame: 'chest_closed', height: 17, color: 0xffd84a },
+  /** Paquete 08: sellos oceánicos y la Llave del Faro. */
+  oceanSeal: { atlas: ATLASES.L8_OBJECTS.key, frame: 'seal', height: 14, color: 0x6fe0ff },
+  lighthouseKey: { atlas: ATLASES.L8_OBJECTS.key, frame: 'lighthouse_key', height: 16, color: 0xffd84a },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

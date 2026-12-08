@@ -55,7 +55,7 @@ export const ROADMAP = Object.freeze([
     id: 'world3',
     title: 'Mundo 3 — Costa de las Mareas',
     status: 'inProgress',
-    items: ['Nivel 7 · El naufragio de las almas: mareas, sellos, Prisma Marino y minijefe Krakor (sin publicar)', 'Mejoras de Zulu: gancho, flecha rastreadora y marca (tecla K)', 'Compañero autónomo, primera versión opcional: sigue, ataca y se recupera', 'Próximamente: nivel 8 · Arrecifes Profundos, nivel 9 y el Capitán Pulpo'],
+    items: ['Nivel 7 · El naufragio de las almas: mareas, sellos, Prisma Marino y minijefe Krakor (sin publicar)', 'Mejoras de Zulu: gancho, flecha rastreadora y marca (tecla K)', 'Compañero autónomo, primera versión opcional: sigue, ataca y se recupera', 'Nivel 8 · Arrecifes Profundos: corrientes, válvulas, sellos oceánicos y minijefe Abyssara (sin publicar)', 'Mejoras de Lilo (combo y esquiva) y compañero autónomo V2 (modos y apoyo)', 'Próximamente: nivel 9 · el tercer fragmento y el Capitán Pulpo'],
   },
   {
     id: 'world4-5',

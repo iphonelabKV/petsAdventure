@@ -130,7 +130,8 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `AudioManager` | — | **Audio único por juego** (`AudioManager.of(game)`): música y ambiente con fundidos y sin duplicados, efectos por cue con limitador, volúmenes y silencio guardados (`audio/audioSettings.js`, puro). |
 | `AudioDirector` | — | Audio de un nivel: música/ambiente de `LEVEL_AUDIO`, música de jefe, efectos de eventos, aterrizaje y pasos. |
 | `TideModel` / `TideSystem` | sí / — | Mareas por datos (`level.tides`): ciclo baja → subida (con aviso) → alta → bajada, nivel del agua por cuenca, inmersión (seco, vadeando, sumergido). `TideSystem` dibuja el agua, frena a la mascota (`MovementComponent.speedFactor`) y, tras 2,5 s sumergida, quita un corazón y la lleva al último punto seco. Se reinicia con la caída y el reinicio. |
-| `CompanionSystem` | — | Compañero autónomo opcional (Mundo 3+): reutiliza `Pet` con vida propia; seguir, alcanzar, atacar y recuperarse; reagrupa si queda lejos o trabado. Decide con `ai/companionBrain.js` (puro) y los valores de `data/companionAi.js`. Tecla C (nivel) y A (mapa). |
+| `SeaModel` / `SeaSystem` | sí / — | Mar profundo por datos (`level.sea`): zonas de agua con gravedad reducida (sin nado; se decide por posición cada cuadro) y corrientes con ciclo calma → aviso → activa y tope de arrastre (`MovementComponent.drift`, que no se acumula). Afecta a la mascota y al compañero (`addBody`). Se reinicia con la caída. |
+| `CompanionSystem` | — | Compañero autónomo opcional (Mundo 3+): reutiliza `Pet` con vida propia; seguir, alcanzar, atacar y recuperarse; reagrupa si queda lejos o trabado. Decide con `ai/companionBrain.js` (puro: `decide`, `pickTarget`, `supportAction`) y los valores de `data/companionAi.js`. V2: modos ofensivo/defensivo/seguir (`modeConfig`, tecla V, `save.settings.companionMode`) y apoyo con enfriamiento (Manchis cura, Paloma cubre). Tecla C (nivel) y A (mapa). |
 | `RewardSystem` | sí | Formato único de recompensa `{ coins, xp, items }`: se combina con `mergeRewards` y se cobra con `applyReward`. |
 
 ### 1.5 `abilities/` — Strategy
@@ -139,6 +140,7 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
   - `BurstAbility`, con `DashAbility` (Lilo) y `ChargeAbility` (Alma)
   - `ScentAbility` (Zulu), `CommandAbility` (Paloma), `DoubleJumpAbility` (Jumper Wire Estanito), `PurrAbility` (Manchis), `ClimbAbility` (Poli)
 - Las habilidades actúan sobre el nivel sólo a través de `LevelMechanics`.
+- `liloCombat.js` (puro): combo triple de las dagas (`comboHit`, ventana 400 ms), esquiva (`SECONDARY_WEAPONS.liloDodge`, 180 ms de invulnerabilidad) y contraataque tras una esquiva perfecta. Lo aplica `WeaponController`; `GameScene` desvía al `perfectDodge` el golpe recibido durante la esquiva.
 - `tracker.js` (puro) + `GrappleController.js`: gancho de Zulu a las anclas del nivel (`level.anchors`) como override de movimiento, y la marca de la flecha rastreadora (`markFactor`, que aplican `Enemy.hit` y los jefes). La flecha (`SECONDARY_WEAPONS.trackerArrow`) es un arma secundaria más: K intenta primero el gancho y, si no hay ancla, dispara; `pulls: true` activa poleas vía `MechanismSystem.energize(x, y, 'pulley')`.
 
 ### 1.6 `ai/`

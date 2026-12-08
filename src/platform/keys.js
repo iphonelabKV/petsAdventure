@@ -8,7 +8,7 @@
  */
 export const KEY_CODES = Object.freeze({
   ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, ArrowDown: 40, Space: 32, Enter: 13, Escape: 27, Tab: 9,
-  KeyQ: 81, KeyJ: 74, KeyK: 75, KeyH: 72, KeyR: 82, KeyE: 69, KeyM: 77, KeyO: 79, KeyC: 67, KeyG: 71,
+  KeyQ: 81, KeyJ: 74, KeyK: 75, KeyH: 72, KeyR: 82, KeyE: 69, KeyM: 77, KeyO: 79, KeyC: 67, KeyG: 71, KeyV: 86,
   Digit1: 49, Digit2: 50, Digit3: 51, Digit4: 52, Digit5: 53, Digit6: 54, Digit7: 55,
 });
 

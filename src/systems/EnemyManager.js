@@ -141,7 +141,10 @@ export default class EnemyManager {
     const pet = this.pet;
     const burstAbility = pet.movement.override;
     if (burstAbility?.running && burstAbility.contactDamage) {
+      // Una ráfaga golpea una vez a cada enemigo y lo atraviesa sin recibir daño.
+      if (burstAbility.hits?.has(enemy)) return;
       if (enemy.vulnerable) {
+        burstAbility.hits?.add(enemy);
         enemy.hit(burstAbility.contactDamage);
         return;
       }

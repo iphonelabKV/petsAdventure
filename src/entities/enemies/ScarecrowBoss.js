@@ -191,6 +191,8 @@ export default class ScarecrowBoss extends Enemy {
     } else if (kind === 'wind') {
       this.pending.dir = sign(target.x - this.x);
       this.#previewWind(this.pending.dir, ms);
+      // Aviso animado propio (datos: `fx.wind`, p. ej. la corriente de Abyssara).
+      this.manager?.playFx(this.type.fx?.wind, this.x + this.pending.dir * 34, this.body.bottom - 14, { scale: 0.4, ms })?.setFlipX(this.pending.dir < 0);
     } else if (kind === 'summon') {
       this.telegraph(ms, 'shake');
     } else if (kind === 'coral') {

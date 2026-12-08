@@ -260,8 +260,8 @@ export default class MechanismSystem {
     (lever.def.fans ?? []).forEach((id) => this.run.activated.add(id));
     burst(this.scene, lever.x, lever.y - 10, 0xffd84a, 12);
     this.scene.cameras.main.shake(80, 0.002);
-    audioCue(lever.def.art === 'windShrine' ? 'windShrine' : (lever.def.conductor ? 'conductor' : 'lever'));
-    this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false, target: lever.def.missionTarget });
+    audioCue(lever.def.cue ?? (lever.def.art === 'windShrine' ? 'windShrine' : (lever.def.conductor ? 'conductor' : 'lever')));
+    this.callbacks.onActivated?.({ id: lever.def.id, kind: 'lever', mission: lever.def.mission !== false, target: lever.def.missionTarget, story: lever.def.story });
     this.#openLeverGroups({ silent: false });
   }
 

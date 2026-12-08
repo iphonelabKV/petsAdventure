@@ -57,6 +57,8 @@ export const WEAPONS = Object.freeze({
     recoverMs: 100,
     hitbox: { width: 18, height: 16, offsetX: 11, offsetY: -9 },
     knockback: 90,
+    /** Combo triple de Lilo (abilities/liloCombat.js, paquete 08). */
+    combo: true,
     art: 'weapon_daggers',
     fx: 'fx_slash',
     color: 0xd8e6ff,
@@ -171,6 +173,7 @@ export const SECONDARY_WEAPONS = Object.freeze({
     fx: 'fx_spark',
     color: 0x9af0ff,
     unlockedBy: 'world2-level1',
+    lockedMessage: 'La chispa todavía duerme: completá el Sendero Encantado',
   },
   /**
    * Flecha de tracción de Zulu (paquete 07). K: si hay un ancla apuntada, el
@@ -196,6 +199,28 @@ export const SECONDARY_WEAPONS = Object.freeze({
     fx: 'fx_spark',
     color: 0x9ffcff,
     unlockedBy: 'world2-level3',
+    lockedMessage: 'Zulu todavía no domina el gancho: completá el Árbol Ancestral',
+  },
+  /**
+   * Esquiva de Lilo (paquete 08). K: paso rápido con 180 ms de invulnerabilidad
+   * (enfriamiento 1,6 s). Si un golpe llega durante la esquiva, el próximo
+   * ataque es un contraataque ×1,5 (abilities/liloCombat.js). No hace daño.
+   */
+  liloDodge: {
+    id: 'liloDodge',
+    name: 'Esquiva',
+    owner: 'lilo',
+    kind: 'dodge',
+    dodge: true,
+    damage: 0,
+    cooldownMs: 1600,
+    windupMs: 0,
+    activeMs: 0,
+    recoverMs: 0,
+    art: 'weapon_daggers',
+    color: 0xd8e6ff,
+    unlockedBy: 'world3-level1',
+    lockedMessage: 'Lilo todavía no aprendió a esquivar: completá El naufragio de las almas',
   },
 });
 

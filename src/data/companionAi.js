@@ -16,6 +16,15 @@
  *  - Se apaga con un botón (tecla C en el nivel o "Compañero" en la pausa
  *    táctil; A en el mapa elige cuál). El juego funciona igual en solitario.
  * Sin navegación general ni multijugador.
+ *
+ * V2 (paquete 08, nivel 8):
+ *  - Modos (tecla V o "Modo del compañero" en la pausa táctil; se guarda):
+ *    ofensivo (como la V1), defensivo (sólo enemigos cerca del jugador, se
+ *    queda más pegado) y seguir (no pelea, sólo esquiva).
+ *  - Objetivo: primero el enemigo marcado por Zulu o el que amenaza al
+ *    jugador; si no, el más cercano. Sin búsqueda de caminos global.
+ *  - Apoyo con enfriamiento: Manchis cura 1 corazón al equipo herido; Paloma
+ *    protege al jugador un instante ante un ataque avisado cercano.
  */
 export const COMPANION_AI = Object.freeze({
   implemented: true,
@@ -57,6 +66,20 @@ export const COMPANION_AI = Object.freeze({
   /** Empujón al recibir daño (px/s). */
   hurtKnockback: 160,
   states: Object.freeze(['follow', 'catchup', 'attack', 'recover']),
+  /** V2: modos. Cada uno pisa sólo estos valores de la configuración. */
+  defaultMode: 'offensive',
+  modes: Object.freeze({
+    offensive: Object.freeze({ label: 'ofensivo' }),
+    defensive: Object.freeze({ label: 'defensivo', engageRangeTiles: 3, guardTiles: 4, followDistanceTiles: 2 }),
+    follow: Object.freeze({ label: 'seguir', engageRangeTiles: 0 }),
+  }),
+  /** Objetivo prioritario: marcado por Zulu o amenazando al jugador a menos de esto (tiles). */
+  threatToPlayerTiles: 3,
+  /** V2: apoyo por mascota, con enfriamiento (nunca permanente). */
+  support: Object.freeze({
+    manchis: Object.freeze({ kind: 'heal', amount: 1, cooldownMs: 45000, message: 'Manchis ronronea: +1 corazón' }),
+    paloma: Object.freeze({ kind: 'guard', ms: 700, cooldownMs: 20000, message: 'Paloma te cubre' }),
+  }),
   rules: Object.freeze({
     canCollectMissionItems: false, canTriggerMechanisms: false, canBlockPlayer: false,
     solvesAbilityObstacles: false, sharesHealth: false,
@@ -92,4 +115,19 @@ export function nextCompanionChoice(current, { activeId, rosterIds }) {
   const options = [null, ...rosterIds.filter((id) => id !== activeId)];
   const at = options.indexOf(current ?? null);
   return options[(at + 1) % options.length];
+}
+
+/** Orden del selector de modo (V). */
+export const COMPANION_MODES = Object.freeze(['offensive', 'defensive', 'follow']);
+
+/** Siguiente modo del compañero. */
+export function nextCompanionMode(mode) {
+  const at = COMPANION_MODES.indexOf(mode);
+  return COMPANION_MODES[(at + 1) % COMPANION_MODES.length];
+}
+
+/** Configuración efectiva de un modo (desconocido → el por defecto). */
+export function modeConfig(mode, config = COMPANION_AI) {
+  const id = config.modes[mode] ? mode : config.defaultMode;
+  return { ...config, ...config.modes[id], mode: id };
 }

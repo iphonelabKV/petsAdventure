@@ -62,3 +62,36 @@ export function companionAttack(weapon, cfg = COMPANION_AI) {
     cooldownMs: (weapon?.cooldownMs ?? 600) * cfg.attackCooldownMultiplier,
   };
 }
+
+/**
+ * V2: a qué enemigo atender. Puro (objetos planos).
+ * @param enemies [{ x, y, marked, threat }]
+ * @param at { petX, petY, playerX, playerY }
+ * Prioriza el marcado por Zulu y el que amenaza al jugador de cerca; en modo
+ * defensivo ignora a los que están lejos del jugador (`guardTiles`).
+ */
+export function pickTarget(enemies, at, cfg = COMPANION_AI) {
+  let best = null;
+  let bestScore = Infinity;
+  enemies.forEach((e) => {
+    const toPlayer = Math.abs(e.x - at.playerX) + Math.abs(e.y - at.playerY);
+    if (cfg.guardTiles && toPlayer > cfg.guardTiles * TILE) return;
+    let score = Math.abs(e.x - at.petX) + Math.abs(e.y - at.petY);
+    if (e.marked) score -= 6 * TILE;
+    if (e.threat && toPlayer < (cfg.threatToPlayerTiles ?? 3) * TILE) score -= 4 * TILE;
+    if (score < bestScore) { best = e; bestScore = score; }
+  });
+  return best;
+}
+
+/**
+ * V2: ¿usar el apoyo ahora? Devuelve la definición o null.
+ * @param s { now, readyAt, teamHurt, threatNearPlayer }
+ */
+export function supportAction(characterId, s, cfg = COMPANION_AI) {
+  const def = cfg.support?.[characterId];
+  if (!def || s.now < s.readyAt) return null;
+  if (def.kind === 'heal' && s.teamHurt) return def;
+  if (def.kind === 'guard' && s.threatNearPlayer) return def;
+  return null;
+}

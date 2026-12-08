@@ -9,6 +9,7 @@ import EnemyManager from './EnemyManager.js';
 import ArenaSystem from './ArenaSystem.js';
 import LevelRunState from './LevelRunState.js';
 import TideSystem from './TideSystem.js';
+import SeaSystem from './SeaSystem.js';
 import EventBus from '../core/EventBus.js';
 import { audioCue } from '../core/audioCue.js';
 import { collectCue } from '../data/audio/index.js';
@@ -36,9 +37,9 @@ const DOOR_PASS_PX = 6;
 export default class LevelSession {
   /**
    * @param scene
-   * @param opts { level (LevelBuilder), levelData, runState (snapshot), health, onPlayerHit(source), onArenaIntro(done) }
+   * @param opts { level (LevelBuilder), levelData, runState (snapshot), health, onPlayerHit(source), onArenaIntro(done), onStory(id) }
    */
-  constructor(scene, { level, levelData, runState, health, onPlayerHit, onArenaIntro }) {
+  constructor(scene, { level, levelData, runState, health, onPlayerHit, onArenaIntro, onStory }) {
     this.scene = scene;
     this.levelData = levelData;
     this.entry = findEntryByLevelData(levelData.id);
@@ -69,9 +70,11 @@ export default class LevelSession {
     this.mechanisms = new MechanismSystem(scene, {
       level, levelData, runState: this.run,
       callbacks: {
-        onActivated: ({ id, kind, mission, target }) => {
+        onActivated: ({ id, kind, mission, target, story }) => {
           if (mission) this.missions.record({ type: 'activate', target: kind === 'core' ? 'core' : (target ?? 'mechanism'), id });
           this.#syncMissions();
+          // Escena narrativa a mitad de nivel (p. ej. el archivo del nivel 8).
+          if (story) onStory?.(story);
         },
         onCoreBlocked: ({ have, need }) => EventBus.emit(EVENTS.ABILITY_FEEDBACK, {
           message: `El núcleo necesita ${need} engranajes (tenés ${have})`,
@@ -100,6 +103,8 @@ export default class LevelSession {
 
     // Mareas (nivel 7): sólo si el nivel las declara.
     this.tide = levelData.tide ? new TideSystem(scene, { levelData }) : null;
+    // Mar profundo (nivel 8): agua con gravedad reducida y corrientes.
+    this.sea = levelData.sea ? new SeaSystem(scene, { levelData }) : null;
 
     // Jefe ya vencido en este intento: su botín sigue a la vista.
     if (levelData.boss && this.run.defeated.has(levelData.boss.id)) this.collectibles.revealBossLoot();
@@ -119,6 +124,7 @@ export default class LevelSession {
     this.mechanisms.bindPet(pet);
     this.enemies.bindPet(pet);
     this.tide?.bindPet(pet);
+    this.sea?.bindPet(pet);
     this.run.usedPets.add(pet.character.id);
   }
 
@@ -133,6 +139,7 @@ export default class LevelSession {
     this.mechanisms.update(delta, input);
     this.enemies.update(delta);
     this.tide?.update(delta);
+    this.sea?.update(delta);
     this.arena.update(this.pet);
     this.#checkSecrets();
     if (this.door && this.pet && this.pet.x > this.door.x + this.door.width + DOOR_PASS_PX) {
@@ -219,6 +226,7 @@ export default class LevelSession {
   destroy() {
     this.enemies.destroy();
     this.tide?.destroy();
+    this.sea?.destroy();
     this.missions.removeAllListeners?.();
   }
 

@@ -1,0 +1,294 @@
+{
+  "generatedBy": "scripts/art/prepare-level8.mjs",
+  "zoom": 3,
+  "sources": {
+    "PATARIA_LEVEL_08/assets/enemies/electricEel.png": "133b1afd79039fa5b215e827a92eb465cea0489f485a100cb60b622eddeaadf6",
+    "PATARIA_LEVEL_08/assets/enemies/armoredSeahorse.png": "6b34cc3b74b7eea061ecdd8c626a9e63042ce55303e6ffb9f9c92e8000c63c3d",
+    "PATARIA_LEVEL_08/assets/enemies/abyssalOctopus.png": "00d36212501c10569d627cad71366929de8d569607433fde06f3968baf73bef9",
+    "PATARIA_LEVEL_08/assets/enemies/lanternFish.png": "6faa49dc3018a4b95b4d81da928b30d06aa03fbf760d2e84fe0ac2ee28b11938",
+    "PATARIA_LEVEL_08/assets/enemies/atlanteanSentinel.png": "56bc346cefbe55c23c20d0c2e9d5e2680d09eda1dd62d35f8de6e75ab2ccb0bb",
+    "PATARIA_LEVEL_08/assets/enemies/ghostShark.png": "ad069ed949d2e54089b8f76549876322f9ad79f36f9db2daf87c5826cd08c3ab",
+    "PATARIA_LEVEL_08/assets/boss/abyssara.png": "c1d5722ea15d8e6b2ac8028cd28c5a6edcc50790bc8d519b83dd561aa6efe83e",
+    "PATARIA_LEVEL_08/assets/boss/abyssara_rage.png": "cba681d61c9914a80ff29a291d053b59b1b08617ed0fba5f9eb57352ef4b5ded",
+    "PATARIA_LEVEL_08/assets/fx/bubbles.png": "0fe25ee20bfba06020c71c0a194b57d8954eebadd67f364ce2e093a8757d60a3",
+    "PATARIA_LEVEL_08/assets/fx/current.png": "1ba30ebd6990909adfdd407db2b68995c35d33b163a4f2ae2efa2862be46a3d6",
+    "PATARIA_LEVEL_08/assets/fx/dash.png": "25bed27b42371a415fa2f56bd8ac5fcd083d57fe7daddb7fe56a6a0bfcd3fb1a",
+    "PATARIA_LEVEL_08/assets/fx/parry.png": "4faedcc6514ccc080f9669e5328352b5c1e108897b3a138ed6ae15e157620b3b",
+    "PATARIA_LEVEL_08/assets/fx/pressure_warning.png": "8e70ef6b45ac106ba8f28777626a9a7ec801a06c50c0f3c7d79a10100a4707f4",
+    "PATARIA_LEVEL_08/assets/fx/seal_pulse.png": "4faedcc6514ccc080f9669e5328352b5c1e108897b3a138ed6ae15e157620b3b",
+    "PATARIA_LEVEL_08/assets/fx/slash.png": "49f9c610f29f344790f05dea2cb783d8789af2c556f1e9a45f5b4a329c43637d",
+    "PATARIA_LEVEL_08/assets/fx/tail_warning.png": "a1f95f48242bd5a55fd739e15dc84214e411f7905e0c6c9ad628ecc79d51069e",
+    "PATARIA_LEVEL_08/assets/ui/air.png": "c852b55dfbb67cbdca85b133d26ae86f1aec1cbbab4d993a84523a15a5668b05",
+    "PATARIA_LEVEL_08/assets/ui/lighthouse_key.png": "55d0dabbb12e3cb545f02999a90512550f64889d1bd8ad488a50a7900c8f97b1",
+    "PATARIA_LEVEL_08/assets/ui/seal.png": "22695a8bd0dcc6c88351587e5415227e6d89cc5a1979148df015ba9a81bad6f9",
+    "PATARIA_LEVEL_08/assets/ui/valve.png": "2be1d458a6f05f9dac220141684ee687cd25a548740c6a5cfa3562fdf2a72e56",
+    "PATARIA_LEVEL_08/assets/backgrounds/ciudad.png": "58de8515d1e742abe9424f28dece6ae6472a21b9b8030b41c402a58a3fff7250",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world3/level8/enemies.png",
+      "json": "assets/world3/level8/enemies.json",
+      "size": {
+        "w": 369,
+        "h": 68
+      },
+      "frames": 6
+    },
+    "boss": {
+      "image": "assets/world3/level8/boss.png",
+      "json": "assets/world3/level8/boss.json",
+      "size": {
+        "w": 1088,
+        "h": 192
+      },
+      "frames": 3
+    },
+    "objects": {
+      "image": "assets/world3/level8/objects.png",
+      "json": "assets/world3/level8/objects.json",
+      "size": {
+        "w": 1952,
+        "h": 522
+      },
+      "frames": 52
+    }
+  },
+  "images": {
+    "bg_reef": {
+      "path": "assets/world3/level8/bg_reef.webp",
+      "size": [
+        1932,
+        1087
+      ],
+      "upscale": 1.155
+    },
+    "cutscene_16_city": {
+      "path": "assets/world3/level8/cutscene_16_city.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_17_archive": {
+      "path": "assets/world3/level8/cutscene_17_archive.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_18_lighthouse": {
+      "path": "assets/world3/level8/cutscene_18_lighthouse.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "enemies": {
+    "electricEel": {
+      "cell": {
+        "w": 56,
+        "h": 44
+      },
+      "pivot": {
+        "x": 0.5357,
+        "y": 0.9545
+      },
+      "scale": 0.5833,
+      "frames": [
+        "idle"
+      ]
+    },
+    "armoredSeahorse": {
+      "cell": {
+        "w": 44,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5909,
+        "y": 0.9615
+      },
+      "scale": 0.5882,
+      "frames": [
+        "idle"
+      ]
+    },
+    "abyssalOctopus": {
+      "cell": {
+        "w": 60,
+        "h": 50
+      },
+      "pivot": {
+        "x": 0.4833,
+        "y": 0.96
+      },
+      "scale": 0.5714,
+      "frames": [
+        "idle"
+      ]
+    },
+    "lanternFish": {
+      "cell": {
+        "w": 55,
+        "h": 42
+      },
+      "pivot": {
+        "x": 0.5091,
+        "y": 0.9524
+      },
+      "scale": 0.5263,
+      "frames": [
+        "idle"
+      ]
+    },
+    "atlanteanSentinel": {
+      "cell": {
+        "w": 75,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5067,
+        "y": 0.9688
+      },
+      "scale": 0.7561,
+      "frames": [
+        "idle"
+      ]
+    },
+    "ghostShark": {
+      "cell": {
+        "w": 65,
+        "h": 50
+      },
+      "pivot": {
+        "x": 0.4923,
+        "y": 0.96
+      },
+      "scale": 0.6761,
+      "frames": [
+        "idle"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 360,
+      "h": 188
+    },
+    "pivot": {
+      "x": 0.5417,
+      "y": 0.9894
+    },
+    "scale": 1.3778,
+    "frames": [
+      "idle",
+      "walk",
+      "rage"
+    ]
+  },
+  "objects": {
+    "bubbles": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "current": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "dash": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "parry": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "pressure_warning": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "seal_pulse": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "slash": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "tail_warning": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "air": {
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "lighthouse_key": {
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "seal": {
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "valve": {
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ]
+    }
+  },
+  "notes": [
+    "Terreno: tiles de costa del nivel 7 (tema reef). Pendiente: tiles nativos submarinos.",
+    "Coral, presión, abismo y palacio usan el mismo fondo teñido por zona (backdrops): el paquete sólo trae un fondo."
+  ]
+}

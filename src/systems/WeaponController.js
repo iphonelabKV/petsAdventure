@@ -9,6 +9,7 @@ import { breakBlock } from './LevelMechanics.js';
 import { burst } from '../factories/EffectFactory.js';
 import { audioCue } from '../core/audioCue.js';
 import { applyMark } from '../abilities/tracker.js';
+import { LILO_COMBAT, newCombo, comboHit, counterFactor } from '../abilities/liloCombat.js';
 
 /** Alto en pantalla del arma que se dibuja junto a la mascota (px lógicos). */
 const WEAPON_HEIGHT = 13;
@@ -44,6 +45,10 @@ export default class WeaponController {
     this.grapple = grapple;
     this.system = new WeaponSystem({ ...WEAPONS, ...SECONDARY_WEAPONS });
     this.swing = null;
+    /** Combo de Lilo, esquiva y contraataque (abilities/liloCombat.js). */
+    this.combo = newCombo();
+    this.dodgeUntil = 0;
+    this.counterUntil = 0;
     this.hasArt = scene.textures.exists(ATLASES.L3_OBJECTS.key);
     this.#ensureTextures();
 
@@ -83,10 +88,12 @@ export default class WeaponController {
     return { weapon: getWeapon(id), ...this.system.status(this.pet.character.id, id, now) };
   }
 
-  /** Cambio de mascota o daño: se corta el golpe en curso. */
+  /** Cambio de mascota o daño: se corta el golpe en curso (y el combo vuelve a empezar). */
   interrupt() {
     this.system.cancel();
     this.swing = null;
+    this.combo = newCombo();
+    this.counterUntil = 0;
     this.icon.setVisible(false);
     this.grapple?.cancel();
   }
@@ -110,12 +117,14 @@ export default class WeaponController {
     const weapon = secondaryWeaponOf(this.pet.character.id);
     if (!weapon) return;
     if (!this.isUnlocked(weapon.unlockedBy)) {
-      EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: weapon.hook
-        ? 'Zulu todavía no domina el gancho: completá el Árbol Ancestral'
-        : 'La chispa todavía duerme: completá el Sendero Encantado' });
+      EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: weapon.lockedMessage ?? 'Todavía no está desbloqueado' });
       return;
     }
     if (weapon.hook && this.grapple?.tryStart(now)) return;
+    if (weapon.dodge) {
+      this.#dodge(now, weapon);
+      return;
+    }
     if (this.#start(now, weapon, `${this.pet.character.id}:secondary`) && weapon.projectile?.marks) audioCue('trackerShot');
   }
 
@@ -124,6 +133,22 @@ export default class WeaponController {
     if (!swing) return false;
     this.swing = swing;
     this.facing = this.pet.movement.facing;
+    swing.multiplier = 1;
+    if (weapon.combo) {
+      const hit = comboHit(this.combo, now, this.system.readyAt.get(slot) ?? now);
+      this.combo = hit.combo;
+      swing.multiplier = hit.multiplier;
+      swing.comboStep = hit.step;
+      if (hit.step > 0) audioCue('combo');
+    }
+    const counter = counterFactor(now, this.counterUntil);
+    if (counter > 1) {
+      swing.multiplier *= counter;
+      swing.counter = true;
+      this.counterUntil = 0;
+      this.enemies?.playFx?.('parry', this.pet.x + this.facing * 12, this.pet.y - 10, { scale: 0.2 });
+      audioCue('counter');
+    }
     this.pet.animator.playPose('ability', weapon.windupMs + Math.max(weapon.activeMs, 80));
     EventBus.emit(EVENTS.WEAPON_USED, { characterId: this.pet.character.id, weaponId: weapon.id });
     this.#showIcon(weapon);
@@ -140,6 +165,11 @@ export default class WeaponController {
         if (!swing.fxShown) {
           swing.fxShown = true;
           this.#slashFx(weapon);
+          // Tercer golpe del combo o contraataque: corte grande del paquete 08.
+          if (swing.comboStep === 2 || swing.counter) {
+            const r = this.hitboxRect(weapon);
+            this.enemies?.playFx?.('comboSlash', r.centerX, r.centerY, { scale: 0.22 })?.setFlipX(this.facing < 0);
+          }
         }
         this.#meleeHits(swing);
       } else if (!swing.released) {
@@ -169,7 +199,7 @@ export default class WeaponController {
       const b = enemy.body;
       if (!Phaser.Geom.Intersects.RectangleToRectangle(rect, new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height))) return;
       if (!swing.tryHit(enemy.enemyId ?? enemy)) return;
-      this.#damage(enemy, weapon, this.pet.x);
+      this.#damage(enemy, weapon, this.pet.x, swing.multiplier);
     });
     if (weapon.breaksWalls) {
       this.level.solids.getChildren().forEach((block) => {
@@ -181,10 +211,10 @@ export default class WeaponController {
   }
 
   /** Aplica el daño; un enemigo blindado puede rechazarlo (devuelve false). */
-  #damage(enemy, weapon, fromX) {
+  #damage(enemy, weapon, fromX, multiplier = 1) {
     // Marca del rastreador: se aplica aunque el golpe rebote (no cambia la invulnerabilidad).
     if (weapon.projectile?.marks && enemy.alive && applyMark(enemy, this.scene.time.now)) this.#markFx(enemy);
-    const landed = enemy.hit(weapon.damage, { grace: WEAPON_HIT_GRACE_MS, fromX, source: 'weapon' });
+    const landed = enemy.hit(weapon.damage * multiplier, { grace: WEAPON_HIT_GRACE_MS, fromX, source: 'weapon' });
     if (landed) {
       burst(this.scene, enemy.x, enemy.y - 8, weapon.color, 6);
       if (enemy.alive && !enemy.isBoss && enemy.body?.enable && weapon.knockback) {
@@ -196,6 +226,38 @@ export default class WeaponController {
       burst(this.scene, enemy.x, enemy.y - 8, 0xb8b8c8, 3);
     }
     return landed;
+  }
+
+  // ─── Esquiva de Lilo ──────────────────────────────────────────────────
+
+  #dodge(now, weapon) {
+    const swing = this.system.attack(`${this.pet.character.id}:secondary`, weapon.id, now);
+    if (!swing) return;
+    swing.released = true; // no tiene fase activa: no bloquea el arma principal
+    const { invulnerableMs, speed } = LILO_COMBAT.dodge;
+    const dir = this.pet.movement.facing || 1;
+    this.dodgeUntil = now + invulnerableMs;
+    this.pet.invulnerableUntil = Math.max(this.pet.invulnerableUntil, now + invulnerableMs);
+    if (!this.pet.movement.override) this.pet.body.setVelocityX(dir * speed);
+    this.pet.animator.playPose('ability', invulnerableMs);
+    this.enemies?.playFx?.('dashTrail', this.pet.x - dir * 6, this.pet.y - 8, { scale: 0.2 })?.setFlipX(dir < 0);
+    audioCue('dodge');
+    EventBus.emit(EVENTS.WEAPON_USED, { characterId: this.pet.character.id, weaponId: weapon.id });
+  }
+
+  /** ¿La mascota está esquivando? (un golpe ahora es una esquiva perfecta). */
+  isDodging(now = this.scene.time.now) {
+    return now < this.dodgeUntil;
+  }
+
+  /** Esquiva perfecta: deja listo el contraataque. */
+  perfectDodge(now = this.scene.time.now) {
+    if (!this.isDodging(now) || this.counterUntil > now) return false;
+    this.counterUntil = now + LILO_COMBAT.counter.windowMs;
+    this.enemies?.playFx?.('parry', this.pet.x, this.pet.y - 10, { scale: 0.22 });
+    audioCue('perfectDodge');
+    EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: '¡Esquiva perfecta! Contraataque listo' });
+    return true;
   }
 
   // ─── Proyectiles ──────────────────────────────────────────────────────

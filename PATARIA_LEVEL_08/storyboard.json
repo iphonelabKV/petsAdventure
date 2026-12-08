@@ -1,0 +1,44 @@
+[
+  {
+    "id": "intro08",
+    "background": "assets/backgrounds/ciudad.png",
+    "dialogue": [
+      {
+        "speaker": "Zulu",
+        "text": "El Prisma Marino señala las ruinas bajo el agua."
+      },
+      {
+        "speaker": "Lilo",
+        "text": "Voy adelante. Estas corrientes no me van a detener."
+      }
+    ]
+  },
+  {
+    "id": "archive08",
+    "background": "assets/backgrounds/ciudad.png",
+    "dialogue": [
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Alguien está reuniendo la energía de los cinco mundos."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "El archivo señala el Faro del Equilibrio."
+      }
+    ]
+  },
+  {
+    "id": "outro08",
+    "background": "assets/backgrounds/ciudad.png",
+    "dialogue": [
+      {
+        "speaker": "Manchis",
+        "text": "Abyssara está libre. La llave nos abrirá el camino al faro."
+      },
+      {
+        "speaker": "Lilo",
+        "text": "Todavía falta recuperar el tercer fragmento."
+      }
+    ]
+  }
+]

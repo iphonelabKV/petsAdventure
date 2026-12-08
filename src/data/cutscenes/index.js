@@ -38,6 +38,10 @@ const IMAGE_KEYS = Object.freeze({
   'cutscenes/13_coast.png': IMAGES.CUTSCENE_COAST_INTRO.key,
   'cutscenes/14_krakor.png': IMAGES.CUTSCENE_COAST_KRAKOR.key,
   'cutscenes/15_reef.png': IMAGES.CUTSCENE_COAST_REEF.key,
+  // Paquete 08: fondo de la ciudad sumergida + las mascotas (scripts/art/prepare-level8.mjs).
+  'cutscenes/16_city.png': IMAGES.CUTSCENE_REEF_CITY.key,
+  'cutscenes/17_archive.png': IMAGES.CUTSCENE_REEF_ARCHIVE.key,
+  'cutscenes/18_lighthouse.png': IMAGES.CUTSCENE_REEF_LIGHTHOUSE.key,
 });
 
 export const CUTSCENES = Object.freeze(Object.fromEntries(

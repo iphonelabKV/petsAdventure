@@ -3,37 +3,192 @@
     "id": "intro_3_1",
     "title": "El naufragio de las almas",
     "world": "world3",
-    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.06, "x": 0.45, "y": 0.55 } },
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.45,
+        "y": 0.55
+      }
+    },
     "image": "cutscenes/13_coast.png",
     "pages": [
-      { "speaker": "Narrador", "text": "Con dos fragmentos de la Gran Huella, el equipo llega a la Costa de las Mareas. Entre la niebla asoma un barco hundido." },
-      { "speaker": "Zulu", "text": "El guardián tenía razón. Las mareas ya no siguen a la luna. Todos los rastros conducen a este naufragio." },
-      { "speaker": "Paloma", "text": "Las corrientes son fuertes. Mantengámonos juntos." },
-      { "speaker": "Jumper Wire Estanito", "text": "Los dos fragmentos reaccionan. Zulu, guianos." }
+      {
+        "speaker": "Narrador",
+        "text": "Con dos fragmentos de la Gran Huella, el equipo llega a la Costa de las Mareas. Entre la niebla asoma un barco hundido."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "El guardián tenía razón. Las mareas ya no siguen a la luna. Todos los rastros conducen a este naufragio."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "Las corrientes son fuertes. Mantengámonos juntos."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Los dos fragmentos reaccionan. Zulu, guianos."
+      }
     ]
   },
   {
     "id": "before_krakor_3_1",
     "title": "El abismo del prisma",
     "world": "world3",
-    "camera": { "from": { "zoom": 1.08, "x": 0.5, "y": 0.45 }, "to": { "zoom": 1.0, "x": 0.5, "y": 0.5 } },
+    "camera": {
+      "from": {
+        "zoom": 1.08,
+        "x": 0.5,
+        "y": 0.45
+      },
+      "to": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
     "image": "cutscenes/14_krakor.png",
     "pages": [
-      { "speaker": "Zulu", "text": "Los tres sellos están activos. El Prisma Marino debería abrirnos el paso." },
-      { "speaker": "Krakor", "text": "¡Nadie llevará la luz a las profundidades!" }
+      {
+        "speaker": "Zulu",
+        "text": "Los tres sellos están activos. El Prisma Marino debería abrirnos el paso."
+      },
+      {
+        "speaker": "Krakor",
+        "text": "¡Nadie llevará la luz a las profundidades!"
+      }
     ]
   },
   {
     "id": "after_3_1",
     "title": "Rumbo a los arrecifes",
     "world": "world3",
-    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.05, "x": 0.5, "y": 0.42 } },
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.05,
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
     "image": "cutscenes/15_reef.png",
     "pages": [
-      { "speaker": "Narrador", "text": "La luz del Prisma Marino disuelve la sombra. Krakor recupera la calma." },
-      { "speaker": "Krakor", "text": "La corrupción viene de los arrecifes. El Prisma les permitirá atravesar sus barreras." },
-      { "speaker": "Zulu", "text": "Ya tenemos el camino. Pero el tercer fragmento todavía está lejos." },
-      { "speaker": "Jumper Wire Estanito", "text": "Nuestro destino: Arrecifes Profundos." }
+      {
+        "speaker": "Narrador",
+        "text": "La luz del Prisma Marino disuelve la sombra. Krakor recupera la calma."
+      },
+      {
+        "speaker": "Krakor",
+        "text": "La corrupción viene de los arrecifes. El Prisma les permitirá atravesar sus barreras."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "Ya tenemos el camino. Pero el tercer fragmento todavía está lejos."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Nuestro destino: Arrecifes Profundos."
+      }
+    ]
+  },
+  {
+    "id": "intro_3_2",
+    "title": "Arrecifes Profundos",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.55
+      }
+    },
+    "image": "cutscenes/16_city.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "Siguiendo la luz del Prisma Marino, el equipo desciende hasta una ciudad hundida bajo los arrecifes."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "El Prisma Marino señala las ruinas bajo el agua."
+      },
+      {
+        "speaker": "Lilo",
+        "text": "Voy adelante. Estas corrientes no me van a detener."
+      }
+    ]
+  },
+  {
+    "id": "archive_3_2",
+    "title": "El archivo sumergido",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.45
+      },
+      "to": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "image": "cutscenes/17_archive.png",
+    "pages": [
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Alguien está reuniendo la energía de los cinco mundos."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "El archivo señala el Faro del Equilibrio."
+      }
+    ]
+  },
+  {
+    "id": "after_3_2",
+    "title": "La Llave del Faro",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.05,
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
+    "image": "cutscenes/18_lighthouse.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "La sombra se desprende de Abyssara y el palacio vuelve a respirar. Entre los corales brilla una llave antigua."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "Abyssara está libre. La llave nos abrirá el camino al faro."
+      },
+      {
+        "speaker": "Lilo",
+        "text": "Todavía falta recuperar el tercer fragmento."
+      }
     ]
   }
 ]

@@ -588,8 +588,12 @@ Cuando leas este archivo, hacé lo siguiente:
   `docs/ACTUALIZACION_09_NAUFRAGIO.md`): tema `coast`, mareas dinámicas (`TideSystem`), 3 sellos +
   Prisma Marino, 6 enemigos, minijefe Krakor (2 fases), gancho/flecha/marca de Zulu (K),
   compañero autónomo V1 opcional (C/A).
-- Próximo paso: Nivel 8 (Arrecifes Profundos), sólo tras validación del usuario.
-  **No iniciar el nivel 8 sin autorización.**
+- **Mundo 3 · Nivel 8 — Arrecifes Profundos: integrado, sin publicar** (ver
+  `docs/ACTUALIZACION_10_ARRECIFES.md`): tema `reef`, agua y corrientes (`SeaSystem`), 3 válvulas,
+  4 sellos oceánicos, archivo, 6 enemigos, minijefe Abyssara (2 fases), Llave del Faro, combo y
+  esquiva de Lilo (K), compañero V2 (modos con V, apoyo). Controles táctiles sólo en teléfonos.
+- Próximo paso: Nivel 9, sólo tras validación del usuario.
+  **No iniciar el nivel 9 sin autorización.**
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
@@ -629,6 +633,14 @@ Cuando leas este archivo, hacé lo siguiente:
 - Mareas (`level.tide`): el agua frena (×0,7); marea alta + 1,2 s de contacto (o 2,5 s sumergida en
   bajamar) → −1 corazón y vuelta a lo seco. Las arenas de jefe no tienen marea.
 - Guardado v3 (`cutscenesSeen`, `worldsCompleted`). Un mundo se completa con sus 3 niveles.
+- Mar (`level.sea`): agua = gravedad ×0,55 y caída lenta, sin nado; corrientes de 70 px/s (tope 95)
+  con aviso de 1 s y refugios entre ellas. Las arenas de jefe no tienen mar.
+- Lilo (desde completar `world3-level1`): combo de dagas ×1/×1,15/×1,35 (ventana 400 ms, se corta
+  con daño o cambio); K = esquiva (180 ms invulnerable, 1,6 s de enfriamiento); esquiva perfecta →
+  contraataque ×1,5 en 0,7 s. Jumper sigue siendo el más fuerte.
+- Compañero V2: modo en `save.settings.companionMode` (ofensivo por defecto = V1). La Llave del Faro
+  no es un fragmento: el tercero es del nivel 9.
+- Controles táctiles: sólo si `detectPhone()` (teléfono con tacto); en computadoras nunca.
 - Los túneles de 1 tile son sólo para salchichas (Alma, Zulu, Lilo).
 - `docs/CLAUDE_anterior.md` es histórico y no vigente.
 - La lógica de reglas (vida, equipo, datos) es JavaScript puro y tiene pruebas en `tests/` (`npm test`).

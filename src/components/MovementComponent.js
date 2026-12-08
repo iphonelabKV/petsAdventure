@@ -32,6 +32,9 @@ export default class MovementComponent {
     this.enabled = true;
     /** Multiplicador de velocidad horizontal (agua de la marea: TideSystem). */
     this.speedFactor = 1;
+    /** Arrastre horizontal externo en px/s (corrientes marinas: SeaSystem). No se acumula. */
+    this.drift = 0;
+    this.appliedDrift = 0;
 
     this.override = null;
     this.maxAirJumps = 0;
@@ -63,6 +66,7 @@ export default class MovementComponent {
       this.canCutJump = false;
       this.override.updateMovement(delta, input, body, onGround);
       this.state = this.override?.movementState ?? this.state;
+      this.appliedDrift = 0;
       return;
     }
 
@@ -92,7 +96,7 @@ export default class MovementComponent {
     const maxSpeed = this.stats.maxSpeed * this.speedFactor;
     const dt = delta / 1000;
     const control = onGround ? 1 : airControl;
-    let vx = body.velocity.x;
+    let vx = body.velocity.x - this.appliedDrift; // la corriente del cuadro anterior no cuenta como impulso
 
     if (dir !== 0) {
       // Si viene más rápido que su máximo (tras un impulso), frena gradualmente.
@@ -107,7 +111,8 @@ export default class MovementComponent {
       const drop = deceleration * control * dt;
       vx = Math.abs(vx) <= drop ? 0 : vx - Math.sign(vx) * drop;
     }
-    body.setVelocityX(vx);
+    body.setVelocityX(vx + this.drift);
+    this.appliedDrift = this.drift;
   }
 
   #applyJump(body, input, onGround) {

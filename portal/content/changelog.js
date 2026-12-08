@@ -9,6 +9,25 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world3-level2',
+    title: 'Mundo 3 · Nivel 8 — Arrecifes Profundos',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'Arrecifes Profundos: ciudad sumergida, bosque de coral, cámara de presión, abismo silencioso y palacio',
+      'Zonas bajo el agua (se salta más alto y se cae más lento) y corrientes marinas con aviso y refugios',
+      'Tres válvulas hidráulicas, cuatro sellos oceánicos y el archivo sumergido',
+      'Seis enemigos nuevos: anguila eléctrica, caballito acorazado, pulpo abisal, pez linterna, centinela atlante y tiburón fantasma',
+      'Minijefe Abyssara, Serpiente del Abismo, con dos fases; recompensa: la Llave del Faro',
+      'Lilo: combo triple con las dagas, esquiva con contraataque (tecla K)',
+      'Compañero autónomo V2: modos ofensivo, defensivo y seguir (tecla V); Manchis cura y Paloma te cubre',
+      'Controles táctiles sólo en teléfonos: en computadoras no aparecen',
+    ],
+    improved: [],
+    fixed: [],
+  },
+  {
     id: 'world3-level1',
     title: 'Mundo 3 · Nivel 7 — El naufragio de las almas',
     version: '0.1.0 · sin publicar',

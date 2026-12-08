@@ -902,6 +902,129 @@ export const ENEMY_TYPES = Object.freeze({
     },
   },
 
+  // ─── Mundo 3 · Nivel 8 (paquete 08): UNA pose por especie (como el 07) ──
+  /** Anguila eléctrica: flota; aviso largo y descarga hacia abajo. */
+  electricEel: {
+    id: 'electricEel',
+    pack: 'l8',
+    name: 'Anguila eléctrica',
+    gravity: false,
+    body: { width: 18, height: 10 },
+    displayHeight: 15,
+    speed: 18,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 10 } }, attacks: [{ id: 'drop', params: { range: 44, cooldownMs: 2700, telegraphMs: 900, recoverMs: 800, projectile: 'jellySpark' } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 12, chase: 26, leash: 80 } }, attacks: [{ id: 'drop', params: { range: 50, cooldownMs: 2450, telegraphMs: 860, recoverMs: 760, projectile: 'jellySpark' } }] },
+      elite: { movement: { id: 'hover', params: { radius: 12, chase: 30, leash: 90 } }, attacks: [{ id: 'drop', params: { range: 54, cooldownMs: 2250, telegraphMs: 850, recoverMs: 720, projectile: 'jellySpark' } }] },
+    },
+  },
+
+  /** Caballito acorazado: embestida frontal; coraza al frente, expuesto en la pausa. */
+  armoredSeahorse: {
+    id: 'armoredSeahorse',
+    pack: 'l8',
+    name: 'Caballito acorazado',
+    armor: 'front',
+    gravity: true,
+    body: { width: 12, height: 20 },
+    displayHeight: 22,
+    speed: 24,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 90, cooldownMs: 2900, speed: 200, durationMs: 520, telegraphMs: 900, recoverMs: 1400 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 100, cooldownMs: 2700, speed: 210, durationMs: 540, telegraphMs: 860, recoverMs: 1300 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 105, cooldownMs: 2500, speed: 220, durationMs: 560, telegraphMs: 840, recoverMs: 1250 } }] },
+    },
+  },
+
+  /** Pulpo abisal: tentáculos de largo alcance, siempre avisados. */
+  abyssalOctopus: {
+    id: 'abyssalOctopus',
+    pack: 'l8',
+    name: 'Pulpo abisal',
+    gravity: true,
+    body: { width: 20, height: 15 },
+    displayHeight: 20,
+    speed: 14,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'swipe', params: { range: 56, cooldownMs: 3000, speed: 120, durationMs: 420, telegraphMs: 950, recoverMs: 1500 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 62, cooldownMs: 2800, speed: 130, durationMs: 430, telegraphMs: 900, recoverMs: 1400 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 66, cooldownMs: 2600, speed: 140, durationMs: 440, telegraphMs: 880, recoverMs: 1350 } }] },
+    },
+  },
+
+  /** Pez linterna: su luz delata la emboscada; acecha y se lanza tras el aviso. */
+  lanternFish: {
+    id: 'lanternFish',
+    pack: 'l8',
+    name: 'Pez linterna',
+    gravity: false,
+    body: { width: 16, height: 11 },
+    displayHeight: 14,
+    speed: 26,
+    damage: 1,
+    stompable: true,
+    toughness: 0,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 4 } }, attacks: [{ id: 'dart', params: { range: 100, cooldownMs: 3200, speed: 165, durationMs: 600, telegraphMs: 950, recoverMs: 1000 } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 110, cooldownMs: 3000, speed: 175, durationMs: 620, telegraphMs: 900, recoverMs: 950 } }] },
+      elite: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 2800, speed: 185, durationMs: 640, telegraphMs: 870, recoverMs: 900 } }] },
+    },
+  },
+
+  /** Centinela atlante: armadura frontal; golpe lento y descanso largo (vulnerable). */
+  atlanteanSentinel: {
+    id: 'atlanteanSentinel',
+    pack: 'l8',
+    name: 'Centinela atlante',
+    armor: 'front',
+    gravity: true,
+    body: { width: 16, height: 24 },
+    displayHeight: 28,
+    speed: 14,
+    damage: 1,
+    stompable: false,
+    toughness: 3,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'swipe', params: { range: 58, cooldownMs: 3400, speed: 140, durationMs: 420, telegraphMs: 1000, recoverMs: 1900 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 62, cooldownMs: 3200, speed: 150, durationMs: 430, telegraphMs: 950, recoverMs: 1800 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 66, cooldownMs: 3000, speed: 160, durationMs: 440, telegraphMs: 920, recoverMs: 1700 } }] },
+    },
+  },
+
+  /** Tiburón fantasma (élite): dos embestidas encadenadas y luego una pausa clara. */
+  ghostShark: {
+    id: 'ghostShark',
+    pack: 'l8',
+    name: 'Tiburón fantasma',
+    gravity: false,
+    body: { width: 26, height: 12 },
+    displayHeight: 20,
+    speed: 30,
+    damage: 1,
+    stompable: true,
+    toughness: 3,
+    anims: L7_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 4 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 3600, speed: 180, durationMs: 650, telegraphMs: 950, recoverMs: 1600, chain: 2 } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 130, cooldownMs: 3400, speed: 190, durationMs: 670, telegraphMs: 900, recoverMs: 1500, chain: 2 } }] },
+      elite: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 140, cooldownMs: 3200, speed: 200, durationMs: 690, telegraphMs: 880, recoverMs: 1450, chain: 2 } }] },
+    },
+  },
+
 });
 
 /** Minijefes / jefes: entidades con máquina de estados por fases. */
@@ -1240,6 +1363,62 @@ export const BOSS_TYPES = Object.freeze({
         swipe: { speed: 245, durationMs: 820 },
         leaves: { count: 3, spread: 0.28, speed: 95 },
         coral: { width: 26, ms: 750 },
+      },
+    ],
+  },
+
+  /**
+   * Abyssara (Mundo 3 · Nivel 8, minijefe): serpiente marina del palacio.
+   *  1 (100–50 %): embestida (swipe) y coletazo (salto con onda, aviso `tailWarning`).
+   *  2 (50–0 %): alterna corriente (empuje lateral, reutiliza `wind`) y proyectiles;
+   *     nunca dos ataques a la vez (la secuencia es en serie).
+   * Aviso ≥ 900 ms, ventana de daño (recover) 2,4 s. Todo se esquiva a pie.
+   */
+  abyssara: {
+    id: 'abyssara',
+    name: 'Abyssara',
+    title: 'Serpiente del Abismo',
+    rank: 'miniboss',
+    phaseTitles: { 2: 'la corriente del abismo' },
+    defeatText: '¡Abyssara se libera!',
+    defeatFx: 'sealPulse',
+    fx: { warning: 'tailWarning', shockwave: 'splash', wind: 'seaCurrent' },
+    hp: 22,
+    maxHitDamage: 2,
+    body: { width: 46, height: 30 },
+    scale: 1,
+    displayHeight: 62,
+    handsY: 26,
+    projectile: 'bubbleShot',
+    art: {
+      atlas: 'art-l8-boss',
+      prefix: 'abyssara',
+      manifest: 'art-l8-manifest',
+      anims: {
+        idle: { frames: ['idle'], fps: 1, repeat: -1 },
+        walk: { frames: ['walk'], fps: 1, repeat: -1 },
+        windup: { frames: ['rage'], fps: 1, repeat: 0 },
+        attack: { frames: ['walk'], fps: 1, repeat: 0 },
+        hurt: { frames: ['idle'], fps: 1, repeat: 0 },
+        defeat: { frames: ['idle'], fps: 1, repeat: 0 },
+      },
+    },
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['swipe'], ['slam'], ['swipe'], ['slam', 'swipe']],
+        idleMs: 950, windupMs: 920, recoverMs: 2400,
+        slam: { jumpVelocity: 350, waveWidth: 46, waveMs: 420 },
+        swipe: { speed: 235, durationMs: 820 },
+      },
+      {
+        id: 2, fromHpRatio: 0.5,
+        sequence: [['wind'], ['leaves'], ['swipe'], ['wind'], ['leaves', 'slam']],
+        idleMs: 850, windupMs: 900, recoverMs: 2300,
+        slam: { jumpVelocity: 370, waveWidth: 50, waveMs: 430 },
+        swipe: { speed: 245, durationMs: 840 },
+        wind: { force: 280, durationMs: 1300 },
+        leaves: { count: 3, spread: 0.3, speed: 90 },
       },
     ],
   },

@@ -28,6 +28,11 @@ export const ITEMS = Object.freeze({
    * Profundos. NO es un fragmento de la Gran Huella (el tercero es del nivel 9).
    */
   marinePrism: { id: 'marinePrism', name: 'Prisma Marino', kind: 'key', stack: 1 },
+  /**
+   * Recompensa del nivel 8 (Arrecifes Profundos): abre el Faro del Equilibrio.
+   * NO es un fragmento: el tercero queda para el nivel 9.
+   */
+  lighthouseKey: { id: 'lighthouseKey', name: 'Llave del Faro', kind: 'key', stack: 1 },
   storyPage: { id: 'storyPage', name: 'Página de la crónica', kind: 'lore', stack: 99 },
   treat: { id: 'treat', name: 'Galletita', kind: 'consumable', stack: 9, effect: { heal: 1 } },
 });

@@ -15,6 +15,8 @@ export default class BurstAbility extends Ability {
     if (this.running) return { ok: false };
     const { pet } = this;
     this.running = true;
+    /** Enemigos ya golpeados en esta ráfaga: un impacto por objetivo. */
+    this.hits = new Set();
     this.remaining = this.params.durationMs;
     this.direction = pet.movement.facing;
     this.afterimageTimer = 0;

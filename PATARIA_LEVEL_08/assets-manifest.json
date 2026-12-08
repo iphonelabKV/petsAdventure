@@ -1,0 +1,188 @@
+[
+  {
+    "path": "assets/backgrounds/ciudad.png",
+    "width": 1672,
+    "height": 941,
+    "status": "ready_for_integration"
+  },
+  {
+    "path": "assets/fx/bubbles.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/current.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/dash.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/parry.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/pressure_warning.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/seal_pulse.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/slash.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/tail_warning.png",
+    "width": 768,
+    "height": 128,
+    "status": "ready_for_integration",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/ui/air.png",
+    "width": 128,
+    "height": 128,
+    "status": "ready_for_integration"
+  },
+  {
+    "path": "assets/ui/lighthouse_key.png",
+    "width": 128,
+    "height": 128,
+    "status": "ready_for_integration"
+  },
+  {
+    "path": "assets/ui/seal.png",
+    "width": 128,
+    "height": 128,
+    "status": "ready_for_integration"
+  },
+  {
+    "path": "assets/ui/valve.png",
+    "width": 128,
+    "height": 128,
+    "status": "ready_for_integration"
+  },
+  {
+    "path": "references/abyssara.png",
+    "width": 355,
+    "height": 126,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/anguila.png",
+    "width": 104,
+    "height": 90,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/caballito.png",
+    "width": 99,
+    "height": 90,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/centinela.png",
+    "width": 99,
+    "height": 84,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/concepto.png",
+    "width": 1536,
+    "height": 1024,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/concepto_alternativo.png",
+    "width": 1536,
+    "height": 1024,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/pez_linterna.png",
+    "width": 104,
+    "height": 84,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/pulpo.png",
+    "width": 102,
+    "height": 90,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/tiburon.png",
+    "width": 102,
+    "height": 84,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/zona_abismo.png",
+    "width": 166,
+    "height": 55,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/zona_ciudad.png",
+    "width": 166,
+    "height": 59,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/zona_coral.png",
+    "width": 166,
+    "height": 55,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/zona_palacio.png",
+    "width": 166,
+    "height": 56,
+    "status": "reference_only"
+  },
+  {
+    "path": "references/zona_presion.png",
+    "width": 166,
+    "height": 56,
+    "status": "reference_only"
+  }
+]

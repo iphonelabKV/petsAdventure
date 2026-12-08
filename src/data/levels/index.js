@@ -13,6 +13,8 @@ import { ARBOL_ANCESTRAL } from './arbolAncestral.js';
 import { ARBOL_ANCESTRAL_DECOR } from './decor/arbolAncestralDecor.js';
 import { NAUFRAGIO_ALMAS } from './naufragioAlmas.js';
 import { NAUFRAGIO_ALMAS_DECOR } from './decor/naufragioAlmasDecor.js';
+import { ARRECIFES_PROFUNDOS } from './arrecifesProfundos.js';
+import { ARRECIFES_PROFUNDOS_DECOR } from './decor/arrecifesProfundosDecor.js';
 
 /**
  * Decoración por nivel (sólo visual). Vive aparte de la geometría para que la
@@ -26,6 +28,7 @@ export const LEVEL_DECOR = Object.freeze({
   [SENDERO_LUNAR.id]: SENDERO_LUNAR_DECOR,
   [ARBOL_ANCESTRAL.id]: ARBOL_ANCESTRAL_DECOR,
   [NAUFRAGIO_ALMAS.id]: NAUFRAGIO_ALMAS_DECOR,
+  [ARRECIFES_PROFUNDOS.id]: ARRECIFES_PROFUNDOS_DECOR,
 });
 
 /** Registro de niveles disponibles. Se elige uno con ?level=<id> en la URL. */
@@ -37,6 +40,7 @@ export const LEVELS = Object.freeze({
   [SENDERO_LUNAR.id]: SENDERO_LUNAR,
   [ARBOL_ANCESTRAL.id]: ARBOL_ANCESTRAL,
   [NAUFRAGIO_ALMAS.id]: NAUFRAGIO_ALMAS,
+  [ARRECIFES_PROFUNDOS.id]: ARRECIFES_PROFUNDOS,
   [TEST_LEVEL.id]: TEST_LEVEL,
 });
 

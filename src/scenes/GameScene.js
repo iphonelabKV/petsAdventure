@@ -23,7 +23,7 @@ import { REGISTRY_SECONDARY } from '../platform/touchModel.js';
 import AssetStreamer from '../systems/AssetStreamer.js';
 import GrappleController from '../abilities/GrappleController.js';
 import CompanionSystem from '../systems/CompanionSystem.js';
-import { resolveCompanion, nextCompanionChoice, isCompanionAiEnabled } from '../data/companionAi.js';
+import { resolveCompanion, nextCompanionChoice, isCompanionAiEnabled, nextCompanionMode, COMPANION_AI } from '../data/companionAi.js';
 import { levelAssets } from '../data/art/assetGroups.js';
 
 /** Margen bajo el mundo para considerar que el personaje cayó a un pozo. */
@@ -114,6 +114,8 @@ export default class GameScene extends Phaser.Scene {
       level, levelData: this.levelData, runState: this.runSnapshot, health: this.health,
       onPlayerHit: (source) => this.#onEnemyHit(source),
       onArenaIntro: (done) => this.#playStoryBeat(this.session?.entry?.cutscenes?.beforeBoss, done),
+      // Escenas de una palanca (`story`), una sola vez; se lanza fuera del cuadro actual.
+      onStory: (id) => this.time.delayedCall(0, () => this.#playStoryBeat(id, () => {})),
     });
     this.session.bindPet(this.pet);
     this.weapons = new WeaponController({
@@ -210,6 +212,11 @@ export default class GameScene extends Phaser.Scene {
   /** Golpe de un enemigo, proyectil o raíz: daño (sin redondeos raros) y empujón en contra. */
   #onEnemyHit(source) {
     if (this.isRestarting || this.isLevelComplete) return;
+    // Esquiva de Lilo: el golpe no llega y deja listo el contraataque.
+    if (this.weapons.isDodging()) {
+      this.weapons.perfectDodge();
+      return;
+    }
     const damage = Math.max(1, source?.config?.damage ?? 1);
     if (!this.pet.takeDamage(damage)) return;
     this.abilities.interrupt();
@@ -318,14 +325,32 @@ export default class GameScene extends Phaser.Scene {
   }
 
   #setupCompanion() {
-    if (this.companion?.scene === this && this.companion.alive) this.companion.destroy();
+    if (this.companion?.scene === this && this.companion.alive) {
+      this.session.sea?.removeBody(this.companion.pet);
+      this.companion.destroy();
+    }
     this.companion = null;
     const id = resolveCompanion({
       chosen: getSave().data.settings.companionId, activeId: this.team.activeId,
       rosterIds: this.team.rosterIds, worldId: this.companionWorldId,
     });
     if (!id) return;
-    this.companion = new CompanionSystem(this, { level: this.level, enemies: this.session.enemies, player: this.pet, characterId: id });
+    this.companion = new CompanionSystem(this, {
+      level: this.level, enemies: this.session.enemies, player: this.pet, characterId: id,
+      mode: getSave().data.settings.companionMode, teamHealth: this.health,
+    });
+    this.session.sea?.addBody(this.companion.pet);
+  }
+
+  /** V: modo del compañero (ofensivo · defensivo · seguir), guardado. */
+  #cycleCompanionMode() {
+    if (this.isLevelComplete || this.isRestarting || !this.companion) return;
+    const save = getSave();
+    const mode = nextCompanionMode(this.companion.mode);
+    save.data.settings.companionMode = mode;
+    save.save();
+    this.companion.setMode(mode);
+    EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: `Compañero en modo ${COMPANION_AI.modes[mode].label} (V para cambiar)` });
   }
 
   #cycleCompanion() {
@@ -415,6 +440,7 @@ export default class GameScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-R', () => this.#restartLevel());
     // Compañero autónomo (Mundo 3+): C cambia de compañero o lo apaga (modo solitario).
     this.input.keyboard.on('keydown-C', () => this.#cycleCompanion());
+    this.input.keyboard.on('keydown-V', () => this.#cycleCompanionMode());
     // Ajustes de sonido: pausa el nivel y el HUD hasta cerrarlos.
     this.input.keyboard.on('keydown-O', () => {
       if (this.isLevelComplete || this.isRestarting) return;
@@ -435,6 +461,7 @@ export default class GameScene extends Phaser.Scene {
       const { x, y } = this.checkpoints.respawnPoint;
       this.pet.respawnAt(x, y);
       this.session?.tide?.reset(); // la marea reinicia su ciclo al reaparecer
+      this.session?.sea?.reset(); // y las corrientes vuelven a la calma
       this.cameras.main.flash(150, 255, 255, 255);
     }
   }
@@ -484,6 +511,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   #cleanup() {
+    if (this.companion) this.session?.sea?.removeBody(this.companion.pet);
     this.companion?.destroy();
     this.companion = null;
     this.session?.destroy();

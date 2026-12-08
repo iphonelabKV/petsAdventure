@@ -68,7 +68,10 @@ export const WORLDS = Object.freeze([
         id: 'world3-level1', number: 1, name: 'El naufragio de las almas', levelDataId: 'naufragio-almas', missionsId: 'world3-level1',
         difficulty: 'coast', cutscenes: { intro: 'intro_3_1', beforeBoss: 'before_krakor_3_1', after: 'after_3_1' },
       },
-      { id: 'world3-level2', number: 2, name: 'Arrecifes Profundos', levelDataId: null, difficulty: 'hard' },
+      {
+        id: 'world3-level2', number: 2, name: 'Arrecifes Profundos', levelDataId: 'arrecifes-profundos', missionsId: 'world3-level2',
+        difficulty: 'deepReef', cutscenes: { intro: 'intro_3_2', after: 'after_3_2' },
+      },
       { id: 'world3-level3', number: 3, name: 'El barco del capitán', levelDataId: null, difficulty: 'hard', bossLevel: true },
     ],
   },

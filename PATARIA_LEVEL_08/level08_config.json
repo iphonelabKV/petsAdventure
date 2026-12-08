@@ -1,0 +1,64 @@
+{
+  "world": 3,
+  "level": 8,
+  "name": "Arrecifes Profundos",
+  "difficulty": 51,
+  "durationMinutes": [
+    25,
+    30
+  ],
+  "zones": [
+    "Ciudad sumergida",
+    "Bosque de coral",
+    "Cámara de presión",
+    "Abismo silencioso",
+    "Palacio de las profundidades"
+  ],
+  "mainMissions": [
+    {
+      "id": "valves",
+      "count": 3
+    },
+    {
+      "id": "seals",
+      "count": 4
+    },
+    {
+      "id": "archive",
+      "count": 1
+    },
+    {
+      "id": "abyssara",
+      "count": 1
+    },
+    {
+      "id": "lighthouse_key",
+      "count": 1
+    }
+  ],
+  "optional": {
+    "goldenPaws": 3,
+    "rescues": 2,
+    "secretRooms": 1
+  },
+  "boss": {
+    "id": "abyssara",
+    "phases": 2,
+    "phase2At": 0.5,
+    "telegraphMs": 800,
+    "vulnerableMs": 2200
+  },
+  "lilo": {
+    "comboMultipliers": [
+      1,
+      1.15,
+      1.35
+    ],
+    "comboWindowMs": 400,
+    "dodgeInvulnerabilityMs": 180,
+    "dodgeCooldownMs": 1600
+  },
+  "nextLevel": 9,
+  "reward": "Llave del Faro",
+  "fragment": false
+}
