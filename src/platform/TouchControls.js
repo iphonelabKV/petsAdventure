@@ -3,7 +3,7 @@ import { sendKey, tapKey } from './keys.js';
 import { stickDirections, STICK_KEYS } from './stick.js';
 import { touchContext, actionButtons, PAUSE_ACTIONS, REGISTRY_SECONDARY } from './touchModel.js';
 import { gamePause } from './pause.js';
-import { toggleFullscreen, canFullscreen, isPortrait, prefersTouch } from './display.js';
+import { toggleFullscreen, canFullscreen, isPortrait } from './display.js';
 
 /**
  * Controles táctiles del juego (capa DOM sobre el canvas).
@@ -12,8 +12,10 @@ import { toggleFullscreen, canFullscreen, isPortrait, prefersTouch } from './dis
  * elemento que escucha el teclado del juego (ver keys.js). InputSystem,
  * menús, HUD y mapa reciben lo mismo que con un teclado real.
  *
- *  - Aparecen al tocar la pantalla (o de entrada en dispositivos táctiles) y
- *    se ocultan al usar un teclado físico (eventos `isTrusted`).
+ *  - Sólo existen en teléfonos (main.js + device.js). Se ocultan al usar un
+ *    teclado físico (eventos `isTrusted`) y vuelven al tocar la pantalla.
+ *  - Ninguna tecla queda pegada: se sueltan todas al ocultarse, al perder el
+ *    foco, al cambiar de pestaña, al pausar, con pointercancel y al destruirse.
  *  - Multitáctil: cada botón sigue su propio puntero (pointer capture).
  *  - En vertical piden girar el dispositivo y pausan el juego.
  *  - Pausa táctil con las acciones del teclado (misiones, sonido, reiniciar, mapa).
@@ -26,7 +28,7 @@ export default class TouchControls {
     this.pause = gamePause(game);
     this.keyTarget = () => game.input?.keyboard?.target ?? host;
     this.held = new Map(); // pointerId → code (botones) · 'stick' → códigos
-    this.enabled = prefersTouch();
+    this.enabled = true; // sólo se crean en teléfonos
     this.context = 'none';
     this.cleanups = [];
 
@@ -44,6 +46,7 @@ export default class TouchControls {
     this.#listen(host, 'pointerdown', (e) => { if (e.pointerType === 'touch') this.#setEnabled(true); }, true);
     this.#listen(window, 'keydown', (e) => { if (e.isTrusted) this.#setEnabled(false); }, true);
     this.#listen(window, 'blur', () => this.#releaseAll());
+    this.#listen(document, 'visibilitychange', () => { if (document.hidden) this.#releaseAll(); });
     this.timer = setInterval(() => this.#refresh(), 200);
     this.#refresh();
   }

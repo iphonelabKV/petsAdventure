@@ -21,6 +21,3 @@ export async function toggleFullscreen(el) {
 
 /** ¿Pantalla en vertical? (los controles táctiles piden girarla). */
 export const isPortrait = () => window.matchMedia?.('(orientation: portrait)').matches ?? false;
-
-/** ¿El dispositivo tiene pantalla táctil como entrada principal? */
-export const prefersTouch = () => Boolean(window.matchMedia?.('(any-pointer: coarse)').matches && navigator.maxTouchPoints > 0);

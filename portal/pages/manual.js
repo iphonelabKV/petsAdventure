@@ -30,8 +30,8 @@ export function render(main) {
     ['controles', 'Controles', [
       h('p', null, 'En la computadora se juega con el teclado. En el portal, el teclado sólo actúa sobre el juego cuando está enfocado (hacé clic sobre él). ',
         h('kbd', null, 'Shift'), '+', h('kbd', null, 'Tab'), ' devuelve el foco a la página.'),
-      h('h3', null, 'Celular y tableta (controles táctiles)'),
-      h('p', null, 'Al tocar el juego aparecen los controles táctiles; si volvés a usar el teclado se ocultan solos. Se juega en horizontal: en vertical el juego se pausa y pide girar el dispositivo.'),
+      h('h3', null, 'Celular (controles táctiles)'),
+      h('p', null, 'En un teléfono aparecen los controles táctiles; si conectás un teclado se ocultan solos. En computadoras (aunque tengan pantalla táctil) y tabletas se juega con teclado. Se juega en horizontal: en vertical el juego se pausa y pide girar el teléfono.'),
       h('ul', null,
         h('li', null, h('strong', null, 'Palanca (izquierda): '), 'mover; empujarla bien hacia arriba sube escaleras y trepa, hacia abajo baja.'),
         h('li', null, h('strong', null, 'Botones (derecha): '), 'saltar (el más grande), atacar, habilidad, usar y cambiar de mascota. El botón del ataque secundario aparece sólo cuando la mascota activa lo tiene desbloqueado.'),

@@ -15,6 +15,7 @@ import LoadingScene from './scenes/LoadingScene.js';
 import AssetLoaderScene from './scenes/AssetLoaderScene.js';
 import AudioManager from './systems/AudioManager.js';
 import TouchControls from './platform/TouchControls.js';
+import { detectPhone } from './platform/device.js';
 import { gamePause, pauseWhenHidden } from './platform/pause.js';
 
 /**
@@ -39,7 +40,7 @@ const platformCleanups = new WeakMap();
 /**
  * @param {HTMLElement} parent  contenedor (recibe también el teclado)
  * @param {object} [options]
- * @param {boolean} [options.touch=true]  controles táctiles (aparecen sólo al tocar la pantalla)
+ * @param {boolean} [options.touch=true]  controles táctiles: SÓLO en teléfonos táctiles (platform/device.js)
  * @param {HTMLElement} [options.fullscreenTarget]  elemento que pasa a pantalla completa
  * @param {boolean} [options.pauseOnHide=true]  pausar al ocultar la página o minimizar la app
  * @returns {Phaser.Game}
@@ -53,11 +54,7 @@ export function createGame(parent, { assetBaseURL = import.meta.env.BASE_URL, to
   game.events.once(GAME_EVENTS.READY, () => pause.markReady());
   const cleanups = [];
   if (pauseOnHide) cleanups.push(pauseWhenHidden(game));
-  if (touch && typeof window !== 'undefined') {
-    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
-    const controls = new TouchControls(game, parent, { fullscreenTarget });
-    cleanups.push(() => controls.destroy());
-  }
+  if (touch && typeof window !== 'undefined') cleanups.push(phoneTouchControls(game, parent, fullscreenTarget));
   platformCleanups.set(game, cleanups);
   // Útil para depurar desde la consola del navegador en desarrollo.
   if (import.meta.env.DEV) {
@@ -67,6 +64,35 @@ export function createGame(parent, { assetBaseURL = import.meta.env.BASE_URL, to
     });
   }
   return game;
+}
+
+/**
+ * Controles táctiles sólo en teléfonos. En computadoras (aunque tengan
+ * pantalla táctil o la ventana sea chica) no se crean: ni botones ni
+ * listeners. Se recalcula al girar o redimensionar (p. ej. emulación de
+ * dispositivo), creando o destruyendo los controles.
+ */
+function phoneTouchControls(game, parent, fullscreenTarget) {
+  let controls = null;
+  const sync = () => {
+    const phone = detectPhone();
+    if (phone && !controls) {
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      controls = new TouchControls(game, parent, { fullscreenTarget });
+    } else if (!phone && controls) {
+      controls.destroy();
+      controls = null;
+    }
+  };
+  sync();
+  window.addEventListener('resize', sync);
+  window.addEventListener('orientationchange', sync);
+  return () => {
+    window.removeEventListener('resize', sync);
+    window.removeEventListener('orientationchange', sync);
+    controls?.destroy();
+    controls = null;
+  };
 }
 
 export function destroyGame() {
