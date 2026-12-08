@@ -74,8 +74,12 @@ export default class CommandAbility extends Ability {
       return;
     }
     guard.facing = this.pet.movement.facing || guard.facing;
-    this.shieldFx?.setPosition(this.pet.x + guard.facing * 9, this.pet.y - 10).setFlipX(guard.facing < 0);
-    this.shieldFx?.setAlpha(this.now > guard.until - 250 ? 0.5 : 0.95);
+    const fx = this.shieldFx;
+    if (!fx) return;
+    fx.setPosition(this.pet.x + guard.facing * 9, this.pet.y - 10);
+    // El respaldo (elipse) no tiene setFlipX: llamarlo rompía el juego si faltaba el arte.
+    if (fx.setFlipX) fx.setFlipX(guard.facing < 0);
+    fx.setAlpha(this.now > guard.until - 250 ? 0.5 : 0.95);
   }
 
   #endShield() {

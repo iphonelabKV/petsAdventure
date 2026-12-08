@@ -99,7 +99,7 @@ export default class EnemyManager {
       projectile.setVelocity(-v.x || guard.facing * 160, -v.y);
       projectile.setData({ reflected: true, expires: now + 1500 }).setTint(0x9ffcff);
       burst(this.scene, projectile.x, projectile.y, 0x9ffcff, 10);
-      if (this.scene.anims.exists(fxAnimKey('reflect'))) {
+      if (this.scene.anims.exists(fxAnimKey('reflect')) && this.scene.textures.exists(ATLASES.L5_OBJECTS.key)) {
         const fx = this.scene.add.sprite(this.pet.x + guard.facing * 10, this.pet.y - 10, ATLASES.L5_OBJECTS.key, 'reflect_0')
           .setScale(ART_SCALE * 0.6).setFlipX(guard.facing < 0).setDepth(DEPTH.PLAYER + 2);
         fx.play(fxAnimKey('reflect')).once('animationcomplete', () => fx.destroy());

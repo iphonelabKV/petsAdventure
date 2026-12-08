@@ -36,6 +36,8 @@ describe('Carga diferida: grupos de recursos', () => {
     expect(boot.art.some((e) => CUTSCENE_IMAGE_KEYS.has(e.key))).toBe(false);
     expect(keys(boot).has(ATLASES.L3_OBJECTS.key)).toBe(true); // íconos de armas del HUD
     expect(keys(boot).has(ATLASES.L4_OBJECTS.key)).toBe(false);
+    // Escudo y planeo de Paloma: se usan en todos los niveles (reporte: el escudo rompía el juego en el Mundo 1).
+    expect(keys(boot).has(ATLASES.L5_OBJECTS.key)).toBe(true);
     const audio = new Set(boot.audio.map((a) => a.key));
     expect(audio.has('audio-music-menu')).toBe(true);
     expect(audio.has('audio-music-bosque_susurros')).toBe(false);

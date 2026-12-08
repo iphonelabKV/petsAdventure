@@ -41,7 +41,8 @@ export const ATLASES = Object.freeze({
   L4_OBJECTS: { key: 'art-l4-objects', image: `${L4}/objects.png`, json: `${L4}/objects.json` },
   // Paquete 05 — Mundo 2, nivel 5 (scripts/art/prepare-level5.mjs). Enemigos y terreno: los del 04.
   L5_BOSS: { key: 'art-l5-boss', image: `${L5}/boss.png`, json: `${L5}/boss.json` },
-  L5_OBJECTS: { key: 'art-l5-objects', image: `${L5}/objects.png`, json: `${L5}/objects.json` },
+  // `boot`: escudo, reflejo y planeo de Paloma se usan en TODOS los niveles (no sólo desde el 5).
+  L5_OBJECTS: { key: 'art-l5-objects', image: `${L5}/objects.png`, json: `${L5}/objects.json`, boot: true },
   // Paquete 06 — Mundo 2, nivel 6 (scripts/art/prepare-level6.mjs). Terreno: el del 04.
   L6_ENEMIES: { key: 'art-l6-enemies', image: `${L6}/enemies.png`, json: `${L6}/enemies.json` },
   L6_BOSS: { key: 'art-l6-boss', image: `${L6}/boss.png`, json: `${L6}/boss.json` },

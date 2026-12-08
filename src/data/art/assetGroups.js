@@ -38,11 +38,14 @@ export function levelNumber(levelId) {
 /** Claves de las ilustraciones de escenas (se cargan y liberan por escena). */
 export const CUTSCENE_IMAGE_KEYS = Object.freeze(new Set(Object.values(CUTSCENES).map((c) => c.imageKey).filter(Boolean)));
 
-/** Todo el arte declarado, con su paquete. */
+/**
+ * Todo el arte declarado, con su paquete. `boot: true` en un atlas lo adelanta
+ * al arranque (arte de habilidades que se usan en cualquier nivel).
+ */
 export function artEntries() {
   return [
     ...CHARACTER_ORDER.map((id) => ({ type: 'atlas', ...petAtlas(id), pack: 0 })),
-    ...Object.values(ATLASES).map((a) => ({ type: 'atlas', ...a, pack: packOf(a.image) })),
+    ...Object.values(ATLASES).map((a) => ({ type: 'atlas', ...a, pack: a.boot ? 0 : packOf(a.image) })),
     ...Object.values(IMAGES).map((i) => ({ type: 'image', ...i, pack: packOf(i.path) })),
     ...Object.values(JSON_FILES).map((j) => ({ type: 'json', ...j, pack: packOf(j.path) })),
   ];
