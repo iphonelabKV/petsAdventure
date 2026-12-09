@@ -58,10 +58,16 @@ export const ROADMAP = Object.freeze([
     items: ['Nivel 7 · El naufragio de las almas: mareas, sellos, Prisma Marino y minijefe Krakor (sin publicar)', 'Mejoras de Zulu: gancho, flecha rastreadora y marca (tecla K)', 'Compañero autónomo, primera versión opcional: sigue, ataca y se recupera', 'Nivel 8 · Arrecifes Profundos: corrientes, válvulas, sellos oceánicos y minijefe Abyssara (sin publicar)', 'Mejoras de Lilo (combo y esquiva) y compañero autónomo V2 (modos y apoyo)', 'Nivel 9 · El Faro del Equilibrio: tormenta, núcleos de luz, jefe Leviathor y Fragmento de las Mareas (sin publicar)', 'Evolución de Manchis: aura guardiana (tecla K)'],
   },
   {
+    id: 'world4',
+    title: 'Mundo 4 — Montañas de Cristal',
+    status: 'inProgress',
+    items: ['Nivel 10 · La Ascensión de los Titanes: hielo, cristales, reactor ancestral y jefe Caniche Cristalino Arcano (sin publicar)', 'Evolución de Alma: martillo sísmico, impacto descendente, fuerza ancestral y rompearmaduras (tecla K)', 'Niveles 11 y 12: por construir'],
+  },
+  {
     id: 'world4-5',
-    title: 'Mundos 4 y 5 — Montañas de Cristal y Reino de las Sombras',
+    title: 'Mundo 5 — Reino de las Sombras',
     status: 'planned',
-    items: ['Seis niveles', 'Jefes inspirados en personas y animales reales (por revelar)', 'Final de la aventura'],
+    items: ['Tres niveles', 'Jefes inspirados en personas y animales reales (por revelar)', 'Final de la aventura'],
   },
   {
     id: 'online',

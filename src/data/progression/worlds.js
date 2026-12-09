@@ -88,7 +88,7 @@ export const WORLDS = Object.freeze([
     bossId: 'iceGolem',
     levels: [
       {
-        id: 'world4-level1', number: 1, name: 'La Ascensión de los Titanes', levelDataId: null /* EN CURSO: 'ascension-titanes' cuando exista src/data/levels/ascensionTitanes.js (docs/NIVEL10_PENDIENTE.md) */, missionsId: 'world4-level1',
+        id: 'world4-level1', number: 1, name: 'La Ascensión de los Titanes', levelDataId: 'ascension-titanes', missionsId: 'world4-level1',
         difficulty: 'titanAscent', cutscenes: { intro: 'intro_4_1', beforeBoss: 'before_poodle_4_1', after: 'after_4_1' },
       },
       { id: 'world4-level2', number: 2, name: 'El Laberinto de Cristal', levelDataId: null, difficulty: 'hard' },

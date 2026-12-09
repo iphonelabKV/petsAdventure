@@ -286,7 +286,8 @@ export function bossView(id) {
 
 export function bestiary() {
   return {
-    enemies: Object.keys(ENEMY_TYPES).map(enemyView),
+    // Las ilusiones (copias del Caniche) son parte del jefe, no una especie.
+    enemies: Object.keys(ENEMY_TYPES).filter((id) => !ENEMY_TYPES[id].illusion).map(enemyView),
     bosses: Object.keys(BOSS_TYPES).map(bossView),
   };
 }

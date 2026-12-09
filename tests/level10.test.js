@@ -194,6 +194,10 @@ describe('Nivel 10 (Mundo 4 · 1) — La Ascensión de los Titanes', () => {
     expect(crystalDamage({ alma: true }, WEAPONS.hammer)).toBe(Infinity);
     expect(crystalDamage({}, SECONDARY_WEAPONS.thunderBolt)).toBe(0);
     expect(crystalHp({})).toBe(3);
+    // Reforzado: el martillo lo quiebra de un golpe; las dagas, nunca.
+    expect(crystalHp({ alma: true }) - crystalDamage({ alma: true }, WEAPONS.hammer)).toBeLessThanOrEqual(0);
+    expect(crystalHp({ alma: true }) - crystalDamage({ alma: true }, SECONDARY_WEAPONS.seismicHammer)).toBeLessThanOrEqual(0);
+    expect(crystalHp({ alma: true }) - crystalDamage({ alma: true }, WEAPONS.daggers)).toBe(1);
     expect(stepPush(0, { strong: false, pressing: true, towardTarget: true, dt: 1000 }).ready).toBe(false);
     expect(stepPush(0, { strong: true, pressing: true, towardTarget: true, dt: HEAVY_PUSH_MS }).ready).toBe(true);
   });

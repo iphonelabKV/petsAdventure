@@ -31,9 +31,13 @@ export function crystalDamage(crystal, weapon) {
   return 1;
 }
 
-/** Vida inicial de un cristal (los reforzados no se rompen por desgaste). */
+/**
+ * Vida inicial de un cristal. Los reforzados tienen 1: sólo el martillo de Alma
+ * les hace daño (el resto hace 0), así que nunca se rompen por desgaste.
+ * (No usar Infinity: Infinity − Infinity da NaN y el cristal no caería nunca.)
+ */
 export function crystalHp(crystal) {
-  return crystal.alma ? Infinity : (crystal.hp ?? 3);
+  return crystal.alma ? 1 : (crystal.hp ?? 3);
 }
 
 /**

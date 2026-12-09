@@ -79,3 +79,14 @@ Pendiente antes de habilitarlo (`levelDataId: 'ascension-titanes'`):
 - Capturas del portal (`docs/capturas/nivel_4-1/`), `GALLERY`, `catalog.js` del Mundo 4,
   `changelog.js`, `roadmap.js`, `docs/ACTUALIZACION_12_TITANES.md`, CLAUDE.md §19,
   `npm run build:app`.
+
+## Habilitado para prueba (`levelDataId: 'ascension-titanes'`)
+
+- Se desbloquea al completar el nivel 9 (también en partidas viejas: el estado se calcula).
+- Portal: relato, mecánicas y portada del Mundo 4; 5 capturas reales en `docs/capturas/nivel_4-1/`;
+  novedades y roadmap (sin publicar). Las copias del Caniche no figuran como especie del bestiario.
+- Corregido: los cristales reforzados (sólo Alma) no caían nunca (Infinity − Infinity = NaN);
+  ahora el martillo (J) y el martillo sísmico (K) los rompen de un golpe. Comprobado en el
+  navegador: rompearmaduras sobre yeti y escorpión, onda sísmica, impacto descendente.
+- `npm test` (344), `npm run build` y `npm run build:app` en verde.
+- Pendiente: recorrido completo del usuario con teclado y táctil; `docs/ACTUALIZACION_12_TITANES.md`.

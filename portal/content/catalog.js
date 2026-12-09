@@ -71,7 +71,7 @@ export const WORLD_STORIES = Object.freeze({
   world1: 'El viaje empieza en casa. Los jardines de Villa Patitas se llenaron de criaturas corrompidas y el viejo molino dejó de girar: dentro, un espantapájaros encantado custodia la Esmeralda de la Vida.',
   world2: 'Más allá de la aldea, el Bosque de los Susurros guarda santuarios de viento y runas antiguas. El equipo cruza el Sendero Encantado bajo la luna hasta el Árbol Ancestral, donde el Guardián de las Raíces protege el Fragmento del Equilibrio.',
   world3: 'En la Costa de las Mareas, un barco naufragado guarda almas atrapadas. Zulu sigue el rastro entre playas, muelles y grutas inundadas; tres sellos y el Prisma Marino abren el abismo donde Krakor, el Guardián del Arrecife, custodia el paso hacia los Arrecifes Profundos. Bajo el agua, una ciudad hundida guarda el archivo que señala el Faro del Equilibrio, y Abyssara, la Serpiente del Abismo, vigila su palacio. En el faro, bajo una tormenta que no se mueve del cielo, tres núcleos apagados y Leviathor, el Devorador de las Mareas, custodian el Fragmento de las Mareas.',
-  world4: 'Cumbres heladas, viento y cristales: superficies resbaladizas y desafíos de precisión. Alguien espera en la cima.',
+  world4: 'Más allá del faro, las Montañas de Cristal despiertan bajo auroras. El equipo cruza el valle, una aldea congelada, las minas del titán y las islas del vacío hasta el reactor ancestral; en el santuario, el Caniche Cristalino Arcano se duplica en reflejos de colores para proteger el Sello del Titán.',
   world5: 'El castillo donde cayó la capital. Trampas, acertijos y todas las habilidades juntas.',
 });
 
@@ -80,7 +80,7 @@ export const WORLD_MECHANICS = Object.freeze({
   world1: ['Plataformas y saltos', 'Palancas, placas y ascensores', 'Paredes rompibles y túneles', 'Corrientes de aire y engranajes'],
   world2: ['Santuarios de viento y corrientes ascendentes', 'Runas, cristales conductores y núcleos de vitalidad', 'Escudo y planeo de Paloma', 'Rayo eléctrico de Jumper (tecla K)', 'Raíces, ramas y zonas oscuras'],
   world3: ['Mareas que suben y bajan: el agua frena y, si te cubre, quita un corazón', 'Sellos marinos y el Prisma Marino', 'Zulu: gancho, flecha rastreadora que tira de poleas y marca enemigos (tecla K)', 'Compañero autónomo opcional (C en el nivel, A en el mapa; V cambia su modo)', 'Zonas bajo el agua y corrientes marinas con refugios', 'Válvulas hidráulicas y sellos oceánicos', 'Lilo: combo triple y esquiva con contraataque (tecla K)', 'Tormenta: rayos y olas con aviso', 'Espejos y núcleos de luz para encender el faro', 'Manchis: aura guardiana (tecla K): cura, purifica, barrera y revitaliza al compañero'],
-  world4: ['Hielo y superficies resbaladizas', 'Viento', 'Cristales y desafíos de precisión'],
+  world4: ['Hielo resbaladizo y pisos frágiles que se quiebran', 'Cristales que se rompen a golpes (los reforzados, sólo con Alma)', 'Alma: martillo sísmico, impacto descendente, fuerza ancestral y rompearmaduras (tecla K)', 'Placas y bloques pesados, vagonetas sobre el abismo', 'Corrientes de aurora y núcleos del reactor', 'Enemigos blindados y copias de colores del Caniche'],
   world5: ['Trampas y acertijos', 'Combinación de habilidades', 'Jefe final'],
 });
 
@@ -92,4 +92,5 @@ export const WORLD_BANNERS = Object.freeze({
   world1: '/assets/art/world1/bg-villa-patitas.webp',
   world2: '/assets/world2/level4/bg_forest.webp',
   world3: '/assets/world3/level7/bg_coast.webp',
+  world4: '/assets/world4/level10/bg_crystal.webp',
 });
