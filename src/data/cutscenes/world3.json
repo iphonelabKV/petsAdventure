@@ -190,5 +190,141 @@
         "text": "Todavía falta recuperar el tercer fragmento."
       }
     ]
+  },
+  {
+    "id": "intro_3_3",
+    "title": "El Faro del Equilibrio",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.06,
+        "x": 0.55,
+        "y": 0.45
+      }
+    },
+    "image": "cutscenes/19_storm.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "Al final de la costa, el Faro del Equilibrio está apagado bajo una tormenta que no se mueve del cielo."
+      },
+      {
+        "speaker": "Paloma",
+        "text": "La Llave del Faro encaja. Pero la tormenta no es natural."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "El rastro del archivo termina aquí. Hay tres núcleos apagados."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Entonces encendamos el faro antes de que despierte lo que hay debajo."
+      }
+    ]
+  },
+  {
+    "id": "observatory_3_3",
+    "title": "El observatorio perdido",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.06,
+        "x": 0.5,
+        "y": 0.4
+      },
+      "to": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "image": "cutscenes/20_observatory.png",
+    "pages": [
+      {
+        "speaker": "Manchis",
+        "text": "La corrupción está drenando la energía de los cinco mundos. El faro puede devolverla al océano."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "El primer núcleo vuelve a brillar. Quedan dos, en la fosa y en el cementerio de barcos."
+      }
+    ]
+  },
+  {
+    "id": "before_leviathor_3_3",
+    "title": "Leviathor",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.08,
+        "x": 0.62,
+        "y": 0.4
+      }
+    },
+    "image": "cutscenes/21_leviathor.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "Bajo la cúpula, las aguas se abren y emerge Leviathor, el Devorador de las Mareas."
+      },
+      {
+        "speaker": "Leviathor",
+        "text": "La luz se ha extinguido. Las mareas obedecen a otra voz."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "Todavía podemos liberarte."
+      }
+    ]
+  },
+  {
+    "id": "after_3_3",
+    "title": "La purificación",
+    "world": "world3",
+    "camera": {
+      "from": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "to": {
+        "zoom": 1.05,
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
+    "image": "cutscenes/22_purification.png",
+    "pages": [
+      {
+        "speaker": "Narrador",
+        "text": "La luz del faro atraviesa la tormenta. Leviathor, purificado, vuelve a cuidar las mareas, y el tercer fragmento de la Gran Huella brilla en la cúpula."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "La energía del océano vuelve a fluir."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "Miren las montañas... alguien nos está esperando."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Alguien sabía que llegaríamos hasta acá."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Más allá del mar, las Montañas de Cristal esperan."
+      }
+    ]
   }
 ]

@@ -20,6 +20,7 @@ const L5 = 'assets/world2/level5';
 const L6 = 'assets/world2/level6';
 const L7 = 'assets/world3/level7';
 const L8 = 'assets/world3/level8';
+const L9 = 'assets/world3/level9';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -56,6 +57,9 @@ export const ATLASES = Object.freeze({
   L8_ENEMIES: { key: 'art-l8-enemies', image: `${L8}/enemies.png`, json: `${L8}/enemies.json` },
   L8_BOSS: { key: 'art-l8-boss', image: `${L8}/boss.png`, json: `${L8}/boss.json` },
   L8_OBJECTS: { key: 'art-l8-objects', image: `${L8}/objects.png`, json: `${L8}/objects.json` },
+  L9_ENEMIES: { key: 'art-l9-enemies', image: `${L9}/enemies.png`, json: `${L9}/enemies.json` },
+  L9_BOSS: { key: 'art-l9-boss', image: `${L9}/boss.png`, json: `${L9}/boss.json` },
+  L9_OBJECTS: { key: 'art-l9-objects', image: `${L9}/objects.png`, json: `${L9}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
@@ -67,6 +71,7 @@ export const JSON_FILES = Object.freeze({
   L6_MANIFEST: { key: 'art-l6-manifest', path: `${L6}/level6-manifest.json` },
   L7_MANIFEST: { key: 'art-l7-manifest', path: `${L7}/level7-manifest.json` },
   L8_MANIFEST: { key: 'art-l8-manifest', path: `${L8}/level8-manifest.json` },
+  L9_MANIFEST: { key: 'art-l9-manifest', path: `${L9}/level9-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -87,6 +92,7 @@ export const ENEMY_PACKS = Object.freeze({
   l6: { atlas: ATLASES.L6_ENEMIES, manifest: JSON_FILES.L6_MANIFEST },
   l7: { atlas: ATLASES.L7_ENEMIES, manifest: JSON_FILES.L7_MANIFEST },
   l8: { atlas: ATLASES.L8_ENEMIES, manifest: JSON_FILES.L8_MANIFEST },
+  l9: { atlas: ATLASES.L9_ENEMIES, manifest: JSON_FILES.L9_MANIFEST },
 });
 
 /** Pivote de pies de una especie según su paquete. */
@@ -165,6 +171,12 @@ export const IMAGES = Object.freeze({
   CUTSCENE_REEF_CITY: { key: 'art-cutscene-reef-city', path: `${L8}/cutscene_16_city.webp` },
   CUTSCENE_REEF_ARCHIVE: { key: 'art-cutscene-reef-archive', path: `${L8}/cutscene_17_archive.webp` },
   CUTSCENE_REEF_LIGHTHOUSE: { key: 'art-cutscene-reef-lighthouse', path: `${L8}/cutscene_18_lighthouse.webp` },
+  // Paquete 09 (terreno: costa del 07 y arrecife del 08)
+  BG_LIGHTHOUSE: { key: 'art-l9-bg-lighthouse', path: `${L9}/bg_lighthouse.webp` },
+  CUTSCENE_LIGHTHOUSE_STORM: { key: 'art-cutscene-lighthouse-storm', path: `${L9}/cutscene_19_storm.webp` },
+  CUTSCENE_LIGHTHOUSE_OBSERVATORY: { key: 'art-cutscene-lighthouse-observatory', path: `${L9}/cutscene_20_observatory.webp` },
+  CUTSCENE_LIGHTHOUSE_LEVIATHOR: { key: 'art-cutscene-lighthouse-leviathor', path: `${L9}/cutscene_21_leviathor.webp` },
+  CUTSCENE_LIGHTHOUSE_PURIFICATION: { key: 'art-cutscene-lighthouse-purification', path: `${L9}/cutscene_22_purification.webp` },
 });
 
 /**
@@ -379,6 +391,27 @@ THEMES.reef = {
   background: { base: IMAGES.BG_REEF.key },
   backdrops: { abyss: IMAGES.BG_REEF.key, palace: IMAGES.BG_REEF.key },
 };
+
+/**
+ * Nivel 3-3 (nivel 9) — El Faro del Equilibrio (paquete 09): acantilados,
+ * observatorio, fosa, cementerio de barcos, ascenso y cúpula. Terreno de la
+ * costa y del arrecife; espejos, núcleos y sellos con íconos del paquete 09.
+ */
+const L9_OBJ = (frame, scale = 1, origin = [0.5, 1]) => ({ atlas: ATLASES.L9_OBJECTS.key, frame, scale, origin });
+THEMES.lighthouse = {
+  ...THEMES.reef,
+  objects: {
+    ...THEMES.reef.objects,
+    mirror: L9_OBJ('icon_mirror', 0.5),
+    lightCore: L9_OBJ('icon_core', 0.55),
+    beacon: L9_OBJ('icon_seal', 0.62),
+  },
+  background: { base: IMAGES.BG_LIGHTHOUSE.key },
+  backdrops: {
+    observatory: IMAGES.BG_LIGHTHOUSE.key, trench: IMAGES.BG_LIGHTHOUSE.key, graveyard: IMAGES.BG_LIGHTHOUSE.key,
+    ascent: IMAGES.BG_LIGHTHOUSE.key, dome: IMAGES.BG_LIGHTHOUSE.key,
+  },
+};
 export const LEVEL_THEMES = Object.freeze(THEMES);
 
 /**
@@ -417,6 +450,18 @@ export const FX_ANIMATIONS = Object.freeze({
   sealPulse: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'seal_pulse_', frames: 6, fps: 10, repeat: -1 },
   comboSlash: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'slash_', frames: 6, fps: 20, repeat: 0 },
   tailWarning: { atlas: ATLASES.L8_OBJECTS.key, prefix: 'tail_warning_', frames: 6, fps: 12, repeat: -1 },
+  // Paquete 09 (10 fps sugeridos; los tiempos de daño los decide el juego)
+  // `box`: parte visible de TODOS los cuadros (128 px) [x0, y0, x1, y1]; StormSystem la ajusta al peligro.
+  stormWarning: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'warning_', frames: 6, fps: 10, repeat: -1, box: [12, 72, 118, 106] },
+  lightning: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'lightning_', frames: 6, fps: 14, repeat: 0, box: [40, 2, 84, 124] },
+  tidalWave: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'wave_', frames: 6, fps: 10, repeat: -1, box: [4, 34, 124, 94] },
+  tidalSplash: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'splash_', frames: 6, fps: 12, repeat: 0 },
+  lightBeam: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'beam_', frames: 6, fps: 12, repeat: -1 },
+  lightCore: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'core_', frames: 6, fps: 10, repeat: -1 },
+  healAura: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'heal_', frames: 6, fps: 10, repeat: 0 },
+  spiritBarrier: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'barrier_', frames: 6, fps: 10, repeat: -1 },
+  purifyAura: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'purify_', frames: 6, fps: 10, repeat: 0 },
+  revive: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'revive_', frames: 6, fps: 10, repeat: 0 },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -451,6 +496,8 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   /** Paquete 08: sellos oceánicos y la Llave del Faro. */
   oceanSeal: { atlas: ATLASES.L8_OBJECTS.key, frame: 'seal', height: 14, color: 0x6fe0ff },
   lighthouseKey: { atlas: ATLASES.L8_OBJECTS.key, frame: 'lighthouse_key', height: 16, color: 0xffd84a },
+  /** Paquete 09: Fragmento de las Mareas (3.º fragmento de la Gran Huella). */
+  tideFragment: { atlas: ATLASES.L9_OBJECTS.key, frame: 'icon_fragment', height: 18, color: 0x8ef0ff },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

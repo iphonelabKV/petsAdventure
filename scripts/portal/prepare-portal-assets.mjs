@@ -80,6 +80,7 @@ async function main() {
     rootGuardian: [ATLASES.L6_BOSS, ['guardian_idle']],
     krakor: [ATLASES.L7_BOSS, ['krakor_idle']],
     abyssara: [ATLASES.L8_BOSS, ['abyssara_idle']],
+    leviathor: [ATLASES.L9_BOSS, ['leviathor_idle']],
   };
   for (const id of Object.keys(BOSS_TYPES)) {
     if (!bossFrames[id]) throw new Error(`Falta el cuadro del jefe ${id} en bossFrames`);
@@ -95,6 +96,7 @@ async function main() {
   }
   written.push(await frameTo(ATLASES.L3_OBJECTS, ['emerald'], join(OUT, 'img/ui', 'emerald.webp')));
   written.push(await frameTo(ATLASES.L6_OBJECTS, ['balance_fragment'], join(OUT, 'img/ui', 'balance-fragment.webp')));
+  written.push(await frameTo(ATLASES.L9_OBJECTS, ['icon_fragment'], join(OUT, 'img/ui', 'tide-fragment.webp')));
 
   // Favicon: huella de la interfaz.
   const { json: ui, image: uiImage } = await atlas(ATLASES.UI);

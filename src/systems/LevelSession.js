@@ -10,6 +10,7 @@ import ArenaSystem from './ArenaSystem.js';
 import LevelRunState from './LevelRunState.js';
 import TideSystem from './TideSystem.js';
 import SeaSystem from './SeaSystem.js';
+import StormSystem from './StormSystem.js';
 import EventBus from '../core/EventBus.js';
 import { audioCue } from '../core/audioCue.js';
 import { collectCue } from '../data/audio/index.js';
@@ -76,6 +77,14 @@ export default class LevelSession {
           // Escena narrativa a mitad de nivel (p. ej. el archivo del nivel 8).
           if (story) onStory?.(story);
         },
+        // Interruptores con `bossStun` (luz del faro, nivel 9): aturden al jefe una vez.
+        onGroupComplete: (group, defs) => {
+          const ms = defs.find((d) => d.bossStun)?.bossStun;
+          if (ms && this.enemies?.boss?.stun(ms)) {
+            EventBus.emit(EVENTS.ABILITY_FEEDBACK, { message: '¡La luz del faro aturde al jefe!' });
+            audioCue('lightCore');
+          }
+        },
         onCoreBlocked: ({ have, need }) => EventBus.emit(EVENTS.ABILITY_FEEDBACK, {
           message: `El núcleo necesita ${need} engranajes (tenés ${have})`,
         }),
@@ -90,7 +99,15 @@ export default class LevelSession {
         onDefeated: (enemy) => this.#onDefeated(enemy),
         onPlayerHit: (source) => onPlayerHit?.(source),
         onBossHurt: (boss) => EventBus.emit(EVENTS.BOSS_CHANGED, this.#bossView(boss)),
-        onBossPhase: (boss, phase) => EventBus.emit(EVENTS.BOSS_CHANGED, { ...this.#bossView(boss), phase }),
+        onBossPhase: (boss, phase) => {
+          // La arena se transforma (datos: `arena.phaseGates`, p. ej. caen los escombros).
+          // Un golpe que salta fases abre también las compuertas de las fases saltadas.
+          Object.entries(levelData.arena?.phaseGates ?? {})
+            .filter(([p]) => Number(p) <= phase)
+            .forEach(([, ids]) => this.mechanisms.openGates(ids));
+          audioCue('bossPhase');
+          EventBus.emit(EVENTS.BOSS_CHANGED, { ...this.#bossView(boss), phase });
+        },
       },
     });
     this.arena = new ArenaSystem(scene, {
@@ -105,6 +122,8 @@ export default class LevelSession {
     this.tide = levelData.tide ? new TideSystem(scene, { levelData }) : null;
     // Mar profundo (nivel 8): agua con gravedad reducida y corrientes.
     this.sea = levelData.sea ? new SeaSystem(scene, { levelData }) : null;
+    // Tormenta del faro (nivel 9): rayos y olas con aviso (mismo ciclo que las corrientes).
+    this.storm = levelData.storm ? new StormSystem(scene, { levelData, onHit: (source) => onPlayerHit?.(source) }) : null;
 
     // Jefe ya vencido en este intento: su botín sigue a la vista.
     if (levelData.boss && this.run.defeated.has(levelData.boss.id)) this.collectibles.revealBossLoot();
@@ -125,6 +144,7 @@ export default class LevelSession {
     this.enemies.bindPet(pet);
     this.tide?.bindPet(pet);
     this.sea?.bindPet(pet);
+    this.storm?.bindPet(pet);
     this.run.usedPets.add(pet.character.id);
   }
 
@@ -140,6 +160,7 @@ export default class LevelSession {
     this.enemies.update(delta);
     this.tide?.update(delta);
     this.sea?.update(delta);
+    this.storm?.update(delta);
     this.arena.update(this.pet);
     this.#checkSecrets();
     if (this.door && this.pet && this.pet.x > this.door.x + this.door.width + DOOR_PASS_PX) {
@@ -227,6 +248,7 @@ export default class LevelSession {
     this.enemies.destroy();
     this.tide?.destroy();
     this.sea?.destroy();
+    this.storm?.destroy();
     this.missions.removeAllListeners?.();
   }
 

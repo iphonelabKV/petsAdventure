@@ -86,12 +86,12 @@ export function pickTarget(enemies, at, cfg = COMPANION_AI) {
 
 /**
  * V2: ¿usar el apoyo ahora? Devuelve la definición o null.
- * @param s { now, readyAt, teamHurt, threatNearPlayer }
+ * @param s { now, readyAt, teamHurt, threatNearPlayer, playerPoisoned }
  */
 export function supportAction(characterId, s, cfg = COMPANION_AI) {
   const def = cfg.support?.[characterId];
   if (!def || s.now < s.readyAt) return null;
-  if (def.kind === 'heal' && s.teamHurt) return def;
+  if (def.kind === 'heal' && (s.teamHurt || (def.purifies && s.playerPoisoned))) return def;
   if (def.kind === 'guard' && s.threatNearPlayer) return def;
   return null;
 }

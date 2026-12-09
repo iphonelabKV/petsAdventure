@@ -1,0 +1,367 @@
+{
+  "generatedBy": "scripts/art/prepare-level9.mjs",
+  "zoom": 3,
+  "sources": {
+    "PATARIA_LEVEL_09/assets/enemies/abyssalManta.png": "1c72d98c30d8c89a13e539705012863a05458ffe724a8e31bb627eae926425cc",
+    "PATARIA_LEVEL_09/assets/enemies/coralSnail.png": "aaae0cf58daa70135607fa2a6e443bd67a25deff6f9cf39be4f3a51ea8db4c4b",
+    "PATARIA_LEVEL_09/assets/enemies/spectralCorsair.png": "bee23f8773ee01040710a6d5d12ee4aea3f86c5e21c9ea4d6497d6f6a9ae11a3",
+    "PATARIA_LEVEL_09/assets/enemies/lionfish.png": "23d31bdce3a008bb930cea983a4f9f1ea4d8694f46c69bae801ff68b2678e4e5",
+    "PATARIA_LEVEL_09/assets/enemies/nauticalOrb.png": "23301c009b8d94d7a3fa05ff7238ce4ac131c6c7bca7d2cefd6dcba94ce33661",
+    "PATARIA_LEVEL_09/assets/enemies/tideGolem.png": "1576cc7552e82f48b50caa64b4eeac34fa128396630d1282a75c5bc5d84e50be",
+    "PATARIA_LEVEL_09/assets/boss/leviathor_0.png": "c72c5b1c51ca309b84381a5755a4f94f7b7630e688ffe8dad568053e447c3735",
+    "PATARIA_LEVEL_09/assets/boss/leviathor_1.png": "3f7366771edaacac46beff39a00d5b41363aa057f03815c4082ca9ac7463a186",
+    "PATARIA_LEVEL_09/assets/boss/leviathor_2.png": "f5b67f7d4ca21e1446cd8cf0d1b7bae7939749fb651fc4d2b75e2ed83a1dcf7c",
+    "PATARIA_LEVEL_09/assets/boss/leviathor_3.png": "e8071979d04fda079395a97ed79e4e0f51ce07d2e5e1fb2fad150b40eaac8499",
+    "PATARIA_LEVEL_09/assets/boss/leviathor_4.png": "423800d0b618f73f8f20df7ecac0fe27a0ae71eb1117c450f6daee5969483369",
+    "PATARIA_LEVEL_09/assets/boss/leviathor_5.png": "fec38a025f6b560fc0698c869ab356a807a7968a17fd8bc1a14ba39a81d9142f",
+    "PATARIA_LEVEL_09/assets/fx/barrier.png": "e82f7b53dea87fbe94b5c31192ef4f25daa5c21c27914a6781af041c7eae63f9",
+    "PATARIA_LEVEL_09/assets/fx/beam.png": "653b8349ab78ae60d061587a4440fd6076413c10f2cef2974f78f635e829c1ea",
+    "PATARIA_LEVEL_09/assets/fx/core.png": "23ec6d254cf51ec9c72129899d5be519b39e92237d2a396823ed5988e9341b02",
+    "PATARIA_LEVEL_09/assets/fx/heal.png": "55331c5e5d3afe897ee6a2548b7491316f730081c3f8806f23b41f6c720c7a91",
+    "PATARIA_LEVEL_09/assets/fx/lightning.png": "6ada3870dc752d22d796869839f3965aea11d04b25d2ca6097a58694bd75d15e",
+    "PATARIA_LEVEL_09/assets/fx/purify.png": "d3df7c7d38186692624114f993d69f962120186b9b294e8292adbbc268154f8f",
+    "PATARIA_LEVEL_09/assets/fx/revive.png": "479eafdf7a8abbede754db2a39d8418133e4928d251e6d4e6525042d992c83b0",
+    "PATARIA_LEVEL_09/assets/fx/splash.png": "6d1ef67458cbb2c4be27008a251187d596d95e75158334510a6fb82e34f3fa74",
+    "PATARIA_LEVEL_09/assets/fx/warning.png": "2306c0598fbae4d1974937304e93fe1e9322ca2e2da85f016cbae57ba9e93a91",
+    "PATARIA_LEVEL_09/assets/fx/wave.png": "266ba6fd7970699be07eb9e70100b29a6a787f365389bee1cfd8101185a86f4a",
+    "PATARIA_LEVEL_09/assets/ui/core.png": "9da6cd56094cd19ce799cbf2b6fb952cd416aa6c6b8f23b3116e3c01b6bdb795",
+    "PATARIA_LEVEL_09/assets/ui/fragment.png": "9535fde097ea83f99260054da49641de1dda203e6b41380c17b869e0a648abf5",
+    "PATARIA_LEVEL_09/assets/ui/mirror.png": "8f13209d4dc054411bcbc4a74419f71ae83af1d35c55e2c8ffeb73f12da53fb1",
+    "PATARIA_LEVEL_09/assets/ui/seal.png": "3483c62059c6d3c4b2841575f32b1c5a53c37da53b550ad89b59d347ab40b108",
+    "PATARIA_LEVEL_09/assets/backgrounds/faro.png": "e8c0a2a78f7ce8bde4d69451ddb0fe9206700131421f3a211a3ecc8497423580",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "PATARIA_LEVEL_09/assets/cutscene/purificacion.png": "14a8f3b1f637689c3f93e41300088add0a59bf57b6feaaafa3da2a49f1e0f351"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world3/level9/enemies.png",
+      "json": "assets/world3/level9/enemies.json",
+      "size": {
+        "w": 2016,
+        "h": 140
+      },
+      "frames": 42
+    },
+    "boss": {
+      "image": "assets/world3/level9/boss.png",
+      "json": "assets/world3/level9/boss.json",
+      "size": {
+        "w": 1714,
+        "h": 743
+      },
+      "frames": 10
+    },
+    "objects": {
+      "image": "assets/world3/level9/objects.png",
+      "json": "assets/world3/level9/objects.json",
+      "size": {
+        "w": 2018,
+        "h": 588
+      },
+      "frames": 64
+    }
+  },
+  "images": {
+    "bg_lighthouse": {
+      "path": "assets/world3/level9/bg_lighthouse.webp",
+      "size": [
+        1932,
+        1087
+      ],
+      "upscale": 1.155
+    },
+    "cutscene_19_storm": {
+      "path": "assets/world3/level9/cutscene_19_storm.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_20_observatory": {
+      "path": "assets/world3/level9/cutscene_20_observatory.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_21_leviathor": {
+      "path": "assets/world3/level9/cutscene_21_leviathor.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_22_purification": {
+      "path": "assets/world3/level9/cutscene_22_purification.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "enemies": {
+    "abyssalManta": {
+      "cell": {
+        "w": 74,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5135,
+        "y": 0.9583
+      },
+      "scale": 0.4038,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "coralSnail": {
+      "cell": {
+        "w": 61,
+        "h": 45
+      },
+      "pivot": {
+        "x": 0.4426,
+        "y": 0.9556
+      },
+      "scale": 0.3704,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "spectralCorsair": {
+      "cell": {
+        "w": 115,
+        "h": 73
+      },
+      "pivot": {
+        "x": 0.513,
+        "y": 0.9726
+      },
+      "scale": 0.6,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "lionfish": {
+      "cell": {
+        "w": 57,
+        "h": 44
+      },
+      "pivot": {
+        "x": 0.4912,
+        "y": 0.9545
+      },
+      "scale": 0.367,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "nauticalOrb": {
+      "cell": {
+        "w": 65,
+        "h": 46
+      },
+      "pivot": {
+        "x": 0.5077,
+        "y": 0.9565
+      },
+      "scale": 0.4074,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
+      ]
+    },
+    "tideGolem": {
+      "cell": {
+        "w": 147,
+        "h": 86
+      },
+      "pivot": {
+        "x": 0.4966,
+        "y": 0.9767
+      },
+      "scale": 0.7091,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 426,
+      "h": 245
+    },
+    "pivot": {
+      "x": 0.4718,
+      "y": 0.9918
+    },
+    "scale": 1.6452,
+    "frames": [
+      "idle",
+      "idle_b",
+      "roar_0",
+      "roar_1",
+      "roar_2",
+      "attack",
+      "move_0",
+      "move_1",
+      "move_2",
+      "move_3"
+    ]
+  },
+  "objects": {
+    "barrier": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "beam": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "core": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "heal": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "lightning": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "purify": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "revive": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "splash": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "warning": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "wave": {
+      "group": "fx",
+      "frames": 6,
+      "size": [
+        128,
+        128
+      ]
+    },
+    "icon_core": {
+      "group": "icon",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "icon_fragment": {
+      "group": "icon",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "icon_mirror": {
+      "group": "icon",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "icon_seal": {
+      "group": "icon",
+      "size": [
+        64,
+        64
+      ]
+    }
+  },
+  "notes": [
+    "Terreno: tiles de costa (07) y arrecife (08) con el tema lighthouse. Pendiente: tiles nativos del faro.",
+    "Las seis zonas usan el mismo fondo teñido (backdrops): el paquete sólo trae un fondo."
+  ]
+}

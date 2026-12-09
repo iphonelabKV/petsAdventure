@@ -1,0 +1,141 @@
+{
+  "level": 9,
+  "world": 3,
+  "name": "El Faro del Equilibrio",
+  "difficulty": 60,
+  "durationMinutes": [
+    35,
+    45
+  ],
+  "difficultyCampaign": [
+    10,
+    16,
+    24,
+    28,
+    34,
+    42,
+    46,
+    51,
+    60,
+    65,
+    71,
+    79,
+    85,
+    92,
+    100
+  ],
+  "requires": "level8_complete",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Acantilados de la tormenta",
+      "checkpoint": true,
+      "minutes": 6
+    },
+    {
+      "id": 2,
+      "name": "Observatorio perdido",
+      "checkpoint": true,
+      "minutes": 6
+    },
+    {
+      "id": 3,
+      "name": "Fosa Nautilus",
+      "checkpoint": true,
+      "minutes": 6
+    },
+    {
+      "id": 4,
+      "name": "Cementerio de barcos",
+      "checkpoint": true,
+      "minutes": 6
+    },
+    {
+      "id": 5,
+      "name": "Ascenso del faro",
+      "checkpoint": true,
+      "minutes": 7
+    },
+    {
+      "id": 6,
+      "name": "Cúpula del equilibrio",
+      "checkpoint": true,
+      "minutes": 9
+    }
+  ],
+  "missions": [
+    {
+      "id": "cores",
+      "count": 3
+    },
+    {
+      "id": "light",
+      "count": 1
+    },
+    {
+      "id": "leviathor",
+      "count": 1
+    },
+    {
+      "id": "fragment3",
+      "count": 1
+    }
+  ],
+  "optional": {
+    "rescues": 3,
+    "goldenPaws": 4,
+    "secretRooms": 2
+  },
+  "boss": {
+    "name": "Leviathor",
+    "phases": [
+      {
+        "hpAbove": 75,
+        "attacks": [
+          "bite",
+          "tail",
+          "wave"
+        ]
+      },
+      {
+        "hpAbove": 50,
+        "attacks": [
+          "wave",
+          "summon",
+          "projectile"
+        ]
+      },
+      {
+        "hpAbove": 25,
+        "attacks": [
+          "collapse",
+          "light_core"
+        ]
+      },
+      {
+        "hpAbove": 0,
+        "attacks": [
+          "storm",
+          "beam",
+          "tail"
+        ]
+      }
+    ],
+    "telegraphMs": 850,
+    "vulnerableMs": 2800,
+    "targetMinutes": [
+      6,
+      9
+    ]
+  },
+  "manchis": {
+    "healAreaPercent": 12,
+    "healCooldownMs": 18000,
+    "barrierPercent": 15,
+    "barrierCooldownMs": 22000,
+    "reviveCooldownMs": 60000,
+    "reviveHpPercent": 30
+  },
+  "reward": "Fragmento del Equilibrio Marino (tercer fragmento; adaptar nombre al canon real)",
+  "unlock": "world4_level10"
+}

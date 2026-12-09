@@ -1,0 +1,214 @@
+{
+ "frames": {
+  "leviathor_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_idle_b": {
+   "frame": {
+    "x": 430,
+    "y": 2,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_roar_0": {
+   "frame": {
+    "x": 858,
+    "y": 2,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_roar_1": {
+   "frame": {
+    "x": 1286,
+    "y": 2,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_roar_2": {
+   "frame": {
+    "x": 2,
+    "y": 249,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_attack": {
+   "frame": {
+    "x": 430,
+    "y": 249,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_move_0": {
+   "frame": {
+    "x": 858,
+    "y": 249,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_move_1": {
+   "frame": {
+    "x": 1286,
+    "y": 249,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_move_2": {
+   "frame": {
+    "x": 2,
+    "y": 496,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  },
+  "leviathor_move_3": {
+   "frame": {
+    "x": 430,
+    "y": 496,
+    "w": 426,
+    "h": 245
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 426,
+    "h": 245
+   },
+   "sourceSize": {
+    "w": 426,
+    "h": 245
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1714,
+   "h": 743
+  },
+  "scale": "1"
+ }
+}

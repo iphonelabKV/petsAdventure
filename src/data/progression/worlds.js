@@ -62,7 +62,7 @@ export const WORLDS = Object.freeze([
     name: 'Costa de las Mareas',
     theme: 'Muelles, barcos y cuevas húmedas',
     difficulty: 'world3',
-    bossId: 'captainOctopus',
+    bossId: 'leviathor',
     levels: [
       {
         id: 'world3-level1', number: 1, name: 'El naufragio de las almas', levelDataId: 'naufragio-almas', missionsId: 'world3-level1',
@@ -72,7 +72,11 @@ export const WORLDS = Object.freeze([
         id: 'world3-level2', number: 2, name: 'Arrecifes Profundos', levelDataId: 'arrecifes-profundos', missionsId: 'world3-level2',
         difficulty: 'deepReef', cutscenes: { intro: 'intro_3_2', after: 'after_3_2' },
       },
-      { id: 'world3-level3', number: 3, name: 'El barco del capitán', levelDataId: null, difficulty: 'hard', bossLevel: true },
+      {
+        id: 'world3-level3', number: 3, name: 'El Faro del Equilibrio', levelDataId: 'faro-equilibrio', missionsId: 'world3-level3',
+        difficulty: 'lighthouseStorm', bossLevel: true,
+        cutscenes: { intro: 'intro_3_3', beforeBoss: 'before_leviathor_3_3', after: 'after_3_3' },
+      },
     ],
   },
   {

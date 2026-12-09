@@ -33,7 +33,7 @@ const FX_HEIGHT = 18;
  * No conoce teclas: recibe `input.attackPressed` / `secondaryPressed` de InputSystem.
  */
 export default class WeaponController {
-  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false, grapple = null }) {
+  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false, grapple = null, support = null }) {
     this.scene = scene;
     this.pet = pet;
     this.level = level;
@@ -43,6 +43,8 @@ export default class WeaponController {
     this.energize = energize;
     /** Gancho de Zulu (GrappleController) si el nivel tiene anclas. */
     this.grapple = grapple;
+    /** Aura de Manchis (K): `(now) => acción | null` (abilities/ManchisAura). */
+    this.support = support;
     this.system = new WeaponSystem({ ...WEAPONS, ...SECONDARY_WEAPONS });
     this.swing = null;
     /** Combo de Lilo, esquiva y contraataque (abilities/liloCombat.js). */
@@ -123,6 +125,14 @@ export default class WeaponController {
     if (weapon.hook && this.grapple?.tryStart(now)) return;
     if (weapon.dodge) {
       this.#dodge(now, weapon);
+      return;
+    }
+    if (weapon.support) {
+      // Aura de Manchis: la aplica GameScene (vida, compañero, estados).
+      const swing = this.system.attack(`${this.pet.character.id}:secondary`, weapon.id, now);
+      if (!swing) return;
+      swing.released = true;
+      if (this.support?.(now)) EventBus.emit(EVENTS.WEAPON_USED, { characterId: this.pet.character.id, weaponId: weapon.id });
       return;
     }
     if (this.#start(now, weapon, `${this.pet.character.id}:secondary`) && weapon.projectile?.marks) audioCue('trackerShot');

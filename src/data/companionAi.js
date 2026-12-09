@@ -77,7 +77,8 @@ export const COMPANION_AI = Object.freeze({
   threatToPlayerTiles: 3,
   /** V2: apoyo por mascota, con enfriamiento (nunca permanente). */
   support: Object.freeze({
-    manchis: Object.freeze({ kind: 'heal', amount: 1, cooldownMs: 45000, message: 'Manchis ronronea: +1 corazón' }),
+    // Nivel 9: además purifica el veneno del jugador (mismo enfriamiento).
+    manchis: Object.freeze({ kind: 'heal', amount: 1, cooldownMs: 45000, purifies: true, message: 'Manchis ronronea: cura y purifica' }),
     paloma: Object.freeze({ kind: 'guard', ms: 700, cooldownMs: 20000, message: 'Paloma te cubre' }),
   }),
   rules: Object.freeze({

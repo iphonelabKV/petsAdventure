@@ -49,6 +49,12 @@ function bossArt(scene, type) {
  *  - leaves: abanico de hojas lentas apuntado (proyectiles del pool).
  *  - wind:   ráfaga que empuja a la mascota (aviso con hojas que vuelan).
  *  - summon: invoca un muñeco de paja (máx. `maxSummons` vivos).
+ *  - coral:  marca en el suelo y algo brota ahí (`coral.count` marcas a
+ *            `coral.spacing` px alrededor del jugador: derrumbe, rayos).
+ *  - beam:   haz horizontal a `beam.height` px del suelo en toda la arena
+ *            (se esquiva quedándose en el suelo o sobre una plataforma).
+ * Por fase (datos): `fx` y `projectile` pisan los del jefe; `phaseTints`
+ * tiñe al jefe en cada fase. `stun(ms)` lo deja expuesto (interruptores).
  * Otro jefe puede reutilizarla con datos: `art`, `summonType`, `projectile`,
  * `handsY` y `displayHeight` (ver BOSS_TYPES.mysticStag).
  * Sólo recibe daño en `recover` (aturdido, con estrellitas). El daño por
@@ -103,7 +109,7 @@ export default class ScarecrowBoss extends Enemy {
       dormant: {},
       idle: {
         duration: (boss) => boss.phase.idleMs,
-        enter: (boss) => { boss.clearTint(); boss.#anim('idle'); },
+        enter: (boss) => { boss.#restTint(); boss.#anim('idle'); },
         next: 'windup',
       },
       windup: {
@@ -136,7 +142,7 @@ export default class ScarecrowBoss extends Enemy {
           boss.setTint(0xd8c8ff);
           boss.manager?.dazed(boss, ms);
         },
-        exit: (boss) => boss.clearTint(),
+        exit: (boss) => boss.#restTint(),
         done: (boss) => ['idle', { duration: boss.phase.idleMs }],
       },
       roar: {
@@ -146,7 +152,8 @@ export default class ScarecrowBoss extends Enemy {
           boss.pending = null;
           boss.queue = [];
           boss.sequenceIndex = 0;
-          boss.clearTint();
+          boss.manager?.clearHazards();
+          boss.#restTint();
           boss.#anim('windup');
           boss.scene.cameras.main.shake(350, 0.006);
           boss.manager?.alertMark(boss, PHASE_ROAR_MS);
@@ -182,7 +189,7 @@ export default class ScarecrowBoss extends Enemy {
       this.pending.jump = jump;
       this.#previewLanding(jump.landX, phase.slam.waveWidth, ms);
       // Aviso animado del paquete del jefe (datos: `fx.warning`), mientras dura el aviso.
-      this.manager?.playFx(this.type.fx?.warning, jump.landX, this.body.bottom, { originY: 1, scale: 0.45, ms });
+      this.manager?.playFx(this.#fx('warning'), jump.landX, this.body.bottom, { originY: 1, scale: 0.45, ms });
     } else if (kind === 'swipe') {
       this.pending.dir = sign(target.x - this.x);
       this.telegraph(ms, 'flash');
@@ -192,13 +199,23 @@ export default class ScarecrowBoss extends Enemy {
       this.pending.dir = sign(target.x - this.x);
       this.#previewWind(this.pending.dir, ms);
       // Aviso animado propio (datos: `fx.wind`, p. ej. la corriente de Abyssara).
-      this.manager?.playFx(this.type.fx?.wind, this.x + this.pending.dir * 34, this.body.bottom - 14, { scale: 0.4, ms })?.setFlipX(this.pending.dir < 0);
+      this.manager?.playFx(this.#fx('wind'), this.x + this.pending.dir * 34, this.body.bottom - 14, { scale: 0.4, ms })?.setFlipX(this.pending.dir < 0);
     } else if (kind === 'summon') {
       this.telegraph(ms, 'shake');
     } else if (kind === 'coral') {
       // Coral emergente (Krakor): marca en el suelo bajo el jugador durante todo el aviso.
-      this.pending.x = Math.max(this.range.minX + 12, Math.min(this.range.maxX - 12, target.x));
-      this.manager?.playFx(this.type.fx?.coral ?? this.type.fx?.warning, this.pending.x, this.body.bottom, { originY: 1, scale: 0.4, ms });
+      // `coral.count` > 1 (Leviathor): varias marcas separadas; siempre queda hueco entre ellas.
+      const c = phase.coral ?? {};
+      const n = c.count ?? 1;
+      this.pending.xs = Array.from({ length: n }, (_, i) => Math.round(Math.max(this.range.minX + 12,
+        Math.min(this.range.maxX - 12, target.x + (i - (n - 1) / 2) * (c.spacing ?? 56)))));
+      this.pending.xs.forEach((x) => {
+        this.manager?.playFx(this.#fx('coral') ?? this.#fx('warning'), x, this.body.bottom, { originY: 1, scale: 0.4, ms });
+        if (n > 1) this.#previewMark(x, c.width ?? 26, ms);
+      });
+    } else if (kind === 'beam') {
+      this.telegraph(ms, 'shake');
+      this.#previewBeam(phase.beam, ms);
     }
     return ms;
   }
@@ -224,8 +241,9 @@ export default class ScarecrowBoss extends Enemy {
       const t = this.target ?? { x: this.x - 60, y: this.y - 10 };
       const y0 = this.body.bottom - (this.type.handsY ?? HANDS_Y);
       const speed = phase.leaves.speed * (this.difficulty.projectileSpeed ?? 1);
+      const kind = phase.projectile ?? this.type.projectile ?? 'leaf';
       leafFan({ x: this.x, y: y0, targetX: t.x, targetY: t.y, count: phase.leaves.count, spread: phase.leaves.spread, speed })
-        .forEach((v) => this.manager?.spawnProjectile(this.type.projectile ?? 'leaf', this.x + this.facing * 10, y0, v.vx, v.vy));
+        .forEach((v) => this.manager?.spawnProjectile(kind, this.x + this.facing * 10, y0, v.vx, v.vy));
       return 520;
     }
     if (kind === 'wind') {
@@ -239,8 +257,14 @@ export default class ScarecrowBoss extends Enemy {
     }
     if (kind === 'coral') {
       const c = phase.coral ?? { width: 28, ms: 700 };
-      this.manager?.spawnRoots({ x: this.pending.x, w: c.width, groundY: this.body.bottom, ms: c.ms, fx: this.type.fx?.coralSpike ?? 'splash' });
+      (this.pending.xs ?? []).forEach((x) => this.manager?.spawnRoots({ x, w: c.width, groundY: this.body.bottom, ms: c.ms, fx: this.#fx('coralSpike') ?? 'splash' }));
       return 450;
+    }
+    if (kind === 'beam') {
+      const b = phase.beam;
+      this.manager?.spawnBeam({ x0: this.range.minX, x1: this.range.maxX, y: this.body.bottom - b.height, h: b.thickness, ms: b.ms, fx: this.#fx('beam') });
+      this.scene.cameras.main.shake(140, 0.004);
+      return b.ms;
     }
     return 300;
   }
@@ -255,7 +279,7 @@ export default class ScarecrowBoss extends Enemy {
       if (p.airborne && this.onGround) {
         this.setVelocity(0, 0);
         const s = this.phase.slam;
-        this.manager?.spawnShockwave({ x: this.x, w: s.waveWidth, groundY: this.body.bottom, ms: s.waveMs, fx: this.type.fx?.shockwave });
+        this.manager?.spawnShockwave({ x: this.x, w: s.waveWidth, groundY: this.body.bottom, ms: s.waveMs, fx: this.#fx('shockwave') });
         this.scene.cameras.main.shake(160, 0.006);
         this.pending = null;
         return this.queue.length ? 'combo' : 'recover';
@@ -302,6 +326,20 @@ export default class ScarecrowBoss extends Enemy {
     return this.stompable && this.scene.time.now >= this.graceUntil;
   }
 
+  /**
+   * Aturdido desde afuera (interruptores de luz de la arena): corta el ataque
+   * en curso y abre una ventana vulnerable de `ms`. No durante un rugido.
+   */
+  stun(ms) {
+    if (!this.alive || ['dormant', 'roar', 'defeat'].includes(this.aiState)) return false;
+    this.#clearPreviews();
+    this.manager?.clearHazards();
+    this.queue = [];
+    this.setVelocity(0, this.velocity.y);
+    this.ai.go('recover', { duration: ms });
+    return true;
+  }
+
   hit(damage = 1) {
     if (!this.vulnerable) return false;
     const before = this.phase.id;
@@ -343,6 +381,37 @@ export default class ScarecrowBoss extends Enemy {
   }
 
   // ─── Visual ───────────────────────────────────────────────────────────
+
+  /** Efecto por datos: el de la fase si lo trae, si no el del jefe. */
+  #fx(id) {
+    return this.phase.fx?.[id] ?? this.type.fx?.[id];
+  }
+
+  /** Color de reposo: el tinte de la fase (`phaseTints`) o ninguno. */
+  #restTint() {
+    const tint = this.type.phaseTints?.[this.phaseId];
+    if (tint) this.setTint(tint);
+    else this.clearTint();
+  }
+
+  /** Marca roja en el suelo (aviso que no depende sólo del color: titila). */
+  #previewMark(x, w, ms) {
+    const ground = this.body.bottom;
+    const warn = this.scene.add.graphics().setDepth(DEPTH.PLAYER + 1);
+    warn.lineStyle(1.5, 0xff5a4a, 1).strokeRect(x - w / 2, ground - 3, w, 3);
+    this.scene.tweens.add({ targets: warn, alpha: 0.25, duration: 110, yoyo: true, repeat: Math.max(1, Math.floor(ms / 220)) });
+    this.previews.push(warn);
+  }
+
+  /** Línea discontinua titilante donde pasará el haz. */
+  #previewBeam(beam, ms) {
+    const y = this.body.bottom - beam.height;
+    const g = this.scene.add.graphics().setDepth(DEPTH.PLAYER + 1);
+    g.lineStyle(1.5, 0xffe08a, 1);
+    for (let x = this.range.minX; x < this.range.maxX; x += 10) g.lineBetween(x, y, x + 5, y);
+    this.scene.tweens.add({ targets: g, alpha: 0.2, duration: 120, yoyo: true, repeat: Math.max(1, Math.floor(ms / 240)) });
+    this.previews.push(g);
+  }
 
   #anim(state) {
     if (this.source !== 'boss') return;

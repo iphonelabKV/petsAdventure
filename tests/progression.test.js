@@ -30,10 +30,10 @@ describe('Mundos', () => {
     expect(requirementsOf('world2-level1')).toEqual(['world1-level3']);
   });
 
-  it('el Mundo 2 está construido (niveles 4–6); del Mundo 3 los niveles 7 y 8; los mundos 4–5, no', () => {
+  it('los Mundos 2 y 3 están construidos (niveles 4–9); los mundos 4–5, no', () => {
     const [w2, w3, ...rest] = WORLDS.slice(1);
     expect(w2.levels.map((l) => l.levelDataId)).toEqual(['sendero-encantado', 'sendero-lunar', 'arbol-ancestral']);
-    expect(w3.levels.map((l) => l.levelDataId)).toEqual(['naufragio-almas', 'arrecifes-profundos', null]);
+    expect(w3.levels.map((l) => l.levelDataId)).toEqual(['naufragio-almas', 'arrecifes-profundos', 'faro-equilibrio']);
     rest.forEach((w) => w.levels.forEach((l) => expect(l.levelDataId).toBeNull()));
   });
 });
@@ -130,15 +130,20 @@ describe('ProgressionSystem', () => {
     expect(r6.worldCompleted).toBe('world2');
     expect(p.levelStatus('world3-level1')).toBe('available');
     expect(p.isPlayable('world3-level1')).toBe(true);
-    // El nivel 7 desbloquea el 8 (construido); el 8 desbloquea el 9, que todavía no existe.
+    // El nivel 7 desbloquea el 8; el 8 el 9 (construido); el 9 cierra el Mundo 3 y deja el 10 "próximamente".
     const r7 = p.completeLevel({ levelId: 'world3-level1', usedPets: ['zulu'] });
     expect(r7.newlyUnlocked).toEqual(['world3-level2']);
     expect(p.levelStatus('world3-level2')).toBe('available');
     expect(p.isPlayable('world3-level2')).toBe(true);
     const r8 = p.completeLevel({ levelId: 'world3-level2', usedPets: ['lilo'] });
     expect(r8.newlyUnlocked).toEqual(['world3-level3']);
-    expect(p.levelStatus('world3-level3')).toBe('soon');
-    expect(p.isPlayable('world3-level3')).toBe(false);
+    expect(p.levelStatus('world3-level3')).toBe('available');
+    expect(p.isPlayable('world3-level3')).toBe(true);
+    const r9 = p.completeLevel({ levelId: 'world3-level3', usedPets: ['manchis'] });
+    expect(r9.newlyUnlocked).toEqual(['world4-level1']);
+    expect(r9.worldCompleted).toBe('world3');
+    expect(p.levelStatus('world4-level1')).toBe('soon');
+    expect(p.isPlayable('world4-level1')).toBe(false);
   });
 
   it('XP: cierre a cada mascota usada + bonus a la que termina + lo ganado en el nivel', () => {

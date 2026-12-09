@@ -13,7 +13,7 @@ export function touchContext(activeScenes) {
 
 /**
  * Botones de acción del nivel: tecla, rótulo y si se muestra.
- * `secondary` (K, rayo de Jumper) sólo cuando la mascota activa lo tiene desbloqueado.
+ * `secondary` (K: rayo, gancho, esquiva o aura según la mascota) sólo cuando la mascota activa lo tiene desbloqueado.
  */
 export function actionButtons({ secondary = false } = {}) {
   return [
@@ -21,7 +21,7 @@ export function actionButtons({ secondary = false } = {}) {
     { id: 'attack', code: 'KeyJ', label: 'Atacar', glyph: '⚔', visible: true },
     { id: 'ability', code: 'KeyQ', label: 'Habilidad', glyph: '✦', visible: true },
     { id: 'interact', code: 'KeyE', label: 'Usar', glyph: '✋', visible: true },
-    { id: 'secondary', code: 'KeyK', label: 'Rayo', glyph: 'ϟ', visible: secondary },
+    { id: 'secondary', code: 'KeyK', label: 'Especial', glyph: 'ϟ', visible: secondary },
     { id: 'switch', code: 'Tab', label: 'Cambiar mascota', glyph: '⇄', visible: true },
   ];
 }

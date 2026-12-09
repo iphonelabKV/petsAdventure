@@ -1,0 +1,248 @@
+[
+  {
+    "path": "assets/backgrounds/faro.png",
+    "width": 1672,
+    "height": 941,
+    "kind": "image"
+  },
+  {
+    "path": "assets/fx/barrier.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/beam.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/core.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/heal.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/lightning.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/purify.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/revive.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/splash.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/warning.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/fx/wave.png",
+    "width": 768,
+    "height": 128,
+    "kind": "spritesheet",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6
+  },
+  {
+    "path": "assets/ui/core.png",
+    "width": 64,
+    "height": 64,
+    "kind": "image"
+  },
+  {
+    "path": "assets/ui/fragment.png",
+    "width": 64,
+    "height": 64,
+    "kind": "image"
+  },
+  {
+    "path": "assets/ui/mirror.png",
+    "width": 64,
+    "height": 64,
+    "kind": "image"
+  },
+  {
+    "path": "assets/ui/seal.png",
+    "width": 64,
+    "height": 64,
+    "kind": "image"
+  },
+  {
+    "path": "references/asset_sheet.png",
+    "width": 1536,
+    "height": 1024,
+    "kind": "reference"
+  },
+  {
+    "path": "references/boss/phase1.png",
+    "width": 365,
+    "height": 266,
+    "kind": "reference"
+  },
+  {
+    "path": "references/boss/phase2.png",
+    "width": 361,
+    "height": 266,
+    "kind": "reference"
+  },
+  {
+    "path": "references/boss/phase3.png",
+    "width": 364,
+    "height": 266,
+    "kind": "reference"
+  },
+  {
+    "path": "references/boss/phase4.png",
+    "width": 368,
+    "height": 266,
+    "kind": "reference"
+  },
+  {
+    "path": "references/cinematics/purificacion.png",
+    "width": 275,
+    "height": 230,
+    "kind": "reference"
+  },
+  {
+    "path": "references/enemies/caracol.png",
+    "width": 180,
+    "height": 110,
+    "kind": "reference"
+  },
+  {
+    "path": "references/enemies/corsario.png",
+    "width": 205,
+    "height": 110,
+    "kind": "reference"
+  },
+  {
+    "path": "references/enemies/golem.png",
+    "width": 205,
+    "height": 110,
+    "kind": "reference"
+  },
+  {
+    "path": "references/enemies/manta.png",
+    "width": 185,
+    "height": 110,
+    "kind": "reference"
+  },
+  {
+    "path": "references/enemies/orbe.png",
+    "width": 180,
+    "height": 110,
+    "kind": "reference"
+  },
+  {
+    "path": "references/enemies/pez_leon.png",
+    "width": 185,
+    "height": 110,
+    "kind": "reference"
+  },
+  {
+    "path": "references/leviathor_sheet.png",
+    "width": 1536,
+    "height": 1024,
+    "kind": "reference"
+  },
+  {
+    "path": "references/manchis_fx.png",
+    "width": 633,
+    "height": 109,
+    "kind": "reference"
+  },
+  {
+    "path": "references/terrain_fx.png",
+    "width": 1520,
+    "height": 153,
+    "kind": "reference"
+  },
+  {
+    "path": "references/zones/zone1.png",
+    "width": 244,
+    "height": 214,
+    "kind": "reference"
+  },
+  {
+    "path": "references/zones/zone2.png",
+    "width": 239,
+    "height": 214,
+    "kind": "reference"
+  },
+  {
+    "path": "references/zones/zone3.png",
+    "width": 238,
+    "height": 214,
+    "kind": "reference"
+  },
+  {
+    "path": "references/zones/zone4.png",
+    "width": 240,
+    "height": 214,
+    "kind": "reference"
+  },
+  {
+    "path": "references/zones/zone5.png",
+    "width": 241,
+    "height": 214,
+    "kind": "reference"
+  },
+  {
+    "path": "references/zones/zone6.png",
+    "width": 238,
+    "height": 214,
+    "kind": "reference"
+  }
+]

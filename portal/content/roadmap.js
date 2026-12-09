@@ -55,13 +55,13 @@ export const ROADMAP = Object.freeze([
     id: 'world3',
     title: 'Mundo 3 — Costa de las Mareas',
     status: 'inProgress',
-    items: ['Nivel 7 · El naufragio de las almas: mareas, sellos, Prisma Marino y minijefe Krakor (sin publicar)', 'Mejoras de Zulu: gancho, flecha rastreadora y marca (tecla K)', 'Compañero autónomo, primera versión opcional: sigue, ataca y se recupera', 'Nivel 8 · Arrecifes Profundos: corrientes, válvulas, sellos oceánicos y minijefe Abyssara (sin publicar)', 'Mejoras de Lilo (combo y esquiva) y compañero autónomo V2 (modos y apoyo)', 'Próximamente: nivel 9 · el tercer fragmento y el Capitán Pulpo'],
+    items: ['Nivel 7 · El naufragio de las almas: mareas, sellos, Prisma Marino y minijefe Krakor (sin publicar)', 'Mejoras de Zulu: gancho, flecha rastreadora y marca (tecla K)', 'Compañero autónomo, primera versión opcional: sigue, ataca y se recupera', 'Nivel 8 · Arrecifes Profundos: corrientes, válvulas, sellos oceánicos y minijefe Abyssara (sin publicar)', 'Mejoras de Lilo (combo y esquiva) y compañero autónomo V2 (modos y apoyo)', 'Nivel 9 · El Faro del Equilibrio: tormenta, núcleos de luz, jefe Leviathor y Fragmento de las Mareas (sin publicar)', 'Evolución de Manchis: aura guardiana (tecla K)'],
   },
   {
     id: 'world4-5',
     title: 'Mundos 4 y 5 — Montañas de Cristal y Reino de las Sombras',
     status: 'planned',
-    items: ['Seis niveles', 'Golem de hielo y Rey de las Sombras', 'Final de la aventura'],
+    items: ['Seis niveles', 'Jefes inspirados en personas y animales reales (por revelar)', 'Final de la aventura'],
   },
   {
     id: 'online',

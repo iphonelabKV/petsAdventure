@@ -291,6 +291,34 @@ export default class EnemyManager {
     });
   }
 
+  /**
+   * Haz de energía horizontal (Leviathor, fase 4): franja de `h` px centrada
+   * en `y`, de `x0` a `x1`, que daña durante `ms`. Quien queda en el suelo o
+   * sobre una plataforma no lo toca; saltar adentro sí.
+   */
+  spawnBeam({ x0, x1, y, h, ms, fx = null }) {
+    const w = x1 - x0;
+    const zone = this.scene.add.zone(x0 + w / 2, y, w, h);
+    this.hazards.add(zone);
+    zone.setData('armed', true);
+    const glow = this.scene.add.rectangle(x0 + w / 2, y, w, h, 0xfff1b0, 0.55).setDepth(DEPTH.PLAYER + 1);
+    const core = this.scene.add.rectangle(x0 + w / 2, y, w, Math.max(2, h / 4), 0xffffff, 0.9).setDepth(DEPTH.PLAYER + 1);
+    const visuals = [glow, core];
+    for (let x = x0 + 24; x < x1; x += 72) {
+      const s = this.playFx(fx, x, y, { scale: 0.3, ms });
+      if (s) visuals.push(s);
+    }
+    this.scene.tweens.add({ targets: glow, alpha: 0.25, duration: 90, yoyo: true, repeat: -1 });
+    const remove = () => {
+      zone.setData('armed', false);
+      zone.destroy();
+      visuals.forEach((v) => v.destroy());
+    };
+    zone.setData('remove', remove);
+    this.scene.time.delayedCall(ms, () => zone.active && remove());
+    return zone;
+  }
+
   /** Ráfaga de viento: empuja a la mascota en `dir` durante `ms` (no daña). */
   wind(dir, force, ms) {
     this.windUntil = this.scene.time.now + ms;

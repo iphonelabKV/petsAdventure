@@ -592,8 +592,14 @@ Cuando leas este archivo, hacé lo siguiente:
   `docs/ACTUALIZACION_10_ARRECIFES.md`): tema `reef`, agua y corrientes (`SeaSystem`), 3 válvulas,
   4 sellos oceánicos, archivo, 6 enemigos, minijefe Abyssara (2 fases), Llave del Faro, combo y
   esquiva de Lilo (K), compañero V2 (modos con V, apoyo). Controles táctiles sólo en teléfonos.
-- Próximo paso: Nivel 9, sólo tras validación del usuario.
-  **No iniciar el nivel 9 sin autorización.**
+- **Mundo 3 · Nivel 9 — El Faro del Equilibrio: integrado, sin publicar** (ver
+  `docs/ACTUALIZACION_11_FARO.md`): tema `lighthouse`, tormenta (`StormSystem`), espejos, 3 núcleos
+  y linterna, 6 enemigos (veneno del pez león), jefe Leviathor (4 fases, arena que se
+  transforma), aura guardiana de Manchis (K), Fragmento de las Mareas. **Mundo 3 completo**; el
+  Mundo 4 queda "próximamente".
+- Próximo paso: Nivel 10, sólo tras validación del usuario. **No iniciar el nivel 10 sin
+  autorización.** Desde el Mundo 4, los jefes principales se basan en personas y animales reales
+  (fotos por llegar): no inventarlos.
 
 ### Decisiones vigentes
 - Vida **compartida** del equipo (3 corazones): cambiar de mascota no la reinicia.
@@ -641,6 +647,10 @@ Cuando leas este archivo, hacé lo siguiente:
 - Compañero V2: modo en `save.settings.companionMode` (ofensivo por defecto = V1). La Llave del Faro
   no es un fragmento: el tercero es del nivel 9.
 - Controles táctiles: sólo si `detectPhone()` (teléfono con tacto); en computadoras nunca.
+- Manchis (desde completar `world3-level2`): K = aura guardiana (compañero caído → curar +1 y
+  purificar → barrera de 1 golpe); enfriamientos 18/22/60 s, 3 curaciones por intento, nunca
+  revive a la mascota principal. Fragmentos: Esmeralda de la Vida, Fragmento del Equilibrio,
+  Fragmento de las Mareas (`tideFragment`).
 - Los túneles de 1 tile son sólo para salchichas (Alma, Zulu, Lilo).
 - `docs/CLAUDE_anterior.md` es histórico y no vigente.
 - La lógica de reglas (vida, equipo, datos) es JavaScript puro y tiene pruebas en `tests/` (`npm test`).

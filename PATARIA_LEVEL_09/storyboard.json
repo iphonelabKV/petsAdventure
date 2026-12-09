@@ -1,0 +1,63 @@
+[
+  {
+    "id": "intro09",
+    "background": "assets/backgrounds/faro.png",
+    "dialogue": [
+      {
+        "speaker": "Paloma",
+        "text": "La Llave del Faro encaja. Pero la tormenta no es natural."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "El rastro del archivo termina aquí. Hay tres núcleos apagados."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Entonces encendamos el faro antes de que despierte lo que hay debajo."
+      }
+    ]
+  },
+  {
+    "id": "observatory09",
+    "background": "assets/backgrounds/faro.png",
+    "dialogue": [
+      {
+        "speaker": "Manchis",
+        "text": "La corrupción está drenando la energía de los cinco mundos. El faro puede devolverla al océano."
+      }
+    ]
+  },
+  {
+    "id": "boss09",
+    "background": "assets/backgrounds/faro.png",
+    "dialogue": [
+      {
+        "speaker": "Leviathor",
+        "text": "La luz se ha extinguido. Las mareas obedecen a otra voz."
+      },
+      {
+        "speaker": "Manchis",
+        "text": "Todavía podemos liberarte."
+      }
+    ]
+  },
+  {
+    "id": "outro09",
+    "background": "references/cinematics/purificacion.png",
+    "dialogue": [
+      {
+        "speaker": "Manchis",
+        "text": "La energía del océano vuelve a fluir."
+      },
+      {
+        "speaker": "Zulu",
+        "text": "Miren las montañas... alguien nos está esperando."
+      },
+      {
+        "speaker": "Jumper Wire Estanito",
+        "text": "Alguien sabía que llegaríamos hasta acá."
+      }
+    ],
+    "next": "Montañas de Cristal"
+  }
+]

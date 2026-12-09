@@ -33,6 +33,8 @@ export const ITEMS = Object.freeze({
    * NO es un fragmento: el tercero queda para el nivel 9.
    */
   lighthouseKey: { id: 'lighthouseKey', name: 'Llave del Faro', kind: 'key', stack: 1 },
+  /** Tercer fragmento de la Gran Huella (Mundo 3, nivel 9). Se entrega una sola vez. */
+  tideFragment: { id: 'tideFragment', name: 'Fragmento de las Mareas', kind: 'key', stack: 1 },
   storyPage: { id: 'storyPage', name: 'Página de la crónica', kind: 'lore', stack: 99 },
   treat: { id: 'treat', name: 'Galletita', kind: 'consumable', stack: 9, effect: { heal: 1 } },
 });

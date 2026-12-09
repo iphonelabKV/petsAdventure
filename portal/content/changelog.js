@@ -9,6 +9,23 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world3-level3',
+    title: 'Mundo 3 · Nivel 9 — El Faro del Equilibrio',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'El Faro del Equilibrio: acantilados, observatorio, Fosa Nautilus, cementerio de barcos, ascenso del faro y cúpula',
+      'Tormenta con aviso: rayos y olas que se esquivan; espejos y tres núcleos de luz para encender el faro',
+      'Seis enemigos nuevos: manta abisal, caracol coral, corsario espectral, pez león (veneno), orbe náutico y gólem marea',
+      'Jefe final del Mundo 3: Leviathor, el Devorador de las Mareas, con cuatro fases y arena que se transforma',
+      'Manchis: aura guardiana (tecla K) que cura, purifica, levanta una barrera y revitaliza al compañero',
+      'Tercer fragmento de la Gran Huella: el Fragmento de las Mareas. El Mundo 4 queda anunciado',
+    ],
+    improved: ['Enemigos y Abyssara del nivel 8 animados y mirando hacia donde avanzan'],
+    fixed: [],
+  },
+  {
     id: 'world3-level2',
     title: 'Mundo 3 · Nivel 8 — Arrecifes Profundos',
     version: '0.1.0 · sin publicar',

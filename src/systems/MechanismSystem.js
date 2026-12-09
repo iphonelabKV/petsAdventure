@@ -279,22 +279,35 @@ export default class MechanismSystem {
     return true;
   }
 
-  /** Grupos de palancas completos → abren sus rejas (una vez). */
+  /**
+   * Grupos de palancas completos → abren sus rejas (una vez). Un grupo que se
+   * completa ahora (no al restaurar) avisa con `onGroupComplete` (p. ej. los
+   * interruptores de luz que aturden a Leviathor: `levers[].bossStun`).
+   */
   #openLeverGroups({ silent }) {
+    this.completedGroups ??= new Set();
     const groups = new Set(this.levers.map((l) => l.def.group).filter(Boolean));
     groups.forEach((group) => {
       const members = this.levers.filter((l) => l.def.group === group);
       if (!members.every((l) => l.on)) return;
-      members.flatMap((l) => l.def.gates ?? []).forEach((id) => {
-        const gate = this.level.gates.get(id);
-        if (!gate || gate.getData('open')) return;
-        setGateOpen(this.scene, gate, true, { instant: silent });
-        if (!silent) {
-          audioCue('gate');
-          this.scene.cameras.main.flash(180, 140, 240, 255);
-          burst(this.scene, gate.x + gate.width / 2, gate.y + gate.height / 2, 0x8ef0ff, 18);
-        }
-      });
+      this.openGates(members.flatMap((l) => l.def.gates ?? []), { silent });
+      if (this.completedGroups.has(group)) return;
+      this.completedGroups.add(group);
+      if (!silent) this.callbacks.onGroupComplete?.(group, members.map((l) => l.def));
+    });
+  }
+
+  /** Abre rejas por id (palancas, o la arena al cambiar de fase el jefe). */
+  openGates(ids, { silent = false } = {}) {
+    ids.forEach((id) => {
+      const gate = this.level.gates.get(id);
+      if (!gate || gate.getData('open')) return;
+      setGateOpen(this.scene, gate, true, { instant: silent });
+      if (!silent) {
+        audioCue('gate');
+        this.scene.cameras.main.flash(180, 140, 240, 255);
+        burst(this.scene, gate.x + gate.width / 2, gate.y + gate.height / 2, 0x8ef0ff, 18);
+      }
     });
   }
 

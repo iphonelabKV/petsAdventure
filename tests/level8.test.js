@@ -44,14 +44,14 @@ const [arenaFrom, arenaTo] = level.arena.bounds.x;
 const overlapsArena = (z) => z.x < arenaTo && z.x + z.w > arenaFrom;
 
 describe('Nivel 8 (Mundo 3 · 2) — Arrecifes Profundos', () => {
-  it('registrado como world3-level2 tras el nivel 7, con escenas, audio y jefe; el nivel 9 no existe', () => {
+  it('registrado como world3-level2 tras el nivel 7, con escenas, audio y jefe; le sigue el nivel 9', () => {
     const entry = LEVEL_SEQUENCE.find((l) => l.id === 'world3-level2');
     expect(LEVELS[level.id]).toBe(level);
     expect(LEVEL_DECOR[level.id].length).toBeGreaterThan(8);
     expect(entry.levelDataId).toBe(level.id);
     expect(entry.difficulty).toBe('deepReef');
     expect(requirementsOf('world3-level2')).toEqual(['world3-level1']);
-    expect(LEVEL_SEQUENCE.find((l) => l.id === 'world3-level3').levelDataId).toBeNull();
+    expect(requirementsOf('world3-level3')).toEqual(['world3-level2']);
     ['intro_3_2', 'archive_3_2', 'after_3_2'].forEach((id) => expect(CUTSCENES[id]?.imageKey, id).toBeTruthy());
     Object.values(entry.cutscenes).forEach((id) => expect(CUTSCENES[id], id).toBeTruthy());
     expect(LEVEL_AUDIO['world3-level2'].boss).toBe('boss_3');

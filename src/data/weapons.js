@@ -222,6 +222,27 @@ export const SECONDARY_WEAPONS = Object.freeze({
     unlockedBy: 'world3-level1',
     lockedMessage: 'Lilo todavía no aprendió a esquivar: completá El naufragio de las almas',
   },
+  /**
+   * Aura guardiana de Manchis (paquete 09). K: revitaliza al compañero caído,
+   * cura 1 corazón y purifica, o levanta una barrera (abilities/manchisSupport.js).
+   * No hace daño: Manchis sigue atacando con sus orbes (J).
+   */
+  manchisAura: {
+    id: 'manchisAura',
+    name: 'Aura guardiana',
+    owner: 'manchis',
+    kind: 'support',
+    support: true,
+    damage: 0,
+    cooldownMs: 600,
+    windupMs: 0,
+    activeMs: 0,
+    recoverMs: 0,
+    art: 'weapon_orbs',
+    color: 0x8aff9a,
+    unlockedBy: 'world3-level2',
+    lockedMessage: 'El aura de Manchis todavía duerme: completá Arrecifes Profundos',
+  },
 });
 
 /** Ataque secundario de una mascota (o null). */

@@ -475,4 +475,48 @@ function shoot(enemy, params) {
   });
 }
 
-export const ATTACKS = Object.freeze({ hop, leap, swoop, drop, dart, throw: throwClod, swipe, roll, shoot });
+/**
+ * Golpe de área (gólem marea): se agacha con aviso largo y golpea el suelo;
+ * una onda baja sale a los dos lados (se salta). Usa la onda del jefe.
+ */
+function quake(enemy, params) {
+  return makeAttack(enemy, params, {
+    telegraphKind: 'squash',
+    canStart: ({ target }) => enemy.onGround && near(enemy, target, params.range, 40),
+    begin: () => {
+      enemy.setVelocity(0, enemy.velocity.y);
+      enemy.manager?.spawnShockwave({ x: enemy.x, w: params.waveWidth, groundY: enemy.body.bottom, ms: params.waveMs, fx: params.fx });
+      enemy.scene.cameras.main.shake(120, 0.004);
+    },
+    act: () => true,
+  });
+}
+
+/**
+ * Llamado (orbe náutico): tras el aviso invoca un `summonType` a su lado.
+ * Nunca más de `max` invocaciones suyas vivas; si ya están, no ataca.
+ */
+function call(enemy, params) {
+  enemy.calls = [];
+  const alive = () => (enemy.calls = enemy.calls.filter((e) => e.alive && e.active)).length;
+  return makeAttack(enemy, params, {
+    telegraphKind: 'shake',
+    canStart: ({ target }) => alive() < params.max && near(enemy, target, params.range, 90),
+    begin: ({ target }) => {
+      if (!enemy.manager || alive() >= params.max) return;
+      const tile = 16;
+      const dir = sign(target.x - enemy.x);
+      const x = Math.floor((enemy.x + dir * 20) / tile);
+      const y = Math.floor(enemy.y / tile);
+      enemy.callCount = (enemy.callCount ?? 0) + 1;
+      const r = enemy.range ?? { minX: enemy.x - 80, maxX: enemy.x + 80 };
+      enemy.calls.push(enemy.manager.summon({
+        id: `${enemy.enemyId}-call-${enemy.callCount}`, type: params.summonType, rank: 'normal', x, y,
+        range: [Math.floor(r.minX / tile), Math.ceil(r.maxX / tile)],
+      }));
+    },
+    act: () => true,
+  });
+}
+
+export const ATTACKS = Object.freeze({ hop, leap, swoop, drop, dart, throw: throwClod, swipe, roll, shoot, quake, call });

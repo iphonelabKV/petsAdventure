@@ -120,6 +120,15 @@ export const AUDIO_CUES = Object.freeze({
   counter: { sound: 'crystal', volume: 0.6, rate: 1.3, throttleMs: 300 },
   dodge: { sound: 'wind_gust', volume: 0.45, rate: 1.8, throttleMs: 200 },
   perfectDodge: { sound: 'crystal', volume: 0.7, rate: 1.6, throttleMs: 400 },
+  // Nivel 9 — el faro (sin audio nuevo: reutiliza el catálogo)
+  stormWarning: { sound: 'warning', volume: 0.3, rate: 0.9, throttleMs: 2500, max: 1 },
+  lightning: { sound: 'ice_break', volume: 0.55, rate: 1.4, throttleMs: 400, max: 1 },
+  mirror: { sound: 'crystal', volume: 0.75, rate: 0.9, throttleMs: 300 },
+  lightCore: { sound: 'puzzle_solved', volume: 0.85, rate: 0.85, throttleMs: 500 },
+  bossPhase: { sound: 'boss_attack', volume: 0.8, rate: 0.7, throttleMs: 1500, max: 1 },
+  barrier: { sound: 'crystal', volume: 0.6, rate: 1.1, throttleMs: 300 },
+  auraHeal: { sound: 'heal', volume: 0.8, rate: 0.9, throttleMs: 400 },
+  poison: { sound: 'damage', volume: 0.45, rate: 1.4, throttleMs: 1500, max: 1 },
   // Interfaz
   click: { sound: 'button_click', category: 'ui', volume: 0.8, throttleMs: 60 },
   back: { sound: 'button_back', category: 'ui', volume: 0.8, throttleMs: 60 },
@@ -167,6 +176,9 @@ export const CUTSCENE_MUSIC = Object.freeze({
   after_3_1: 'cinematic_hope',
   archive_3_2: 'cinematic_sad',
   after_3_2: 'cinematic_hope',
+  observatory_3_3: 'cinematic_intro',
+  before_leviathor_3_3: 'cinematic_sad',
+  after_3_3: 'cinematic_hope',
 });
 
 /**
@@ -185,7 +197,7 @@ export const LEVEL_AUDIO = Object.freeze({
   'world2-level3': { music: 'bosque_susurros', ambience: 'forest', steps: 'wood', boss: 'boss_2' },
   'world3-level1': { music: 'costa_mareas', ambience: 'waves', steps: 'sand', boss: 'boss_3' },
   'world3-level2': { music: 'costa_mareas', ambience: 'cave', steps: 'stone', boss: 'boss_3' },
-  'world3-level3': { music: 'costa_mareas', ambience: 'waves', steps: 'wood', boss: 'boss_3' },
+  'world3-level3': { music: 'costa_mareas', ambience: 'storm', steps: 'stone', boss: 'boss_3' },
   'world4-level1': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice' },
   'world4-level2': { music: 'montanas_cristal', ambience: 'crystal', steps: 'ice' },
   'world4-level3': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice', boss: 'boss_4' },

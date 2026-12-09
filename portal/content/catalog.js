@@ -41,6 +41,7 @@ export const PET_PROFILES = Object.freeze({
 export const ATTACK_LABELS = Object.freeze({
   hop: 'Salto corto', leap: 'Salto largo', swoop: 'Picada', drop: 'Caída en picada', dart: 'Embestida rápida',
   throw: 'Lanza terrones', swipe: 'Zarpazo', roll: 'Rueda y se aturde', shoot: 'Dispara fuegos fatuos',
+  quake: 'Golpe de área (onda que se salta)', call: 'Llama medusas (máx. 2)',
 });
 
 /** Nombres legibles de los movimientos de ai/behaviors.js. */
@@ -48,17 +49,18 @@ export const MOVEMENT_LABELS = Object.freeze({
   patrol: 'Patrulla', fly: 'Vuela', hover: 'Flota y persigue', burrow: 'Se entierra y asoma',
 });
 
-/** Jefes previstos (CLAUDE.md §9) que todavía no existen en el juego. */
-export const FUTURE_BOSSES = Object.freeze({
-  captainOctopus: 'Capitán Pulpo',
-  iceGolem: 'Golem de hielo',
-  shadowKing: 'Rey de las Sombras',
-});
+/**
+ * Jefes previstos que todavía no existen en el juego. Desde el Mundo 4 los
+ * jefes principales se inspirarán en personas y animales reales (fotos por
+ * llegar): no se anticipan nombres; el portal muestra "Por revelar".
+ */
+export const FUTURE_BOSSES = Object.freeze({});
 
 /** Fragmento de la Gran Huella de cada mundo (sólo los que ya existen). */
 export const WORLD_FRAGMENTS = Object.freeze({
   world1: { name: 'Esmeralda de la Vida', itemId: 'emeraldOfLife', image: '/portal/img/ui/emerald.webp' },
   world2: { name: 'Fragmento del Equilibrio', itemId: 'balanceFragment', image: '/portal/img/ui/balance-fragment.webp' },
+  world3: { name: 'Fragmento de las Mareas', itemId: 'tideFragment', image: '/portal/img/ui/tide-fragment.webp' },
 });
 
 /**
@@ -68,16 +70,16 @@ export const WORLD_FRAGMENTS = Object.freeze({
 export const WORLD_STORIES = Object.freeze({
   world1: 'El viaje empieza en casa. Los jardines de Villa Patitas se llenaron de criaturas corrompidas y el viejo molino dejó de girar: dentro, un espantapájaros encantado custodia la Esmeralda de la Vida.',
   world2: 'Más allá de la aldea, el Bosque de los Susurros guarda santuarios de viento y runas antiguas. El equipo cruza el Sendero Encantado bajo la luna hasta el Árbol Ancestral, donde el Guardián de las Raíces protege el Fragmento del Equilibrio.',
-  world3: 'En la Costa de las Mareas, un barco naufragado guarda almas atrapadas. Zulu sigue el rastro entre playas, muelles y grutas inundadas; tres sellos y el Prisma Marino abren el abismo donde Krakor, el Guardián del Arrecife, custodia el paso hacia los Arrecifes Profundos. Bajo el agua, una ciudad hundida guarda el archivo que señala el Faro del Equilibrio, y Abyssara, la Serpiente del Abismo, vigila su palacio. Más adelante espera el Capitán Pulpo.',
-  world4: 'Cumbres heladas, viento y cristales: superficies resbaladizas y desafíos de precisión hasta el Golem de hielo.',
-  world5: 'El castillo donde cayó la capital. Trampas, acertijos y todas las habilidades juntas contra el Rey de las Sombras.',
+  world3: 'En la Costa de las Mareas, un barco naufragado guarda almas atrapadas. Zulu sigue el rastro entre playas, muelles y grutas inundadas; tres sellos y el Prisma Marino abren el abismo donde Krakor, el Guardián del Arrecife, custodia el paso hacia los Arrecifes Profundos. Bajo el agua, una ciudad hundida guarda el archivo que señala el Faro del Equilibrio, y Abyssara, la Serpiente del Abismo, vigila su palacio. En el faro, bajo una tormenta que no se mueve del cielo, tres núcleos apagados y Leviathor, el Devorador de las Mareas, custodian el Fragmento de las Mareas.',
+  world4: 'Cumbres heladas, viento y cristales: superficies resbaladizas y desafíos de precisión. Alguien espera en la cima.',
+  world5: 'El castillo donde cayó la capital. Trampas, acertijos y todas las habilidades juntas.',
 });
 
 /** Mecánicas principales por mundo (CLAUDE.md §7). */
 export const WORLD_MECHANICS = Object.freeze({
   world1: ['Plataformas y saltos', 'Palancas, placas y ascensores', 'Paredes rompibles y túneles', 'Corrientes de aire y engranajes'],
   world2: ['Santuarios de viento y corrientes ascendentes', 'Runas, cristales conductores y núcleos de vitalidad', 'Escudo y planeo de Paloma', 'Rayo eléctrico de Jumper (tecla K)', 'Raíces, ramas y zonas oscuras'],
-  world3: ['Mareas que suben y bajan: el agua frena y, si te cubre, quita un corazón', 'Sellos marinos y el Prisma Marino', 'Zulu: gancho, flecha rastreadora que tira de poleas y marca enemigos (tecla K)', 'Compañero autónomo opcional (C en el nivel, A en el mapa; V cambia su modo)', 'Zonas bajo el agua y corrientes marinas con refugios', 'Válvulas hidráulicas y sellos oceánicos', 'Lilo: combo triple y esquiva con contraataque (tecla K)'],
+  world3: ['Mareas que suben y bajan: el agua frena y, si te cubre, quita un corazón', 'Sellos marinos y el Prisma Marino', 'Zulu: gancho, flecha rastreadora que tira de poleas y marca enemigos (tecla K)', 'Compañero autónomo opcional (C en el nivel, A en el mapa; V cambia su modo)', 'Zonas bajo el agua y corrientes marinas con refugios', 'Válvulas hidráulicas y sellos oceánicos', 'Lilo: combo triple y esquiva con contraataque (tecla K)', 'Tormenta: rayos y olas con aviso', 'Espejos y núcleos de luz para encender el faro', 'Manchis: aura guardiana (tecla K): cura, purifica, barrera y revitaliza al compañero'],
   world4: ['Hielo y superficies resbaladizas', 'Viento', 'Cristales y desafíos de precisión'],
   world5: ['Trampas y acertijos', 'Combinación de habilidades', 'Jefe final'],
 });

@@ -17,3 +17,6 @@ videosPRUEBA/
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# Referencias de los paquetes de nivel (pósters y hojas de concepto): no se versionan ni se publican
+PATARIA_LEVEL_09/references/

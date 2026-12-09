@@ -1037,6 +1037,132 @@ export const ENEMY_TYPES = Object.freeze({
     },
   },
 
+  // ─── Mundo 3 · Nivel 9 (paquete 09): una pose por especie + cuadros generados ──
+  /** Manta abisal: planea alto; descarga eléctrica hacia abajo, siempre avisada. */
+  abyssalManta: {
+    id: 'abyssalManta',
+    pack: 'l9',
+    name: 'Manta abisal',
+    gravity: false,
+    body: { width: 24, height: 10 },
+    displayHeight: 14,
+    speed: 22,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L8_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 4 } }, attacks: [{ id: 'drop', params: { range: 46, cooldownMs: 2900, telegraphMs: 950, recoverMs: 850, projectile: 'jellySpark' } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'drop', params: { range: 52, cooldownMs: 2650, telegraphMs: 900, recoverMs: 800, projectile: 'jellySpark' } }] },
+      elite: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'drop', params: { range: 56, cooldownMs: 2450, telegraphMs: 880, recoverMs: 760, projectile: 'jellySpark' } }] },
+    },
+  },
+
+  /** Caracol coral: lento, caparazón al frente; escupe una burbuja con pausa. */
+  coralSnail: {
+    id: 'coralSnail',
+    pack: 'l9',
+    name: 'Caracol coral',
+    armor: 'front',
+    gravity: true,
+    body: { width: 18, height: 12 },
+    displayHeight: 14,
+    speed: 10,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L8_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 140 } }, attacks: [{ id: 'shoot', params: { range: 140, cooldownMs: 3400, speed: 78, telegraphMs: 950, recoverMs: 1100, projectile: 'bubbleShot' } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'shoot', params: { range: 150, cooldownMs: 3200, speed: 84, telegraphMs: 900, recoverMs: 1050, projectile: 'bubbleShot' } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 160 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 3000, speed: 88, telegraphMs: 880, recoverMs: 1000, projectile: 'bubbleShot' } }] },
+    },
+  },
+
+  /** Corsario espectral: sablazo con aviso y una pausa larga después (ventana clara). */
+  spectralCorsair: {
+    id: 'spectralCorsair',
+    pack: 'l9',
+    name: 'Corsario espectral',
+    gravity: true,
+    body: { width: 12, height: 22 },
+    displayHeight: 24,
+    speed: 22,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L8_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 64, cooldownMs: 3000, speed: 175, durationMs: 420, telegraphMs: 920, recoverMs: 1700 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 68, cooldownMs: 2800, speed: 185, durationMs: 430, telegraphMs: 880, recoverMs: 1600 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 72, cooldownMs: 2600, speed: 195, durationMs: 440, telegraphMs: 860, recoverMs: 1500 } }] },
+    },
+  },
+
+  /**
+   * Pez león: se lanza tras el aviso; su golpe ENVENENA (data/statusEffects.js):
+   * 5 s más lento, sin daño extra. Manchis lo purifica.
+   */
+  lionfish: {
+    id: 'lionfish',
+    pack: 'l9',
+    name: 'Pez león',
+    gravity: false,
+    poison: true,
+    body: { width: 16, height: 11 },
+    displayHeight: 14,
+    speed: 24,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L8_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 4 } }, attacks: [{ id: 'dart', params: { range: 100, cooldownMs: 3300, speed: 160, durationMs: 600, telegraphMs: 950, recoverMs: 1100 } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 110, cooldownMs: 3100, speed: 170, durationMs: 620, telegraphMs: 900, recoverMs: 1050 } }] },
+      elite: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 2900, speed: 180, durationMs: 640, telegraphMs: 880, recoverMs: 1000 } }] },
+    },
+  },
+
+  /** Orbe náutico: flota y llama medusas (nunca más de 2 vivas a la vez). */
+  nauticalOrb: {
+    id: 'nauticalOrb',
+    pack: 'l9',
+    name: 'Orbe náutico',
+    gravity: false,
+    body: { width: 16, height: 14 },
+    displayHeight: 15,
+    speed: 12,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L8_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 10 } }, attacks: [{ id: 'call', params: { range: 130, cooldownMs: 6500, telegraphMs: 1100, recoverMs: 1200, summonType: 'electricJelly', max: 2 } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 12 } }, attacks: [{ id: 'call', params: { range: 140, cooldownMs: 6000, telegraphMs: 1050, recoverMs: 1150, summonType: 'electricJelly', max: 2 } }] },
+      elite: { movement: { id: 'hover', params: { radius: 12 } }, attacks: [{ id: 'call', params: { range: 150, cooldownMs: 5600, telegraphMs: 1000, recoverMs: 1100, summonType: 'electricJelly', max: 2 } }] },
+    },
+  },
+
+  /** Gólem marea (élite): lento; golpe de área con onda a los dos lados (se salta). */
+  tideGolem: {
+    id: 'tideGolem',
+    pack: 'l9',
+    name: 'Gólem marea',
+    gravity: true,
+    body: { width: 22, height: 28 },
+    displayHeight: 32,
+    speed: 10,
+    damage: 1,
+    stompable: false,
+    toughness: 4,
+    anims: L8_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'quake', params: { range: 64, cooldownMs: 4200, telegraphMs: 1150, recoverMs: 2100, waveWidth: 40, waveMs: 450, fx: 'tidalSplash' } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'quake', params: { range: 68, cooldownMs: 3900, telegraphMs: 1100, recoverMs: 2000, waveWidth: 44, waveMs: 450, fx: 'tidalSplash' } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'quake', params: { range: 72, cooldownMs: 3700, telegraphMs: 1050, recoverMs: 1900, waveWidth: 48, waveMs: 460, fx: 'tidalSplash' } }] },
+    },
+  },
+
 });
 
 /** Minijefes / jefes: entidades con máquina de estados por fases. */
@@ -1434,6 +1560,90 @@ export const BOSS_TYPES = Object.freeze({
       },
     ],
   },
+  /**
+   * Leviathor, el Devorador de las Mareas — jefe final del Mundo 3 (paquete 09).
+   * Cuatro fases por vida (75/50/25 %), cada transición una sola vez (rugido
+   * invulnerable que limpia avisos y peligros). Ataques siempre de a uno,
+   * aviso ≥ 0,85 s y ventana vulnerable de 2,8 s. Ninguno exige una mascota.
+   *  F1 mordida (swipe), cola (slam + onda) y ola (wind).
+   *  F2 olas, medusas (máx. 3) y burbujas.
+   *  F3 derrumbe anunciado (coral ×3 con rocas) y núcleo de luz (disparos); la
+   *     arena se transforma: caen los escombros y quedan dos interruptores de
+   *     luz que lo aturden (ventaja opcional, `arena.phaseGates` del nivel).
+   *  F4 tormenta (rayos ×3), haz de energía (se esquiva sin saltar) y cola.
+   * El color de cada fase es un tinte (`phaseTints`), sin cuadros extra.
+   */
+  leviathor: {
+    id: 'leviathor',
+    name: 'Leviathor',
+    title: 'el Devorador de las Mareas',
+    rank: 'boss',
+    phaseTitles: { 2: 'las mareas responden', 3: 'el faro se derrumba', 4: 'la tormenta final' },
+    defeatText: '¡Leviathor queda purificado!',
+    defeatFx: 'purifyAura',
+    fx: { warning: 'stormWarning', shockwave: 'tidalSplash', wind: 'tidalWave', coral: 'stormWarning', coralSpike: 'tidalSplash', beam: 'lightBeam' },
+    phaseTints: { 2: 0xd8f4ff, 3: 0xe6c8ff, 4: 0xc8d8ff },
+    hp: 40,
+    maxHitDamage: 2,
+    body: { width: 50, height: 34 },
+    scale: 1,
+    displayHeight: 68,
+    handsY: 30,
+    projectile: 'bubbleShot',
+    summonType: 'electricJelly',
+    maxSummons: 3,
+    art: {
+      atlas: 'art-l9-boss',
+      prefix: 'leviathor',
+      manifest: 'art-l9-manifest',
+      anims: {
+        idle: { frames: ['idle', 'idle_b'], fps: 2, repeat: -1 },
+        walk: { frames: ['move_0', 'move_1', 'move_2', 'move_3'], fps: 7, repeat: -1 },
+        windup: { frames: ['roar_0', 'roar_1', 'roar_2'], fps: 5, repeat: 0 },
+        attack: { frames: ['attack'], fps: 1, repeat: 0 },
+        hurt: { frames: ['idle'], fps: 1, repeat: 0 },
+        defeat: { frames: ['idle'], fps: 1, repeat: 0 },
+      },
+    },
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['swipe'], ['slam'], ['wind'], ['swipe'], ['slam']],
+        idleMs: 950, windupMs: 960, recoverMs: 2900,
+        slam: { jumpVelocity: 340, waveWidth: 46, waveMs: 430 },
+        swipe: { speed: 230, durationMs: 800 },
+        wind: { force: 260, durationMs: 1200 },
+      },
+      {
+        id: 2, fromHpRatio: 0.75,
+        sequence: [['wind'], ['summon'], ['leaves'], ['wind'], ['leaves'], ['swipe']],
+        idleMs: 900, windupMs: 940, recoverMs: 2900,
+        slam: { jumpVelocity: 350, waveWidth: 48, waveMs: 430 },
+        swipe: { speed: 240, durationMs: 820 },
+        wind: { force: 280, durationMs: 1300 },
+        leaves: { count: 3, spread: 0.32, speed: 88 },
+      },
+      {
+        id: 3, fromHpRatio: 0.5,
+        sequence: [['coral'], ['leaves'], ['coral'], ['swipe']],
+        idleMs: 900, windupMs: 950, recoverMs: 2800,
+        swipe: { speed: 245, durationMs: 820 },
+        leaves: { count: 4, spread: 0.28, speed: 92 },
+        coral: { width: 26, ms: 700, count: 3, spacing: 56 },
+        projectile: 'coreShot',
+      },
+      {
+        id: 4, fromHpRatio: 0.25,
+        sequence: [['coral'], ['beam'], ['slam'], ['coral'], ['beam'], ['swipe']],
+        idleMs: 850, windupMs: 920, recoverMs: 2800,
+        slam: { jumpVelocity: 360, waveWidth: 50, waveMs: 440 },
+        swipe: { speed: 250, durationMs: 840 },
+        coral: { width: 24, ms: 650, count: 3, spacing: 60 },
+        beam: { height: 38, thickness: 14, ms: 700 },
+        fx: { coral: 'stormWarning', coralSpike: 'lightning' },
+      },
+    ],
+  },
 });
 
 /** Proyectiles: arte del atlas de objetos del nivel 2 (con respaldo dibujado). */
@@ -1459,6 +1669,8 @@ export const PROJECTILES = Object.freeze({
   jellySpark: { id: 'jellySpark', gravity: false, size: 6, color: 0x7ff0ff, lifeMs: 1800, art: 'current_2', atlas: 'art-l7-objects', displayHeight: 10 },
   spectralShot: { id: 'spectralShot', gravity: false, size: 7, color: 0x9fe8ff, lifeMs: 3400, art: 'scan_2', atlas: 'art-l7-objects', displayHeight: 9 },
   bubbleShot: { id: 'bubbleShot', gravity: false, size: 7, color: 0x8fdcff, lifeMs: 3200, art: 'bubbles_2', atlas: 'art-l7-objects', displayHeight: 10 },
+  /** Núcleo de luz corrupto de Leviathor (fase 3), cuadro del efecto `core` del paquete 09. */
+  coreShot: { id: 'coreShot', gravity: false, size: 7, color: 0xc89cff, lifeMs: 3200, art: 'core_2', atlas: 'art-l9-objects', displayHeight: 11 },
 });
 
 export function getEnemyType(id) {
@@ -1502,6 +1714,7 @@ export function resolveEnemy(spec, difficulty) {
     type: type.id,
     pack: type.pack ?? 'l2',
     armor: type.armor ?? null,
+    poison: Boolean(type.poison),
     name: type.name,
     art: type.id,
     legacyArt: type.legacyArt,

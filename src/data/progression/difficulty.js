@@ -81,6 +81,16 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Desafiante', stars: 3,
     enemyHp: 1.066, enemyDamage: 1.047, enemySpeed: 1.05, aggroRange: 1.15, telegraphMs: 0.97, attackCooldown: 0.9, projectileSpeed: 1.1, rankShift: 0,
   },
+  /**
+   * Nivel 9 (Mundo 3, dificultad global 60/100, jefe final del mundo):
+   * respecto del nivel 8 (`deepReef`) da vida ×1,10, daño ×1,05 y velocidad
+   * ×1,03; algo más de alcance y cadencia. Los avisos no se acortan (≥ 0,85 s
+   * en Leviathor). Ver tests/level9.test.js.
+   */
+  lighthouseStorm: {
+    label: 'Avanzada', stars: 4,
+    enemyHp: 1.173, enemyDamage: 1.099, enemySpeed: 1.082, aggroRange: 1.18, telegraphMs: 0.97, attackCooldown: 0.88, projectileSpeed: 1.12, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

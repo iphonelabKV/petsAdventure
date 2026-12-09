@@ -32,6 +32,8 @@ export default class MovementComponent {
     this.enabled = true;
     /** Multiplicador de velocidad horizontal (agua de la marea: TideSystem). */
     this.speedFactor = 1;
+    /** Estados (veneno): se multiplica aparte para no pisar el agua/marea. */
+    this.statusFactor = 1;
     /** Arrastre horizontal externo en px/s (corrientes marinas: SeaSystem). No se acumula. */
     this.drift = 0;
     this.appliedDrift = 0;
@@ -93,7 +95,7 @@ export default class MovementComponent {
 
   #applyHorizontal(body, dir, onGround, delta) {
     const { acceleration, deceleration, airControl } = this.stats;
-    const maxSpeed = this.stats.maxSpeed * this.speedFactor;
+    const maxSpeed = this.stats.maxSpeed * this.speedFactor * this.statusFactor;
     const dt = delta / 1000;
     const control = onGround ? 1 : airControl;
     let vx = body.velocity.x - this.appliedDrift; // la corriente del cuadro anterior no cuenta como impulso

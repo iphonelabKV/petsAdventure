@@ -42,6 +42,11 @@ const IMAGE_KEYS = Object.freeze({
   'cutscenes/16_city.png': IMAGES.CUTSCENE_REEF_CITY.key,
   'cutscenes/17_archive.png': IMAGES.CUTSCENE_REEF_ARCHIVE.key,
   'cutscenes/18_lighthouse.png': IMAGES.CUTSCENE_REEF_LIGHTHOUSE.key,
+  // Paquete 09: fondo del faro, cabeza real de Leviathor, purificación del paquete y las mascotas (prepare-level9.mjs).
+  'cutscenes/19_storm.png': IMAGES.CUTSCENE_LIGHTHOUSE_STORM.key,
+  'cutscenes/20_observatory.png': IMAGES.CUTSCENE_LIGHTHOUSE_OBSERVATORY.key,
+  'cutscenes/21_leviathor.png': IMAGES.CUTSCENE_LIGHTHOUSE_LEVIATHOR.key,
+  'cutscenes/22_purification.png': IMAGES.CUTSCENE_LIGHTHOUSE_PURIFICATION.key,
 });
 
 export const CUTSCENES = Object.freeze(Object.fromEntries(

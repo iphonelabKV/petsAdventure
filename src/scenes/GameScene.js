@@ -23,6 +23,7 @@ import { REGISTRY_SECONDARY } from '../platform/touchModel.js';
 import AssetStreamer from '../systems/AssetStreamer.js';
 import GrappleController from '../abilities/GrappleController.js';
 import CompanionSystem from '../systems/CompanionSystem.js';
+import ManchisAura from '../abilities/ManchisAura.js';
 import { resolveCompanion, nextCompanionChoice, isCompanionAiEnabled, nextCompanionMode, COMPANION_AI } from '../data/companionAi.js';
 import { levelAssets } from '../data/art/assetGroups.js';
 
@@ -118,6 +119,8 @@ export default class GameScene extends Phaser.Scene {
       onStory: (id) => this.time.delayedCall(0, () => this.#playStoryBeat(id, () => {})),
     });
     this.session.bindPet(this.pet);
+    // Aura de Manchis (K, desde el nivel 9) y estados de la mascota (veneno).
+    this.aura = new ManchisAura({ scene: this, pet: this.pet, health: this.health, companion: () => this.companion, enemies: this.session.enemies });
     this.weapons = new WeaponController({
       scene: this, pet: this.pet, level, enemies: this.session.enemies,
       isUnlocked: (levelId) => this.progression.isCompleted(levelId),
@@ -126,6 +129,7 @@ export default class GameScene extends Phaser.Scene {
       grapple: this.levelData.anchors?.length
         ? new GrappleController({ scene: this, pet: this.pet, level, anchors: this.levelData.anchors, theme: this.levelData.artTheme })
         : null,
+      support: (now) => this.aura.use(now),
     });
     // Botón táctil K: visible sólo si la mascota activa tiene el ataque secundario.
     this.registry.set(REGISTRY_SECONDARY, this.weapons.secondaryReady());
@@ -157,6 +161,7 @@ export default class GameScene extends Phaser.Scene {
       this.weapons.update(input);
     }
     this.pet.update(time, delta, input);
+    this.aura.update();
     if (!this.isLevelComplete) this.companion?.update(time, delta);
     if (!this.isLevelComplete && !this.isRestarting) this.session.update(delta, input);
     this.#updateCameraLookahead(delta);
@@ -217,8 +222,14 @@ export default class GameScene extends Phaser.Scene {
       this.weapons.perfectDodge();
       return;
     }
+    // Barrera espiritual de Manchis: absorbe un golpe (no durante la invulnerabilidad).
+    if (!this.pet.isInvulnerable && this.aura.absorb()) {
+      this.pet.invulnerableUntil = this.time.now + 400;
+      return;
+    }
     const damage = Math.max(1, source?.config?.damage ?? 1);
     if (!this.pet.takeDamage(damage)) return;
+    if (source?.config?.poison) this.aura.poison();
     this.abilities.interrupt();
     this.weapons.interrupt();
     const dir = source && Number.isFinite(source.x) ? Math.sign(this.pet.x - source.x) || -this.pet.movement.facing : -this.pet.movement.facing;
@@ -462,6 +473,8 @@ export default class GameScene extends Phaser.Scene {
       this.pet.respawnAt(x, y);
       this.session?.tide?.reset(); // la marea reinicia su ciclo al reaparecer
       this.session?.sea?.reset(); // y las corrientes vuelven a la calma
+      this.session?.storm?.reset(); // y la tormenta
+      this.aura.clear(); // sin veneno al reaparecer
       this.cameras.main.flash(150, 255, 255, 255);
     }
   }
@@ -511,6 +524,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   #cleanup() {
+    this.aura?.destroy();
     if (this.companion) this.session?.sea?.removeBody(this.companion.pet);
     this.companion?.destroy();
     this.companion = null;

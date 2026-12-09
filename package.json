@@ -15,7 +15,7 @@
     "check:dist": "node scripts/portal/check-dist.mjs",
     "portal:pages": "node scripts/portal/generate-pages.mjs",
     "portal:assets": "node scripts/portal/prepare-portal-assets.mjs",
-    "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs && node scripts/art/prepare-level3.mjs && node scripts/art/prepare-level4.mjs && node scripts/art/prepare-level5.mjs && node scripts/art/prepare-level6.mjs && node scripts/art/prepare-level7.mjs && node scripts/art/prepare-level8.mjs",
+    "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs && node scripts/art/prepare-level3.mjs && node scripts/art/prepare-level4.mjs && node scripts/art/prepare-level5.mjs && node scripts/art/prepare-level6.mjs && node scripts/art/prepare-level7.mjs && node scripts/art/prepare-level8.mjs && node scripts/art/prepare-level9.mjs",
     "art:level4": "node scripts/art/prepare-level4.mjs",
     "art:level5": "node scripts/art/prepare-level5.mjs",
     "art:level6": "node scripts/art/prepare-level6.mjs",
@@ -26,7 +26,8 @@
     "deploy": "npm run build && wrangler deploy",
     "art:optimize": "node scripts/art/optimize-png.mjs",
     "art:level7": "node scripts/art/prepare-level7.mjs",
-    "art:level8": "node scripts/art/prepare-level8.mjs"
+    "art:level8": "node scripts/art/prepare-level8.mjs",
+    "art:level9": "node scripts/art/prepare-level9.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

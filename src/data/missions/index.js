@@ -158,6 +158,26 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 195, coins: 95, items: { lighthouseKey: 1 } },
   },
+  /**
+   * Mundo 3 · Nivel 9 — El Faro del Equilibrio (paquete 09). Tercer fragmento
+   * (NO es la Llave del Faro del nivel 8). Los núcleos van en cualquier orden.
+   */
+  'world3-level3': {
+    main: [
+      { id: 'cores', type: 'activate', target: 'lightCore', count: 3, text: 'Restaurá los 3 núcleos de luz', short: 'Núcleos' },
+      { id: 'light', type: 'activate', target: 'beacon', count: 1, text: 'Encendé la linterna del faro', short: 'Luz' },
+      { id: 'leviathor', type: 'defeat', target: 'boss:leviathor', count: 1, text: 'Purificá a Leviathor', short: 'Leviathor' },
+      { id: 'tideFragment', type: 'collect', target: 'tideFragment', count: 1, text: 'Reclamá el Fragmento de las Mareas', short: 'Fragmento' },
+    ],
+    secondary: [
+      { id: 'rescues', type: 'rescue', target: 'animal', count: 3, text: 'Rescatá a los 3 animales atrapados', short: 'Rescates', reward: { xp: 70, coins: 35 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 4, text: 'Encontrá las 4 huellas doradas', short: 'Huellas', reward: { xp: 80, coins: 35 } },
+      { id: 'secrets', type: 'reach', target: 'secret', count: 2, text: 'Descubrí la cueva y la cofa secretas', short: 'Secretos', reward: { xp: 80, coins: 40 } },
+      { id: 'coins', type: 'collect', target: 'coin', count: 180, text: 'Juntá 180 monedas', short: 'Monedas', reward: { xp: 70, coins: 30 } },
+      { id: 'leviathorFlawless', type: 'defeat', target: 'boss:leviathor', count: 1, failOn: 'bossDamage', text: 'Purificá a Leviathor sin recibir daño', short: 'Leviathor sin daño', reward: { xp: 130, coins: 60 } },
+    ],
+    completionReward: { xp: 230, coins: 110, items: { tideFragment: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */

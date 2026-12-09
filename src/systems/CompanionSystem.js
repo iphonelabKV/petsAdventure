@@ -76,6 +76,20 @@ export default class CompanionSystem {
     this.pet.setCharacter(getCharacter(characterId));
   }
 
+  /** ¿Está fuera de combate? (Manchis puede revitalizarlo). */
+  get isDown() {
+    return this.alive && this.state === 'recover';
+  }
+
+  /** Aura de Manchis: vuelve ya, con `hpRatio` de su vida (≥ 1). */
+  revitalize(hpRatio) {
+    if (!this.isDown) return false;
+    this.#revive();
+    const hp = Math.max(1, Math.round(this.health.max * hpRatio));
+    if (hp < this.health.max) this.health.damage(this.health.max - hp);
+    return true;
+  }
+
   /** Checkpoint: si estaba retirado, vuelve ya. */
   onCheckpoint() {
     if (this.state === 'recover') this.#revive();
@@ -160,10 +174,12 @@ export default class CompanionSystem {
     const team = this.teamHealth;
     const def = supportAction(this.characterId, {
       now, readyAt: this.supportReadyAt, teamHurt: Boolean(team && team.current < team.max), threatNearPlayer: Boolean(near),
+      playerPoisoned: Boolean(this.scene.aura?.poisoned),
     }, this.cfg);
     if (!def) return;
     this.supportReadyAt = now + def.cooldownMs;
     if (def.kind === 'heal') team.heal(def.amount);
+    if (def.purifies) this.scene.aura?.cleanse();
     if (def.kind === 'guard') player.invulnerableUntil = Math.max(player.invulnerableUntil ?? 0, now + def.ms);
     this.pet.animator.playPose('ability', 300);
     burst(this.scene, player.x, player.y - 10, def.kind === 'heal' ? 0xff8ab0 : 0x9ffcff, 8);

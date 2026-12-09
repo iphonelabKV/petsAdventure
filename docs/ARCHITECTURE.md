@@ -100,6 +100,10 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 - `FlowerBoss` y `ScarecrowBoss` extienden `Enemy`. Su IA es una `StateMachine`. `ScarecrowBoss` está
   parametrizado por datos (`art`, `summonType`, `projectile`, `handsY`) y lo reutiliza el
   Guardián Ciervo Místico (`mysticStag`) y Liria (`liria`) vía `BOSS_CLASSES` en `EnemyFactory`.
+  Desde el nivel 9 también: efectos y tinte por fase (`phase.fx`, `phaseTints`), coral múltiple
+  (`count`, `spacing`), rayo horizontal (`beam` → `EnemyManager.spawnBeam`), proyectil por fase y
+  `stun(ms)` público. La arena puede transformarse por fase (`arena.phaseGates`, abiertas por
+  `LevelSession` → `MechanismSystem.openGates`) y un grupo de palancas con `bossStun` aturde al jefe.
 - `Enemy` soporta además blindaje frontal (`blocks(fromX)`), pisotón sólo en recuperación (`stompable: 'recover'`), aturdimiento (`dazed`) y daño con gracia por golpe (`hit(dmg, { grace, fromX })`).
   - Los jefes son la única entidad con clase propia: cada jefe tiene mecánicas únicas.
   - Para sumar uno: `registerBoss(tipo, Clase)` en `factories/EnemyFactory.js`.
@@ -131,6 +135,7 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
 | `AudioDirector` | — | Audio de un nivel: música/ambiente de `LEVEL_AUDIO`, música de jefe, efectos de eventos, aterrizaje y pasos. |
 | `TideModel` / `TideSystem` | sí / — | Mareas por datos (`level.tides`): ciclo baja → subida (con aviso) → alta → bajada, nivel del agua por cuenca, inmersión (seco, vadeando, sumergido). `TideSystem` dibuja el agua, frena a la mascota (`MovementComponent.speedFactor`) y, tras 2,5 s sumergida, quita un corazón y la lleva al último punto seco. Se reinicia con la caída y el reinicio. |
 | `SeaModel` / `SeaSystem` | sí / — | Mar profundo por datos (`level.sea`): zonas de agua con gravedad reducida (sin nado; se decide por posición cada cuadro) y corrientes con ciclo calma → aviso → activa y tope de arrastre (`MovementComponent.drift`, que no se acumula). Afecta a la mascota y al compañero (`addBody`). Se reinicia con la caída. |
+| `StormModel` / `StormSystem` | sí / — | Tormenta por datos (`level.storm.strikes`): rayos y olas bajas con el mismo ciclo calma → aviso → golpe de `SeaModel.currentState`; el efecto se ajusta al peligro con `FX_ANIMATIONS[id].box`. Se reinicia con la caída. Nivel 9. |
 | `CompanionSystem` | — | Compañero autónomo opcional (Mundo 3+): reutiliza `Pet` con vida propia; seguir, alcanzar, atacar y recuperarse; reagrupa si queda lejos o trabado. Decide con `ai/companionBrain.js` (puro: `decide`, `pickTarget`, `supportAction`) y los valores de `data/companionAi.js`. V2: modos ofensivo/defensivo/seguir (`modeConfig`, tecla V, `save.settings.companionMode`) y apoyo con enfriamiento (Manchis cura, Paloma cubre). Tecla C (nivel) y A (mapa). |
 | `RewardSystem` | sí | Formato único de recompensa `{ coins, xp, items }`: se combina con `mergeRewards` y se cobra con `applyReward`. |
 
@@ -141,6 +146,7 @@ Escenas previstas por CLAUDE.md que **todavía no existen**: `HubScene` (Refugio
   - `ScentAbility` (Zulu), `CommandAbility` (Paloma), `DoubleJumpAbility` (Jumper Wire Estanito), `PurrAbility` (Manchis), `ClimbAbility` (Poli)
 - Las habilidades actúan sobre el nivel sólo a través de `LevelMechanics`.
 - `liloCombat.js` (puro): combo triple de las dagas (`comboHit`, ventana 400 ms), esquiva (`SECONDARY_WEAPONS.liloDodge`, 180 ms de invulnerabilidad) y contraataque tras una esquiva perfecta. Lo aplica `WeaponController`; `GameScene` desvía al `perfectDodge` el golpe recibido durante la esquiva.
+- `manchisSupport.js` (puro) + `ManchisAura.js`: aura guardiana de Manchis (K, `SECONDARY_WEAPONS.manchisAura` con `support: true`): revitalizar al compañero → curar/purificar → barrera de un golpe, con enfriamientos y cargas. `GameScene` consulta `aura.absorb()` antes de aplicar daño y `aura.poison()` si el golpe trae `poison`. Estados negativos en `data/statusEffects.js` (veneno: `MovementComponent.statusFactor`).
 - `tracker.js` (puro) + `GrappleController.js`: gancho de Zulu a las anclas del nivel (`level.anchors`) como override de movimiento, y la marca de la flecha rastreadora (`markFactor`, que aplican `Enemy.hit` y los jefes). La flecha (`SECONDARY_WEAPONS.trackerArrow`) es un arma secundaria más: K intenta primero el gancho y, si no hay ancla, dispara; `pulls: true` activa poleas vía `MechanismSystem.energize(x, y, 'pulley')`.
 
 ### 1.6 `ai/`
