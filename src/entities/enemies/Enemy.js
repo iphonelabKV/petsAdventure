@@ -6,6 +6,7 @@ import { ENEMY_TYPES } from '../../data/enemies/enemyTypes.js';
 import { MOVEMENTS, ATTACKS } from '../../ai/behaviors.js';
 import { enemyArtSource as artSource, enemyAnimKey, ensureEnemyAnimations } from '../../core/AnimationRegistry.js';
 import { audioCue } from '../../core/audioCue.js';
+import { hitstunFor, isStunned, KNOCKBACK_DECAY } from '../../systems/meleeRules.js';
 
 // Re-export por compatibilidad: las animaciones viven en core/AnimationRegistry.js.
 export { enemyAnimKey, ensureEnemyAnimations };
@@ -275,6 +276,9 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
       this.defeat();
       return true;
     }
+    // Reacción al golpe (systems/meleeRules.js): queda quieto con su retroceso y no daña por roce.
+    const stun = hitstunFor({ isBoss: this.isBoss, rank: this.config.rank, armor: this.config.armor, hitstunMs: this.config.hitstunMs });
+    if (stun > 0) this.stunUntil = this.scene.time.now + stun;
     audioCue(this.isBoss ? 'bossHit' : 'enemyHit');
     this.setTintFill(0xffffff);
     this.scene.time.delayedCall(90, () => { if (this.active) { this.clearTint(); this.#applyLook(); } });
@@ -307,6 +311,11 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
   tick(ctx) {
     if (!this.alive) return;
     this.attacks.forEach((a) => a.tick(ctx.dt));
+    if (isStunned(this, this.scene.time.now)) {
+      // Aturdido: conserva el retroceso del golpe (que se frena) y no camina ni ataca.
+      this.body.velocity.x *= KNOCKBACK_DECAY ** ctx.dt;
+      return;
+    }
     if (this.currentAttack) {
       if (this.currentAttack.update(ctx)) this.currentAttack = null;
     } else {

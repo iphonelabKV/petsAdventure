@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { DEPTH, EVENTS } from '../core/constants.js';
+import { DEPTH, EVENTS, DEBUG_PHYSICS } from '../core/constants.js';
 import EventBus from '../core/EventBus.js';
 import { WEAPONS, SECONDARY_WEAPONS, WEAPON_HIT_GRACE_MS, getWeapon, secondaryWeaponOf } from '../data/weapons.js';
 import { ATLASES } from '../data/art/artAssets.js';
@@ -204,6 +204,12 @@ export default class WeaponController {
   #meleeHits(swing) {
     const weapon = swing.weapon;
     const rect = this.hitboxRect(weapon);
+    // Sólo con ?debug=1: dibuja la hitbox del arma (nunca en producción).
+    if (DEBUG_PHYSICS && !swing.debugShown) {
+      swing.debugShown = true;
+      const dbg = this.scene.add.rectangle(rect.centerX, rect.centerY, rect.width, rect.height).setStrokeStyle(1, 0xff3b3b).setDepth(DEPTH.PLAYER + 5);
+      this.scene.time.delayedCall(weapon.activeMs, () => dbg.destroy());
+    }
     (this.enemies?.enemies ?? []).forEach((enemy) => {
       if (!enemy.alive || !enemy.body?.enable) return;
       const b = enemy.body;

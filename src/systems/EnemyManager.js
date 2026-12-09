@@ -6,6 +6,7 @@ import { ATLASES, ART_SCALE, FX_ANIMATIONS } from '../data/art/artAssets.js';
 import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { burst } from '../factories/EffectFactory.js';
 import { TEXT_STYLES } from '../ui/textStyles.js';
+import { contactHurts, isStunned } from './meleeRules.js';
 import { audioCue } from '../core/audioCue.js';
 
 /** Rebote al pisar un enemigo (px/s hacia arriba). */
@@ -158,7 +159,11 @@ export default class EnemyManager {
       }
       return;
     }
-    if (enemy.harmful) this.callbacks.onPlayerHit?.(enemy);
+    // Roce (systems/meleeRules.js): daña sólo si la hurtbox recortada del enemigo
+    // toca a la mascota y no está aturdido por un golpe que acaba de recibir.
+    if (!enemy.harmful || isStunned(enemy, this.scene.time.now)) return;
+    if (!contactHurts(body, enemy.body)) return;
+    this.callbacks.onPlayerHit?.(enemy);
   }
 
   // ─── Avisos para entidades ────────────────────────────────────────────

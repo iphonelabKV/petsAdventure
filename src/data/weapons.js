@@ -17,6 +17,8 @@
  *  - 'boomerang'  proyectil que vuelve a la mascota (atraviesa enemigos)
  *
  * Unidades: px lógicos, px/s, ms. `hitbox.offsetX` se mide hacia donde mira.
+ * Alcance: toda hitbox cuerpo a cuerpo pasa ≥ MIN_REACH px el frente del cuerpo
+ * más ancho (systems/meleeRules.js) para golpear sin entrar en el roce dañino.
  * Balance (DPS = damage / cooldown): Jumper Wire Estanito es el más fuerte,
  * ≈ 25 % por encima del siguiente (prueba en tests/weapons.test.js).
  * Ninguna ruta del juego exige un arma: los enemigos también se pisan.
@@ -37,7 +39,7 @@ export const WEAPONS = Object.freeze({
     windupMs: 200,
     activeMs: 110,
     recoverMs: 260,
-    hitbox: { width: 26, height: 24, offsetX: 14, offsetY: -12 },
+    hitbox: { width: 30, height: 24, offsetX: 19, offsetY: -12 },
     knockback: 170,
     /** El martillo también rompe paredes agrietadas (igual que la Embestida). */
     breaksWalls: true,
@@ -55,8 +57,8 @@ export const WEAPONS = Object.freeze({
     windupMs: 50,
     activeMs: 90,
     recoverMs: 100,
-    hitbox: { width: 18, height: 16, offsetX: 11, offsetY: -9 },
-    knockback: 90,
+    hitbox: { width: 22, height: 16, offsetX: 17, offsetY: -9 },
+    knockback: 110,
     /** Combo triple de Lilo (abilities/liloCombat.js, paquete 08). */
     combo: true,
     art: 'weapon_daggers',
@@ -105,7 +107,7 @@ export const WEAPONS = Object.freeze({
     windupMs: 70,
     activeMs: 130,
     recoverMs: 140,
-    hitbox: { width: 28, height: 24, offsetX: 14, offsetY: -12 },
+    hitbox: { width: 32, height: 24, offsetX: 21, offsetY: -12 },
     knockback: 150,
     art: 'weapon_sword',
     fx: 'fx_slash',
@@ -142,8 +144,8 @@ export const WEAPONS = Object.freeze({
     windupMs: 40,
     activeMs: 80,
     recoverMs: 90,
-    hitbox: { width: 17, height: 17, offsetX: 10, offsetY: -9 },
-    knockback: 80,
+    hitbox: { width: 20, height: 17, offsetX: 16, offsetY: -9 },
+    knockback: 110,
     art: 'weapon_claws',
     fx: 'fx_slash',
     color: 0xc8ff9a,

@@ -8,6 +8,7 @@ import { COMPANION_AI, modeConfig } from '../data/companionAi.js';
 import { decide, shouldJump, companionAttack, pickTarget, supportAction } from '../ai/companionBrain.js';
 import { burst } from '../factories/EffectFactory.js';
 import Pet from '../entities/Pet.js';
+import { contactHurts, isStunned } from './meleeRules.js';
 import HealthSystem from './HealthSystem.js';
 
 const ICONS = { follow: 'companion_follow', catchup: 'companion_follow', attack: 'companion_attack', recover: 'companion_recover' };
@@ -48,7 +49,7 @@ export default class CompanionSystem {
     this.stuckMs = 0;
     this.colliders = [
       scene.physics.add.collider(this.pet, level.solids, null, (pet, block) => block.body.enable),
-      scene.physics.add.overlap(this.pet, enemies.group, (pet, enemy) => enemy.harmful && this.#hurt(enemy.x)),
+      scene.physics.add.overlap(this.pet, enemies.group, (pet, enemy) => enemy.harmful && !isStunned(enemy, scene.time.now) && contactHurts(pet.body, enemy.body) && this.#hurt(enemy.x)),
       scene.physics.add.overlap(this.pet, enemies.projectiles, (pet, p) => { if (p.active) { enemies.shots.pop(p); this.#hurt(p.x); } }),
       scene.physics.add.overlap(this.pet, level.hazards, () => this.#hurt()),
       scene.physics.add.overlap(this.pet, enemies.hazards, (pet, zone) => zone.getData('armed') && this.#hurt()),
