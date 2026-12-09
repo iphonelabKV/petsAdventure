@@ -8,7 +8,8 @@
  *  - enemies/*.png y boss/abyssara*.png: recortes sin fondo ni rótulo que
  *    genera UNA vez scripts/art/extract-level8-sprites.mjs a partir del póster
  *    conceptual (el paquete sólo trae referencias con fondo). Una pose por
- *    especie: el movimiento se hace con tweens, como en el nivel 7.
+ *    especie; los cuadros de paso/nado y de ataque se generan deformando esa
+ *    pose (scripts/art/procAnim.mjs): `move_0..3`, `telegraph`, `attack`.
  *  - fx/*.png: ocho tiras RGBA 6×128 → cuadros `<fx>_<n>`.
  *  - ui/*.png: cuatro íconos 128×128 (aire, llave del faro, sello, válvula).
  *  - backgrounds/ciudad.png (1672×941): fondo de la ciudad sumergida.
@@ -20,6 +21,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { loadRGBA, crop } from './lib.mjs';
 import { normalizeImages, writeAtlas as writeAtlasTo } from './sheet.mjs';
+import { walk, swim, lean } from './procAnim.mjs';
 
 const SRC = 'PATARIA_LEVEL_08/assets';
 const OUT = 'public/assets/world3/level8';
@@ -27,16 +29,36 @@ const PUBLIC = 'assets/world3/level8';
 const writeAtlas = (name, entries, opts) => writeAtlasTo(OUT, PUBLIC, name, entries, opts);
 const sha = async (file) => createHash('sha256').update(await readFile(file)).digest('hex');
 
-// Especie del juego ← recorte; `target`: alto en px de pantalla (zoom 3).
+// Especie del juego ← recorte; `target`: alto en px de pantalla (zoom 3);
+// `flip`: el recorte mira a la izquierda y el juego espera arte mirando a la derecha.
 const SPECIES = [
-  { id: 'electricEel', target: 42 },
-  { id: 'armoredSeahorse', target: 50 },
-  { id: 'abyssalOctopus', target: 48 },
-  { id: 'lanternFish', target: 40 },
-  { id: 'atlanteanSentinel', target: 62 },
-  { id: 'ghostShark', target: 48 },
+  { id: 'electricEel', target: 42, gait: 'swim' },
+  { id: 'armoredSeahorse', target: 50, gait: 'swim', flip: true },
+  { id: 'abyssalOctopus', target: 48, gait: 'walk' },
+  { id: 'lanternFish', target: 40, gait: 'swim', flip: true },
+  { id: 'atlanteanSentinel', target: 62, gait: 'walk' },
+  { id: 'ghostShark', target: 48, gait: 'swim', flip: true },
 ];
-const ABYSSARA = { idle: 'abyssara', walk: 'abyssara', rage: 'abyssara_rage' };
+const ABYSSARA = { idle: 'abyssara', rage: 'abyssara_rage' };
+const MOVE_FRAMES = 4;
+function mirror(img) {
+  const out = { width: img.width, height: img.height, data: new Uint8Array(img.data.length) };
+  for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+    const s = (y * img.width + x) * 4;
+    const d = (y * img.width + (img.width - 1 - x)) * 4;
+    for (let c = 0; c < 4; c++) out.data[d + c] = img.data[s + c];
+  }
+  return out;
+}
+/** Pose → cuadros animados: idle, move_0..3, telegraph (atrás), attack (adelante). */
+function animatedPoses(img, gait) {
+  const step = gait === 'walk' ? walk : swim;
+  const poses = { idle: img };
+  for (let i = 0; i < MOVE_FRAMES; i++) poses[`move_${i}`] = step(img, i, MOVE_FRAMES);
+  poses.telegraph = lean(img, -0.12);
+  poses.attack = lean(img, 0.16);
+  return poses;
+}
 const ABYSSARA_TARGET = 186; // ≈ 62 px lógicos
 const FX = ['bubbles', 'current', 'dash', 'parry', 'pressure_warning', 'seal_pulse', 'slash', 'tail_warning'];
 const ICONS = ['air', 'lighthouse_key', 'seal', 'valve'];
@@ -52,7 +74,7 @@ const loadPose = async (file) => loadRGBA(await track(file));
 {
   const entries = [];
   for (const sp of SPECIES) {
-    const r = await normalizeImages({ idle: await loadPose(`${SRC}/enemies/${sp.id}.png`) }, sp.id, { target: sp.target, ref: 'idle' });
+    const r = await normalizeImages(animatedPoses(sp.flip ? mirror(await loadPose(`${SRC}/enemies/${sp.id}.png`)) : await loadPose(`${SRC}/enemies/${sp.id}.png`), sp.gait), sp.id, { target: sp.target, ref: 'idle' });
     entries.push(...r.entries);
     manifest.enemies[sp.id] = r.meta;
     console.log(`· ${sp.id}: celda ${r.meta.cell.w}×${r.meta.cell.h}, escala ${r.meta.scale}`);
@@ -60,10 +82,12 @@ const loadPose = async (file) => loadRGBA(await track(file));
   manifest.atlases.enemies = await writeAtlas('enemies', entries);
 }
 
-// 2. Abyssara (idle = walk; furia de la fase 2 con otro color)
+// 2. Abyssara (nado move_0..3; furia de la fase 2 con otro color, rage_0..3)
 {
   const raw = {};
   for (const [name, file] of Object.entries(ABYSSARA)) raw[name] = await loadPose(`${SRC}/boss/${file}.png`);
+  Object.assign(raw, Object.fromEntries(Object.entries(animatedPoses(raw.idle, 'swim')).filter(([k]) => k !== 'idle')));
+  for (let i = 0; i < MOVE_FRAMES; i++) raw[`rage_${i}`] = swim(raw.rage, i, MOVE_FRAMES);
   const r = await normalizeImages(raw, 'abyssara', { target: ABYSSARA_TARGET, ref: 'idle' });
   manifest.boss = r.meta;
   manifest.atlases.boss = await writeAtlas('boss', r.entries);

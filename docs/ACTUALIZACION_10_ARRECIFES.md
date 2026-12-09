@@ -84,7 +84,10 @@ tamaño se vuelve a decidir; `pointercancel`, `blur` y cambio de pestaña suelta
   teléfono real quedan pendientes (sólo emulación).
 - No se jugó el nivel completo a mano de punta a punta con las 7 mascotas ni se midió la duración
   (25–30 min): la ruta se verificó por datos (`mainRoute`, pruebas) y por tramos con el simulador.
-- Enemigos y Abyssara: una pose por estado (recortes de la lámina de concepto, sin ciclos).
+- Enemigos y Abyssara: animados con cuadros generados desde su única pose (`scripts/art/procAnim.mjs`):
+  paso con piernas y balanceo (centinela, pulpo), nado ondulante (resto y Abyssara), inclinación de
+  aviso y de ataque. No son ciclos dibujados a mano. Caballito, pez linterna y tiburón se espejan
+  para mirar a la derecha como el resto del arte.
 - Terreno y props: los de la costa y paquetes anteriores (no hay tiles nativos submarinos).
 - Sin audio nuevo: los cues reutilizan sonidos existentes.
 - La esquiva de Lilo es corta en distancia (≈ 1 tile): es una evasión con invulnerabilidad, no un

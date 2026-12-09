@@ -36,19 +36,19 @@
       "image": "assets/world3/level8/enemies.png",
       "json": "assets/world3/level8/enemies.json",
       "size": {
-        "w": 369,
-        "h": 68
+        "w": 1996,
+        "h": 120
       },
-      "frames": 6
+      "frames": 42
     },
     "boss": {
       "image": "assets/world3/level8/boss.png",
       "json": "assets/world3/level8/boss.json",
       "size": {
-        "w": 1088,
-        "h": 192
+        "w": 1972,
+        "h": 590
       },
-      "frames": 3
+      "frames": 12
     },
     "objects": {
       "image": "assets/world3/level8/objects.png",
@@ -94,103 +94,148 @@
   "enemies": {
     "electricEel": {
       "cell": {
-        "w": 56,
-        "h": 44
+        "w": 57,
+        "h": 45
       },
       "pivot": {
-        "x": 0.5357,
-        "y": 0.9545
+        "x": 0.5263,
+        "y": 0.9556
       },
       "scale": 0.5833,
       "frames": [
-        "idle"
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
       ]
     },
     "armoredSeahorse": {
       "cell": {
-        "w": 44,
-        "h": 52
+        "w": 46,
+        "h": 54
       },
       "pivot": {
-        "x": 0.5909,
-        "y": 0.9615
+        "x": 0.3913,
+        "y": 0.963
       },
       "scale": 0.5882,
       "frames": [
-        "idle"
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
       ]
     },
     "abyssalOctopus": {
       "cell": {
-        "w": 60,
-        "h": 50
+        "w": 65,
+        "h": 53
       },
       "pivot": {
-        "x": 0.4833,
-        "y": 0.96
+        "x": 0.4923,
+        "y": 0.9623
       },
       "scale": 0.5714,
       "frames": [
-        "idle"
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
       ]
     },
     "lanternFish": {
       "cell": {
-        "w": 55,
-        "h": 42
+        "w": 57,
+        "h": 45
       },
       "pivot": {
-        "x": 0.5091,
-        "y": 0.9524
+        "x": 0.4912,
+        "y": 0.9556
       },
       "scale": 0.5263,
       "frames": [
-        "idle"
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
       ]
     },
     "atlanteanSentinel": {
       "cell": {
-        "w": 75,
-        "h": 64
+        "w": 81,
+        "h": 69
       },
       "pivot": {
-        "x": 0.5067,
-        "y": 0.9688
+        "x": 0.4938,
+        "y": 0.971
       },
       "scale": 0.7561,
       "frames": [
-        "idle"
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
       ]
     },
     "ghostShark": {
       "cell": {
-        "w": 65,
-        "h": 50
+        "w": 68,
+        "h": 51
       },
       "pivot": {
-        "x": 0.4923,
-        "y": 0.96
+        "x": 0.5,
+        "y": 0.9608
       },
       "scale": 0.6761,
       "frames": [
-        "idle"
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack"
       ]
     }
   },
   "boss": {
     "cell": {
-      "w": 360,
-      "h": 188
+      "w": 392,
+      "h": 194
     },
     "pivot": {
-      "x": 0.5417,
-      "y": 0.9894
+      "x": 0.551,
+      "y": 0.9897
     },
     "scale": 1.3778,
     "frames": [
       "idle",
-      "walk",
-      "rage"
+      "rage",
+      "move_0",
+      "move_1",
+      "move_2",
+      "move_3",
+      "telegraph",
+      "attack",
+      "rage_0",
+      "rage_1",
+      "rage_2",
+      "rage_3"
     ]
   },
   "objects": {

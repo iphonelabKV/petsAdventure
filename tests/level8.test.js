@@ -287,3 +287,18 @@ describe('Compañero autónomo V2', () => {
     expect(COMPANION_AI.damageMultiplier).toBeLessThan(1);
   });
 });
+
+describe('Nivel 8 — animaciones generadas', () => {
+  const frames = (json) => new Set(Object.keys(JSON.parse(readFileSync(`public/${json}`, 'utf8')).frames));
+  it('cada enemigo y Abyssara tienen todos sus cuadros y se mueven con más de un cuadro', () => {
+    const enemies = frames(ATLASES.L8_ENEMIES.json);
+    Object.values(ENEMY_TYPES).filter((t) => t.pack === 'l8').forEach((t) => {
+      Object.values(t.anims).forEach((a) => a.frames.forEach((f) => expect(enemies.has(`${t.id}_${f}`), `${t.id}_${f}`).toBe(true)));
+      expect(t.anims.move.frames.length, t.id).toBeGreaterThan(1);
+    });
+    const boss = frames(ATLASES.L8_BOSS.json);
+    const a = BOSS_TYPES.abyssara.art;
+    Object.values(a.anims).forEach((an) => an.frames.forEach((f) => expect(boss.has(`${a.prefix}_${f}`), f).toBe(true)));
+    expect(a.anims.walk.frames.length).toBeGreaterThan(1);
+  });
+});

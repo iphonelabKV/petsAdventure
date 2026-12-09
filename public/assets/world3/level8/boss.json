@@ -4,60 +4,240 @@
    "frame": {
     "x": 2,
     "y": 2,
-    "w": 360,
-    "h": 188
+    "w": 392,
+    "h": 194
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 360,
-    "h": 188
+    "w": 392,
+    "h": 194
    },
    "sourceSize": {
-    "w": 360,
-    "h": 188
-   }
-  },
-  "abyssara_walk": {
-   "frame": {
-    "x": 364,
-    "y": 2,
-    "w": 360,
-    "h": 188
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 360,
-    "h": 188
-   },
-   "sourceSize": {
-    "w": 360,
-    "h": 188
+    "w": 392,
+    "h": 194
    }
   },
   "abyssara_rage": {
    "frame": {
-    "x": 726,
+    "x": 396,
     "y": 2,
-    "w": 360,
-    "h": 188
+    "w": 392,
+    "h": 194
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 360,
-    "h": 188
+    "w": 392,
+    "h": 194
    },
    "sourceSize": {
-    "w": 360,
-    "h": 188
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_move_0": {
+   "frame": {
+    "x": 790,
+    "y": 2,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_move_1": {
+   "frame": {
+    "x": 1184,
+    "y": 2,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_move_2": {
+   "frame": {
+    "x": 1578,
+    "y": 2,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_move_3": {
+   "frame": {
+    "x": 2,
+    "y": 198,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_telegraph": {
+   "frame": {
+    "x": 396,
+    "y": 198,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_attack": {
+   "frame": {
+    "x": 790,
+    "y": 198,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_rage_0": {
+   "frame": {
+    "x": 1184,
+    "y": 198,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_rage_1": {
+   "frame": {
+    "x": 1578,
+    "y": 198,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_rage_2": {
+   "frame": {
+    "x": 2,
+    "y": 394,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
+   }
+  },
+  "abyssara_rage_3": {
+   "frame": {
+    "x": 396,
+    "y": 394,
+    "w": 392,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 392,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 392,
+    "h": 194
    }
   }
  },
@@ -66,8 +246,8 @@
   "image": "boss.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1088,
-   "h": 192
+   "w": 1972,
+   "h": 590
   },
   "scale": "1"
  }

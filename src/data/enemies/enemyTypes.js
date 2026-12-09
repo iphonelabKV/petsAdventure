@@ -29,6 +29,18 @@ const L7_ANIMS = Object.freeze({
   defeat: { frames: ['idle'], fps: 1, repeat: 0 },
 });
 
+/** Paquete 08: cuadros generados desde una pose (scripts/art/procAnim.mjs). */
+const L8_MOVE = ['move_0', 'move_1', 'move_2', 'move_3'];
+const L8_ANIMS = Object.freeze({
+  idle: { frames: L8_MOVE, fps: 4 },
+  move: { frames: L8_MOVE, fps: 7 },
+  telegraph: { frames: ['telegraph'], fps: 1 },
+  attack: { frames: ['attack'], fps: 1 },
+  recover: { frames: L8_MOVE, fps: 3 },
+  hurt: { frames: ['idle'], fps: 1 },
+  defeat: { frames: ['idle'], fps: 1, repeat: 0 },
+});
+
 export const ENEMY_TYPES = Object.freeze({
   slime: {
     id: 'slime',
@@ -915,7 +927,7 @@ export const ENEMY_TYPES = Object.freeze({
     damage: 1,
     stompable: true,
     toughness: 1,
-    anims: L7_ANIMS,
+    anims: L8_ANIMS,
     patterns: {
       normal: { movement: { id: 'hover', params: { radius: 10 } }, attacks: [{ id: 'drop', params: { range: 44, cooldownMs: 2700, telegraphMs: 900, recoverMs: 800, projectile: 'jellySpark' } }] },
       veteran: { movement: { id: 'hover', params: { radius: 12, chase: 26, leash: 80 } }, attacks: [{ id: 'drop', params: { range: 50, cooldownMs: 2450, telegraphMs: 860, recoverMs: 760, projectile: 'jellySpark' } }] },
@@ -936,7 +948,7 @@ export const ENEMY_TYPES = Object.freeze({
     damage: 1,
     stompable: true,
     toughness: 1,
-    anims: L7_ANIMS,
+    anims: L8_ANIMS,
     patterns: {
       normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 90, cooldownMs: 2900, speed: 200, durationMs: 520, telegraphMs: 900, recoverMs: 1400 } }] },
       veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 100, cooldownMs: 2700, speed: 210, durationMs: 540, telegraphMs: 860, recoverMs: 1300 } }] },
@@ -956,7 +968,7 @@ export const ENEMY_TYPES = Object.freeze({
     damage: 1,
     stompable: true,
     toughness: 2,
-    anims: L7_ANIMS,
+    anims: L8_ANIMS,
     patterns: {
       normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'swipe', params: { range: 56, cooldownMs: 3000, speed: 120, durationMs: 420, telegraphMs: 950, recoverMs: 1500 } }] },
       veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 62, cooldownMs: 2800, speed: 130, durationMs: 430, telegraphMs: 900, recoverMs: 1400 } }] },
@@ -976,7 +988,7 @@ export const ENEMY_TYPES = Object.freeze({
     damage: 1,
     stompable: true,
     toughness: 0,
-    anims: L7_ANIMS,
+    anims: L8_ANIMS,
     patterns: {
       normal: { movement: { id: 'fly', params: { bob: 4 } }, attacks: [{ id: 'dart', params: { range: 100, cooldownMs: 3200, speed: 165, durationMs: 600, telegraphMs: 950, recoverMs: 1000 } }] },
       veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 110, cooldownMs: 3000, speed: 175, durationMs: 620, telegraphMs: 900, recoverMs: 950 } }] },
@@ -997,7 +1009,7 @@ export const ENEMY_TYPES = Object.freeze({
     damage: 1,
     stompable: false,
     toughness: 3,
-    anims: L7_ANIMS,
+    anims: L8_ANIMS,
     patterns: {
       normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 100 } }, attacks: [{ id: 'swipe', params: { range: 58, cooldownMs: 3400, speed: 140, durationMs: 420, telegraphMs: 1000, recoverMs: 1900 } }] },
       veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 62, cooldownMs: 3200, speed: 150, durationMs: 430, telegraphMs: 950, recoverMs: 1800 } }] },
@@ -1017,7 +1029,7 @@ export const ENEMY_TYPES = Object.freeze({
     damage: 1,
     stompable: true,
     toughness: 3,
-    anims: L7_ANIMS,
+    anims: L8_ANIMS,
     patterns: {
       normal: { movement: { id: 'fly', params: { bob: 4 } }, attacks: [{ id: 'dart', params: { range: 120, cooldownMs: 3600, speed: 180, durationMs: 650, telegraphMs: 950, recoverMs: 1600, chain: 2 } }] },
       veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'dart', params: { range: 130, cooldownMs: 3400, speed: 190, durationMs: 670, telegraphMs: 900, recoverMs: 1500, chain: 2 } }] },
@@ -1395,10 +1407,10 @@ export const BOSS_TYPES = Object.freeze({
       prefix: 'abyssara',
       manifest: 'art-l8-manifest',
       anims: {
-        idle: { frames: ['idle'], fps: 1, repeat: -1 },
-        walk: { frames: ['walk'], fps: 1, repeat: -1 },
-        windup: { frames: ['rage'], fps: 1, repeat: 0 },
-        attack: { frames: ['walk'], fps: 1, repeat: 0 },
+        idle: { frames: ['move_0', 'move_1', 'move_2', 'move_3'], fps: 4, repeat: -1 },
+        walk: { frames: ['move_0', 'move_1', 'move_2', 'move_3'], fps: 7, repeat: -1 },
+        windup: { frames: ['rage_0', 'rage_1', 'rage_2', 'rage_3'], fps: 8, repeat: -1 },
+        attack: { frames: ['attack'], fps: 1, repeat: 0 },
         hurt: { frames: ['idle'], fps: 1, repeat: 0 },
         defeat: { frames: ['idle'], fps: 1, repeat: 0 },
       },
