@@ -21,6 +21,7 @@ const L6 = 'assets/world2/level6';
 const L7 = 'assets/world3/level7';
 const L8 = 'assets/world3/level8';
 const L9 = 'assets/world3/level9';
+const L10 = 'assets/world4/level10';
 
 /** Atlas JSON (formato JSON Hash de Phaser). */
 export const ATLASES = Object.freeze({
@@ -60,6 +61,9 @@ export const ATLASES = Object.freeze({
   L9_ENEMIES: { key: 'art-l9-enemies', image: `${L9}/enemies.png`, json: `${L9}/enemies.json` },
   L9_BOSS: { key: 'art-l9-boss', image: `${L9}/boss.png`, json: `${L9}/boss.json` },
   L9_OBJECTS: { key: 'art-l9-objects', image: `${L9}/objects.png`, json: `${L9}/objects.json` },
+  L10_ENEMIES: { key: 'art-l10-enemies', image: `${L10}/enemies.png`, json: `${L10}/enemies.json` },
+  L10_BOSS: { key: 'art-l10-boss', image: `${L10}/boss.png`, json: `${L10}/boss.json` },
+  L10_OBJECTS: { key: 'art-l10-objects', image: `${L10}/objects.png`, json: `${L10}/objects.json` },
 });
 
 /** Manifiesto del paquete 02: pivotes de pies por especie, piezas reescaladas. */
@@ -72,6 +76,7 @@ export const JSON_FILES = Object.freeze({
   L7_MANIFEST: { key: 'art-l7-manifest', path: `${L7}/level7-manifest.json` },
   L8_MANIFEST: { key: 'art-l8-manifest', path: `${L8}/level8-manifest.json` },
   L9_MANIFEST: { key: 'art-l9-manifest', path: `${L9}/level9-manifest.json` },
+  L10_MANIFEST: { key: 'art-l10-manifest', path: `${L10}/level10-manifest.json` },
 });
 
 /** Pivote de pies de una especie del atlas del nivel 2 (o del jefe). */
@@ -93,6 +98,7 @@ export const ENEMY_PACKS = Object.freeze({
   l7: { atlas: ATLASES.L7_ENEMIES, manifest: JSON_FILES.L7_MANIFEST },
   l8: { atlas: ATLASES.L8_ENEMIES, manifest: JSON_FILES.L8_MANIFEST },
   l9: { atlas: ATLASES.L9_ENEMIES, manifest: JSON_FILES.L9_MANIFEST },
+  l10: { atlas: ATLASES.L10_ENEMIES, manifest: JSON_FILES.L10_MANIFEST },
 });
 
 /** Pivote de pies de una especie según su paquete. */
@@ -177,6 +183,19 @@ export const IMAGES = Object.freeze({
   CUTSCENE_LIGHTHOUSE_OBSERVATORY: { key: 'art-cutscene-lighthouse-observatory', path: `${L9}/cutscene_20_observatory.webp` },
   CUTSCENE_LIGHTHOUSE_LEVIATHOR: { key: 'art-cutscene-lighthouse-leviathor', path: `${L9}/cutscene_21_leviathor.webp` },
   CUTSCENE_LIGHTHOUSE_PURIFICATION: { key: 'art-cutscene-lighthouse-purification', path: `${L9}/cutscene_22_purification.webp` },
+  // Paquete 10 (tiles: el centro de cada bloque del tileset, 48 px)
+  BG_CRYSTAL: { key: 'art-l10-bg-crystal', path: `${L10}/bg_crystal.webp` },
+  TERRAIN_SNOW: { key: 'art-l10-snow', path: `${L10}/tile_snow.png` },
+  TERRAIN_SNOW_TOP: { key: 'art-l10-snow-top', path: `${L10}/tile_snow_top.png` },
+  TERRAIN_CRYSTALROCK: { key: 'art-l10-crystalrock', path: `${L10}/tile_crystalrock.png` },
+  TERRAIN_CRYSTALROCK_TOP: { key: 'art-l10-crystalrock-top', path: `${L10}/tile_crystalrock_top.png` },
+  TERRAIN_ICE: { key: 'art-l10-ice', path: `${L10}/tile_ice.png` },
+  TERRAIN_ICE_TOP: { key: 'art-l10-ice-top', path: `${L10}/tile_ice_top.png` },
+  TERRAIN_CRYSTAL: { key: 'art-l10-crystal', path: `${L10}/tile_crystal.png` },
+  TERRAIN_REACTOR: { key: 'art-l10-reactor', path: `${L10}/tile_reactor.png` },
+  CUTSCENE_CRYSTAL_VALLEY: { key: 'art-cutscene-crystal-valley', path: `${L10}/cutscene_23_valley.webp` },
+  CUTSCENE_CRYSTAL_POODLE: { key: 'art-cutscene-crystal-poodle', path: `${L10}/cutscene_24_poodle.webp` },
+  CUTSCENE_CRYSTAL_SEAL: { key: 'art-cutscene-crystal-seal', path: `${L10}/cutscene_25_seal.webp` },
 });
 
 /**
@@ -412,6 +431,48 @@ THEMES.lighthouse = {
     ascent: IMAGES.BG_LIGHTHOUSE.key, dome: IMAGES.BG_LIGHTHOUSE.key,
   },
 };
+
+/**
+ * Nivel 4-1 (nivel 10) — La Ascensión de los Titanes (paquete 10): nieve,
+ * roca de cristal, hielo y reactor. Bloques pesados, placas pesadas,
+ * vagonetas y cristales con objetos del paquete 10.
+ */
+const L10_OBJ = (frame, scale = 1, origin = [0.5, 1]) => ({ atlas: ATLASES.L10_OBJECTS.key, frame, scale, origin });
+THEMES.crystal = {
+  ...THEMES.forest,
+  objects: {
+    ...THEMES.forest.objects,
+    checkpoint: L10_OBJ('pedestal_glow', 0.42),
+    lever: L10_OBJ('pillar_small', 0.5),
+    door: L10_OBJ('door_crystal', 0.55),
+    lock: L10_OBJ('key_crystal', 0.35, [0.5, 0.5]),
+    sign: L10_OBJ('sign_flag', 0.45),
+    goal: L10_OBJ('portal', 0.5),
+    conductor: L10_OBJ('pillar', 0.42),
+    reactor: L10_OBJ('pedestal', 0.45),
+    crystalCluster: L10_OBJ('cluster_a', 0.3),
+    crystalReinforced: L10_OBJ('cluster_b', 0.32),
+    heavyPlate: L10_OBJ('plate_heavy', 0.7),
+    heavyPlateOn: L10_OBJ('plate_heavy_on', 0.7),
+    heavyBlock: L10_OBJ('block_rune', 0.72),
+    cart: L10_OBJ('cart_crystal', 0.55),
+  },
+  tiles: {
+    snow: IMAGES.TERRAIN_SNOW.key,
+    crystalrock: IMAGES.TERRAIN_CRYSTALROCK.key,
+    ice: IMAGES.TERRAIN_ICE.key,
+    crystal: IMAGES.TERRAIN_CRYSTAL.key,
+    reactor: IMAGES.TERRAIN_REACTOR.key,
+  },
+  tops: {
+    snow: IMAGES.TERRAIN_SNOW_TOP.key,
+    crystalrock: IMAGES.TERRAIN_CRYSTALROCK_TOP.key,
+    ice: IMAGES.TERRAIN_ICE_TOP.key,
+  },
+  hazards: {},
+  background: { base: IMAGES.BG_CRYSTAL.key },
+  backdrops: { village: IMAGES.BG_CRYSTAL.key, mines: IMAGES.BG_CRYSTAL.key, islands: IMAGES.BG_CRYSTAL.key, reactor: IMAGES.BG_CRYSTAL.key, sanctuary: IMAGES.BG_CRYSTAL.key },
+};
 export const LEVEL_THEMES = Object.freeze(THEMES);
 
 /**
@@ -462,6 +523,15 @@ export const FX_ANIMATIONS = Object.freeze({
   spiritBarrier: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'barrier_', frames: 6, fps: 10, repeat: -1 },
   purifyAura: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'purify_', frames: 6, fps: 10, repeat: 0 },
   revive: { atlas: ATLASES.L9_OBJECTS.key, prefix: 'revive_', frames: 6, fps: 10, repeat: 0 },
+  // Paquete 10 (los cuadros vienen de la lámina de efectos: sólo las partes de efecto)
+  seismicWave: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'quake_', frames: 3, fps: 12, repeat: 0 },
+  hammerImpact: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'impact_', frames: 3, fps: 12, repeat: 0 },
+  crystalBreak: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'crystalBreak_', frames: 3, fps: 10, repeat: 0 },
+  prismSwirl: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'prismSwirl_', frames: 3, fps: 10, repeat: 0 },
+  cloneRing: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'cloneRing_', frames: 2, fps: 6, repeat: -1 },
+  iceWave: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'iceWave_', frames: 3, fps: 10, repeat: 0 },
+  crystalSpikes: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'crystalSpikes_', frames: 3, fps: 10, repeat: 0 },
+  prismPillar: { atlas: ATLASES.L10_OBJECTS.key, prefix: 'prismPillar_', frames: 1, fps: 1, repeat: -1 },
 });
 
 /** Arte de un objeto de nivel: el del tema si está cargado; si no, el base. */
@@ -498,6 +568,9 @@ export const L2_COLLECTIBLE_ART = Object.freeze({
   lighthouseKey: { atlas: ATLASES.L8_OBJECTS.key, frame: 'lighthouse_key', height: 16, color: 0xffd84a },
   /** Paquete 09: Fragmento de las Mareas (3.º fragmento de la Gran Huella). */
   tideFragment: { atlas: ATLASES.L9_OBJECTS.key, frame: 'icon_fragment', height: 18, color: 0x8ef0ff },
+  /** Paquete 10: Sello del Titán (recompensa del capítulo) y fragmento rúnico (misión opcional). */
+  titanSeal: { atlas: ATLASES.L10_OBJECTS.key, frame: 'titan_seal', height: 20, color: 0xd8b0ff },
+  runeShard: { atlas: ATLASES.L10_OBJECTS.key, frame: 'fx_gem', height: 11, color: 0xc8a8ff },
 });
 
 /** Íconos de armas (atlas de objetos del paquete 03). */

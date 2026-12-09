@@ -43,6 +43,12 @@ export const WEAPONS = Object.freeze({
     knockback: 170,
     /** El martillo también rompe paredes agrietadas (igual que la Embestida). */
     breaksWalls: true,
+    /**
+     * Rompearmaduras (evolución de Alma, desde completar El Faro del Equilibrio):
+     * atraviesa la coraza frontal y la deja abierta `armorBreakMs` (para todos).
+     */
+    armorBreak: 'world3-level3',
+    armorBreakMs: 5000,
     art: 'weapon_hammer',
     fx: 'fx_burst',
     color: 0xffb35a,
@@ -223,6 +229,39 @@ export const SECONDARY_WEAPONS = Object.freeze({
     color: 0xd8e6ff,
     unlockedBy: 'world3-level1',
     lockedMessage: 'Lilo todavía no aprendió a esquivar: completá El naufragio de las almas',
+  },
+  /**
+   * Martillo sísmico de Alma (paquete 10, evolución desde completar El Faro del
+   * Equilibrio). K en el piso: golpe pesado con onda a los dos lados que daña,
+   * rompe cristales y atraviesa corazas. K en el aire: IMPACTO DESCENDENTE
+   * (cae rápido; al tocar el piso da el mismo golpe y quiebra el piso frágil y
+   * hunde placas pesadas bajo sus patas). `ancestralStrength`: además mueve
+   * bloques pesados y hunde placas pesadas (GlacierSystem). DPS bajo: Jumper
+   * sigue siendo el más fuerte.
+   */
+  seismicHammer: {
+    id: 'seismicHammer',
+    name: 'Martillo sísmico',
+    owner: 'alma',
+    kind: 'melee',
+    seismic: true,
+    damage: 2,
+    cooldownMs: 2200,
+    windupMs: 240,
+    activeMs: 140,
+    recoverMs: 380,
+    hitbox: { width: 76, height: 22, offsetX: 0, offsetY: -6 },
+    knockback: 190,
+    breaksWalls: true,
+    armorBreak: 'world3-level3',
+    armorBreakMs: 5000,
+    ancestralStrength: true,
+    diveSpeed: 430,
+    art: 'weapon_hammer',
+    fx: 'fx_burst',
+    color: 0xc8b0ff,
+    unlockedBy: 'world3-level3',
+    lockedMessage: 'La fuerza ancestral de Alma todavía duerme: completá El Faro del Equilibrio',
   },
   /**
    * Aura guardiana de Manchis (paquete 09). K: revitaliza al compañero caído,

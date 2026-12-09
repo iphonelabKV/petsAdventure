@@ -1,6 +1,7 @@
 import WORLD1 from './world1.json';
 import WORLD2 from './world2.json';
 import WORLD3 from './world3.json';
+import WORLD4 from './world4.json';
 import { IMAGES } from '../art/artAssets.js';
 
 /**
@@ -47,10 +48,14 @@ const IMAGE_KEYS = Object.freeze({
   'cutscenes/20_observatory.png': IMAGES.CUTSCENE_LIGHTHOUSE_OBSERVATORY.key,
   'cutscenes/21_leviathor.png': IMAGES.CUTSCENE_LIGHTHOUSE_LEVIATHOR.key,
   'cutscenes/22_purification.png': IMAGES.CUTSCENE_LIGHTHOUSE_PURIFICATION.key,
+  // Paquete 10: panorama de las montañas, santuario del caniche (sin los héroes genéricos) y las mascotas (prepare-level10.mjs).
+  'cutscenes/23_valley.png': IMAGES.CUTSCENE_CRYSTAL_VALLEY.key,
+  'cutscenes/24_poodle.png': IMAGES.CUTSCENE_CRYSTAL_POODLE.key,
+  'cutscenes/25_seal.png': IMAGES.CUTSCENE_CRYSTAL_SEAL.key,
 });
 
 export const CUTSCENES = Object.freeze(Object.fromEntries(
-  [...WORLD1, ...WORLD2, ...WORLD3].map((c) => [c.id, Object.freeze({ ...c, imageKey: IMAGE_KEYS[c.image] ?? null })]),
+  [...WORLD1, ...WORLD2, ...WORLD3, ...WORLD4].map((c) => [c.id, Object.freeze({ ...c, imageKey: IMAGE_KEYS[c.image] ?? null })]),
 ));
 
 export function getCutscene(id) {

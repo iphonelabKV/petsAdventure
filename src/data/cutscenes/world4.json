@@ -1,0 +1,42 @@
+[
+  {
+    "id": "intro_4_1",
+    "title": "La Ascensión de los Titanes",
+    "world": "world4",
+    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.06, "x": 0.5, "y": 0.42 } },
+    "image": "cutscenes/23_valley.png",
+    "pages": [
+      { "speaker": "Narrador", "text": "Más allá del faro, las Montañas de Cristal duermen bajo auroras que nunca se apagan." },
+      { "speaker": "Zulu", "text": "Hay estatuas de titanes en todo el valle. Y un santuario congelado en la cima." },
+      { "speaker": "Alma", "text": "Mi martillo vibra. Es como si estas piedras me reconocieran." },
+      { "speaker": "Paloma", "text": "Entonces abrí camino, Alma. Los demás vamos detrás." },
+      { "speaker": "Poli", "text": "Hace frío. Que sea rápido." }
+    ]
+  },
+  {
+    "id": "before_poodle_4_1",
+    "title": "El Caniche Cristalino Arcano",
+    "world": "world4",
+    "camera": { "from": { "zoom": 1.0, "x": 0.5, "y": 0.5 }, "to": { "zoom": 1.08, "x": 0.6, "y": 0.4 } },
+    "image": "cutscenes/24_poodle.png",
+    "pages": [
+      { "speaker": "Narrador", "text": "Una figura elegante desciende al santuario. La gema de su pecho brilla como una estrella." },
+      { "speaker": "Caniche Cristalino", "text": "Nadie toca el Sello del Titán. Ni ustedes… ni ustedes… ni ustedes." },
+      { "speaker": "Manchis", "text": "¡Se multiplica! Miren la gema y la sombra: sólo una es real." },
+      { "speaker": "Jumper Wire Estanito", "text": "Que se haga tres. Igual sigo siendo el más rápido." }
+    ]
+  },
+  {
+    "id": "after_4_1",
+    "title": "El Sello del Titán",
+    "world": "world4",
+    "camera": { "from": { "zoom": 1.06, "x": 0.5, "y": 0.4 }, "to": { "zoom": 1.0, "x": 0.5, "y": 0.5 } },
+    "image": "cutscenes/25_seal.png",
+    "pages": [
+      { "speaker": "Narrador", "text": "Las copias se disuelven como escarcha al sol. El santuario libera el Sello del Titán." },
+      { "speaker": "Alma", "text": "La fuerza de los titanes… ahora la siento en cada golpe." },
+      { "speaker": "Zulu", "text": "Detrás del santuario se abre un pasaje: el Laberinto de Cristal." },
+      { "speaker": "Paloma", "text": "El caniche no actuaba solo. Algo más grande está guiando la corrupción." }
+    ]
+  }
+]

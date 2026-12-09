@@ -11,6 +11,7 @@ import LevelRunState from './LevelRunState.js';
 import TideSystem from './TideSystem.js';
 import SeaSystem from './SeaSystem.js';
 import StormSystem from './StormSystem.js';
+import GlacierSystem from './GlacierSystem.js';
 import EventBus from '../core/EventBus.js';
 import { audioCue } from '../core/audioCue.js';
 import { collectCue } from '../data/audio/index.js';
@@ -40,7 +41,7 @@ export default class LevelSession {
    * @param scene
    * @param opts { level (LevelBuilder), levelData, runState (snapshot), health, onPlayerHit(source), onArenaIntro(done), onStory(id) }
    */
-  constructor(scene, { level, levelData, runState, health, onPlayerHit, onArenaIntro, onStory }) {
+  constructor(scene, { level, levelData, runState, health, onPlayerHit, onArenaIntro, onStory, canUseStrength }) {
     this.scene = scene;
     this.levelData = levelData;
     this.entry = findEntryByLevelData(levelData.id);
@@ -124,6 +125,10 @@ export default class LevelSession {
     this.sea = levelData.sea ? new SeaSystem(scene, { levelData }) : null;
     // Tormenta del faro (nivel 9): rayos y olas con aviso (mismo ciclo que las corrientes).
     this.storm = levelData.storm ? new StormSystem(scene, { levelData, onHit: (source) => onPlayerHit?.(source) }) : null;
+    // Montañas de Cristal (nivel 10): hielo, cristales, piso frágil y fuerza ancestral.
+    this.glacier = levelData.glacier
+      ? new GlacierSystem(scene, { level, levelData, runState: this.run, mechanisms: this.mechanisms, canUseStrength: (pet) => canUseStrength?.(pet) })
+      : null;
 
     // Jefe ya vencido en este intento: su botín sigue a la vista.
     if (levelData.boss && this.run.defeated.has(levelData.boss.id)) this.collectibles.revealBossLoot();
@@ -145,6 +150,7 @@ export default class LevelSession {
     this.tide?.bindPet(pet);
     this.sea?.bindPet(pet);
     this.storm?.bindPet(pet);
+    this.glacier?.bindPet(pet);
     this.run.usedPets.add(pet.character.id);
   }
 
@@ -161,6 +167,7 @@ export default class LevelSession {
     this.tide?.update(delta);
     this.sea?.update(delta);
     this.storm?.update(delta);
+    this.glacier?.update(delta, input);
     this.arena.update(this.pet);
     this.#checkSecrets();
     if (this.door && this.pet && this.pet.x > this.door.x + this.door.width + DOOR_PASS_PX) {
@@ -249,6 +256,7 @@ export default class LevelSession {
     this.tide?.destroy();
     this.sea?.destroy();
     this.storm?.destroy();
+    this.glacier?.destroy();
     this.missions.removeAllListeners?.();
   }
 
@@ -266,6 +274,7 @@ export default class LevelSession {
   }
 
   #onDefeated(enemy) {
+    if (enemy.config.illusion) return; // copia del jefe: no cuenta
     this.run.defeated.add(enemy.enemyId);
     const petId = this.pet?.character.id;
     if (petId) this.run.addXp(petId, enemy.config.xp ?? 0);

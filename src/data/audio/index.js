@@ -129,6 +129,16 @@ export const AUDIO_CUES = Object.freeze({
   barrier: { sound: 'crystal', volume: 0.6, rate: 1.1, throttleMs: 300 },
   auraHeal: { sound: 'heal', volume: 0.8, rate: 0.9, throttleMs: 400 },
   poison: { sound: 'damage', volume: 0.45, rate: 1.4, throttleMs: 1500, max: 1 },
+  // Nivel 10 — Montañas de Cristal (sin audio nuevo: reutiliza el catálogo)
+  crystalHit: { sound: 'crystal', volume: 0.55, rate: 1.4, throttleMs: 90, max: 2 },
+  crystalBreak: { sound: 'ice_break', volume: 0.8, rate: 1.1, throttleMs: 150, max: 2 },
+  iceCrack: { sound: 'ice_break', volume: 0.4, rate: 1.6, throttleMs: 300, max: 1 },
+  heavyPush: { sound: 'platform', volume: 0.75, rate: 0.6, throttleMs: 500 },
+  heavyPlate: { sound: 'lever', volume: 0.85, rate: 0.6, throttleMs: 400 },
+  seismic: { sound: 'boss_attack', volume: 0.7, rate: 1.25, throttleMs: 300 },
+  dive: { sound: 'wind_gust', volume: 0.5, rate: 1.5, throttleMs: 300 },
+  armorBreak: { sound: 'ice_break', volume: 0.6, rate: 0.85, throttleMs: 250 },
+  bossIllusion: { sound: 'teleport', volume: 0.7, rate: 0.8, throttleMs: 800, max: 1 },
   // Interfaz
   click: { sound: 'button_click', category: 'ui', volume: 0.8, throttleMs: 60 },
   back: { sound: 'button_back', category: 'ui', volume: 0.8, throttleMs: 60 },
@@ -179,6 +189,8 @@ export const CUTSCENE_MUSIC = Object.freeze({
   observatory_3_3: 'cinematic_intro',
   before_leviathor_3_3: 'cinematic_sad',
   after_3_3: 'cinematic_hope',
+  before_poodle_4_1: 'cinematic_sad',
+  after_4_1: 'cinematic_hope',
 });
 
 /**
@@ -198,7 +210,7 @@ export const LEVEL_AUDIO = Object.freeze({
   'world3-level1': { music: 'costa_mareas', ambience: 'waves', steps: 'sand', boss: 'boss_3' },
   'world3-level2': { music: 'costa_mareas', ambience: 'cave', steps: 'stone', boss: 'boss_3' },
   'world3-level3': { music: 'costa_mareas', ambience: 'storm', steps: 'stone', boss: 'boss_3' },
-  'world4-level1': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice' },
+  'world4-level1': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice', boss: 'boss_4' },
   'world4-level2': { music: 'montanas_cristal', ambience: 'crystal', steps: 'ice' },
   'world4-level3': { music: 'montanas_cristal', ambience: 'wind', steps: 'ice', boss: 'boss_4' },
   'world5-level1': { music: 'reino_sombras', ambience: 'shadows', steps: 'stone' },

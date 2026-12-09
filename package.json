@@ -15,7 +15,7 @@
     "check:dist": "node scripts/portal/check-dist.mjs",
     "portal:pages": "node scripts/portal/generate-pages.mjs",
     "portal:assets": "node scripts/portal/prepare-portal-assets.mjs",
-    "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs && node scripts/art/prepare-level3.mjs && node scripts/art/prepare-level4.mjs && node scripts/art/prepare-level5.mjs && node scripts/art/prepare-level6.mjs && node scripts/art/prepare-level7.mjs && node scripts/art/prepare-level8.mjs && node scripts/art/prepare-level9.mjs",
+    "art": "node scripts/art/prepare-art.mjs && node scripts/art/prepare-level2.mjs && node scripts/art/prepare-level3.mjs && node scripts/art/prepare-level4.mjs && node scripts/art/prepare-level5.mjs && node scripts/art/prepare-level6.mjs && node scripts/art/prepare-level7.mjs && node scripts/art/prepare-level8.mjs && node scripts/art/prepare-level9.mjs && node scripts/art/prepare-level10.mjs",
     "art:level4": "node scripts/art/prepare-level4.mjs",
     "art:level5": "node scripts/art/prepare-level5.mjs",
     "art:level6": "node scripts/art/prepare-level6.mjs",

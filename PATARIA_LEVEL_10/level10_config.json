@@ -1,0 +1,26 @@
+{
+  "level": 10,
+  "world": 4,
+  "name": "La Ascensión de los Titanes",
+  "difficulty": 65,
+  "duration_minutes": [25, 35],
+  "focusCharacter": "Alma",
+  "boss": {
+    "name": "Caniche Cristalino Arcano",
+    "phases": 3,
+    "specialMechanics": [
+      "fake_clones",
+      "triple_split",
+      "crystal_projectiles",
+      "charge_attack",
+      "crystal_zone_aoe"
+    ],
+    "real_clone_hint": "central_chest_gem_brighter"
+  },
+  "mobileControls": {
+    "showOnlyOnPhone": true,
+    "hideOnDesktop": true
+  },
+  "chapterReward": "Sello del Titán",
+  "unlocksNext": 11
+}

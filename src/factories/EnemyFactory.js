@@ -25,6 +25,7 @@ const BOSS_CLASSES = new Map([
   ['krakor', ScarecrowBoss],
   ['abyssara', ScarecrowBoss],
   ['leviathor', ScarecrowBoss],
+  ['crystalPoodle', ScarecrowBoss],
 ]);
 
 export function registerBoss(typeId, BossClass) {

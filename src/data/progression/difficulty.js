@@ -91,6 +91,17 @@ export const LEVEL_DIFFICULTY = Object.freeze({
     label: 'Avanzada', stars: 4,
     enemyHp: 1.173, enemyDamage: 1.099, enemySpeed: 1.082, aggroRange: 1.18, telegraphMs: 0.97, attackCooldown: 0.88, projectileSpeed: 1.12, rankShift: 0,
   },
+  /**
+   * Nivel 10 (Mundo 4, dificultad global 65/100): respecto del nivel 9 efectivo
+   * (lighthouseStorm × mundo 3) da vida ×1,06, daño ×1,03 y velocidad ×1,02
+   * una vez aplicada la escala del Mundo 4 (2,25 / 1,65 / 1,3). El daño sigue
+   * siendo 1 corazón por golpe. Avisos sin acortar (caniche ≥ 0,9 s). Ver
+   * tests/level10.test.js.
+   */
+  titanAscent: {
+    label: 'Avanzada', stars: 4,
+    enemyHp: 0.967, enemyDamage: 0.961, enemySpeed: 1.018, aggroRange: 1.2, telegraphMs: 0.97, attackCooldown: 0.87, projectileSpeed: 1.13, rankShift: 0,
+  },
   normal: {
     label: 'Normal', stars: 2,
     enemyHp: 1, enemyDamage: 1, enemySpeed: 1, aggroRange: 1, telegraphMs: 1, attackCooldown: 1, projectileSpeed: 1, rankShift: 0,

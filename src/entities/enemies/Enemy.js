@@ -103,6 +103,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     this.attacks = config.attacks.map((a) => ATTACKS[a.id](this, a.params));
     this.currentAttack = null;
     this.setPose('idle');
+    // Vida limitada (copias ilusorias): se deshace sola.
+    if (config.lifeMs > 0) scene.time.delayedCall(config.lifeMs, () => this.alive && this.defeat());
   }
 
   /** Hitbox en px lógicos, centrada y apoyada en la base del cuadro. */
@@ -122,6 +124,10 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
 
   /** Pista visual del rango (tamaño ya aplicado): veterano cálido, élite con brillo dorado. */
   #applyLook() {
+    if (this.config.tint != null) {
+      this.setTint(this.config.tint).setAlpha(0.86);
+      return;
+    }
     if (this.config.look === 'warm') this.setTint(0xffd2b0);
     if (this.config.look === 'gold') {
       if (this.preFX) this.preFX.addGlow(0xffd84a, 3, 0, false, 0.1, 10);
@@ -255,6 +261,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
   blocks(fromX) {
     if (this.config.armor !== 'front' || fromX === undefined) return false;
     if (this.currentAttack?.phase === 'recover') return false;
+    if (this.scene.time.now < (this.armorBrokenUntil ?? 0)) return false; // rompearmaduras de Alma
     return Math.sign(fromX - this.x) === this.facing;
   }
 
@@ -262,9 +269,14 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
    * Recibe un golpe. Devuelve true si el golpe contó.
    * @param opts { grace (ms de invulnerabilidad), fromX (origen del golpe), source }
    */
-  hit(damage = 1, { grace = HIT_GRACE_MS, fromX } = {}) {
+  hit(damage = 1, { grace = HIT_GRACE_MS, fromX, armorBreakMs = 0 } = {}) {
     if (!this.vulnerable) return false;
-    if (this.blocks(fromX)) {
+    // Rompearmaduras: el golpe atraviesa la coraza y la deja abierta un rato.
+    if (armorBreakMs > 0 && this.config.armor) {
+      if (this.blocks(fromX)) audioCue('armorBreak');
+      this.armorBrokenUntil = this.scene.time.now + armorBreakMs;
+      this.setAlpha(1);
+    } else if (this.blocks(fromX)) {
       this.graceUntil = this.scene.time.now + 150;
       audioCue('shieldBlock');
       this.scene.tweens.add({ targets: this, x: this.x - this.facing * 2, duration: 60, yoyo: true });

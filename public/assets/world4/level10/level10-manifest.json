@@ -1,0 +1,462 @@
+{
+  "generatedBy": "scripts/art/prepare-level10.mjs",
+  "zoom": 3,
+  "sources": {
+    "PATARIA_LEVEL_10/assets/boss/arcane_crystal_poodle_boss_sheet.png": "b1fafa155a27a38da5ac2230a854709c8d00ba6c49bb7b7093700ac5ebb077de",
+    "PATARIA_LEVEL_10/assets/enemies/world4_crystal_enemies_sheet.png": "c6319ae22447a1aa3680c82abba856c1c718756bd26c84224a058b3a383f201d",
+    "PATARIA_LEVEL_10/assets/fx/world4_alma_poodle_fx_sheet.png": "321368386aa0aa972678060fc43893d752bb3e76365c1970c9b179d3beaaad4d",
+    "PATARIA_LEVEL_10/assets/props/world4_crystal_props_sheet.png": "052c8e488e2e84a7bf766dfeccf600c97ef3f3dbb20449d37fe9261ca9ddb6d7",
+    "PATARIA_LEVEL_10/assets/tilesets/world4_crystal_mountain_tileset.png": "f036bd8c14bbe9f4f332a3a3c3e190d9508730cd0a1bfb5bf3800e4bd9a28bb7",
+    "PATARIA_LEVEL_10/assets/backgrounds/world4_crystal_mountains_panorama.png": "da397a3f0e62977c21b902e13e76c7ab9004ee743513c7ef8dda103fea314822",
+    "public/portal/img/pets/alma-pose.webp": "281caf0ca969ec224f689246e902eeb264b031d6ccb5e3b7ac8069d12431ef2e",
+    "public/portal/img/pets/zulu-pose.webp": "9dcfafd344142b880e521ab37ace1cd6d548c0182dd534d3596577b1d5670681",
+    "public/portal/img/pets/lilo-pose.webp": "b0551abcb9f20c6dac166f1de98734b46f0f48413a609f253ea64d1d609094fd",
+    "public/portal/img/pets/paloma-pose.webp": "5e66479f93ccd6bfb40711818394b5cd5a2b705a0fd69cbb189de6a84119f245",
+    "public/portal/img/pets/jumperWireEstanito-pose.webp": "794aa8f50535bc3098fececdfd9a6d0942933e0a437a043be4f0ce48b6232bfe",
+    "public/portal/img/pets/manchis-pose.webp": "b95e31879f38d29cc4ee7da11378bab1a175fbb901824d1fec1c172f15b7e194",
+    "public/portal/img/pets/poli-pose.webp": "9fa6306faaa72a80fa2c5f50ca6b0ea03f3bfafe07074afe08d24996241a11eb",
+    "PATARIA_LEVEL_10/assets/cinematics/level10_boss_intro_scene.png": "66f84388606deaa067ba54e43a6fe4c58f8cded1181d4069e56cc89b44630a38"
+  },
+  "atlases": {
+    "enemies": {
+      "image": "assets/world4/level10/enemies.png",
+      "json": "assets/world4/level10/enemies.json",
+      "size": {
+        "w": 1973,
+        "h": 480
+      },
+      "frames": 63
+    },
+    "boss": {
+      "image": "assets/world4/level10/boss.png",
+      "json": "assets/world4/level10/boss.json",
+      "size": {
+        "w": 1885,
+        "h": 850
+      },
+      "frames": 28
+    },
+    "objects": {
+      "image": "assets/world4/level10/objects.png",
+      "json": "assets/world4/level10/objects.json",
+      "size": {
+        "w": 2020,
+        "h": 1092
+      },
+      "frames": 56
+    }
+  },
+  "images": {
+    "bg_crystal": {
+      "path": "assets/world4/level10/bg_crystal.webp",
+      "size": [
+        1932,
+        1087
+      ],
+      "upscale": 1.155
+    },
+    "cutscene_23_valley": {
+      "path": "assets/world4/level10/cutscene_23_valley.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_24_poodle": {
+      "path": "assets/world4/level10/cutscene_24_poodle.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    "cutscene_25_seal": {
+      "path": "assets/world4/level10/cutscene_25_seal.webp",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "enemies": {
+    "crystalWolf": {
+      "cell": {
+        "w": 105,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5429,
+        "y": 0.9531
+      },
+      "scale": 0.7013,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "glacierScorpion": {
+      "cell": {
+        "w": 78,
+        "h": 58
+      },
+      "pivot": {
+        "x": 0.4487,
+        "y": 0.9483
+      },
+      "scale": 0.5,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "spectralEagle": {
+      "cell": {
+        "w": 110,
+        "h": 90
+      },
+      "pivot": {
+        "x": 0.4727,
+        "y": 0.9556
+      },
+      "scale": 0.6944,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "armoredYeti": {
+      "cell": {
+        "w": 139,
+        "h": 103
+      },
+      "pivot": {
+        "x": 0.4964,
+        "y": 0.9612
+      },
+      "scale": 0.8155,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "prismElemental": {
+      "cell": {
+        "w": 88,
+        "h": 59
+      },
+      "pivot": {
+        "x": 0.5114,
+        "y": 0.9492
+      },
+      "scale": 0.5714,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "ancientSentinel": {
+      "cell": {
+        "w": 123,
+        "h": 109
+      },
+      "pivot": {
+        "x": 0.5041,
+        "y": 0.9633
+      },
+      "scale": 0.7132,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    },
+    "prismCopy": {
+      "cell": {
+        "w": 213,
+        "h": 194
+      },
+      "pivot": {
+        "x": 0.507,
+        "y": 0.9794
+      },
+      "scale": 1.2886,
+      "frames": [
+        "idle",
+        "move_0",
+        "move_1",
+        "move_2",
+        "move_3",
+        "telegraph",
+        "attack",
+        "hurt",
+        "defeat"
+      ]
+    }
+  },
+  "boss": {
+    "cell": {
+      "w": 267,
+      "h": 210
+    },
+    "pivot": {
+      "x": 0.4981,
+      "y": 0.9762
+    },
+    "scale": 1.2886,
+    "frames": [
+      "idle",
+      "idle_1",
+      "idle_2",
+      "idle_3",
+      "idle_4",
+      "idle_5",
+      "idle_6",
+      "idle_7",
+      "run_0",
+      "run_1",
+      "run_2",
+      "run_3",
+      "roar_0",
+      "roar_1",
+      "roar_2",
+      "roar_3",
+      "leap_0",
+      "leap_1",
+      "leap_2",
+      "leap_3",
+      "leap_4",
+      "hurt_0",
+      "down_0",
+      "down_1",
+      "down_2",
+      "cast_0",
+      "cast_1",
+      "cast_2"
+    ]
+  },
+  "objects": {
+    "quake": {
+      "group": "fx",
+      "frames": 3,
+      "cell": {
+        "w": 310,
+        "h": 148
+      }
+    },
+    "impact": {
+      "group": "fx",
+      "frames": 3,
+      "cell": {
+        "w": 429,
+        "h": 172
+      }
+    },
+    "crystalBreak": {
+      "group": "fx",
+      "frames": 3,
+      "cell": {
+        "w": 105,
+        "h": 130
+      }
+    },
+    "prismSwirl": {
+      "group": "fx",
+      "frames": 3,
+      "cell": {
+        "w": 226,
+        "h": 119
+      }
+    },
+    "cloneRing": {
+      "group": "fx",
+      "frames": 2,
+      "cell": {
+        "w": 145,
+        "h": 121
+      }
+    },
+    "iceWave": {
+      "group": "fx",
+      "frames": 3,
+      "cell": {
+        "w": 686,
+        "h": 180
+      }
+    },
+    "crystalSpikes": {
+      "group": "fx",
+      "frames": 3,
+      "cell": {
+        "w": 155,
+        "h": 66
+      }
+    },
+    "prismPillar": {
+      "group": "fx",
+      "frames": 1,
+      "cell": {
+        "w": 286,
+        "h": 221
+      }
+    },
+    "fx_gem": {
+      "group": "fx"
+    },
+    "fx_shard": {
+      "group": "fx"
+    },
+    "fx_orb": {
+      "group": "fx"
+    },
+    "fx_comet": {
+      "group": "fx"
+    },
+    "plate_heavy": {
+      "group": "prop"
+    },
+    "plate_heavy_on": {
+      "group": "prop"
+    },
+    "block_stone": {
+      "group": "prop"
+    },
+    "block_rune": {
+      "group": "prop"
+    },
+    "block_ice": {
+      "group": "prop"
+    },
+    "crate": {
+      "group": "prop"
+    },
+    "rail": {
+      "group": "prop"
+    },
+    "cart": {
+      "group": "prop"
+    },
+    "cart_crystal": {
+      "group": "prop"
+    },
+    "statue_maiden": {
+      "group": "prop"
+    },
+    "statue_knight": {
+      "group": "prop"
+    },
+    "statue_eagle": {
+      "group": "prop"
+    },
+    "statue_wolf": {
+      "group": "prop"
+    },
+    "pedestal": {
+      "group": "prop"
+    },
+    "pedestal_glow": {
+      "group": "prop"
+    },
+    "key_crystal": {
+      "group": "prop"
+    },
+    "titan_seal": {
+      "group": "prop"
+    },
+    "door_closed": {
+      "group": "prop"
+    },
+    "door_crystal": {
+      "group": "prop"
+    },
+    "portal": {
+      "group": "prop"
+    },
+    "pillar_small": {
+      "group": "prop"
+    },
+    "pillar": {
+      "group": "prop"
+    },
+    "lantern": {
+      "group": "prop"
+    },
+    "bush": {
+      "group": "prop"
+    },
+    "grass_crystal": {
+      "group": "prop"
+    },
+    "cluster_a": {
+      "group": "prop"
+    },
+    "cluster_b": {
+      "group": "prop"
+    },
+    "cluster_c": {
+      "group": "prop"
+    },
+    "sign_flag": {
+      "group": "prop"
+    },
+    "sign_barrier": {
+      "group": "prop"
+    },
+    "sign_warning": {
+      "group": "prop"
+    }
+  },
+  "tiles": {
+    "snow": "assets/world4/level10/tile_snow.png",
+    "snow_top": "assets/world4/level10/tile_snow_top.png",
+    "crystalrock": "assets/world4/level10/tile_crystalrock.png",
+    "crystalrock_top": "assets/world4/level10/tile_crystalrock_top.png",
+    "ice": "assets/world4/level10/tile_ice.png",
+    "ice_top": "assets/world4/level10/tile_ice_top.png",
+    "crystal": "assets/world4/level10/tile_crystal.png",
+    "reactor": "assets/world4/level10/tile_reactor.png"
+  },
+  "notes": [
+    "Alma de la lámina de efectos (chica humana) no se usa: Alma es una salchicha.",
+    "Escena del jefe: recorte sin los héroes genéricos del paquete; equipo con retratos verdaderos."
+  ]
+}

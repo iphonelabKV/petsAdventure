@@ -81,6 +81,7 @@ async function main() {
     krakor: [ATLASES.L7_BOSS, ['krakor_idle']],
     abyssara: [ATLASES.L8_BOSS, ['abyssara_idle']],
     leviathor: [ATLASES.L9_BOSS, ['leviathor_idle']],
+    crystalPoodle: [ATLASES.L10_BOSS, ['poodle_idle']],
   };
   for (const id of Object.keys(BOSS_TYPES)) {
     if (!bossFrames[id]) throw new Error(`Falta el cuadro del jefe ${id} en bossFrames`);

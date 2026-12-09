@@ -97,7 +97,8 @@ export default class MovementComponent {
     const { acceleration, deceleration, airControl } = this.stats;
     const maxSpeed = this.stats.maxSpeed * this.speedFactor * this.statusFactor;
     const dt = delta / 1000;
-    const control = onGround ? 1 : airControl;
+    // `traction` < 1 sobre hielo (GlacierSystem): acelerar y frenar cuesta más.
+    const control = onGround ? (this.traction ?? 1) : airControl;
     let vx = body.velocity.x - this.appliedDrift; // la corriente del cuadro anterior no cuenta como impulso
 
     if (dir !== 0) {

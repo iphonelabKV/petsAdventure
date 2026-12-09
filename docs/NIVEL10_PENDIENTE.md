@@ -1,0 +1,60 @@
+# Nivel 10 — La Ascensión de los Titanes: estado y pendientes (traspaso)
+
+Pedido completo del usuario: `PATARIA_LEVEL_10/CLAUDE_ORDER_LEVEL_10.md`; especificación en
+`PATARIA_LEVEL_10/README.md`, `docs/IMPLEMENTACION.md`, `docs/QA.md`, `level10_config.json`,
+`storyboard.json`. **No empezar el nivel 11 ni publicar en `main` sin aprobación del usuario.**
+
+## Hecho
+
+- **Combate cuerpo a cuerpo** (commit c87a71d, probado en el navegador): `systems/meleeRules.js`,
+  alcance de armas, aturdimiento con retroceso, roce recortado. Causas en el encabezado del archivo.
+- **Arte** (`npm run art:level10` → `public/assets/world4/level10/`): enemigos (6 especies + copias
+  `prismCopy`), jefe `poodle_*` (mirando a la derecha), objetos y efectos (sin la "Alma humana" de
+  la lámina), tiles 48 px (snow, crystalrock, ice, crystal, reactor + tops), fondo y 3 escenas con
+  los retratos verdaderos.
+- **Datos**: `ENEMY_PACKS.l10`, tema `crystal` (objetos `heavyPlate`, `heavyBlock`,
+  `crystalCluster`, `crystalReinforced`, `cart`, `reactor`…), `FX_ANIMATIONS` (seismicWave,
+  hammerImpact, crystalBreak, prismSwirl, cloneRing, iceWave, crystalSpikes, prismPillar),
+  coleccionables `titanSeal` / `runeShard`, ítems, perfil de dificultad `titanAscent` (65/100),
+  `LEVEL_AUDIO['world4-level1']` (+ jefe boss_4), cues nuevos, escenas `world4.json`
+  (`intro_4_1`, `before_poodle_4_1`, `after_4_1`), hablante "Caniche Cristalino".
+- **Jefe `crystalPoodle`** (`BOSS_TYPES`, reutiliza `ScarecrowBoss`): ataque nuevo `split`
+  (`splitSlots` puro en `ai/scarecrowPatterns.js`): copias de colores con 1 de vida, sin XP ni
+  misiones (`illusion`, `fixedHp`, `lifeMs`, `tint` en `resolveEnemy`/`Enemy`); se retiran al
+  terminar el patrón (`split.until`), al cambiar de fase y al vencerlo. Pista del verdadero:
+  sombra + gema (`realMarker`). Fases 1 / 0,66 / 0,33.
+- **Alma** (`SECONDARY_WEAPONS.seismicHammer`, desde `world3-level3`): K en el piso = onda;
+  K en el aire = impacto descendente (`WeaponController#seismic/#updateDive`); rompearmaduras
+  (`armorBreak` en martillo y sísmico → `Enemy.hit({ armorBreakMs })`); fuerza ancestral
+  (`ancestralStrength`, `canUseStrength` en GameScene → GlacierSystem).
+- **Mecánicas** (`systems/GlacierSystem.js` + reglas puras `systems/glacierRules.js`), datos en
+  `levelData.glacier`: `ice`, `crystals` (hp; `alma: true` = reforzado, sólo martillo),
+  `fragile` (se quiebra y vuelve), `heavyBlocks` (`toX`), `heavyPlates` (`gates`).
+  Hielo: `MovementComponent.traction`.
+
+## Pendiente (en orden)
+
+1. **Nivel**: `src/data/levels/ascensionTitanes.js` (id `ascension-titanes`, `artTheme: 'crystal'`)
+   + `levels/decor/ascensionTitanesDecor.js` (props `set: 'l10'`, escala ~0.4), registrar en
+   `levels/index.js`. Zonas del paquete: valle de auroras · aldea congelada · minas (vagonetas =
+   `movers`; falta dibujar el arte `cart` sobre el mover en `MechanismSystem#addMover`) · islas
+   del vacío · reactor (palancas `conductor: true`, opcional Jumper) · santuario (arena del jefe,
+   `boss: { id, type: 'crystalPoodle' }`). Checkpoints en minas y reactor (y antes del jefe).
+   Ruta principal posible con cualquier mascota; lo de Alma sólo atajos/secretos.
+2. En `worlds.js` cambiar `levelDataId: null` de `world4-level1` por `'ascension-titanes'`
+   (hoy está "próximamente" para no romper el juego).
+3. **Misiones** `MISSIONS['world4-level1']` (vencer al caniche, reclamar `titanSeal`
+   con `appearsOn: 'boss'`; secundarias: huellas, secretos, monedas, sin daño) y
+   `completionReward` con `items: { titanSeal: 1 }`.
+4. `tests/level10.test.js` (glacierRules, splitSlots, dificultad 65, registro, Jumper el más
+   fuerte) y ajustar `progression`/`level9` (mundo 4 empieza a estar construido).
+5. Probar en el navegador con `window.SIM`: copias del jefe, fases, piso frágil, bloques,
+   hielo, martillo sísmico, ruta principal con cada mascota, teclado y táctil (sólo teléfonos).
+   Ajustar `realMarker.height/offsetX` al pecho del caniche.
+6. Portal: capturas `docs/capturas/nivel_4-1/` + `GALLERY`, mundo 4 en `catalog.js`,
+   `changelog.js`, `roadmap.js`, `npm run portal:assets` (ya está `crystalPoodle` en bossFrames).
+7. Docs: `docs/ACTUALIZACION_12_TITANES.md` (incluir la causa real del combate), CLAUDE.md §19,
+   ARCHITECTURE.md. `npm test`, `npm run build`, `npm run build:app`. Commit local.
+
+Prueba en rojo esperada hasta el paso 1: `tests/portal.test.js` (los enemigos nuevos todavía no
+aparecen en ningún nivel).
