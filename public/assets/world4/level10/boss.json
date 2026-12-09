@@ -1,0 +1,574 @@
+{
+ "frames": {
+  "poodle_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_1": {
+   "frame": {
+    "x": 271,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_2": {
+   "frame": {
+    "x": 540,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_3": {
+   "frame": {
+    "x": 809,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_4": {
+   "frame": {
+    "x": 1078,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_5": {
+   "frame": {
+    "x": 1347,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_6": {
+   "frame": {
+    "x": 1616,
+    "y": 2,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_idle_7": {
+   "frame": {
+    "x": 2,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_run_0": {
+   "frame": {
+    "x": 271,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_run_1": {
+   "frame": {
+    "x": 540,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_run_2": {
+   "frame": {
+    "x": 809,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_run_3": {
+   "frame": {
+    "x": 1078,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_roar_0": {
+   "frame": {
+    "x": 1347,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_roar_1": {
+   "frame": {
+    "x": 1616,
+    "y": 214,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_roar_2": {
+   "frame": {
+    "x": 2,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_roar_3": {
+   "frame": {
+    "x": 271,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_leap_0": {
+   "frame": {
+    "x": 540,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_leap_1": {
+   "frame": {
+    "x": 809,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_leap_2": {
+   "frame": {
+    "x": 1078,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_leap_3": {
+   "frame": {
+    "x": 1347,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_leap_4": {
+   "frame": {
+    "x": 1616,
+    "y": 426,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_hurt_0": {
+   "frame": {
+    "x": 2,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_down_0": {
+   "frame": {
+    "x": 271,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_down_1": {
+   "frame": {
+    "x": 540,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_down_2": {
+   "frame": {
+    "x": 809,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_cast_0": {
+   "frame": {
+    "x": 1078,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_cast_1": {
+   "frame": {
+    "x": 1347,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  },
+  "poodle_cast_2": {
+   "frame": {
+    "x": 1616,
+    "y": 638,
+    "w": 267,
+    "h": 210
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 267,
+    "h": 210
+   },
+   "sourceSize": {
+    "w": 267,
+    "h": 210
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "boss.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1885,
+   "h": 850
+  },
+  "scale": "1"
+ }
+}

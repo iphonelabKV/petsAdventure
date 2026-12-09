@@ -1,7 +1,9 @@
 /**
  * Prepara las imágenes del portal a partir del arte YA integrado en el juego
  * (public/assets) y de las capturas reales (docs/capturas). No usa láminas
- * originales ni fotografías: sólo recortes de atlas de producción.
+ * originales ni fotografías: sólo recortes de atlas de producción. Los
+ * enemigos con retrato propio (`portrait_<tipo>` en PORTRAIT_ATLASES, recortado
+ * por el script de arte de su paquete) usan ese retrato en el bestiario.
  *
  *   npm run portal:assets
  *
@@ -32,6 +34,10 @@ const PUB = join(ROOT, 'public');
 const OUT = join(PUB, 'portal');
 const WEBP = { quality: 90, alphaQuality: 100, effort: 6 };
 const atlasCache = new Map();
+/** Retratos de enemigos fuera del juego (el juego no los carga). */
+const PORTRAIT_ATLASES = [
+  { image: 'assets/world4/level10/portraits.png', json: 'assets/world4/level10/portraits.json' },
+];
 
 async function atlas(def) {
   if (!atlasCache.has(def.json)) {
@@ -66,7 +72,10 @@ async function main() {
   for (const [id, type] of Object.entries(ENEMY_TYPES)) {
     const idle = type.anims?.idle?.frames ?? [];
     const names = [...idle.map((f) => `${id}_${f}`), `${id}_idle_0`, `${id}_idle`];
-    const def = ENEMY_PACKS[type.pack ?? 'l2'].atlas;
+    let def = ENEMY_PACKS[type.pack ?? 'l2'].atlas;
+    for (const p of PORTRAIT_ATLASES) {
+      if ((await atlas(p)).json.frames[`portrait_${id}`]) { def = p; names.unshift(`portrait_${id}`); break; }
+    }
     const { json } = await atlas(def);
     const fallback = Object.keys(json.frames).find((n) => n.startsWith(`${id}_`));
     written.push(await frameTo(def, [...names, fallback].filter(Boolean), join(OUT, 'img/bestiary', `${id}.webp`), { maxSide: 260 }));
@@ -81,6 +90,7 @@ async function main() {
     krakor: [ATLASES.L7_BOSS, ['krakor_idle']],
     abyssara: [ATLASES.L8_BOSS, ['abyssara_idle']],
     leviathor: [ATLASES.L9_BOSS, ['leviathor_idle']],
+    crystalPoodle: [ATLASES.L10_BOSS, ['poodle_idle']],
   };
   for (const id of Object.keys(BOSS_TYPES)) {
     if (!bossFrames[id]) throw new Error(`Falta el cuadro del jefe ${id} en bossFrames`);

@@ -17,6 +17,8 @@ import { ARRECIFES_PROFUNDOS } from './arrecifesProfundos.js';
 import { ARRECIFES_PROFUNDOS_DECOR } from './decor/arrecifesProfundosDecor.js';
 import { FARO_EQUILIBRIO } from './faroEquilibrio.js';
 import { FARO_EQUILIBRIO_DECOR } from './decor/faroEquilibrioDecor.js';
+import { ASCENSION_TITANES } from './ascensionTitanes.js';
+import { ASCENSION_TITANES_DECOR } from './decor/ascensionTitanesDecor.js';
 
 /**
  * Decoración por nivel (sólo visual). Vive aparte de la geometría para que la
@@ -32,6 +34,7 @@ export const LEVEL_DECOR = Object.freeze({
   [NAUFRAGIO_ALMAS.id]: NAUFRAGIO_ALMAS_DECOR,
   [ARRECIFES_PROFUNDOS.id]: ARRECIFES_PROFUNDOS_DECOR,
   [FARO_EQUILIBRIO.id]: FARO_EQUILIBRIO_DECOR,
+  [ASCENSION_TITANES.id]: ASCENSION_TITANES_DECOR,
 });
 
 /** Registro de niveles disponibles. Se elige uno con ?level=<id> en la URL. */
@@ -45,6 +48,7 @@ export const LEVELS = Object.freeze({
   [NAUFRAGIO_ALMAS.id]: NAUFRAGIO_ALMAS,
   [ARRECIFES_PROFUNDOS.id]: ARRECIFES_PROFUNDOS,
   [FARO_EQUILIBRIO.id]: FARO_EQUILIBRIO,
+  [ASCENSION_TITANES.id]: ASCENSION_TITANES,
   [TEST_LEVEL.id]: TEST_LEVEL,
 });
 

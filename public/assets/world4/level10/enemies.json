@@ -1,0 +1,1274 @@
+{
+ "frames": {
+  "prismCopy_idle": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_move_0": {
+   "frame": {
+    "x": 217,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_move_1": {
+   "frame": {
+    "x": 432,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_move_2": {
+   "frame": {
+    "x": 647,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_move_3": {
+   "frame": {
+    "x": 862,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_telegraph": {
+   "frame": {
+    "x": 1077,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_attack": {
+   "frame": {
+    "x": 1292,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_hurt": {
+   "frame": {
+    "x": 1507,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "prismCopy_defeat": {
+   "frame": {
+    "x": 1722,
+    "y": 2,
+    "w": 213,
+    "h": 194
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 194
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 194
+   }
+  },
+  "ancientSentinel_idle": {
+   "frame": {
+    "x": 2,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_move_0": {
+   "frame": {
+    "x": 127,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_move_1": {
+   "frame": {
+    "x": 252,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_move_2": {
+   "frame": {
+    "x": 377,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_move_3": {
+   "frame": {
+    "x": 502,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_telegraph": {
+   "frame": {
+    "x": 627,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_attack": {
+   "frame": {
+    "x": 752,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_hurt": {
+   "frame": {
+    "x": 877,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "ancientSentinel_defeat": {
+   "frame": {
+    "x": 1002,
+    "y": 198,
+    "w": 123,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 123,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 123,
+    "h": 109
+   }
+  },
+  "armoredYeti_idle": {
+   "frame": {
+    "x": 1127,
+    "y": 198,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_move_0": {
+   "frame": {
+    "x": 1268,
+    "y": 198,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_move_1": {
+   "frame": {
+    "x": 1409,
+    "y": 198,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_move_2": {
+   "frame": {
+    "x": 1550,
+    "y": 198,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_move_3": {
+   "frame": {
+    "x": 1691,
+    "y": 198,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_telegraph": {
+   "frame": {
+    "x": 1832,
+    "y": 198,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_attack": {
+   "frame": {
+    "x": 2,
+    "y": 309,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_hurt": {
+   "frame": {
+    "x": 143,
+    "y": 309,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "armoredYeti_defeat": {
+   "frame": {
+    "x": 284,
+    "y": 309,
+    "w": 139,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 139,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 139,
+    "h": 103
+   }
+  },
+  "spectralEagle_idle": {
+   "frame": {
+    "x": 425,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_move_0": {
+   "frame": {
+    "x": 537,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_move_1": {
+   "frame": {
+    "x": 649,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_move_2": {
+   "frame": {
+    "x": 761,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_move_3": {
+   "frame": {
+    "x": 873,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_telegraph": {
+   "frame": {
+    "x": 985,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_attack": {
+   "frame": {
+    "x": 1097,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_hurt": {
+   "frame": {
+    "x": 1209,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "spectralEagle_defeat": {
+   "frame": {
+    "x": 1321,
+    "y": 309,
+    "w": 110,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 90
+   }
+  },
+  "crystalWolf_idle": {
+   "frame": {
+    "x": 1433,
+    "y": 309,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_move_0": {
+   "frame": {
+    "x": 1540,
+    "y": 309,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_move_1": {
+   "frame": {
+    "x": 1647,
+    "y": 309,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_move_2": {
+   "frame": {
+    "x": 1754,
+    "y": 309,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_move_3": {
+   "frame": {
+    "x": 1861,
+    "y": 309,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_telegraph": {
+   "frame": {
+    "x": 2,
+    "y": 414,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_attack": {
+   "frame": {
+    "x": 109,
+    "y": 414,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_hurt": {
+   "frame": {
+    "x": 216,
+    "y": 414,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "crystalWolf_defeat": {
+   "frame": {
+    "x": 323,
+    "y": 414,
+    "w": 105,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 64
+   }
+  },
+  "prismElemental_idle": {
+   "frame": {
+    "x": 430,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_move_0": {
+   "frame": {
+    "x": 520,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_move_1": {
+   "frame": {
+    "x": 610,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_move_2": {
+   "frame": {
+    "x": 700,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_move_3": {
+   "frame": {
+    "x": 790,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_telegraph": {
+   "frame": {
+    "x": 880,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_attack": {
+   "frame": {
+    "x": 970,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_hurt": {
+   "frame": {
+    "x": 1060,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "prismElemental_defeat": {
+   "frame": {
+    "x": 1150,
+    "y": 414,
+    "w": 88,
+    "h": 59
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 59
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 59
+   }
+  },
+  "glacierScorpion_idle": {
+   "frame": {
+    "x": 1240,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_move_0": {
+   "frame": {
+    "x": 1320,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_move_1": {
+   "frame": {
+    "x": 1400,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_move_2": {
+   "frame": {
+    "x": 1480,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_move_3": {
+   "frame": {
+    "x": 1560,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_telegraph": {
+   "frame": {
+    "x": 1640,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_attack": {
+   "frame": {
+    "x": 1720,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_hurt": {
+   "frame": {
+    "x": 1800,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  },
+  "glacierScorpion_defeat": {
+   "frame": {
+    "x": 1880,
+    "y": 414,
+    "w": 78,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 58
+   }
+  }
+ },
+ "meta": {
+  "app": "scripts/art/prepare-art.mjs",
+  "image": "enemies.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1973,
+   "h": 480
+  },
+  "scale": "1"
+ }
+}

@@ -17,6 +17,8 @@
  *  - 'boomerang'  proyectil que vuelve a la mascota (atraviesa enemigos)
  *
  * Unidades: px lógicos, px/s, ms. `hitbox.offsetX` se mide hacia donde mira.
+ * Alcance: toda hitbox cuerpo a cuerpo pasa ≥ MIN_REACH px el frente del cuerpo
+ * más ancho (systems/meleeRules.js) para golpear sin entrar en el roce dañino.
  * Balance (DPS = damage / cooldown): Jumper Wire Estanito es el más fuerte,
  * ≈ 25 % por encima del siguiente (prueba en tests/weapons.test.js).
  * Ninguna ruta del juego exige un arma: los enemigos también se pisan.
@@ -37,10 +39,16 @@ export const WEAPONS = Object.freeze({
     windupMs: 200,
     activeMs: 110,
     recoverMs: 260,
-    hitbox: { width: 26, height: 24, offsetX: 14, offsetY: -12 },
+    hitbox: { width: 30, height: 24, offsetX: 19, offsetY: -12 },
     knockback: 170,
     /** El martillo también rompe paredes agrietadas (igual que la Embestida). */
     breaksWalls: true,
+    /**
+     * Rompearmaduras (evolución de Alma, desde completar El Faro del Equilibrio):
+     * atraviesa la coraza frontal y la deja abierta `armorBreakMs` (para todos).
+     */
+    armorBreak: 'world3-level3',
+    armorBreakMs: 5000,
     art: 'weapon_hammer',
     fx: 'fx_burst',
     color: 0xffb35a,
@@ -55,8 +63,8 @@ export const WEAPONS = Object.freeze({
     windupMs: 50,
     activeMs: 90,
     recoverMs: 100,
-    hitbox: { width: 18, height: 16, offsetX: 11, offsetY: -9 },
-    knockback: 90,
+    hitbox: { width: 22, height: 16, offsetX: 17, offsetY: -9 },
+    knockback: 110,
     /** Combo triple de Lilo (abilities/liloCombat.js, paquete 08). */
     combo: true,
     art: 'weapon_daggers',
@@ -105,7 +113,7 @@ export const WEAPONS = Object.freeze({
     windupMs: 70,
     activeMs: 130,
     recoverMs: 140,
-    hitbox: { width: 28, height: 24, offsetX: 14, offsetY: -12 },
+    hitbox: { width: 32, height: 24, offsetX: 21, offsetY: -12 },
     knockback: 150,
     art: 'weapon_sword',
     fx: 'fx_slash',
@@ -142,8 +150,8 @@ export const WEAPONS = Object.freeze({
     windupMs: 40,
     activeMs: 80,
     recoverMs: 90,
-    hitbox: { width: 17, height: 17, offsetX: 10, offsetY: -9 },
-    knockback: 80,
+    hitbox: { width: 20, height: 17, offsetX: 16, offsetY: -9 },
+    knockback: 110,
     art: 'weapon_claws',
     fx: 'fx_slash',
     color: 0xc8ff9a,
@@ -221,6 +229,39 @@ export const SECONDARY_WEAPONS = Object.freeze({
     color: 0xd8e6ff,
     unlockedBy: 'world3-level1',
     lockedMessage: 'Lilo todavía no aprendió a esquivar: completá El naufragio de las almas',
+  },
+  /**
+   * Martillo sísmico de Alma (paquete 10, evolución desde completar El Faro del
+   * Equilibrio). K en el piso: golpe pesado con onda a los dos lados que daña,
+   * rompe cristales y atraviesa corazas. K en el aire: IMPACTO DESCENDENTE
+   * (cae rápido; al tocar el piso da el mismo golpe y quiebra el piso frágil y
+   * hunde placas pesadas bajo sus patas). `ancestralStrength`: además mueve
+   * bloques pesados y hunde placas pesadas (GlacierSystem). DPS bajo: Jumper
+   * sigue siendo el más fuerte.
+   */
+  seismicHammer: {
+    id: 'seismicHammer',
+    name: 'Martillo sísmico',
+    owner: 'alma',
+    kind: 'melee',
+    seismic: true,
+    damage: 2,
+    cooldownMs: 2200,
+    windupMs: 240,
+    activeMs: 140,
+    recoverMs: 380,
+    hitbox: { width: 76, height: 22, offsetX: 0, offsetY: -6 },
+    knockback: 190,
+    breaksWalls: true,
+    armorBreak: 'world3-level3',
+    armorBreakMs: 5000,
+    ancestralStrength: true,
+    diveSpeed: 430,
+    art: 'weapon_hammer',
+    fx: 'fx_burst',
+    color: 0xc8b0ff,
+    unlockedBy: 'world3-level3',
+    lockedMessage: 'La fuerza ancestral de Alma todavía duerme: completá El Faro del Equilibrio',
   },
   /**
    * Aura guardiana de Manchis (paquete 09). K: revitaliza al compañero caído,

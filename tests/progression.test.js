@@ -30,10 +30,11 @@ describe('Mundos', () => {
     expect(requirementsOf('world2-level1')).toEqual(['world1-level3']);
   });
 
-  it('los Mundos 2 y 3 están construidos (niveles 4–9); los mundos 4–5, no', () => {
-    const [w2, w3, ...rest] = WORLDS.slice(1);
+  it('los Mundos 2 y 3 están construidos (niveles 4–9); del 4 sólo el nivel 10; el 5, no', () => {
+    const [w2, w3, w4, ...rest] = WORLDS.slice(1);
     expect(w2.levels.map((l) => l.levelDataId)).toEqual(['sendero-encantado', 'sendero-lunar', 'arbol-ancestral']);
     expect(w3.levels.map((l) => l.levelDataId)).toEqual(['naufragio-almas', 'arrecifes-profundos', 'faro-equilibrio']);
+    expect(w4.levels.map((l) => l.levelDataId)).toEqual(['ascension-titanes', null, null]);
     rest.forEach((w) => w.levels.forEach((l) => expect(l.levelDataId).toBeNull()));
   });
 });
@@ -142,8 +143,13 @@ describe('ProgressionSystem', () => {
     const r9 = p.completeLevel({ levelId: 'world3-level3', usedPets: ['manchis'] });
     expect(r9.newlyUnlocked).toEqual(['world4-level1']);
     expect(r9.worldCompleted).toBe('world3');
-    expect(p.levelStatus('world4-level1')).toBe('soon');
-    expect(p.isPlayable('world4-level1')).toBe(false);
+    expect(p.levelStatus('world4-level1')).toBe('available');
+    expect(p.isPlayable('world4-level1')).toBe(true);
+    // El nivel 11 sigue sin construir: queda "soon".
+    const r10 = p.completeLevel({ levelId: 'world4-level1', usedPets: ['alma'] });
+    expect(r10.newlyUnlocked).toEqual(['world4-level2']);
+    expect(p.levelStatus('world4-level2')).toBe('soon');
+    expect(p.isPlayable('world4-level2')).toBe(false);
   });
 
   it('XP: cierre a cada mascota usada + bonus a la que termina + lo ganado en el nivel', () => {

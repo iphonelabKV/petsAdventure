@@ -31,6 +31,16 @@ const L7_ANIMS = Object.freeze({
 
 /** Paquete 08: cuadros generados desde una pose (scripts/art/procAnim.mjs). */
 const L8_MOVE = ['move_0', 'move_1', 'move_2', 'move_3'];
+/** Paquete 10: cuadros propios de golpe y caída (y quieto distinto del paso). */
+const L10_ANIMS = Object.freeze({
+  idle: { frames: ['idle'], fps: 1 },
+  move: { frames: L8_MOVE, fps: 8 },
+  telegraph: { frames: ['telegraph'], fps: 1 },
+  attack: { frames: ['attack'], fps: 1 },
+  recover: { frames: ['idle'], fps: 1 },
+  hurt: { frames: ['hurt'], fps: 1 },
+  defeat: { frames: ['defeat'], fps: 1, repeat: 0 },
+});
 const L8_ANIMS = Object.freeze({
   idle: { frames: L8_MOVE, fps: 4 },
   move: { frames: L8_MOVE, fps: 7 },
@@ -1163,6 +1173,163 @@ export const ENEMY_TYPES = Object.freeze({
     },
   },
 
+
+  // ─── Mundo 4 · Nivel 10 (paquete 10): 7 cuadros por especie (quieto, paso, ataque, golpe, caída) ──
+  /** Lobo cristalino: patrulla rápido y embiste con aviso; pausa larga después. */
+  crystalWolf: {
+    id: 'crystalWolf',
+    pack: 'l10',
+    name: 'Lobo cristalino',
+    gravity: true,
+    body: { width: 20, height: 12 },
+    displayHeight: 18,
+    speed: 34,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L10_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2900, speed: 190, durationMs: 380, telegraphMs: 900, recoverMs: 1500 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 140 } }, attacks: [{ id: 'swipe', params: { range: 74, cooldownMs: 2700, speed: 200, durationMs: 390, telegraphMs: 860, recoverMs: 1400 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'swipe', params: { range: 78, cooldownMs: 2500, speed: 210, durationMs: 400, telegraphMs: 860, recoverMs: 1300 } }] },
+    },
+  },
+
+  /** Escorpión glaciar: coraza al frente; lanza una esquirla de hielo con aviso. */
+  glacierScorpion: {
+    id: 'glacierScorpion',
+    pack: 'l10',
+    name: 'Escorpión glaciar',
+    armor: 'front',
+    gravity: true,
+    body: { width: 18, height: 12 },
+    displayHeight: 15,
+    speed: 14,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L10_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 140 } }, attacks: [{ id: 'shoot', params: { range: 140, cooldownMs: 3300, speed: 82, telegraphMs: 950, recoverMs: 1100, projectile: 'crystalShard' } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'shoot', params: { range: 150, cooldownMs: 3100, speed: 88, telegraphMs: 900, recoverMs: 1050, projectile: 'crystalShard' } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 160 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 2900, speed: 92, telegraphMs: 880, recoverMs: 1000, projectile: 'crystalShard' } }] },
+    },
+  },
+
+  /** Águila espectral: planea alto y suelta una esquirla cuando pasa encima. */
+  spectralEagle: {
+    id: 'spectralEagle',
+    pack: 'l10',
+    name: 'Águila espectral',
+    gravity: false,
+    body: { width: 22, height: 12 },
+    displayHeight: 18,
+    speed: 24,
+    damage: 1,
+    stompable: true,
+    toughness: 1,
+    anims: L10_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'drop', params: { range: 44, cooldownMs: 2900, telegraphMs: 950, recoverMs: 850, projectile: 'crystalShard' } }] },
+      veteran: { movement: { id: 'fly', params: { bob: 5 } }, attacks: [{ id: 'drop', params: { range: 50, cooldownMs: 2700, telegraphMs: 900, recoverMs: 800, projectile: 'crystalShard' } }] },
+      elite: { movement: { id: 'fly', params: { bob: 6 } }, attacks: [{ id: 'drop', params: { range: 54, cooldownMs: 2500, telegraphMs: 880, recoverMs: 760, projectile: 'crystalShard' } }] },
+    },
+  },
+
+  /**
+   * Yeti acorazado: coraza al frente (se golpea por detrás, desde arriba o con
+   * el rompearmaduras de Alma); pisotón con onda de hielo a los dos lados.
+   */
+  armoredYeti: {
+    id: 'armoredYeti',
+    pack: 'l10',
+    name: 'Yeti acorazado',
+    armor: 'front',
+    gravity: true,
+    body: { width: 22, height: 26 },
+    displayHeight: 30,
+    speed: 12,
+    damage: 1,
+    stompable: true,
+    toughness: 4,
+    anims: L10_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'quake', params: { range: 64, cooldownMs: 4200, telegraphMs: 1150, recoverMs: 2100, waveWidth: 40, waveMs: 450, fx: 'iceWave' } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'quake', params: { range: 68, cooldownMs: 3900, telegraphMs: 1100, recoverMs: 2000, waveWidth: 44, waveMs: 450, fx: 'iceWave' } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'quake', params: { range: 72, cooldownMs: 3700, telegraphMs: 1050, recoverMs: 1900, waveWidth: 48, waveMs: 460, fx: 'iceWave' } }] },
+    },
+  },
+
+  /** Elemental prismático: flota y dispara un orbe de luz con pausa. */
+  prismElemental: {
+    id: 'prismElemental',
+    pack: 'l10',
+    name: 'Elemental prismático',
+    gravity: false,
+    body: { width: 16, height: 16 },
+    displayHeight: 18,
+    speed: 14,
+    damage: 1,
+    stompable: true,
+    toughness: 2,
+    anims: L10_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'hover', params: { radius: 10 } }, attacks: [{ id: 'shoot', params: { range: 150, cooldownMs: 3400, speed: 80, telegraphMs: 1000, recoverMs: 1100, projectile: 'prismOrb' } }] },
+      veteran: { movement: { id: 'hover', params: { radius: 12 } }, attacks: [{ id: 'shoot', params: { range: 160, cooldownMs: 3200, speed: 86, telegraphMs: 950, recoverMs: 1050, projectile: 'prismOrb' } }] },
+      elite: { movement: { id: 'hover', params: { radius: 12 } }, attacks: [{ id: 'shoot', params: { range: 170, cooldownMs: 3000, speed: 90, telegraphMs: 900, recoverMs: 1000, projectile: 'prismOrb' } }] },
+    },
+  },
+
+  /** Centinela ancestral (élite): coraza al frente; mandoble lento con ventana amplia. */
+  ancientSentinel: {
+    id: 'ancientSentinel',
+    pack: 'l10',
+    name: 'Centinela ancestral',
+    armor: 'front',
+    gravity: true,
+    body: { width: 22, height: 30 },
+    displayHeight: 34,
+    speed: 12,
+    damage: 1,
+    stompable: false,
+    toughness: 5,
+    anims: L10_ANIMS,
+    patterns: {
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 110 } }, attacks: [{ id: 'swipe', params: { range: 62, cooldownMs: 3300, speed: 150, durationMs: 420, telegraphMs: 1050, recoverMs: 2000 } }] },
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 120 } }, attacks: [{ id: 'swipe', params: { range: 66, cooldownMs: 3100, speed: 160, durationMs: 430, telegraphMs: 1000, recoverMs: 1900 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2900, speed: 170, durationMs: 440, telegraphMs: 960, recoverMs: 1800 } }] },
+    },
+  },
+
+  /**
+   * Copia ilusoria del Caniche Cristalino Arcano (la crea el jefe con `split`):
+   * 1 golpe la deshace, no da experiencia ni cuenta para misiones, tiene el
+   * color que le da el jefe y se va sola. Patrones: `lone` (una copia, fase 1),
+   * `normal` (fase 2) y `triad` (fase 3: embisten juntas y al mismo tiempo).
+   */
+  prismCopy: {
+    id: 'prismCopy',
+    pack: 'l10',
+    name: 'Copia prismática',
+    illusion: true,
+    fixedHp: 1,
+    lifeMs: 9000,
+    gravity: true,
+    body: { width: 30, height: 30 },
+    displayHeight: 58,
+    speed: 28,
+    damage: 1,
+    stompable: true,
+    anims: L10_ANIMS,
+    patterns: {
+      lone: { movement: { id: 'patrol', params: { faceTarget: true, sight: 200 } }, attacks: [{ id: 'swipe', params: { range: 90, cooldownMs: 3200, speed: 170, durationMs: 480, telegraphMs: 1050, recoverMs: 1500 } }] },
+      normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 220 } }, attacks: [{ id: 'swipe', params: { range: 100, cooldownMs: 3000, speed: 180, durationMs: 500, telegraphMs: 1000, recoverMs: 1400 } }] },
+      triad: { movement: { id: 'patrol', params: { faceTarget: true, sight: 260 } }, attacks: [{ id: 'swipe', params: { range: 200, cooldownMs: 2600, speed: 200, durationMs: 520, telegraphMs: 1000, recoverMs: 1300 } }] },
+      // Rangos (por si la dificultad sube el rango de una copia): mismo aviso, algo más ágiles.
+      veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 230 } }, attacks: [{ id: 'swipe', params: { range: 104, cooldownMs: 2900, speed: 190, durationMs: 500, telegraphMs: 980, recoverMs: 1350 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 240 } }, attacks: [{ id: 'swipe', params: { range: 108, cooldownMs: 2800, speed: 195, durationMs: 510, telegraphMs: 960, recoverMs: 1300 } }] },
+    },
+  },
 });
 
 /** Minijefes / jefes: entidades con máquina de estados por fases. */
@@ -1644,6 +1811,82 @@ export const BOSS_TYPES = Object.freeze({
       },
     ],
   },
+
+  /**
+   * Jefe del Mundo 4 · Nivel 10 — Caniche Cristalino Arcano (paquete 10).
+   *  F1 presencia arcana: zarpazo, esquirlas, salto y, a veces, UNA copia falsa.
+   *  F2 duplicación: se esconde entre 2 copias (azul hielo y rosa cristal); en
+   *     la ventana vulnerable sólo el verdadero recibe daño; 1 golpe deshace una
+   *     copia y las que quedan se van al terminar la ventana.
+   *  F3 tríada prismática: tres caniches; las copias embisten juntas mientras
+   *     él levanta zonas de cristal; al terminar, se van y queda la ventana.
+   * El verdadero conserva su color lavanda, su sombra y la gema del pecho
+   * brillante (`realMarker`). Las copias nunca bloquean el paso (no chocan).
+   */
+  crystalPoodle: {
+    id: 'crystalPoodle',
+    name: 'Caniche Cristalino Arcano',
+    title: 'el Guardián de los Espejos',
+    rank: 'boss',
+    phaseTitles: { 2: 'duplicación', 3: 'tríada prismática' },
+    defeatText: '¡Las copias se disuelven! El Caniche Cristalino queda en calma.',
+    defeatFx: 'crystalBreak',
+    fx: { warning: 'cloneRing', shockwave: 'iceWave', coral: 'cloneRing', coralSpike: 'crystalSpikes', split: 'prismSwirl' },
+    phaseTints: { 2: 0xf2ecff, 3: 0xe6ecff },
+    hp: 36,
+    maxHitDamage: 2,
+    body: { width: 34, height: 34 },
+    scale: 1,
+    displayHeight: 58,
+    handsY: 28,
+    projectile: 'crystalShard',
+    illusions: { copyType: 'prismCopy', tints: [0x9fdcff, 0xffa6dc] },
+    realMarker: { atlas: 'art-l10-objects', frame: 'fx_gem', size: 10, height: 30, offsetX: 8, shadowWidth: 40 },
+    art: {
+      atlas: 'art-l10-boss',
+      prefix: 'poodle',
+      manifest: 'art-l10-manifest',
+      anims: {
+        idle: { frames: ['idle', 'idle_1', 'idle_2', 'idle_3', 'idle_4', 'idle_5', 'idle_6', 'idle_7'], fps: 6, repeat: -1 },
+        walk: { frames: ['run_0', 'run_1', 'run_2', 'run_3'], fps: 9, repeat: -1 },
+        windup: { frames: ['roar_0', 'roar_1', 'roar_2', 'roar_3'], fps: 6, repeat: 0 },
+        attack: { frames: ['leap_3'], fps: 1, repeat: 0 },
+        hurt: { frames: ['hurt_0'], fps: 1, repeat: 0 },
+        defeat: { frames: ['down_0', 'down_1', 'down_2'], fps: 4, repeat: 0 },
+      },
+    },
+    phases: [
+      {
+        id: 1, fromHpRatio: 1,
+        sequence: [['swipe'], ['leaves'], ['split', 'swipe'], ['slam'], ['leaves']],
+        idleMs: 950, windupMs: 960, recoverMs: 2900,
+        swipe: { speed: 225, durationMs: 760 },
+        leaves: { count: 3, spread: 0.3, speed: 86 },
+        slam: { jumpVelocity: 330, waveWidth: 44, waveMs: 430 },
+        split: { copies: 1, pattern: 'lone', until: 'recoverEnd' },
+      },
+      {
+        id: 2, fromHpRatio: 0.66,
+        sequence: [['split', 'leaves'], ['swipe'], ['split', 'swipe'], ['slam']],
+        idleMs: 900, windupMs: 950, recoverMs: 3300,
+        swipe: { speed: 235, durationMs: 780 },
+        leaves: { count: 3, spread: 0.3, speed: 90 },
+        slam: { jumpVelocity: 340, waveWidth: 46, waveMs: 430 },
+        split: { copies: 2, pattern: 'normal', until: 'recoverEnd' },
+      },
+      {
+        id: 3, fromHpRatio: 0.33,
+        sequence: [['split', 'coral'], ['slam'], ['split', 'leaves'], ['swipe']],
+        idleMs: 880, windupMs: 950, recoverMs: 3000,
+        swipe: { speed: 240, durationMs: 800 },
+        leaves: { count: 4, spread: 0.28, speed: 92 },
+        slam: { jumpVelocity: 350, waveWidth: 48, waveMs: 440 },
+        coral: { width: 26, ms: 700, count: 3, spacing: 58 },
+        split: { copies: 2, pattern: 'triad', until: 'recover' },
+        projectile: 'prismOrb',
+      },
+    ],
+  },
 });
 
 /** Proyectiles: arte del atlas de objetos del nivel 2 (con respaldo dibujado). */
@@ -1670,6 +1913,9 @@ export const PROJECTILES = Object.freeze({
   spectralShot: { id: 'spectralShot', gravity: false, size: 7, color: 0x9fe8ff, lifeMs: 3400, art: 'scan_2', atlas: 'art-l7-objects', displayHeight: 9 },
   bubbleShot: { id: 'bubbleShot', gravity: false, size: 7, color: 0x8fdcff, lifeMs: 3200, art: 'bubbles_2', atlas: 'art-l7-objects', displayHeight: 10 },
   /** Núcleo de luz corrupto de Leviathor (fase 3), cuadro del efecto `core` del paquete 09. */
+  /** Paquete 10: esquirla de cristal (escorpión, águila, caniche) y orbe prismático. */
+  crystalShard: { id: 'crystalShard', gravity: false, size: 6, color: 0xb8d8ff, lifeMs: 3000, art: 'fx_shard', atlas: 'art-l10-objects', displayHeight: 8 },
+  prismOrb: { id: 'prismOrb', gravity: false, size: 7, color: 0xe0a8ff, lifeMs: 3200, art: 'fx_orb', atlas: 'art-l10-objects', displayHeight: 7 },
   coreShot: { id: 'coreShot', gravity: false, size: 7, color: 0xc89cff, lifeMs: 3200, art: 'core_2', atlas: 'art-l9-objects', displayHeight: 11 },
 });
 
@@ -1720,9 +1966,13 @@ export function resolveEnemy(spec, difficulty) {
     legacyArt: type.legacyArt,
     anims: type.anims,
     rank: rankId,
-    hp: scaleHp(rank.hp + (type.toughness ?? 0), d.enemyHp ?? 1),
+    // Copias ilusorias (`illusion`): vida fija, sin experiencia ni misiones, color y duración del que las crea.
+    hp: type.fixedHp ?? scaleHp(rank.hp + (type.toughness ?? 0), d.enemyHp ?? 1),
     damage: scaleDamage(type.damage ?? 1, d.enemyDamage ?? 1),
-    xp: rank.xp,
+    xp: type.illusion ? 0 : rank.xp,
+    illusion: Boolean(type.illusion),
+    tint: spec.tint ?? null,
+    lifeMs: spec.lifeMs ?? type.lifeMs ?? 0,
     scale: rank.scale,
     look: rank.look,
     gravity: type.gravity,

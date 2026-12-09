@@ -597,7 +597,11 @@ Cuando leas este archivo, hacé lo siguiente:
   y linterna, 6 enemigos (veneno del pez león), jefe Leviathor (4 fases, arena que se
   transforma), aura guardiana de Manchis (K), Fragmento de las Mareas. **Mundo 3 completo**; el
   Mundo 4 queda "próximamente".
-- Próximo paso: Nivel 10, sólo tras validación del usuario. **No iniciar el nivel 10 sin
+- **Mundo 4 · Nivel 10 — La Ascensión de los Titanes: jugable, sin publicar, en prueba del
+  usuario** (ver `docs/NIVEL10_PENDIENTE.md`): tema `crystal`, `GlacierSystem` (hielo, piso
+  frágil, cristales, placas y bloques pesados), vagoneta, 6 enemigos, jefe Caniche Cristalino
+  Arcano (3 fases, copias de dos colores), martillo sísmico de Alma (K), Sello del Titán.
+- Próximo paso: Nivel 11, sólo tras validación del usuario. **No iniciar el nivel 11 sin
   autorización.** Desde el Mundo 4, los jefes principales se basan en personas y animales reales
   (fotos por llegar): no inventarlos.
 

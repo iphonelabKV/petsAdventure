@@ -9,6 +9,23 @@
  */
 export const RELEASES = Object.freeze([
   {
+    id: 'world4-level1',
+    title: 'Mundo 4 · Nivel 10 — La Ascensión de los Titanes',
+    version: '0.1.0 · sin publicar',
+    date: null,
+    status: 'inProgress',
+    added: [
+      'La Ascensión de los Titanes: valle de las auroras, aldea congelada, minas del titán, islas del vacío, reactor ancestral y santuario',
+      'Hielo resbaladizo, pisos frágiles, cristales que se rompen a golpes, placas y bloques pesados y vagonetas',
+      'Seis enemigos nuevos: lobo de cristal, escorpión glaciar, águila espectral, yeti acorazado, elemental prismático y centinela ancestral',
+      'Jefe del nivel: el Caniche Cristalino Arcano, con tres fases y copias de dos colores',
+      'Alma evoluciona: martillo sísmico, impacto descendente, fuerza ancestral y rompearmaduras (tecla K)',
+      'Recompensa: el Sello del Titán. El nivel 11 queda anunciado',
+    ],
+    improved: ['Las plataformas que se mueven de costado llevan a quien va encima'],
+    fixed: [],
+  },
+  {
     id: 'world3-level3',
     title: 'Mundo 3 · Nivel 9 — El Faro del Equilibrio',
     version: '0.1.0 · sin publicar',

@@ -46,8 +46,8 @@ describe('Nivel 9 (Mundo 3 · 3) — El Faro del Equilibrio', () => {
     expect(entry.difficulty).toBe('lighthouseStorm');
     expect(requirementsOf('world3-level3')).toEqual(['world3-level2']);
     expect(WORLDS.find((w) => w.id === 'world3').bossId).toBe('leviathor');
-    // El Mundo 4 queda anunciado pero sin construir (no se empieza el nivel 10).
-    WORLDS.find((w) => w.id === 'world4').levels.forEach((l) => expect(l.levelDataId).toBeNull());
+    // Tras el faro sigue el nivel 10 (Mundo 4 · 1); el resto del Mundo 4 aún no existe.
+    expect(WORLDS.find((w) => w.id === 'world4').levels.map((l) => l.levelDataId)).toEqual(['ascension-titanes', null, null]);
     Object.values(entry.cutscenes).forEach((id) => expect(CUTSCENES[id]?.imageKey, id).toBeTruthy());
     expect(CUTSCENES.observatory_3_3.imageKey).toBeTruthy();
     expect(LEVEL_AUDIO['world3-level3'].boss).toBeTruthy();

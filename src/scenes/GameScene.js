@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SCENES, EVENTS, TILE_SIZE, TEAM, DEPTH, DISPLAY } from '../core/constants.js';
 import { CHARACTER_ORDER, getCharacter } from '../data/characters.js';
+import { secondaryWeaponOf } from '../data/weapons.js';
 import { getLevel, DEFAULT_LEVEL_ID, LEVEL_DECOR } from '../data/levels/index.js';
 import LevelBuilder, { setCheckpointLook } from '../systems/LevelBuilder.js';
 import ParallaxBackground from '../systems/ParallaxBackground.js';
@@ -117,6 +118,11 @@ export default class GameScene extends Phaser.Scene {
       onArenaIntro: (done) => this.#playStoryBeat(this.session?.entry?.cutscenes?.beforeBoss, done),
       // Escenas de una palanca (`story`), una sola vez; se lanza fuera del cuadro actual.
       onStory: (id) => this.time.delayedCall(0, () => this.#playStoryBeat(id, () => {})),
+      // Fuerza ancestral (nivel 10): la mascota con esa evolución desbloqueada (Alma).
+      canUseStrength: (pet) => {
+        const w = secondaryWeaponOf(pet.character.id);
+        return Boolean(w?.ancestralStrength && this.progression.isCompleted(w.unlockedBy));
+      },
     });
     this.session.bindPet(this.pet);
     // Aura de Manchis (K, desde el nivel 9) y estados de la mascota (veneno).
@@ -130,6 +136,8 @@ export default class GameScene extends Phaser.Scene {
         ? new GrappleController({ scene: this, pet: this.pet, level, anchors: this.levelData.anchors, theme: this.levelData.artTheme })
         : null,
       support: (now) => this.aura.use(now),
+      // Cristales, piso frágil y placas pesadas del nivel 10 (GlacierSystem).
+      smash: (rect, weapon, tryHit, opts) => this.session.glacier?.strike(rect, weapon, tryHit, opts) ?? 0,
     });
     // Botón táctil K: visible sólo si la mascota activa tiene el ataque secundario.
     this.registry.set(REGISTRY_SECONDARY, this.weapons.secondaryReady());
@@ -338,6 +346,7 @@ export default class GameScene extends Phaser.Scene {
   #setupCompanion() {
     if (this.companion?.scene === this && this.companion.alive) {
       this.session.sea?.removeBody(this.companion.pet);
+      this.session.glacier?.removeBody(this.companion.pet);
       this.companion.destroy();
     }
     this.companion = null;
@@ -351,6 +360,8 @@ export default class GameScene extends Phaser.Scene {
       mode: getSave().data.settings.companionMode, teamHealth: this.health,
     });
     this.session.sea?.addBody(this.companion.pet);
+    this.session.glacier?.addBody(this.companion.pet); // hielo
+    this.session.mechanisms.addRider(this.companion.pet); // vagonetas
   }
 
   /** V: modo del compañero (ofensivo · defensivo · seguir), guardado. */
@@ -474,6 +485,7 @@ export default class GameScene extends Phaser.Scene {
       this.session?.tide?.reset(); // la marea reinicia su ciclo al reaparecer
       this.session?.sea?.reset(); // y las corrientes vuelven a la calma
       this.session?.storm?.reset(); // y la tormenta
+      this.session?.glacier?.reset(); // y el piso frágil vuelve
       this.aura.clear(); // sin veneno al reaparecer
       this.cameras.main.flash(150, 255, 255, 255);
     }
@@ -525,7 +537,10 @@ export default class GameScene extends Phaser.Scene {
 
   #cleanup() {
     this.aura?.destroy();
-    if (this.companion) this.session?.sea?.removeBody(this.companion.pet);
+    if (this.companion) {
+      this.session?.sea?.removeBody(this.companion.pet);
+      this.session?.glacier?.removeBody(this.companion.pet);
+    }
     this.companion?.destroy();
     this.companion = null;
     this.session?.destroy();

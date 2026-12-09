@@ -1,0 +1,18 @@
+{
+  "level": 10,
+  "world": 4,
+  "chapter": "La Ascensión de los Titanes",
+  "difficulty": 65,
+  "heroFocus": "Alma",
+  "boss": "Caniche Cristalino Arcano",
+  "files": [
+    {"type": "background", "path": "assets/backgrounds/world4_crystal_mountains_panorama.png"},
+    {"type": "tileset", "path": "assets/tilesets/world4_crystal_mountain_tileset.png"},
+    {"type": "props", "path": "assets/props/world4_crystal_props_sheet.png"},
+    {"type": "enemy_sheet", "path": "assets/enemies/world4_crystal_enemies_sheet.png"},
+    {"type": "boss_sheet", "path": "assets/boss/arcane_crystal_poodle_boss_sheet.png"},
+    {"type": "boss_keyart", "path": "assets/boss/arcane_crystal_poodle_keyart.png"},
+    {"type": "cinematic", "path": "assets/cinematics/level10_boss_intro_scene.png"},
+    {"type": "fx_sheet", "path": "assets/fx/world4_alma_poodle_fx_sheet.png"}
+  ]
+}

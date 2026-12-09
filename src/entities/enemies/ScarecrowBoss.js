@@ -1,12 +1,13 @@
 import { markFactor } from '../../abilities/tracker.js';
 import Enemy from './Enemy.js';
+import { audioCue } from '../../core/audioCue.js';
 import { ATLASES } from '../../data/art/artAssets.js';
 import { getRank } from '../../data/enemies/enemyRanks.js';
 import { scaleHp } from '../../data/progression/difficulty.js';
 import { DEPTH } from '../../core/constants.js';
 import { enemyAnimKey, ensureScarecrowAnimations, ensureBossAnimations } from '../../core/AnimationRegistry.js';
 import StateMachine from '../../ai/StateMachine.js';
-import { phaseForRatio, slamJump, leafFan, canSummon, summonX } from '../../ai/scarecrowPatterns.js';
+import { phaseForRatio, slamJump, leafFan, canSummon, summonX, splitSlots } from '../../ai/scarecrowPatterns.js';
 
 const sign = (v) => (v < 0 ? -1 : 1);
 /** Pausa entre dos ataques encadenados (nunca simultáneos). */
@@ -49,6 +50,11 @@ function bossArt(scene, type) {
  *  - leaves: abanico de hojas lentas apuntado (proyectiles del pool).
  *  - wind:   ráfaga que empuja a la mascota (aviso con hojas que vuelan).
  *  - summon: invoca un muñeco de paja (máx. `maxSummons` vivos).
+ *  - split:  duplicación (`type.illusions`): se esconde entre `split.copies`
+ *            copias de colores (1 golpe las deshace) y cambia de lugar. Las
+ *            copias se van cuando termina el patrón (`split.until`: al entrar
+ *            o al salir de la ventana vulnerable), al cambiar de fase y al
+ *            vencerlo. El verdadero lleva sombra y gema brillante (`realMarker`).
  *  - coral:  marca en el suelo y algo brota ahí (`coral.count` marcas a
  *            `coral.spacing` px alrededor del jugador: derrumbe, rayos).
  *  - beam:   haz horizontal a `beam.height` px del suelo en toda la arena
@@ -84,6 +90,8 @@ export default class ScarecrowBoss extends Enemy {
     this.phaseId = 1;
     this.target = null;
     this.summonCount = 0;
+    this.illusionsUntil = null;
+    this.marker = this.#createMarker();
     this.body.setImmovable(true);
     this.#anim('idle');
     this.ai = new StateMachine(this, this.#states(), 'dormant');
@@ -137,18 +145,20 @@ export default class ScarecrowBoss extends Enemy {
         duration: (boss) => boss.phase.recoverMs,
         enter: (boss) => {
           const ms = boss.ai.duration;
+          boss.#endIllusions('recover');
           boss.pending = null;
           boss.#anim('hurt');
           boss.setTint(0xd8c8ff);
           boss.manager?.dazed(boss, ms);
         },
-        exit: (boss) => boss.#restTint(),
+        exit: (boss) => { boss.#restTint(); boss.#endIllusions('recoverEnd'); },
         done: (boss) => ['idle', { duration: boss.phase.idleMs }],
       },
       roar: {
         duration: PHASE_ROAR_MS,
         enter: (boss) => {
           boss.#clearPreviews();
+          boss.#endIllusions();
           boss.pending = null;
           boss.queue = [];
           boss.sequenceIndex = 0;
@@ -165,6 +175,7 @@ export default class ScarecrowBoss extends Enemy {
   }
 
   tick({ target, dt }) {
+    this.#updateMarker();
     if (!this.alive || this.aiState === 'dormant') return;
     this.target = target;
     const busy = this.aiState === 'attack' && ['slam', 'swipe'].includes(this.pending?.kind);
@@ -202,6 +213,9 @@ export default class ScarecrowBoss extends Enemy {
       this.manager?.playFx(this.#fx('wind'), this.x + this.pending.dir * 34, this.body.bottom - 14, { scale: 0.4, ms })?.setFlipX(this.pending.dir < 0);
     } else if (kind === 'summon') {
       this.telegraph(ms, 'shake');
+    } else if (kind === 'split') {
+      this.telegraph(ms, 'shake');
+      this.manager?.playFx(this.#fx('split'), this.x, this.body.bottom, { originY: 1, scale: 0.5, ms });
     } else if (kind === 'coral') {
       // Coral emergente (Krakor): marca en el suelo bajo el jugador durante todo el aviso.
       // `coral.count` > 1 (Leviathor): varias marcas separadas; siempre queda hueco entre ellas.
@@ -250,6 +264,10 @@ export default class ScarecrowBoss extends Enemy {
       this.manager?.wind(this.pending.dir, phase.wind.force, phase.wind.durationMs);
       this.#windFx(this.pending.dir, phase.wind.durationMs);
       return phase.wind.durationMs;
+    }
+    if (kind === 'split') {
+      this.#split(phase.split ?? {});
+      return 650;
     }
     if (kind === 'summon') {
       this.#summon();
@@ -310,6 +328,64 @@ export default class ScarecrowBoss extends Enemy {
       x: tx0, y: ty, range: [Math.floor(this.range.minX / tile), Math.floor(this.range.maxX / tile)],
     });
     manager.dust(x, this.body.bottom);
+  }
+
+  /** Duplicación: copias de colores en lugares repartidos; el verdadero cambia de lugar. */
+  #split({ copies = 1, pattern, until = 'recoverEnd', lifeMs = 9000 }) {
+    const manager = this.manager;
+    const ill = this.type.illusions;
+    if (!manager || !ill) return;
+    this.#endIllusions();
+    const tile = 16;
+    const slots = splitSlots({ minX: this.range.minX, maxX: this.range.maxX, copies, playerX: this.target?.x ?? this.x });
+    manager.playFx(this.#fx('split'), this.x, this.body.bottom, { originY: 1, scale: 0.5 });
+    this.setX(slots.real);
+    const ty = Math.floor((this.body.bottom - 1) / tile);
+    slots.copies.forEach((x, i) => {
+      this.summonCount += 1;
+      manager.summon({
+        id: `${this.enemyId}-copy-${this.summonCount}`, type: ill.copyType, rank: 'normal', pattern,
+        tint: ill.tints[i % ill.tints.length], lifeMs,
+        x: Math.floor(x / tile), y: ty, range: [Math.floor(this.range.minX / tile), Math.floor(this.range.maxX / tile)],
+      });
+      manager.playFx(this.#fx('split'), x, this.body.bottom, { originY: 1, scale: 0.5 });
+    });
+    this.illusionsUntil = until;
+    audioCue('bossIllusion');
+  }
+
+  /** Retira las copias si su patrón termina ahora (o siempre, sin `when`). */
+  #endIllusions(when) {
+    if (!this.type.illusions || !this.illusionsUntil) return;
+    if (when && this.illusionsUntil !== when) return;
+    this.illusionsUntil = null;
+    this.manager?.dismissSummons();
+  }
+
+  /** Pista del verdadero (`realMarker`): sombra propia y gema del pecho más brillante. */
+  #createMarker() {
+    const m = this.type.realMarker;
+    if (!m) return null;
+    const shadow = this.scene.add.ellipse(this.x, this.body.bottom, m.shadowWidth ?? 40, 6, 0x000000, 0.4).setDepth(DEPTH.PLAYER - 2);
+    const gem = this.scene.textures.get(m.atlas)?.has?.(m.frame)
+      ? this.scene.add.image(this.x, this.y, m.atlas, m.frame)
+      : this.scene.add.star(this.x, this.y, 4, 2, 5, 0xffffff);
+    gem.setDisplaySize(m.size ?? 9, m.size ?? 9).setDepth(DEPTH.PLAYER + 1).setBlendMode('ADD');
+    this.scene.tweens.add({ targets: gem, alpha: { from: 1, to: 0.55 }, duration: 380, yoyo: true, repeat: -1 });
+    return { shadow, gem, def: m };
+  }
+
+  #updateMarker() {
+    if (!this.marker) return;
+    const { shadow, gem, def } = this.marker;
+    shadow.setPosition(this.x, this.body.bottom - 1);
+    gem.setPosition(this.x + this.facing * (def.offsetX ?? 0), this.body.bottom - (def.height ?? 30));
+  }
+
+  #destroyMarker() {
+    this.marker?.shadow.destroy();
+    this.marker?.gem.destroy();
+    this.marker = null;
   }
 
   // ─── Combate ──────────────────────────────────────────────────────────
@@ -375,6 +451,8 @@ export default class ScarecrowBoss extends Enemy {
     this.manager?.clearProjectiles();
     this.manager?.wind(1, 0, 0);
     this.manager?.dismissSummons();
+    this.illusionsUntil = null;
+    this.#destroyMarker();
     this.body.enable = false;
     this.manager?.onEnemyDefeated(this);
     this.#anim('defeat');
@@ -470,6 +548,7 @@ export default class ScarecrowBoss extends Enemy {
 
   destroy(fromScene) {
     this.#clearPreviews();
+    this.#destroyMarker();
     super.destroy(fromScene);
   }
 }

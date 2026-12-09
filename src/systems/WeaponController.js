@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { DEPTH, EVENTS } from '../core/constants.js';
+import { DEPTH, EVENTS, DEBUG_PHYSICS } from '../core/constants.js';
 import EventBus from '../core/EventBus.js';
 import { WEAPONS, SECONDARY_WEAPONS, WEAPON_HIT_GRACE_MS, getWeapon, secondaryWeaponOf } from '../data/weapons.js';
 import { ATLASES } from '../data/art/artAssets.js';
@@ -33,7 +33,7 @@ const FX_HEIGHT = 18;
  * No conoce teclas: recibe `input.attackPressed` / `secondaryPressed` de InputSystem.
  */
 export default class WeaponController {
-  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false, grapple = null, support = null }) {
+  constructor({ scene, pet, level, enemies, isUnlocked = () => false, energize = () => false, grapple = null, support = null, smash = () => 0 }) {
     this.scene = scene;
     this.pet = pet;
     this.level = level;
@@ -45,6 +45,10 @@ export default class WeaponController {
     this.grapple = grapple;
     /** Aura de Manchis (K): `(now) => acción | null` (abilities/ManchisAura). */
     this.support = support;
+    /** Golpes sobre cristales, piso frágil y placas pesadas (GlacierSystem.strike, nivel 10). */
+    this.smash = smash;
+    /** Impacto descendente de Alma en curso ({ weapon }) o null. */
+    this.dive = null;
     this.system = new WeaponSystem({ ...WEAPONS, ...SECONDARY_WEAPONS });
     this.swing = null;
     /** Combo de Lilo, esquiva y contraataque (abilities/liloCombat.js). */
@@ -72,6 +76,7 @@ export default class WeaponController {
     const character = this.pet.character;
     if (input.attackPressed && character.weaponId) this.#start(now);
     else if (input.secondaryPressed) this.#startSecondary(now);
+    if (this.dive) this.#updateDive(now);
     if (this.swing) this.#updateSwing(now);
     this.#updateShots(now);
     this.grapple?.update(this.scene.game.loop.delta, this.#canHook());
@@ -96,6 +101,7 @@ export default class WeaponController {
     this.swing = null;
     this.combo = newCombo();
     this.counterUntil = 0;
+    this.dive = null;
     this.icon.setVisible(false);
     this.grapple?.cancel();
   }
@@ -125,6 +131,10 @@ export default class WeaponController {
     if (weapon.hook && this.grapple?.tryStart(now)) return;
     if (weapon.dodge) {
       this.#dodge(now, weapon);
+      return;
+    }
+    if (weapon.seismic) {
+      this.#seismic(now, weapon);
       return;
     }
     if (weapon.support) {
@@ -181,6 +191,10 @@ export default class WeaponController {
             this.enemies?.playFx?.('comboSlash', r.centerX, r.centerY, { scale: 0.22 })?.setFlipX(this.facing < 0);
           }
         }
+        if (weapon.seismic && !swing.seismicShown) {
+          swing.seismicShown = true;
+          this.#seismicFx(swing);
+        }
         this.#meleeHits(swing);
       } else if (!swing.released) {
         swing.released = true;
@@ -204,6 +218,12 @@ export default class WeaponController {
   #meleeHits(swing) {
     const weapon = swing.weapon;
     const rect = this.hitboxRect(weapon);
+    // Sólo con ?debug=1: dibuja la hitbox del arma (nunca en producción).
+    if (DEBUG_PHYSICS && !swing.debugShown) {
+      swing.debugShown = true;
+      const dbg = this.scene.add.rectangle(rect.centerX, rect.centerY, rect.width, rect.height).setStrokeStyle(1, 0xff3b3b).setDepth(DEPTH.PLAYER + 5);
+      this.scene.time.delayedCall(weapon.activeMs, () => dbg.destroy());
+    }
     (this.enemies?.enemies ?? []).forEach((enemy) => {
       if (!enemy.alive || !enemy.body?.enable) return;
       const b = enemy.body;
@@ -218,13 +238,59 @@ export default class WeaponController {
         if (swing.tryHit(block)) breakBlock(this.scene, block);
       });
     }
+    // Cristales (nivel 10); el impacto descendente además quiebra el piso que pisa.
+    this.smash(rect, weapon, (k) => swing.tryHit(k));
+    if (swing.fromAbove) {
+      const b = this.pet.body;
+      this.smash(new Phaser.Geom.Rectangle(b.x - 6, b.bottom - 3, b.width + 12, 8), weapon, (k) => swing.tryHit(k), { fromAbove: true });
+    }
+  }
+
+  // ─── Martillo sísmico de Alma (nivel 10) ──────────────────────────────
+
+  /** En el piso: golpe con onda. En el aire: cae en picada y golpea al aterrizar. */
+  #seismic(now, weapon) {
+    if (this.dive || this.swing) return;
+    const body = this.pet.body;
+    const grounded = body.blocked.down || body.touching.down;
+    if (grounded) {
+      this.#start(now, weapon, `${this.pet.character.id}:secondary`);
+      return;
+    }
+    if (!this.system.status(`${this.pet.character.id}:secondary`, weapon.id, now).ready) return;
+    this.dive = { weapon };
+    body.setVelocity(0, weapon.diveSpeed);
+    this.pet.animator.playPose('ability', 400);
+    audioCue('dive');
+  }
+
+  #updateDive(now) {
+    const { weapon } = this.dive;
+    const body = this.pet.body;
+    if (body.blocked.down || body.touching.down) {
+      this.dive = null;
+      if (this.#start(now, weapon, `${this.pet.character.id}:secondary`)) this.swing.fromAbove = true;
+      return;
+    }
+    body.setVelocityX(0);
+    if (body.velocity.y < weapon.diveSpeed) body.setVelocityY(weapon.diveSpeed);
+  }
+
+  #seismicFx(swing) {
+    const x = this.pet.x;
+    const y = this.pet.body.bottom;
+    this.scene.cameras.main.shake(swing.fromAbove ? 220 : 160, swing.fromAbove ? 0.01 : 0.007);
+    this.enemies?.playFx?.(swing.fromAbove ? 'hammerImpact' : 'seismicWave', x, y + 2, { scale: 0.32, originY: 1 });
+    burst(this.scene, x, y - 2, 0xc8b0ff, 14);
+    audioCue('seismic');
   }
 
   /** Aplica el daño; un enemigo blindado puede rechazarlo (devuelve false). */
   #damage(enemy, weapon, fromX, multiplier = 1) {
     // Marca del rastreador: se aplica aunque el golpe rebote (no cambia la invulnerabilidad).
     if (weapon.projectile?.marks && enemy.alive && applyMark(enemy, this.scene.time.now)) this.#markFx(enemy);
-    const landed = enemy.hit(weapon.damage * multiplier, { grace: WEAPON_HIT_GRACE_MS, fromX, source: 'weapon' });
+    const armorBreakMs = weapon.armorBreak && this.isUnlocked(weapon.armorBreak) ? weapon.armorBreakMs : 0;
+    const landed = enemy.hit(weapon.damage * multiplier, { grace: WEAPON_HIT_GRACE_MS, fromX, source: 'weapon', armorBreakMs });
     if (landed) {
       burst(this.scene, enemy.x, enemy.y - 8, weapon.color, 6);
       if (enemy.alive && !enemy.isBoss && enemy.body?.enable && weapon.knockback) {

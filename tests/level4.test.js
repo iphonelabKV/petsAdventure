@@ -161,7 +161,8 @@ describe('Nivel 4 (Mundo 2 · 1) — Sendero Encantado', () => {
     expect(bolt.id).toBe('thunderBolt');
     expect(bolt.unlockedBy).toBe('world2-level1');
     expect(bolt.kind).toBe('projectile');
-    expect(secondaryWeaponOf('alma')).toBeNull();
+    // Alma recibe su martillo sísmico recién al completar el nivel 9 (paquete 10).
+    expect(secondaryWeaponOf('alma').unlockedBy).toBe('world3-level3');
     expect(weaponDps(WEAPONS.sword)).toBeGreaterThan(weaponDps(bolt));
   });
 });

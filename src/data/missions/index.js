@@ -178,6 +178,27 @@ export const MISSIONS = Object.freeze({
     ],
     completionReward: { xp: 230, coins: 110, items: { tideFragment: 1 } },
   },
+  /**
+   * Mundo 4 · Nivel 10 — La Ascensión de los Titanes (paquete 10). La
+   * recompensa del capítulo es el Sello del Titán (no un fragmento).
+   */
+  'world4-level1': {
+    main: [
+      { id: 'village', type: 'activate', target: 'villageLever', count: 2, text: 'Abrí el portón de la aldea congelada', short: 'Portón' },
+      { id: 'reactor', type: 'activate', target: 'reactorCore', count: 3, text: 'Encendé los 3 núcleos del reactor', short: 'Reactor' },
+      { id: 'poodle', type: 'defeat', target: 'boss:crystalPoodle', count: 1, text: 'Vencé al Caniche Cristalino Arcano', short: 'Caniche' },
+      { id: 'titanSeal', type: 'collect', target: 'titanSeal', count: 1, text: 'Reclamá el Sello del Titán', short: 'Sello' },
+    ],
+    secondary: [
+      { id: 'rescues', type: 'rescue', target: 'animal', count: 3, text: 'Rescatá a los 3 animales atrapados', short: 'Rescates', reward: { xp: 70, coins: 35 } },
+      { id: 'goldenPaws', type: 'collect', target: 'goldenPaw', count: 4, text: 'Encontrá las 4 huellas doradas', short: 'Huellas', reward: { xp: 80, coins: 35 } },
+      { id: 'runeShards', type: 'collect', target: 'runeShard', count: 3, text: 'Juntá los 3 fragmentos rúnicos', short: 'Runas', reward: { xp: 70, coins: 30 } },
+      { id: 'secrets', type: 'reach', target: 'secret', count: 4, text: 'Descubrí los 4 secretos de la montaña', short: 'Secretos', reward: { xp: 90, coins: 40 } },
+      { id: 'coins', type: 'collect', target: 'coin', count: 180, text: 'Juntá 180 monedas', short: 'Monedas', reward: { xp: 70, coins: 30 } },
+      { id: 'poodleFlawless', type: 'defeat', target: 'boss:crystalPoodle', count: 1, failOn: 'bossDamage', text: 'Vencé al caniche sin recibir daño', short: 'Caniche sin daño', reward: { xp: 140, coins: 60 } },
+    ],
+    completionReward: { xp: 240, coins: 115, items: { titanSeal: 1 } },
+  },
 });
 
 /** Misiones de un nivel; sin datos → sólo "llegar a la meta". */
