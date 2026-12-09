@@ -346,6 +346,7 @@ export default class GameScene extends Phaser.Scene {
   #setupCompanion() {
     if (this.companion?.scene === this && this.companion.alive) {
       this.session.sea?.removeBody(this.companion.pet);
+      this.session.glacier?.removeBody(this.companion.pet);
       this.companion.destroy();
     }
     this.companion = null;
@@ -359,6 +360,8 @@ export default class GameScene extends Phaser.Scene {
       mode: getSave().data.settings.companionMode, teamHealth: this.health,
     });
     this.session.sea?.addBody(this.companion.pet);
+    this.session.glacier?.addBody(this.companion.pet); // hielo
+    this.session.mechanisms.addRider(this.companion.pet); // vagonetas
   }
 
   /** V: modo del compañero (ofensivo · defensivo · seguir), guardado. */
@@ -534,7 +537,10 @@ export default class GameScene extends Phaser.Scene {
 
   #cleanup() {
     this.aura?.destroy();
-    if (this.companion) this.session?.sea?.removeBody(this.companion.pet);
+    if (this.companion) {
+      this.session?.sea?.removeBody(this.companion.pet);
+      this.session?.glacier?.removeBody(this.companion.pet);
+    }
     this.companion?.destroy();
     this.companion = null;
     this.session?.destroy();

@@ -1191,7 +1191,7 @@ export const ENEMY_TYPES = Object.freeze({
     patterns: {
       normal: { movement: { id: 'patrol', params: { faceTarget: true, sight: 130 } }, attacks: [{ id: 'swipe', params: { range: 70, cooldownMs: 2900, speed: 190, durationMs: 380, telegraphMs: 900, recoverMs: 1500 } }] },
       veteran: { movement: { id: 'patrol', params: { faceTarget: true, sight: 140 } }, attacks: [{ id: 'swipe', params: { range: 74, cooldownMs: 2700, speed: 200, durationMs: 390, telegraphMs: 860, recoverMs: 1400 } }] },
-      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'swipe', params: { range: 78, cooldownMs: 2500, speed: 210, durationMs: 400, telegraphMs: 840, recoverMs: 1300 } }] },
+      elite: { movement: { id: 'patrol', params: { faceTarget: true, sight: 150 } }, attacks: [{ id: 'swipe', params: { range: 78, cooldownMs: 2500, speed: 210, durationMs: 400, telegraphMs: 860, recoverMs: 1300 } }] },
     },
   },
 

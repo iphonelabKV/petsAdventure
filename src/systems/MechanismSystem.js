@@ -1,5 +1,5 @@
 import { TILE_SIZE, DEPTH } from '../core/constants.js';
-import { TILE_ART, ATLASES, ART_SCALE, FX_ANIMATIONS, hasArt, addArtImage, objectArt } from '../data/art/artAssets.js';
+import { TILE_ART, ATLASES, ART_SCALE, FX_ANIMATIONS, LEVEL_THEMES, hasArt, addArtImage, objectArt } from '../data/art/artAssets.js';
 import { fxAnimKey } from '../core/AnimationRegistry.js';
 import { SOLID_KIND, setGateOpen } from './LevelBuilder.js';
 import { burst } from '../factories/EffectFactory.js';
@@ -22,7 +22,8 @@ const DOOR_HINT_COOLDOWN_MS = 2500;
  *    Con `group` y `gates`: cuando TODAS las palancas del grupo están
  *    activadas se abren esas rejas (p. ej. las 3 runas del santuario).
  *  - Plataforma móvil: va y viene entre su origen y `to`.
- *      movers: [{ id, x, y, w, to: { x?, y? }, speed, pauseMs, startsActive }]
+ *      movers: [{ id, x, y, w, to: { x?, y? }, speed, pauseMs, startsActive, style, art }]
+ *    `style`: textura del tema; `art`: objeto del tema que viaja encima (vagoneta).
  *  - Placa de presión: pisarla abre rejas por `openMs`. Al cruzar `latchX`
  *    (tile) la reja queda trabada abierta (para poder volver).
  *      plates: [{ id, x, y, gates: [gateId], openMs, latchX, mission: true }]
@@ -67,7 +68,9 @@ export default class MechanismSystem {
   // ─── Construcción ─────────────────────────────────────────────────────
 
   #addMover(m) {
-    const texture = hasArt(this.scene, TILE_ART['tile-wood']) ? TILE_ART['tile-wood'] : 'tile-wood';
+    const themed = m.style && LEVEL_THEMES[this.theme]?.tiles?.[m.style];
+    const texture = themed && hasArt(this.scene, themed) ? themed
+      : hasArt(this.scene, TILE_ART['tile-wood']) ? TILE_ART['tile-wood'] : 'tile-wood';
     const ts = this.scene.add.tileSprite(m.x * TILE_SIZE, m.y * TILE_SIZE, m.w * TILE_SIZE, TILE_SIZE, texture)
       .setOrigin(0).setDepth(DEPTH.PLATFORMS);
     if (texture !== 'tile-wood') ts.setTileScale(ART_SCALE);
@@ -81,6 +84,11 @@ export default class MechanismSystem {
       def: m, sprite: ts, from, to, heading: to, pause: 0,
       active: Boolean(m.startsActive) || this.run.activated.has(m.id),
     };
+    // Vagoneta (u otro objeto del tema) apoyada sobre la plataforma: sólo visual.
+    const art = m.art && objectArt(this.scene, this.theme, m.art);
+    if (art && hasArt(this.scene, art.atlas, art.frame)) {
+      mover.art = addArtImage(this.scene, 0, 0, { ...art, origin: [0.5, 0] }).setDepth(DEPTH.PLATFORMS + 1);
+    }
     // Rieles: guía visual del recorrido.
     const rail = this.scene.add.graphics().setDepth(DEPTH.DECOR_BACK + 1);
     rail.lineStyle(1, 0x3b2414, 0.6);
@@ -171,7 +179,11 @@ export default class MechanismSystem {
 
   update(delta, input) {
     const dt = delta / 1000;
-    this.movers.forEach((m) => this.#updateMover(m, dt));
+    this.movers.forEach((m) => {
+      this.#carry(m);
+      this.#updateMover(m, dt);
+      m.art?.setPosition(m.sprite.x + m.sprite.width / 2, m.sprite.y - 2);
+    });
     if (!this.pet) return;
     this.levers.forEach((l) => this.#updateLever(l, input));
     this.fans.forEach((f) => this.#updateFan(f, dt));
@@ -209,6 +221,29 @@ export default class MechanismSystem {
       return;
     }
     body.setVelocity((dx / d) * speed, (dy / d) * speed);
+  }
+
+  /**
+   * Quien está parado sobre una plataforma que se mueve de costado viaja con
+   * ella (vagoneta de la mina): se le suma lo que la plataforma avanzó en el
+   * último cuadro. Las que suben y bajan ya lo llevan por la colisión.
+   */
+  #carry(m) {
+    const x = m.sprite.x;
+    const dx = x - (m.lastX ?? x);
+    m.lastX = x;
+    if (!dx || !this.pet?.body) return;
+    [this.pet, ...(this.riders ?? [])].forEach((r) => {
+      const b = r?.body;
+      if (!b) return;
+      const onTop = Math.abs(b.bottom - m.sprite.y) <= 3 && b.right > x && b.left < x + m.sprite.width;
+      if (onTop && (b.blocked.down || b.touching.down || b.velocity.y >= 0)) r.x += dx;
+    });
+  }
+
+  /** Otros cuerpos que viajan sobre las plataformas (compañero autónomo). */
+  addRider(sprite) {
+    this.riders = [...(this.riders ?? []).filter((r) => r !== sprite), sprite];
   }
 
   /** ¿La mascota está justo debajo de la plataforma (a punto de quedar aplastada)? */

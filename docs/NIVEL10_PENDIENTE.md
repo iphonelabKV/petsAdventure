@@ -58,3 +58,24 @@ Pedido completo del usuario: `PATARIA_LEVEL_10/CLAUDE_ORDER_LEVEL_10.md`; especi
 
 Prueba en rojo esperada hasta el paso 1: `tests/portal.test.js` (los enemigos nuevos todavía no
 aparecen en ningún nivel).
+
+## Avance (mapa jugable)
+
+Hecho y probado en el navegador con `window.SIM` (con `levelDataId` asignado sólo en memoria):
+- Mapa `src/data/levels/ascensionTitanes.js` (6 zonas, 480×40) + decoración, registrados en
+  `levels/index.js`; misiones `world4-level1`; `tests/level10.test.js` (14 pruebas, en verde).
+- Martillo y cristales, impacto descendente sobre piso frágil, placa pesada (sólo Alma) y
+  bloque pesado, vagoneta (las plataformas laterales ahora llevan a quien va encima,
+  `MechanismSystem#carry`; el compañero también), portón de la aldea y reactor con Zulu.
+- Caniche: 3 fases, 1 → 2 copias de dos colores que caen de un golpe, marca del real,
+  copias eliminadas al vencerlo; Sello del Titán aparece tras el jefe; escenas de entrada,
+  previa al jefe y final; resultados y guardado (`titanSeal` en inventario).
+- Retratos del bestiario extraídos de `world4_crystal_enemies_sheet.png` (`portraits.png`);
+  el caniche usa su cuadro `poodle_idle`.
+
+Pendiente antes de habilitarlo (`levelDataId: 'ascension-titanes'`):
+- Recorrido completo jugando con teclado y con controles táctiles (no teletransportes).
+- Al habilitarlo pasa `tests/portal.test.js` (hoy falla a propósito: enemigos sin nivel).
+- Capturas del portal (`docs/capturas/nivel_4-1/`), `GALLERY`, `catalog.js` del Mundo 4,
+  `changelog.js`, `roadmap.js`, `docs/ACTUALIZACION_12_TITANES.md`, CLAUDE.md §19,
+  `npm run build:app`.

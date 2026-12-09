@@ -72,10 +72,10 @@ describe('arte del mundo y la interfaz', () => {
     });
   });
 
-  it('la decoración usa props existentes (paquete 1, 02, 03, 04, 05 o 06)', () => {
+  it('la decoración usa props existentes (paquete 1, 02, 03, 04, 05, 06 o 10)', () => {
     const props = framesOf(ATLASES.PROPS.json);
     const objects = framesOf(ATLASES.L2_OBJECTS.json);
-    const sets = { l3: framesOf(ATLASES.L3_OBJECTS.json), l4: framesOf(ATLASES.L4_OBJECTS.json), l5: framesOf(ATLASES.L5_OBJECTS.json), l6: framesOf(ATLASES.L6_OBJECTS.json) };
+    const sets = { l3: framesOf(ATLASES.L3_OBJECTS.json), l4: framesOf(ATLASES.L4_OBJECTS.json), l5: framesOf(ATLASES.L5_OBJECTS.json), l6: framesOf(ATLASES.L6_OBJECTS.json), l10: framesOf(ATLASES.L10_OBJECTS.json) };
     Object.values(LEVEL_DECOR).flat().forEach(({ prop, obj, set }) => {
       if (obj) expect(sets[set] ?? objects, obj).toContain(obj);
       else expect(props, prop).toContain(prop);

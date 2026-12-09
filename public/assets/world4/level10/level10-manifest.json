@@ -27,6 +27,15 @@
       },
       "frames": 63
     },
+    "portraits": {
+      "image": "assets/world4/level10/portraits.png",
+      "json": "assets/world4/level10/portraits.json",
+      "size": {
+        "w": 1519,
+        "h": 258
+      },
+      "frames": 6
+    },
     "boss": {
       "image": "assets/world4/level10/boss.png",
       "json": "assets/world4/level10/boss.json",

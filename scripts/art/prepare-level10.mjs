@@ -69,6 +69,11 @@ const ENEMIES = {
   prismElemental: { target: 56, rects: [[262, 852, 130, 136], [396, 852, 140, 136], [550, 852, 140, 136], [700, 852, 150, 136], [860, 852, 150, 136], [1010, 852, 120, 136], [1130, 852, 120, 136]] },
   ancientSentinel: { target: 92, rects: [[262, 1074, 106, 124], [390, 1074, 130, 124], [542, 1078, 114, 116], [686, 1050, 126, 144], [820, 1052, 164, 142], [1006, 1084, 106, 110], [1118, 1138, 126, 56]] },
 };
+// Retratos grandes de la lámina (columna izquierda): sólo para el bestiario del portal.
+const PORTRAITS = {
+  crystalWolf: [8, 10, 252, 183], glacierScorpion: [14, 215, 238, 190], spectralEagle: [5, 420, 257, 192],
+  armoredYeti: [5, 624, 237, 183], prismElemental: [10, 811, 240, 178], ancientSentinel: [15, 999, 247, 249],
+};
 // Jefe (mira a la izquierda → espejo).
 const POODLE = {
   idle: [[38, 336, 126, 150], [196, 336, 122, 150], [352, 336, 118, 150], [504, 336, 122, 150], [666, 336, 140, 150], [834, 336, 120, 150], [980, 336, 122, 150], [1124, 336, 118, 150]],
@@ -141,6 +146,9 @@ const poodle = Object.fromEntries(Object.entries(POODLE).map(([k, rects]) => [k,
   entries.push(...r.entries);
   manifest.enemies.prismCopy = r.meta;
   manifest.atlases.enemies = await writeAtlas('enemies', entries);
+  // Retratos del bestiario (atlas aparte: el juego no lo carga; lo usa scripts/portal).
+  const portraits = Object.entries(PORTRAITS).map(([id, rect]) => ({ name: `portrait_${id}`, img: cut(s, rect) }));
+  manifest.atlases.portraits = await writeAtlas('portraits', portraits);
 }
 
 // 2. Jefe
